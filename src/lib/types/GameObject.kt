@@ -1,21 +1,30 @@
-package com.gameEngineLib
+package lib.types
 
 import java.awt.*
 import java.util.*
 
-open class GameObject(name: String, var x: Int, var y: Int, var width: Int, var height: Int, var color: Color = Color.RED) {
+open class GameObject(
+    name: String,
+    var x: Double,
+    var y: Double,
+    private var width: Int,
+    private var height: Int,
+    private var color: Color = Color.RED
+) {
+    @Suppress("unused")
     var id: UUID = UUID.randomUUID()
         private set
+
     var enabled: Boolean = false
         private set
 
-    var name: String = ""
-
-    var assignedScene: Scene? = null
-        private set
+    private var name: String = ""
+    private var assignedGameScene: GameScene? = null
 
     init {
         this.name = name
+
+        @Suppress("LeakingThis")
         onInit()
     }
 
@@ -33,22 +42,24 @@ open class GameObject(name: String, var x: Int, var y: Int, var width: Int, var 
         onEnable()
     }
 
+    @Suppress("unused")
     fun disable() {
         enabled = false
         onDisable()
     }
 
+    @Suppress("unused")
     fun destroy() {
         onDestroy()
-        assignedScene?.removeObject(this)
+        assignedGameScene?.removeObject(this)
     }
 
-    fun assignScene (scene: Scene) {
-        assignedScene = scene
+    fun assignScene (gameScene: GameScene) {
+        assignedGameScene = gameScene
     }
 
     fun draw(g: Graphics) {
         g.color = color
-        g.fillRect(x, y, width, height)
+        g.fillRect(x.toInt(), y.toInt(), width, height)
     }
 }

@@ -1,22 +1,24 @@
 package scenes
 
-import com.gameEngineLib.Scene
-import com.gameEngineLib.sceneManager
+import lib.types.GameScene
+import lib.managers.sceneManager
 import objects.ObjOne
 import java.awt.Color
 
-class SceneOne() : Scene("SceneOne", true, true) {
+const val SCENE_ONE = "Scene One"
+
+@Suppress("unused")
+class SceneOne: GameScene(SCENE_ONE, true, true) {
     override fun onInit() {
-        var obj = ObjOne("o1", 0, 0, 10, 10, Color.RED)
+        val obj = ObjOne("o1", 0.0, 0.0, 10, 10, Color.RED)
         obj.enable()
         addObject(obj)
 
-        try {
-            var x = sceneManager?.getSceneByName("SceneTwo")
-            x?.renderCamera()
-            x?.enable()
-        } catch (e: Exception) {
-            println(e)
-        }
+        val secondScene = sceneManager.getSceneByName(SCENE_TWO)
+        secondScene?.enable()
+        secondScene?.mainCamera?.enable()
+
+        disable()
+        mainCamera?.disable()
     }
 }

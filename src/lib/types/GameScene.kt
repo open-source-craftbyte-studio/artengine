@@ -1,24 +1,30 @@
-package com.gameEngineLib
+package lib.types
 
-import java.util.UUID;
+import lib.managers.cameraManager
+import java.util.UUID
 
-open class Scene(name: String, enabled: Boolean = false, focusCamera: Boolean = false) {
-    var gameObjects: MutableList<GameObject> = mutableListOf()
-    var id: UUID = UUID.randomUUID()
+open class GameScene(name: String, enabled: Boolean = false, focusCamera: Boolean = false) {
+    val gameObjects: MutableList<GameObject> = mutableListOf()
+    val id: UUID = UUID.randomUUID()
     var name: String = ""
     var enabled: Boolean = false
+        private set
+
+    var mainCamera: GameCamera? = null
         private set
 
     init {
         this.name = name
         this.enabled = enabled
 
+        mainCamera = GameCamera(this)
+        cameraManager.addGameCamera(mainCamera!!)
+
         if (focusCamera) {
-            renderCamera()
+            mainCamera!!.enable()
         }
     }
 
-    open fun onInit() {}
 
     fun addObject(gameObject: GameObject) {
         gameObject.assignScene(this)
@@ -31,11 +37,23 @@ open class Scene(name: String, enabled: Boolean = false, focusCamera: Boolean = 
 
     fun enable() {
         enabled = true
+        onEnable()
     }
 
+    @Suppress("unused")
     fun disable() {
         enabled = false
+        onDisable()
     }
+
+    open fun onInit() {}
+
+    open fun onEnable() {}
+    open fun onDisable() {}
+
+    open fun earlyUpdate() {}
+    open fun update() {}
+    open fun lateUpdate() {}
 
     fun earlyUpdateScene() {
         if (enabled) {
@@ -66,9 +84,4 @@ open class Scene(name: String, enabled: Boolean = false, focusCamera: Boolean = 
             }
         }
     }
-
-    fun renderCamera() {
-        gameCanvas.cameraOnScene = this
-    }
 }
-

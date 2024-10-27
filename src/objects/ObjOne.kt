@@ -1,32 +1,39 @@
 package objects
 
-import com.gameEngineLib.GameObject
-import com.gameEngineLib.KeyEventListener
+import lib.deltaTime
+import lib.types.GameObject
+import lib.managers.inputManager
+import lib.managers.KEY
 import java.awt.Color
-import java.awt.event.KeyEvent
 
 class ObjOne(
     name: String,
-    x: Int,
-    y: Int,
+    x: Double,
+    y: Double,
     width: Int,
     height: Int,
     color: Color = Color.RED
-): GameObject(name, x, y,  width, height, color) {
+) : GameObject(name, x, y, width, height, color) {
 
-    // Called every frame, checking for movement based on key inputs
     override fun update() {
-        if (KeyEventListener.isPressed(KeyEvent.VK_W)) {
-            y -= 10
+        var movement = 100.0
+        movement = (movement * deltaTime)
+
+        if (inputManager.isPressed(KEY._SHIFT)) {
+            movement *= 2
         }
-        if (KeyEventListener.isPressed(KeyEvent.VK_S)) {
-            y += 10
+
+        if (inputManager.isPressed(KEY._W)) {
+            y -= movement
         }
-        if (KeyEventListener.isPressed(KeyEvent.VK_D)) {
-            x += 10
+        if (inputManager.isPressed(KEY._S)) {
+            y += movement
         }
-        if (KeyEventListener.isPressed(KeyEvent.VK_A)) {
-            x -= 10
+        if (inputManager.isPressed(KEY._D)) {
+            x += movement
+        }
+        if (inputManager.isPressed(KEY._A)) {
+            x -= movement
         }
     }
 }
