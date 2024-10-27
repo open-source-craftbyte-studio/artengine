@@ -3,18 +3,23 @@ package com.gameEngineLib
 import java.awt.*
 import javax.swing.*
 
+var gameCanvas: GameCanvas = GameCanvas()
+
 class GameCanvas : JPanel() {
-    var gameObjects: MutableList<GameObject> = mutableListOf()
+    var cameraOnScene: Scene? = null
 
     override fun paintComponent(g: Graphics) {
         super.paintComponent(g)
-            gameObjects.forEach {
-                it.draw(g)
-            }
-    }
 
-    fun addGameObject(gameObject: GameObject) {
-        gameObjects.add(gameObject)
+        sceneManager?.scenes?.forEach{ scene ->
+            if (scene.enabled && cameraOnScene?.id == scene.id) {
+                scene.gameObjects.forEach{ gameObject ->
+                    if (gameObject.enabled) {
+                        gameObject.draw(g)
+                    }
+                }
+            }
+        }
     }
 
     override fun getPreferredSize(): Dimension {

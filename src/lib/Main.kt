@@ -1,20 +1,37 @@
 package com.gameEngineLib
 
-class Lib() {
+class Lib {
     var window: GameWindow = GameWindow()
-    var obj = GameObject(100, 100, 50, 50)
+
+    init {
+        val keyListener = KeyEventListener()
+
+        window.contentPane.add(gameCanvas)
+        keyListener.attachToComponent(gameCanvas)
+        window.addWindowListener(object : java.awt.event.WindowAdapter() {
+            override fun windowClosing(e: java.awt.event.WindowEvent?) {
+                keyListener.detachFromComponent(gameCanvas)
+            }
+        })
+    }
 
     fun start() {
+        sceneManager = SceneManager()
+        sceneManager?.scenes?.forEach({ scene -> scene.onInit() })
         window.runWindow()
 
-        window.canvas.addGameObject(obj)
         loop()
     }
 
+
     fun loop() {
         while (true) {
+            sceneManager?.scenes?.forEach { scene -> scene.earlyUpdateScene() }
+            sceneManager?.scenes?.forEach { scene -> scene.updateScene() }
+            sceneManager?.scenes?.forEach { scene -> scene.lateUpdateScene() }
+
+            KeyEventListener.clearPressedKeys()
             // TODO add checking for time colapsed
-            obj.move(1,0)
             window.refresh();
         }
     }
