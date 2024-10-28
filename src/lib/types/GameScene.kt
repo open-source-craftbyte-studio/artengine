@@ -1,16 +1,25 @@
 package lib.types
 
 import lib.managers.cameraManager
+import java.awt.Color
+import java.io.File
 import java.util.UUID
 
 open class GameScene(name: String, enabled: Boolean = false, focusCamera: Boolean = false) {
-    val gameObjects: MutableList<GameObject> = mutableListOf()
-    val id: UUID = UUID.randomUUID()
+    private val id: UUID = UUID.randomUUID()
+    private var enabled: Boolean = false
+
     var name: String = ""
-    var enabled: Boolean = false
         private set
 
     var mainCamera: GameCamera? = null
+        private set
+
+    val gameObjects: MutableList<GameObject> = mutableListOf()
+
+    var backgroundColor: Color? = Color.WHITE
+        private set
+    var backgroundImage: String? = null
         private set
 
     init {
@@ -24,7 +33,6 @@ open class GameScene(name: String, enabled: Boolean = false, focusCamera: Boolea
             mainCamera!!.enable()
         }
     }
-
 
     fun addObject(gameObject: GameObject) {
         gameObject.assignScene(this)
@@ -85,5 +93,26 @@ open class GameScene(name: String, enabled: Boolean = false, focusCamera: Boolea
                 }
             }
         }
+    }
+
+    fun getId(): UUID {
+        return id
+    }
+
+    fun isEnabled(): Boolean {
+        return enabled
+    }
+
+    fun setBackgroundColor(color: Color) {
+        backgroundColor = color
+    }
+
+    fun setBackgroundImage(path: String) {
+        backgroundImage = path
+    }
+
+    fun path(relativePath: String): String {
+        val packagePath = this::class.java.`package`.name.replace('.', '/')
+        return File("./src/$packagePath/$relativePath").absolutePath
     }
 }

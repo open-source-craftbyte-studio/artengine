@@ -5,6 +5,7 @@ import lib.managers.inputManager
 import lib.types.GameScene
 import objects.objOne.ObjOne
 import objects.objTwo.ObjTwo
+import java.awt.Color
 
 const val SCENE_TWO = "Scene Two"
 
@@ -12,16 +13,19 @@ const val SCENE_TWO = "Scene Two"
 class SceneTwo: GameScene(SCENE_TWO) {
     override fun onInit() {
         val obj = ObjOne("reaper")
-        obj.x = 10.0
-        obj.y = 10.0
+        obj.x = 350.0
+        obj.y = 400.0
         obj.enable()
         addObject(obj)
 
         val obj2 = ObjTwo("wall")
-        obj2.x = 20.0
-        obj2.y = 20.0
+        obj2.x = 250.0
+        obj2.y = 500.0
         obj2.enable()
         addObject(obj2)
+
+        setBackgroundColor(Color.RED)
+        setBackgroundImage(path("/background/bg.jpg"))
     }
 
     override fun update() {

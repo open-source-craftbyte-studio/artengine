@@ -6,8 +6,8 @@ class ObjTwo(name: String): GameObject(name) {
     override fun onInit() {
         setSprite(
             path("/sprites/wall.jpg"),
-            100,
-            100,
+            300,
+            30,
             0,
         )
     }

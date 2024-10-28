@@ -9,8 +9,8 @@ class ObjOne(name: String) : GameObject(name) {
     override fun onInit() {
         setSprite(
             path("/sprites/death.png"),
-            20,
-            20,
+            80,
+            80,
             1,
         )
     }

@@ -9,8 +9,11 @@ import javax.imageio.ImageIO
 open class GameObject(name: String) {
     @Suppress("unused")
     private var id: UUID = UUID.randomUUID()
-    private var name: String = ""
     private var enabled: Boolean = false
+
+    var name: String = ""
+        private set
+
     private var assignedGameScene: GameScene? = null
 
     var x: Double = 0.0
@@ -99,7 +102,6 @@ open class GameObject(name: String) {
             this.zIndex = zIndex
         } catch (e: Exception) {
             e.printStackTrace()
-            null
         }
     }
 
@@ -128,10 +130,12 @@ open class GameObject(name: String) {
         return enabled
     }
 
+    @Suppress("unused")
     fun setEnabled(enabled: Boolean) {
         this.enabled = enabled
     }
 
+    @Suppress("unused")
     fun getId(): UUID {
         return id
     }

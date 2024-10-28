@@ -34,6 +34,6 @@ class SceneManager {
 
     @Suppress("unused")
     fun getSceneByUUID(uuid: UUID): GameScene? {
-        return gameScenes.find { it.id == uuid }
+        return gameScenes.find { it.getId() == uuid }
     }
 }
