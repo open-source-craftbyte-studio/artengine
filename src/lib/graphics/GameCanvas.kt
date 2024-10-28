@@ -10,10 +10,15 @@ class GameCanvas : JPanel() {
     override fun paintComponent(graphics: Graphics) {
         super.paintComponent(graphics)
 
+        graphics.color = Color.LIGHT_GRAY
+        graphics.fillRect(0, 0, width, height)
+
         cameraManager.gameCameras.forEach { camera ->
             camera.getGameScene()?.takeIf { camera.getEnabled() && it.enabled }
-                ?.gameObjects?.forEach { gameObject ->
-                    if (gameObject.enabled) {
+                ?.gameObjects
+                ?.sortedBy { it.zIndex }
+                ?.forEach { gameObject ->
+                    if (gameObject.isEnabled()) {
                         graphics.translate(-camera.x, -camera.y)
                         gameObject.draw(graphics)
                         graphics.translate(camera.x, camera.y)

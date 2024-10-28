@@ -1,19 +1,19 @@
-package objects
+package objects.objOne
 
 import lib.deltaTime
 import lib.types.GameObject
 import lib.managers.inputManager
 import lib.managers.KEY
-import java.awt.Color
 
-class ObjOne(
-    name: String,
-    x: Double,
-    y: Double,
-    width: Int,
-    height: Int,
-    color: Color = Color.RED
-) : GameObject(name, x, y, width, height, color) {
+class ObjOne(name: String) : GameObject(name) {
+    override fun onInit() {
+        setSprite(
+            path("/sprites/death.png"),
+            20,
+            20,
+            1,
+        )
+    }
 
     override fun update() {
         var movement = 100.0

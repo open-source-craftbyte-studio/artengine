@@ -58,7 +58,7 @@ open class GameScene(name: String, enabled: Boolean = false, focusCamera: Boolea
     fun earlyUpdateScene() {
         if (enabled) {
             gameObjects.forEach { gameObject ->
-                if (gameObject.enabled) {
+                if (gameObject.isEnabled()) {
                     gameObject.earlyUpdate()
                 }
             }
@@ -66,9 +66,11 @@ open class GameScene(name: String, enabled: Boolean = false, focusCamera: Boolea
     }
 
     fun updateScene() {
+        gameObjects.forEach { it.updateCollisions(gameObjects) }
+
         if (enabled) {
             gameObjects.forEach { gameObject ->
-                if (gameObject.enabled) {
+                if (gameObject.isEnabled()) {
                     gameObject.update()
                 }
             }
@@ -78,7 +80,7 @@ open class GameScene(name: String, enabled: Boolean = false, focusCamera: Boolea
     fun lateUpdateScene() {
         if (enabled) {
             gameObjects.forEach { gameObject ->
-                if (gameObject.enabled) {
+                if (gameObject.isEnabled()) {
                     gameObject.lateUpdate()
                 }
             }
