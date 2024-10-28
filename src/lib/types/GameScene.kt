@@ -26,6 +26,7 @@ open class GameScene(name: String, enabled: Boolean = false, focusCamera: Boolea
         this.name = name
         this.enabled = enabled
 
+        @Suppress("LeakingThis")
         mainCamera = GameCamera(this)
         cameraManager.addGameCamera(mainCamera!!)
 
