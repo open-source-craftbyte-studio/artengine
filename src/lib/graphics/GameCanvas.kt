@@ -22,33 +22,28 @@ class GameCanvas : JPanel() {
                     val imgWidth = backgroundImage.width
                     val imgHeight = backgroundImage.height
 
-                    // Calculate the scale to cover the full canvas while preserving aspect ratio
                     val scale = maxOf(width.toDouble() / imgWidth, height.toDouble() / imgHeight)
 
-                    // Calculate new image dimensions after scaling
                     val scaledWidth = (imgWidth * scale).toInt()
                     val scaledHeight = (imgHeight * scale).toInt()
 
-                    // Calculate offsets to center the scaled image
                     val offsetX = (width - scaledWidth) / 2
                     val offsetY = (height - scaledHeight) / 2
 
-                    // Draw the scaled and centered image
                     graphics.drawImage(
                         backgroundImage,
-                        offsetX, offsetY, offsetX + scaledWidth, offsetY + scaledHeight,  // Destination area on canvas
-                        0, 0, imgWidth, imgHeight,                                        // Source area on image
+                        offsetX, offsetY, offsetX + scaledWidth, offsetY + scaledHeight,
+                        0, 0, imgWidth, imgHeight,
                         this
                     )
                 }
 
-                // Draw the game objects in this scene
                 scene.gameObjects
-                    .sortedBy { it.zIndex }
+                    .sortedBy { it.sprite.zIndex }
                     .forEach { gameObject ->
-                        if (gameObject.isEnabled()) {
+                        if (gameObject.enabled) {
                             graphics.translate(-camera.x, -camera.y)
-                            gameObject.draw(graphics)
+                            gameObject.sprite.draw(graphics)
                             graphics.translate(camera.x, camera.y)
                         }
                     }

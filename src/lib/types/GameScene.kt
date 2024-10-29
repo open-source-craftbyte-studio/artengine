@@ -1,11 +1,12 @@
 package lib.types
 
 import lib.managers.cameraManager
+import lib.types.`object`.GameObject
+import lib.utils.Utils
 import java.awt.Color
-import java.io.File
 import java.util.UUID
 
-open class GameScene(name: String, enabled: Boolean = false, focusCamera: Boolean = false) {
+open class GameScene(name: String, enabled: Boolean = false, focusCamera: Boolean = false): Utils {
     private val id: UUID = UUID.randomUUID()
     private var enabled: Boolean = false
 
@@ -36,7 +37,7 @@ open class GameScene(name: String, enabled: Boolean = false, focusCamera: Boolea
     }
 
     fun addObject(gameObject: GameObject) {
-        gameObject.assignScene(this)
+        gameObject.assignedGameScene = this
         gameObjects.add(gameObject)
     }
 
@@ -67,19 +68,20 @@ open class GameScene(name: String, enabled: Boolean = false, focusCamera: Boolea
     fun earlyUpdateScene() {
         if (enabled) {
             gameObjects.forEach { gameObject ->
-                if (gameObject.isEnabled()) {
+                if (gameObject.enabled) {
                     gameObject.earlyUpdate()
                 }
             }
+
+            gameObjects.forEach { it.physics.updateCollisions(gameObjects) }
+            gameObjects.forEach { it.physics.updatePhysics() }
         }
     }
 
     fun updateScene() {
-        gameObjects.forEach { it.updateCollisions(gameObjects) }
-
         if (enabled) {
             gameObjects.forEach { gameObject ->
-                if (gameObject.isEnabled()) {
+                if (gameObject.enabled) {
                     gameObject.update()
                 }
             }
@@ -89,7 +91,7 @@ open class GameScene(name: String, enabled: Boolean = false, focusCamera: Boolea
     fun lateUpdateScene() {
         if (enabled) {
             gameObjects.forEach { gameObject ->
-                if (gameObject.isEnabled()) {
+                if (gameObject.enabled) {
                     gameObject.lateUpdate()
                 }
             }
@@ -110,10 +112,5 @@ open class GameScene(name: String, enabled: Boolean = false, focusCamera: Boolea
 
     fun setBackgroundImage(path: String) {
         backgroundImage = path
-    }
-
-    fun path(relativePath: String): String {
-        val packagePath = this::class.java.`package`.name.replace('.', '/')
-        return File("./src/$packagePath/$relativePath").absolutePath
     }
 }

@@ -1,13 +1,13 @@
 package objects.objOne
 
 import lib.deltaTime
-import lib.types.GameObject
+import lib.types.`object`.GameObject
 import lib.managers.inputManager
 import lib.managers.KEY
 
 class ObjOne(name: String) : GameObject(name) {
     override fun onInit() {
-        setSprite(
+        sprite.set(
             path("/sprites/death.png"),
             80,
             80,
@@ -16,24 +16,17 @@ class ObjOne(name: String) : GameObject(name) {
     }
 
     override fun update() {
-        var movement = 100.0
-        movement = (movement * deltaTime)
-
-        if (inputManager.isPressed(KEY._SHIFT)) {
-            movement *= 2
-        }
-
         if (inputManager.isPressed(KEY._W)) {
-            y -= movement
+            physics.addForce(0.0, -1.0)
         }
         if (inputManager.isPressed(KEY._S)) {
-            y += movement
+            physics.addForce(0.0, 1.0)
         }
         if (inputManager.isPressed(KEY._D)) {
-            x += movement
+            physics.addForce(1.0, 0.0)
         }
         if (inputManager.isPressed(KEY._A)) {
-            x -= movement
+            physics.addForce(- 1.0, 0.0)
         }
     }
 }

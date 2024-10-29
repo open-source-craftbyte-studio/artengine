@@ -1,10 +1,10 @@
 package objects.objTwo
 
-import lib.types.GameObject
+import lib.types.`object`.GameObject
 
 class ObjTwo(name: String): GameObject(name) {
     override fun onInit() {
-        setSprite(
+        sprite.set(
             path("/sprites/wall.jpg"),
             300,
             30,

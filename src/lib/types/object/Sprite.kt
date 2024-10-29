@@ -1,0 +1,34 @@
+package lib.types.`object`
+
+import java.awt.Graphics
+import java.awt.image.BufferedImage
+import java.io.File
+import javax.imageio.ImageIO
+
+class Sprite(private val parent: GameObject) {
+    private var sprite: BufferedImage? = null
+    var zIndex: Int = 0
+
+    fun set(path: String, width: Int, height: Int, zIndex: Int = 0) {
+        try {
+            sprite = ImageIO.read(File(path))
+            parent.width = width
+            parent.height = height
+            this.zIndex = zIndex
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
+    fun draw(g: Graphics) {
+        if (sprite == null) return
+        g.drawImage(
+            sprite,
+            parent.x.toInt(),
+            parent.y.toInt(),
+            parent.width,
+            parent.height,
+            null,
+        )
+    }
+}
