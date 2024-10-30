@@ -1,8 +1,9 @@
 package lib.types.`object`
 
 import lib.deltaTime
-
 class Physics(private val parent: GameObject) {
+    var grounded: Boolean = false
+    private val collideStartTimes: MutableMap<GameObject, Long> = mutableMapOf()
     private val previousCollisions = mutableSetOf<GameObject>()
 
     var enabled: Boolean = false
@@ -18,7 +19,6 @@ class Physics(private val parent: GameObject) {
     fun updatePhysics() {
         if (!enabled || static) return
 
-        // TODO BUG - when obj is on static platform and other 2obj is on him the obj is going into platform
         velocityY += gravity * mass
 
         velocityX *= friction
@@ -42,11 +42,17 @@ class Physics(private val parent: GameObject) {
 
     fun updateCollisions(gameObjects: List<GameObject>) {
         val currentCollisions = mutableSetOf<GameObject>()
+        var foundGroundCollision = false
 
         for (other in gameObjects) {
             if (other != parent && isColliding(other)) {
+                if (parent.y + parent.height <= other.y + 0.5f) {
+                    foundGroundCollision = true
+                }
+
                 if (!previousCollisions.contains(other)) {
                     parent.onEnterCollision(other)
+                    collideStartTimes[other] = System.currentTimeMillis()
                 }
 
                 if (enabled  && !static && other.physics.enabled) resolveCollision(other)
@@ -55,14 +61,24 @@ class Physics(private val parent: GameObject) {
             }
         }
 
+        grounded = foundGroundCollision
+
         for (previous in previousCollisions) {
             if (!currentCollisions.contains(previous)) {
                 parent.onLeaveCollision(previous)
+                collideStartTimes.remove(previous)
             }
         }
 
         previousCollisions.clear()
         previousCollisions.addAll(currentCollisions)
+    }
+
+
+    fun collisionDurationWith(other: GameObject): Double {
+        return collideStartTimes[other]?.let {
+            (System.currentTimeMillis() - it) / 1000.0
+        } ?: 0.0
     }
 
     private fun resolveCollision(other: GameObject) {
@@ -71,38 +87,55 @@ class Physics(private val parent: GameObject) {
         val overlapBottom = (parent.y + parent.height) - other.y
         val overlapTop = other.y + other.height - parent.y
 
+        val sticking = collisionDurationWith(other) > 0.2f
+
         if (minOf(overlapRight, overlapLeft) < minOf(overlapTop, overlapBottom)) {
-            if (overlapRight < overlapLeft) {
-                parent.x = other.x - parent.width
-            } else {
-                parent.x = other.x + other.width
-            }
+            if ((overlapRight < overlapLeft && velocityX > 0) || (overlapLeft < overlapRight && velocityX < 0)) {
+                if (overlapRight < overlapLeft) {
+                    parent.x = other.x - parent.width
+                } else {
+                    parent.x = other.x + other.width
+                }
 
-            if (other.physics.static) {
-                velocityX = -velocityX * other.physics.bounciness
-            } else {
-                val newVelocityX1 = (velocityX * (mass - other.physics.mass) + 2 * other.physics.mass * other.physics.velocityX) / (mass + other.physics.mass)
-                val newVelocityX2 = (other.physics.velocityX * (other.physics.mass - mass) + 2 * mass * velocityX) / (mass + other.physics.mass)
+                if (sticking) {
+                    velocityX = 0.0
+                    return
+                }
 
-                velocityX = newVelocityX1
-                other.physics.velocityX = newVelocityX2
+                if (other.physics.static) {
+                    velocityX = -velocityX * other.physics.bounciness
+                } else {
+                    val newVelocityX1 =  (velocityX * (mass - other.physics.mass) + 2 * other.physics.mass * other.physics.velocityX) / (mass + other.physics.mass)
+                    val newVelocityX2 =  (other.physics.velocityX * (other.physics.mass - mass) + 2 * mass * velocityX) / (mass + other.physics.mass)
+
+                    velocityX = newVelocityX1
+                    other.physics.velocityX = newVelocityX2
+                }
             }
         } else {
-            if (overlapBottom < overlapTop) {
-                parent.y = other.y - parent.height
-            } else {
-                parent.y = other.y + other.height
-            }
+            if ((overlapBottom < overlapTop && velocityY > 0) || (overlapTop < overlapBottom && velocityY < 0)) {
+                if (overlapBottom < overlapTop) {
+                    parent.y = other.y - parent.height
+                } else {
+                    parent.y = other.y + other.height
+                }
 
-            if (other.physics.static) {
-                velocityY = -velocityY * other.physics.bounciness
-            } else {
-                val newVelocityY1 = (velocityY * (mass - other.physics.mass) + 2 * other.physics.mass * other.physics.velocityY) / (mass + other.physics.mass)
-                val newVelocityY2 = (other.physics.velocityY * (other.physics.mass - mass) + 2 * mass * velocityY) / (mass + other.physics.mass)
+                if (sticking) {
+                    velocityY = 0.0
+                    return
+                }
 
-                velocityY = newVelocityY1
-                other.physics.velocityY = newVelocityY2
+                if (other.physics.static) {
+                    velocityY = -velocityY * other.physics.bounciness
+                } else {
+                    val newVelocityY1 = (velocityY * (mass - other.physics.mass) + 2 * other.physics.mass * other.physics.velocityY) / (mass + other.physics.mass)
+                    val newVelocityY2 = (other.physics.velocityY * (other.physics.mass - mass) + 2 * mass * velocityY) / (mass + other.physics.mass)
+
+                    velocityY = -newVelocityY1
+                    other.physics.velocityY = newVelocityY2
+                }
             }
         }
     }
 }
+

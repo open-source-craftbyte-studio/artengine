@@ -4,6 +4,7 @@ import lib.managers.KEY
 import lib.managers.inputManager
 import lib.types.GameScene
 import objects.objOne.ObjOne
+import objects.objThree.ObjThree
 import objects.objTwo.ObjTwo
 import java.awt.Color
 
@@ -16,31 +17,44 @@ class SceneTwo: GameScene(SCENE_TWO) {
         setBackgroundImage(path("/backgrounds/bg.jpg"))
 
         val obj = ObjOne("reaper")
-        obj.x = 350.0
+        obj.x = 250.0
         obj.y = 400.0
         obj.physics.enabled = true
         obj.physics.static = false
+        obj.physics.bounciness = 0.0
+        obj.physics.mass = 1.0
         obj.enable()
         addObject(obj)
 
         val obj2 = ObjTwo("wall")
-        obj2.x = 250.0
+        obj2.x = 50.0
         obj2.y = 500.0
         obj2.physics.mass = 1.0
         obj2.physics.enabled = true
         obj2.physics.static = true
-        obj2.physics.bounciness = 0.3
+        obj2.physics.bounciness = 0.4
         obj2.enable()
         addObject(obj2)
 
-        val obj3 = ObjTwo("wall2")
-        obj3.x = 250.0
+        val obj3 = ObjThree("box")
+        obj3.x = 650.0
         obj3.y = 250.0
         obj3.physics.enabled = true
         obj3.physics.static = false
-        obj3.physics.bounciness = 0.3
+        obj3.physics.bounciness = 0.0
+        obj3.physics.mass = 0.4
         obj3.enable()
         addObject(obj3)
+
+        val obj4 = ObjTwo("wall3")
+        obj4.x = 450.0
+        obj4.y = 500.0
+        obj4.physics.enabled = true
+        obj4.physics.static = true
+        obj4.physics.bounciness = 0.4
+        obj4.physics.mass = 1.0
+        obj4.enable()
+        addObject(obj4)
     }
 
     override fun update() {
