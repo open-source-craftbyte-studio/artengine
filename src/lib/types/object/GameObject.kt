@@ -1,5 +1,6 @@
 package lib.types.`object`
 
+import lib.managers.AnimationManager
 import lib.types.GameScene
 import lib.utils.Utils
 import java.util.*
@@ -13,6 +14,7 @@ open class GameObject(val name: String): Utils {
 
     val physics = Physics(this)
     val sprite = Sprite(this)
+    var animation: AnimationManager = AnimationManager(this)
 
     var x: Double = 0.0
     var y: Double = 0.0

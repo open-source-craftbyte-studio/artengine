@@ -6,6 +6,7 @@ import lib.types.GameScene
 import objects.objOne.ObjOne
 import objects.objThree.ObjThree
 import objects.objTwo.ObjTwo
+import objects.objectFour.ObjectFour
 import java.awt.Color
 
 const val SCENE_TWO = "Scene Two"
@@ -16,7 +17,7 @@ class SceneTwo: GameScene(SCENE_TWO) {
         setBackgroundColor(Color.BLACK)
         setBackgroundImage(path("/backgrounds/bg.jpg"))
 
-        val obj = ObjOne("reaper")
+        val obj = ObjectFour("reaper")
         obj.x = 250.0
         obj.y = 400.0
         obj.physics.enabled = true
@@ -55,6 +56,14 @@ class SceneTwo: GameScene(SCENE_TWO) {
         obj4.physics.mass = 1.0
         obj4.enable()
         addObject(obj4)
+
+//        val obj5 = ObjectFour("yes")
+//        obj5.x = 450.0
+//        obj5.y = 300.0
+//        obj5.physics.enabled = false
+//        obj5.physics.static = false
+//        obj5.enable()
+//        addObject(obj5)
     }
 
     override fun update() {

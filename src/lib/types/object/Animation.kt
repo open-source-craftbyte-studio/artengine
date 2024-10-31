@@ -1,0 +1,38 @@
+package lib.types.`object`
+
+import lib.managers.AnimationManager
+import java.io.File
+import javax.imageio.ImageIO
+class Animation(val name: String, private val parent: GameObject) {
+    private var framePaths = arrayListOf<String>()
+    var frame = 0
+    private var lastFrame = 0
+    private var lastUpdateTime = System.nanoTime()
+    private fun frameInterval(): Int {
+        return 1_000_000_000 / parent.animation.fpsRate
+    }
+
+
+    fun updateFrame() {
+        val currentTime = System.nanoTime()
+        val elapsed = currentTime - lastUpdateTime
+
+        if (elapsed >= frameInterval()) {
+            parent?.sprite?.sprite = ImageIO.read(File(framePaths[frame]))
+            frame += 1
+            if (frame >= framePaths.size) {
+                frame = 0
+            }
+            lastUpdateTime = currentTime
+        }
+    }
+
+    fun setFramesPaths(mainPath: String, extension: String, lastFrame: Int) {
+        this.lastFrame = lastFrame
+        for (frameNumber in 0..<lastFrame + 1) {
+            val padded = String.format("%04d", frameNumber)
+            framePaths.add("$mainPath$padded$extension")
+        }
+    }
+}
+

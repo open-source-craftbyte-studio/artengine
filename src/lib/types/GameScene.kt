@@ -75,6 +75,7 @@ open class GameScene(name: String, enabled: Boolean = false, focusCamera: Boolea
 
             gameObjects.forEach { it.physics.updateCollisions(gameObjects) }
             gameObjects.forEach { it.physics.updatePhysics() }
+            gameObjects.forEach { it.animation.updateAnimation() }
         }
     }
 

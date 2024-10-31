@@ -6,12 +6,14 @@ import java.io.File
 import javax.imageio.ImageIO
 
 class Sprite(private val parent: GameObject) {
-    private var sprite: BufferedImage? = null
+    var sprite: BufferedImage? = null
+    var defaultSprite: BufferedImage? = null
     var zIndex: Int = 0
 
     fun set(path: String, width: Int, height: Int, zIndex: Int = 0) {
         try {
             sprite = ImageIO.read(File(path))
+            defaultSprite = ImageIO.read(File(path))
             parent.width = width
             parent.height = height
             this.zIndex = zIndex
