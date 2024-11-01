@@ -1,14 +1,17 @@
 package lib.types
 
+import lib.managers.SoundManager
 import lib.managers.cameraManager
 import lib.types.`object`.GameObject
 import lib.utils.Utils
 import java.awt.Color
 import java.util.UUID
+import java.util.concurrent.ConcurrentLinkedQueue
 
-open class GameScene(name: String, enabled: Boolean = false, focusCamera: Boolean = false): Utils {
+open class GameScene(name: String): Utils {
     private val id: UUID = UUID.randomUUID()
     private var enabled: Boolean = false
+    var initialized = false
 
     var name: String = ""
         private set
@@ -16,12 +19,15 @@ open class GameScene(name: String, enabled: Boolean = false, focusCamera: Boolea
     var mainCamera: GameCamera? = null
         private set
 
-    val gameObjects: MutableList<GameObject> = mutableListOf()
+    val gameObjects: ConcurrentLinkedQueue<GameObject> = ConcurrentLinkedQueue()
 
     var backgroundColor: Color? = Color.WHITE
         private set
     var backgroundImage: String? = null
         private set
+
+    val soundManger = SoundManager()
+
 
     init {
         this.name = name
@@ -30,14 +36,9 @@ open class GameScene(name: String, enabled: Boolean = false, focusCamera: Boolea
         @Suppress("LeakingThis")
         mainCamera = GameCamera(this)
         cameraManager.addGameCamera(mainCamera!!)
-
-        if (focusCamera) {
-            mainCamera!!.enable()
-        }
     }
 
     fun addObject(gameObject: GameObject) {
-        gameObject.assignedGameScene = this
         gameObjects.add(gameObject)
     }
 
@@ -46,8 +47,13 @@ open class GameScene(name: String, enabled: Boolean = false, focusCamera: Boolea
     }
 
     fun enable() {
-        enabled = true
-        onEnable()
+        Thread {
+            while (!initialized) {
+                Thread.sleep(100)
+            }
+            enabled = true
+            onEnable()
+        }.start()
     }
 
     @Suppress("unused")
@@ -66,35 +72,30 @@ open class GameScene(name: String, enabled: Boolean = false, focusCamera: Boolea
     open fun lateUpdate() {}
 
     fun earlyUpdateScene() {
-        if (enabled) {
-            gameObjects.forEach { gameObject ->
-                if (gameObject.enabled) {
-                    gameObject.earlyUpdate()
-                }
+        gameObjects.forEach { gameObject ->
+            if (gameObject.enabled) {
+                gameObject.earlyUpdate()
             }
-
-            gameObjects.forEach { it.physics.updateCollisions(gameObjects) }
-            gameObjects.forEach { it.physics.updatePhysics() }
-            gameObjects.forEach { it.animation.updateAnimation() }
         }
+
+        gameObjects.forEach { it.physics.updateCollisions(gameObjects) }
+        gameObjects.forEach { it.physics.updatePhysics() }
+        gameObjects.forEach { it.animation.updateAnimation() }
+        gameObjects.forEach { it.updateMouse() }
     }
 
     fun updateScene() {
-        if (enabled) {
-            gameObjects.forEach { gameObject ->
-                if (gameObject.enabled) {
-                    gameObject.update()
-                }
+        gameObjects.forEach { gameObject ->
+            if (gameObject.enabled) {
+                gameObject.update()
             }
         }
     }
 
     fun lateUpdateScene() {
-        if (enabled) {
-            gameObjects.forEach { gameObject ->
-                if (gameObject.enabled) {
-                    gameObject.lateUpdate()
-                }
+        gameObjects.forEach { gameObject ->
+            if (gameObject.enabled) {
+                gameObject.lateUpdate()
             }
         }
     }

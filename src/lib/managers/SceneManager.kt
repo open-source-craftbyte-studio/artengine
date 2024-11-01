@@ -25,7 +25,10 @@ class SceneManager {
             }
         }
 
-        gameScenes.forEach { scene -> scene.onInit() }
+        gameScenes.forEach { scene ->
+            scene.onInit()
+            scene.initialized = true
+        }
     }
 
     fun getSceneByName(name: String): GameScene? {

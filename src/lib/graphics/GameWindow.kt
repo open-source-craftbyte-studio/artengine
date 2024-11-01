@@ -1,11 +1,15 @@
 package lib.graphics
 
 import lib.managers.inputManager
+import java.awt.GraphicsDevice
+import java.awt.GraphicsEnvironment
 import javax.swing.JFrame
 
 var gameWindow: GameWindow = GameWindow()
 
 class GameWindow: JFrame() {
+    var fullScreen = false
+
     var windowWidth: Int = 800
     var windowHeight: Int = 600
 
@@ -18,11 +22,21 @@ class GameWindow: JFrame() {
             }
         })
 
-        this.setSize(windowWidth, windowHeight)
         this.defaultCloseOperation = EXIT_ON_CLOSE
-        this.isVisible = true
-        this.add(gameCanvas)
+        gameCanvas.isFocusable = true
+
         this.isResizable = false
-        this.pack()
+
+        if (fullScreen) {
+            isUndecorated = true
+            val graphicsEnvironment = GraphicsEnvironment.getLocalGraphicsEnvironment()
+            val device: GraphicsDevice = graphicsEnvironment.defaultScreenDevice
+            device.fullScreenWindow = this
+        } else {
+            setSize(windowWidth, windowHeight)
+            pack()
+        }
+
+        this.isVisible = true
     }
 }

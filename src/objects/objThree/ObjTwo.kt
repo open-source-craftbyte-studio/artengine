@@ -1,8 +1,9 @@
 package objects.objThree
 
+import lib.types.GameScene
 import lib.types.`object`.GameObject
 
-class ObjThree(name: String): GameObject(name) {
+class ObjThree(name: String, scene: GameScene): GameObject(name, scene) {
     override fun onInit() {
         sprite.set(
             path("/sprites/box.png"),

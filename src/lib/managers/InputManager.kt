@@ -1,40 +1,131 @@
 package lib.managers
 
-import java.awt.event.KeyAdapter
 import java.awt.event.KeyEvent
+import java.awt.event.KeyListener
+import java.awt.event.MouseEvent
+import java.awt.event.MouseListener
+import java.awt.event.MouseMotionListener
 import javax.swing.JComponent
 
 val inputManager = InputManager()
 
-class InputManager : KeyAdapter() {
+class InputManager : MouseListener, KeyListener, MouseMotionListener {
     private val pressedKeys = mutableSetOf<Int>()
+    private val justPressedKeys = mutableSetOf<Int>()
+    private val justReleasedKeys = mutableSetOf<Int>()
+
+    private val pressedMouseButtons = mutableSetOf<Int>()
+    private val justPressedMouseButtons = mutableSetOf<Int>()
+    private val justReleasedMouseButtons = mutableSetOf<Int>()
+
+    var mouseX: Int = 0
+        private set
+    var mouseY: Int = 0
+        private set
 
     override fun keyPressed(event: KeyEvent) {
-        pressedKeys.add(event.keyCode)
+        if(pressedKeys.add(event.keyCode)) {
+            justPressedKeys.add(event.keyCode)
+        }
     }
 
     override fun keyReleased(event: KeyEvent) {
-        pressedKeys.remove(event.keyCode)
+        if (pressedKeys.remove(event.keyCode)) {
+            justReleasedKeys.add(event.keyCode)
+        }
+    }
+
+    override fun keyTyped(event: KeyEvent) {
+        // Optionally handle key typing events if needed
+    }
+
+    override fun mousePressed(event: MouseEvent) {
+        if (pressedMouseButtons.add(event.button)) {
+            justPressedMouseButtons.add(event.button)
+        }
+    }
+
+    override fun mouseReleased(event: MouseEvent) {
+        if (pressedMouseButtons.remove(event.button)) {
+            justReleasedMouseButtons.add(event.button)
+        }
+    }
+
+    override fun mouseClicked(event: MouseEvent) {
+        // Optionally handle mouse clicks if needed
+    }
+
+    override fun mouseEntered(event: MouseEvent) {
+        // Optionally handle mouse entering component
+    }
+
+    override fun mouseExited(event: MouseEvent) {
+        // Optionally handle mouse exiting component
+    }
+
+    override fun mouseMoved(event: MouseEvent) {
+        mouseX = event.x
+        mouseY = event.y
+    }
+
+    override fun mouseDragged(event: MouseEvent) {
+        mouseX = event.x
+        mouseY = event.y
+    }
+
+    fun isMousePressed(button: Int): Boolean {
+        return pressedMouseButtons.contains(button)
+    }
+
+    fun onMousePress(button: Int): Boolean {
+        return justPressedMouseButtons.remove(button)
+    }
+
+    fun onMouseRelease(button: Int): Boolean {
+        return justReleasedMouseButtons.remove(button)
     }
 
     fun isPressed(keyCode: Int): Boolean {
         return pressedKeys.contains(keyCode)
     }
 
+    fun onPress(keyCode: Int): Boolean {
+        return justPressedKeys.remove(keyCode)
+    }
+
+    fun onRelease(keyCode: Int): Boolean {
+        return justReleasedKeys.remove(keyCode)
+    }
+
     fun attachToComponent(component: JComponent) {
         component.addKeyListener(this)
+        component.addMouseListener(this)
+        component.addMouseMotionListener(this)
         component.isFocusable = true
         component.requestFocusInWindow()
     }
 
     fun detachFromComponent(component: JComponent) {
         component.removeKeyListener(this)
+        component.removeMouseListener(this)
+        component.removeMouseMotionListener(this)
         component.isFocusable = false
+    }
+
+    fun clearShortEvents() {
+        justPressedKeys.clear()
+        justReleasedKeys.clear()
+        justPressedMouseButtons.clear()
+        justReleasedMouseButtons.clear()
     }
 }
 
 @Suppress("unused", "ConstPropertyName", "SpellCheckingInspection")
 object KEY {
+    const val _MOUSE_BUTTON_1: Int = 1
+    const val _MOUSE_BUTTON_2: Int = 2
+    const val _MOUSE_BUTTON_3: Int = 3
+
     const val _ENTER: Int = '\n'.code
     const val _BACK_SPACE: Int = '\b'.code
     const val _TAB: Int = '\t'.code

@@ -1,6 +1,8 @@
 package lib.types.`object`
 
 import lib.deltaTime
+import java.util.concurrent.ConcurrentLinkedQueue
+
 class Physics(private val parent: GameObject) {
     var grounded: Boolean = false
     private val collideStartTimes: MutableMap<GameObject, Long> = mutableMapOf()
@@ -40,7 +42,7 @@ class Physics(private val parent: GameObject) {
                 parent.y + parent.height > other.y
     }
 
-    fun updateCollisions(gameObjects: List<GameObject>) {
+    fun updateCollisions(gameObjects: ConcurrentLinkedQueue<GameObject>) {
         val currentCollisions = mutableSetOf<GameObject>()
         var foundGroundCollision = false
 
