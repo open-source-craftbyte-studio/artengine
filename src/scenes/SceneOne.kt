@@ -19,8 +19,18 @@ class SceneOne: GameScene(SCENE_ONE) {
         mainCamera.enable()
         enable()
 
-        createObject("start", ObjectFive::class, 250.0, 250.0)
-        createObject("exit", ObjectSix::class, 250.0, 450.0)
+        val center = mainCamera.getCenterPoint()
+        val start = createObject("start", ObjectFive::class)
+        start.setAtCenterOfPoint(
+            center.first,
+            center.second - 35,
+        )
+
+        val exit = createObject("exit", ObjectSix::class)
+        exit.setAtCenterOfPoint(
+            center.first,
+            center.second + 35,
+        )
     }
 
     override fun onEnable() {

@@ -14,7 +14,7 @@ import kotlin.reflect.full.primaryConstructor
 open class GameScene(val name: String): Utils {
     val id: UUID = UUID.randomUUID()
 
-    private var initialized = false
+    var initialized = false
     var enabled: Boolean = false
         private set
 
@@ -39,8 +39,8 @@ open class GameScene(val name: String): Utils {
             while (!initialized) {
                 Thread.sleep(100)
             }
-            enabled = true
             onEnable()
+            enabled = true
         }.start()
     }
 

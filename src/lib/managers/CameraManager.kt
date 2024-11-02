@@ -2,13 +2,13 @@ package lib.managers
 
 import lib.types.GameCamera
 import java.util.*
-import kotlin.collections.ArrayList
+import java.util.concurrent.ConcurrentLinkedQueue
 
 val cameraManager = CameraManager()
 
 @Suppress("unused")
 class CameraManager {
-    var gameCameras = ArrayList<GameCamera>()
+    var gameCameras = ConcurrentLinkedQueue<GameCamera>()
 
     fun addGameCamera(gameCamera: GameCamera) {
         gameCameras.add(gameCamera)

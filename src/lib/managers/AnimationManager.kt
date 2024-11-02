@@ -2,10 +2,11 @@ package lib.managers
 
 import lib.types.`object`.Animation
 import lib.types.`object`.GameObject
+import java.util.concurrent.ConcurrentLinkedQueue
 
 @Suppress("unused")
 open class AnimationManager(private val parent: GameObject) {
-    private val animations = ArrayList<Animation>()
+    private val animations = ConcurrentLinkedQueue<Animation>()
     private var currentPlayedAnimation: Animation? = null
     var fpsRate: Int = 60
 

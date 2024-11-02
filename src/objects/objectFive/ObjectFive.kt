@@ -14,12 +14,15 @@ class ObjectFive(name: String, scene: GameScene): GameObject(name, scene) {
 
     override fun onMouseOver() {
         if (inputManager.onMousePress(KEY._MOUSE_BUTTON_1)) {
+            val sceneCheck = sceneManager.getSceneByName(SCENE_TWO) ?: return
+            sceneManager.reloadScene(sceneCheck.id)
+
+            val secondScene = sceneManager.getSceneByName(SCENE_TWO) ?: return
+            secondScene.enable()
+            secondScene.mainCamera.enable()
+
             assignedGameScene.mainCamera.disable()
             assignedGameScene.disable()
-
-            val secondScene = sceneManager.getSceneByName(SCENE_TWO)
-            secondScene?.enable()
-            secondScene?.mainCamera?.enable()
         }
     }
 

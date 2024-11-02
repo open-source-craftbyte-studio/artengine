@@ -8,11 +8,13 @@ import javax.swing.ImageIcon
 import kotlin.system.exitProcess
 
 val game = Lib()
-var deltaTime: Double = 0.0
 
 class Lib {
     var window: GameWindow = gameWindow
     var refreshRate: Long = 144
+
+    var deltaTime: Double = 0.0
+        private set
 
     init {
         val icon = ImageIcon(File("./src/${this::class.java.`package`.name.replace('.', '/')}/icon/icon.png").absolutePath)
@@ -20,6 +22,7 @@ class Lib {
     }
 
     fun run() {
+        window.prepare()
         sceneManager.init()
         window.init()
 

@@ -1,5 +1,6 @@
 package lib.types
 
+import lib.graphics.gameWindow
 import java.util.*
 
 @Suppress("unused")
@@ -16,5 +17,12 @@ open class GameCamera(val gameScene: GameScene) {
 
     fun disable() {
         enabled = false
+    }
+
+    fun getCenterPoint(): Pair<Double, Double> {
+        val centerX = x + gameWindow.windowWidth / 2
+        val centerY = y + gameWindow.windowHeight / 2
+
+        return Pair(centerX.toDouble(), centerY.toDouble())
     }
 }

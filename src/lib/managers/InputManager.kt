@@ -52,18 +52,6 @@ class InputManager : MouseListener, KeyListener, MouseMotionListener {
         }
     }
 
-    override fun mouseClicked(event: MouseEvent) {
-        // Optionally handle mouse clicks if needed
-    }
-
-    override fun mouseEntered(event: MouseEvent) {
-        // Optionally handle mouse entering component
-    }
-
-    override fun mouseExited(event: MouseEvent) {
-        // Optionally handle mouse exiting component
-    }
-
     override fun mouseMoved(event: MouseEvent) {
         mouseX = event.x
         mouseY = event.y
@@ -119,6 +107,11 @@ class InputManager : MouseListener, KeyListener, MouseMotionListener {
         justPressedMouseButtons.clear()
         justReleasedMouseButtons.clear()
     }
+
+    // not needed functions from interface
+    override fun mouseClicked(event: MouseEvent) {}
+    override fun mouseEntered(event: MouseEvent) {}
+    override fun mouseExited(event: MouseEvent) {}
 }
 
 @Suppress("unused", "ConstPropertyName", "SpellCheckingInspection")

@@ -9,11 +9,10 @@ var gameWindow: GameWindow = GameWindow()
 
 class GameWindow: JFrame() {
     var fullScreen = false
-
     var windowWidth: Int = 800
     var windowHeight: Int = 600
 
-    fun init() {
+    fun prepare() {
         contentPane.add(gameCanvas)
         inputManager.attachToComponent(gameCanvas)
         addWindowListener(object : java.awt.event.WindowAdapter() {
@@ -31,12 +30,23 @@ class GameWindow: JFrame() {
             isUndecorated = true
             val graphicsEnvironment = GraphicsEnvironment.getLocalGraphicsEnvironment()
             val device: GraphicsDevice = graphicsEnvironment.defaultScreenDevice
-            device.fullScreenWindow = this
-        } else {
-            setSize(windowWidth, windowHeight)
-            pack()
+
+            windowWidth = device.displayMode.width
+            windowHeight = device.displayMode.height
         }
 
+        setSize(windowWidth, windowHeight)
+
+    }
+
+    fun init() {
+        if (fullScreen) {
+            val graphicsEnvironment = GraphicsEnvironment.getLocalGraphicsEnvironment()
+            val device: GraphicsDevice = graphicsEnvironment.defaultScreenDevice
+            device.fullScreenWindow = this
+        } else {
+            pack()
+        }
         this.isVisible = true
     }
 }

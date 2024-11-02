@@ -1,6 +1,6 @@
 package lib.types.`object`
 
-import lib.deltaTime
+import lib.game
 import java.util.concurrent.ConcurrentLinkedQueue
 
 @Suppress("unused")
@@ -27,8 +27,8 @@ class Physics(private val parent: GameObject) {
         velocityX *= friction
         velocityY *= friction
 
-        parent.x += velocityX * deltaTime
-        parent.y += velocityY * deltaTime
+        parent.x += velocityX * game.deltaTime
+        parent.y += velocityY * game.deltaTime
     }
 
     fun addForce(forceX: Double, forceY: Double) {

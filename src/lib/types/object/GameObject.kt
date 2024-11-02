@@ -80,4 +80,9 @@ open class GameObject(val name: String, val assignedGameScene: GameScene) : Util
         onDestroy()
         assignedGameScene.removeObject(this)
     }
+
+    fun setAtCenterOfPoint(xAxis: Double, yAxis: Double) {
+        x = xAxis - this.width / 2.0
+        y = yAxis - this.height / 2.0
+    }
 }
