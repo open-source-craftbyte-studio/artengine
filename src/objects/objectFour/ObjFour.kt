@@ -3,7 +3,6 @@ package objects.objectFour
 import lib.managers.KEY
 import lib.managers.inputManager
 import lib.types.GameScene
-import lib.types.GameSound
 import lib.types.`object`.GameObject
 
 class ObjectFour(name: String, scene: GameScene): GameObject(name, scene) {
@@ -26,16 +25,14 @@ class ObjectFour(name: String, scene: GameScene): GameObject(name, scene) {
         animation.fpsRate = 100
     }
 
-
-
     override fun update() {
         if (physics.velocityX > 30f || physics.velocityX < -30f) {
             if (!walking) {
-                animation?.playAnimation("walking")
+                animation.playAnimation("walking")
                 walking = true
             }
         } else {
-            animation?.clearAnimation()
+            animation.clearAnimation()
             walking = false
         }
 
