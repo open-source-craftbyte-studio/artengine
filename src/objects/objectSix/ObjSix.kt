@@ -1,0 +1,37 @@
+package objects.objectSix
+
+import lib.game
+import lib.managers.KEY
+import lib.managers.inputManager
+import lib.types.GameScene
+import lib.types.`object`.GameObject
+
+class ObjectSix(name: String, scene: GameScene): GameObject(name, scene) {
+    override fun onInit() {
+        onMouseLeave()
+    }
+
+    override fun onMouseOver() {
+        if (inputManager.onMousePress(KEY._MOUSE_BUTTON_1)) {
+            game.exit()
+        }
+    }
+
+    override fun onMouseEnter() {
+        sprite.set(
+            path("/sprites/exit-hover.png"),
+            300,
+            80,
+            4,
+        )
+    }
+
+    override fun onMouseLeave() {
+        sprite.set(
+            path("/sprites/exit.png"),
+            300,
+            80,
+            4,
+        )
+    }
+}

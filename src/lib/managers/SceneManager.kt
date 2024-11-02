@@ -6,6 +6,7 @@ import java.util.UUID
 
 val sceneManager: SceneManager = SceneManager()
 
+@Suppress("unused")
 class SceneManager {
     val gameScenes = ArrayList<GameScene>()
 
@@ -27,7 +28,7 @@ class SceneManager {
 
         gameScenes.forEach { scene ->
             scene.onInit()
-            scene.initialized = true
+            scene.flagInitializationDone()
         }
     }
 
@@ -35,8 +36,7 @@ class SceneManager {
         return gameScenes.find { it.name == name }
     }
 
-    @Suppress("unused")
     fun getSceneByUUID(uuid: UUID): GameScene? {
-        return gameScenes.find { it.getId() == uuid }
+        return gameScenes.find { it.id == uuid }
     }
 }

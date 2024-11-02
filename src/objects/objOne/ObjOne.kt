@@ -15,8 +15,10 @@ class ObjOne(name: String, scene: GameScene) : GameObject(name, scene) {
 
     override fun onEnterCollision(other: GameObject) {
         if (other.name == "human") {
-            assignedGameScene.soundManger.createSound("gun", path("/sounds/gun.wav")).play(0.6f)
-            assignedGameScene.soundManger.removeSoundByName("gun")
+            assignedGameScene.soundManger
+                .createSound("gun", path("/sounds/gun.wav"))
+                .playOneShot(0.6f)
+
             destroy()
         }
     }

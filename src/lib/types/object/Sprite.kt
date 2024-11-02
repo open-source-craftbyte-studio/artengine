@@ -5,6 +5,7 @@ import java.awt.image.BufferedImage
 import java.io.File
 import javax.imageio.ImageIO
 
+@Suppress("unused")
 class Sprite(private val parent: GameObject) {
     var sprite: BufferedImage? = null
     var defaultSprite: BufferedImage? = null

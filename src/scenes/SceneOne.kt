@@ -1,31 +1,26 @@
 package scenes
 
-import lib.managers.KEY
-import lib.managers.inputManager
 import lib.types.GameScene
-import lib.managers.sceneManager
 import lib.types.GameSound
 import objects.objectFive.ObjectFive
+import objects.objectSix.ObjectSix
 import java.awt.Color
 
 const val SCENE_ONE = "Scene One"
 
 @Suppress("unused")
 class SceneOne: GameScene(SCENE_ONE) {
-    var musicLoop: GameSound? = null
+    private var musicLoop: GameSound? = null
 
     override fun onInit() {
-        setBackgroundColor(Color.BLACK)
+        backgroundColor = Color.BLACK
         musicLoop = soundManger.createSound("loop", path("/sounds/ambient.wav"))
+
+        mainCamera.enable()
         enable()
-        mainCamera?.enable()
 
-        var start = ObjectFive("start", this)
-        start.x = 250.0
-        start.y = 250.0
-
-        start.enable()
-        addObject(start)
+        createObject("start", ObjectFive::class, 250.0, 250.0)
+        createObject("exit", ObjectSix::class, 250.0, 450.0)
     }
 
     override fun onEnable() {
@@ -34,22 +29,5 @@ class SceneOne: GameScene(SCENE_ONE) {
 
     override fun onDisable() {
         musicLoop?.fadeOut(1000)
-    }
-
-    override fun update() {
-        val movement = 1
-
-        if (inputManager.isPressed(KEY._UP)) {
-            mainCamera!!.y -= movement
-        }
-        if (inputManager.isPressed(KEY._DOWN)) {
-            mainCamera!!.y += movement
-        }
-        if (inputManager.isPressed(KEY._RIGHT)) {
-            mainCamera!!.x += movement
-        }
-        if (inputManager.isPressed(KEY._LEFT)) {
-            mainCamera!!.x -= movement
-        }
     }
 }

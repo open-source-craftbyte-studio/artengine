@@ -1,12 +1,14 @@
 package lib.managers
 
 import lib.types.GameSound
+import java.util.UUID
 
+@Suppress("unused")
 class SoundManager {
     private val sounds = mutableListOf<GameSound>()
 
     fun createSound(name: String, filePath: String): GameSound {
-        val sound = GameSound(name, filePath)
+        val sound = GameSound(name, filePath, this)
         sounds.add(sound)
 
         return sound
@@ -18,6 +20,10 @@ class SoundManager {
 
     fun removeSoundByName(name: String) {
         sounds.removeIf { it.name == name }
+    }
+
+    fun removeSoundById(id: UUID) {
+        sounds.removeIf { it.id == id }
     }
 
     fun stopAllSounds() {

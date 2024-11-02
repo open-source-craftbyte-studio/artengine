@@ -6,6 +6,7 @@ import kotlin.collections.ArrayList
 
 val cameraManager = CameraManager()
 
+@Suppress("unused")
 class CameraManager {
     var gameCameras = ArrayList<GameCamera>()
 
@@ -13,12 +14,10 @@ class CameraManager {
         gameCameras.add(gameCamera)
     }
 
-    @Suppress("unused")
     fun removeGameCamera(gameCamera: GameCamera) {
         gameCameras.remove(gameCamera)
     }
 
-    @Suppress("unused")
     fun getGameCameraByUUID(cameraUUID: UUID): GameCamera? {
         return gameCameras.find {  gameCamera -> gameCamera.id == cameraUUID }
     }

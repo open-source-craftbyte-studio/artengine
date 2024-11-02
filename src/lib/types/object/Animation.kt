@@ -1,8 +1,9 @@
 package lib.types.`object`
 
-import lib.managers.AnimationManager
 import java.io.File
 import javax.imageio.ImageIO
+
+@Suppress("unused")
 class Animation(val name: String, private val parent: GameObject) {
     private var framePaths = arrayListOf<String>()
     var frame = 0
@@ -12,13 +13,12 @@ class Animation(val name: String, private val parent: GameObject) {
         return 1_000_000_000 / parent.animation.fpsRate
     }
 
-
     fun updateFrame() {
         val currentTime = System.nanoTime()
         val elapsed = currentTime - lastUpdateTime
 
         if (elapsed >= frameInterval()) {
-            parent?.sprite?.sprite = ImageIO.read(File(framePaths[frame]))
+            parent.sprite.sprite = ImageIO.read(File(framePaths[frame]))
             frame += 1
             if (frame >= framePaths.size) {
                 frame = 0

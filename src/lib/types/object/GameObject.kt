@@ -6,8 +6,10 @@ import lib.types.GameScene
 import lib.utils.Utils
 import java.util.*
 
+@Suppress("LeakingThis", "unused")
 open class GameObject(val name: String, val assignedGameScene: GameScene) : Utils {
     val id: UUID = UUID.randomUUID()
+
     var enabled: Boolean = false
         private set
 
@@ -22,7 +24,6 @@ open class GameObject(val name: String, val assignedGameScene: GameScene) : Util
     var height: Int = 0
 
     init {
-        @Suppress("LeakingThis")
         onInit()
     }
 
@@ -45,13 +46,8 @@ open class GameObject(val name: String, val assignedGameScene: GameScene) : Util
     open fun onMouseLeave() {}
 
     fun updateMouse() {
-        var mouseX: Int = inputManager.mouseX
-        var mouseY: Int = inputManager.mouseY
-        var cameraX: Int = assignedGameScene.mainCamera?.x ?: 0
-        var cameraY: Int = assignedGameScene.mainCamera?.y ?: 0
-
-        val adjustedMouseX = mouseX + cameraX
-        val adjustedMouseY = mouseY + cameraY
+        val adjustedMouseX = inputManager.mouseX + assignedGameScene.mainCamera.x
+        val adjustedMouseY = inputManager.mouseY + assignedGameScene.mainCamera.y
 
         val mouseIsInside =
             adjustedMouseX >= x && adjustedMouseX <= x + width
@@ -69,22 +65,19 @@ open class GameObject(val name: String, val assignedGameScene: GameScene) : Util
         }
     }
 
-    @Suppress("unused")
     fun enable() {
         enabled = true
         onEnable()
     }
 
-    @Suppress("unused")
     fun disable() {
         enabled = false
         onDisable()
     }
 
-    @Suppress("unused")
     fun destroy() {
         enabled = false
         onDestroy()
-        assignedGameScene?.removeObject(this)
+        assignedGameScene.removeObject(this)
     }
 }

@@ -9,17 +9,12 @@ import scenes.SCENE_TWO
 
 class ObjectFive(name: String, scene: GameScene): GameObject(name, scene) {
     override fun onInit() {
-        sprite.set(
-            path("/sprites/start.png"),
-            300,
-            80,
-            4,
-        )
+        onMouseLeave()
     }
 
     override fun onMouseOver() {
         if (inputManager.onMousePress(KEY._MOUSE_BUTTON_1)) {
-            assignedGameScene.mainCamera?.disable()
+            assignedGameScene.mainCamera.disable()
             assignedGameScene.disable()
 
             val secondScene = sceneManager.getSceneByName(SCENE_TWO)

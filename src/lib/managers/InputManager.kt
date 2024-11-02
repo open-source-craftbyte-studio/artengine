@@ -9,6 +9,7 @@ import javax.swing.JComponent
 
 val inputManager = InputManager()
 
+@Suppress("unused")
 class InputManager : MouseListener, KeyListener, MouseMotionListener {
     private val pressedKeys = mutableSetOf<Int>()
     private val justPressedKeys = mutableSetOf<Int>()

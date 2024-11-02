@@ -3,6 +3,7 @@ package lib.types.`object`
 import lib.deltaTime
 import java.util.concurrent.ConcurrentLinkedQueue
 
+@Suppress("unused")
 class Physics(private val parent: GameObject) {
     var grounded: Boolean = false
     private val collideStartTimes: MutableMap<GameObject, Long> = mutableMapOf()

@@ -9,68 +9,46 @@ import objects.objOne.ObjOne
 import objects.objThree.ObjThree
 import objects.objTwo.ObjTwo
 import objects.objectFour.ObjectFour
-import java.awt.Color
 
 const val SCENE_TWO = "Scene Two"
 
 @Suppress("unused")
 class SceneTwo: GameScene(SCENE_TWO) {
-    var musicLoop: GameSound? = null
+    private var musicLoop: GameSound? = null
 
     override fun onInit() {
-        setBackgroundColor(Color.BLACK)
-        setBackgroundImage(path("/backgrounds/bg.jpg"))
+        backgroundImage = path("/backgrounds/bg.jpg")
         musicLoop = soundManger.createSound("loop", path("/sounds/loop.wav"))
 
-        val obj = ObjectFour("human", this)
-        obj.x = 250.0
-        obj.y = 400.0
-        obj.physics.enabled = true
-        obj.physics.static = false
-        obj.physics.bounciness = 0.0
-        obj.physics.mass = 1.0
-        obj.enable()
-        addObject(obj)
+        val player = createObject("human", ObjectFour::class, 250.0, 400.0)
+        player.physics.enabled = true
+        player.physics.static = false
+        player.physics.bounciness = 0.0
+        player.physics.mass = 1.0
 
-        val obj1 = ObjOne("reaper", this)
-        obj1.x = 450.0
-        obj1.y = 400.0
-        obj1.physics.enabled = false
-        obj1.physics.static = false
-        obj1.physics.bounciness = 0.0
-        obj1.physics.mass = 1.0
-        obj1.enable()
-        addObject(obj1)
+        val enemy = createObject("reaper", ObjOne::class, 450.0, 400.0)
+        enemy.physics.enabled = false
+        enemy.physics.static = false
+        enemy.physics.bounciness = 0.0
+        enemy.physics.mass = 1.0
 
-        val obj2 = ObjTwo("wall", this)
-        obj2.x = 50.0
-        obj2.y = 500.0
-        obj2.physics.mass = 1.0
-        obj2.physics.enabled = true
-        obj2.physics.static = true
-        obj2.physics.bounciness = 0.4
-        obj2.enable()
-        addObject(obj2)
+        val wall0 = createObject("wall0", ObjTwo::class, 50.0, 500.0)
+        wall0.physics.mass = 1.0
+        wall0.physics.enabled = true
+        wall0.physics.static = true
+        wall0.physics.bounciness = 0.4
 
-        val obj3 = ObjThree("box", this)
-        obj3.x = 650.0
-        obj3.y = 250.0
-        obj3.physics.enabled = true
-        obj3.physics.static = false
-        obj3.physics.bounciness = 0.0
-        obj3.physics.mass = 0.4
-        obj3.enable()
-        addObject(obj3)
+        val wall1 = createObject("wall1", ObjTwo::class, 450.0, 500.0)
+        wall1.physics.enabled = true
+        wall1.physics.static = true
+        wall1.physics.bounciness = 0.4
+        wall1.physics.mass = 1.0
 
-        val obj4 = ObjTwo("wall3", this)
-        obj4.x = 450.0
-        obj4.y = 500.0
-        obj4.physics.enabled = true
-        obj4.physics.static = true
-        obj4.physics.bounciness = 0.4
-        obj4.physics.mass = 1.0
-        obj4.enable()
-        addObject(obj4)
+        val box = createObject("box", ObjThree::class, 650.0, 250.0)
+        box.physics.enabled = true
+        box.physics.static = false
+        box.physics.bounciness = 0.0
+        box.physics.mass = 0.4
     }
 
     override fun onEnable() {
@@ -82,7 +60,7 @@ class SceneTwo: GameScene(SCENE_TWO) {
     }
 
     override fun update() {
-        if (inputManager.onPress(KEY._1)) {
+        if (inputManager.onPress(KEY._ESCAPE)) {
             val sceneOne = sceneManager.getSceneByName(SCENE_ONE)
             sceneOne?.enable()
             sceneOne?.mainCamera?.enable()
@@ -91,18 +69,17 @@ class SceneTwo: GameScene(SCENE_TWO) {
         }
 
         val movement = 1
-
         if (inputManager.isPressed(KEY._UP)) {
-            mainCamera!!.y -= movement
+            mainCamera.y -= movement
         }
         if (inputManager.isPressed(KEY._DOWN)) {
-            mainCamera!!.y += movement
+            mainCamera.y += movement
         }
         if (inputManager.isPressed(KEY._RIGHT)) {
-            mainCamera!!.x += movement
+            mainCamera.x += movement
         }
         if (inputManager.isPressed(KEY._LEFT)) {
-            mainCamera!!.x -= movement
+            mainCamera.x -= movement
         }
     }
 }

@@ -7,43 +7,31 @@ import lib.utils.Utils
 import java.awt.Color
 import java.util.UUID
 import java.util.concurrent.ConcurrentLinkedQueue
+import kotlin.reflect.KClass
+import kotlin.reflect.full.primaryConstructor
 
-open class GameScene(name: String): Utils {
-    private val id: UUID = UUID.randomUUID()
-    private var enabled: Boolean = false
-    var initialized = false
+@Suppress("LeakingThis", "unused")
+open class GameScene(val name: String): Utils {
+    val id: UUID = UUID.randomUUID()
 
-    var name: String = ""
+    private var initialized = false
+    var enabled: Boolean = false
         private set
 
-    var mainCamera: GameCamera? = null
-        private set
+    val mainCamera: GameCamera = GameCamera(this)
+
+    var backgroundColor: Color = Color.WHITE
+    var backgroundImage: String? = null
 
     val gameObjects: ConcurrentLinkedQueue<GameObject> = ConcurrentLinkedQueue()
-
-    var backgroundColor: Color? = Color.WHITE
-        private set
-    var backgroundImage: String? = null
-        private set
-
     val soundManger = SoundManager()
 
-
     init {
-        this.name = name
-        this.enabled = enabled
-
-        @Suppress("LeakingThis")
-        mainCamera = GameCamera(this)
-        cameraManager.addGameCamera(mainCamera!!)
+        cameraManager.addGameCamera(mainCamera)
     }
 
-    fun addObject(gameObject: GameObject) {
-        gameObjects.add(gameObject)
-    }
-
-    fun removeObject(gameObject: GameObject) {
-        gameObjects.remove(gameObject)
+    fun flagInitializationDone() {
+        initialized = true
     }
 
     fun enable() {
@@ -56,7 +44,6 @@ open class GameScene(name: String): Utils {
         }.start()
     }
 
-    @Suppress("unused")
     fun disable() {
         enabled = false
         onDisable()
@@ -70,6 +57,32 @@ open class GameScene(name: String): Utils {
     open fun earlyUpdate() {}
     open fun update() {}
     open fun lateUpdate() {}
+
+    fun <T : GameObject> createObject(
+        name: String,
+        clazz: KClass<T>,
+        x: Double = 0.0,
+        y: Double = 0.0,
+        enable: Boolean = true
+    ): T {
+        val constructor = clazz.primaryConstructor
+        if (constructor != null) {
+            val gameObject = constructor.call(name, this)
+            gameObject.x = x
+            gameObject.y = y
+
+            if (enable) gameObject.enable()
+
+            gameObjects.add(gameObject)
+            return gameObject
+        } else {
+            error("can't create object: $name")
+        }
+    }
+
+    fun removeObject(gameObject: GameObject) {
+        gameObjects.remove(gameObject)
+    }
 
     fun earlyUpdateScene() {
         gameObjects.forEach { gameObject ->
@@ -98,21 +111,5 @@ open class GameScene(name: String): Utils {
                 gameObject.lateUpdate()
             }
         }
-    }
-
-    fun getId(): UUID {
-        return id
-    }
-
-    fun isEnabled(): Boolean {
-        return enabled
-    }
-
-    fun setBackgroundColor(color: Color) {
-        backgroundColor = color
-    }
-
-    fun setBackgroundImage(path: String) {
-        backgroundImage = path
     }
 }

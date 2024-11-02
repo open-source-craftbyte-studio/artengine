@@ -13,7 +13,7 @@ class GameCanvas : JPanel() {
         super.paintComponent(graphics)
 
         cameraManager.gameCameras.forEach { camera ->
-            camera.getGameScene()?.takeIf { camera.getEnabled() && it.isEnabled() }?.let { scene ->
+            camera.gameScene.takeIf { camera.enabled && it.enabled }?.let { scene ->
                 graphics.color = scene.backgroundColor
                 graphics.fillRect(0, 0, width, height)
 

@@ -1,10 +1,16 @@
 package lib.types
+import lib.managers.SoundManager
 import javax.sound.sampled.AudioSystem
 import javax.sound.sampled.Clip
 import java.io.File
+import java.util.*
 import javax.sound.sampled.FloatControl
+import javax.sound.sampled.LineEvent
+import javax.sound.sampled.LineListener
 
-class GameSound(val name: String, filePath: String) {
+@Suppress("unused")
+class GameSound(val name: String, filePath: String, val parent: SoundManager) {
+    val id: UUID = UUID.randomUUID()
     private var clip: Clip? = null
     private var volumeControl: FloatControl? = null
     var volumeLevel: Float = 0f
@@ -21,6 +27,26 @@ class GameSound(val name: String, filePath: String) {
         }
     }
 
+    fun playOneShot(volume: Float = 0.5f) {
+        setVolume(volume)
+        clip?.apply {
+            if (isRunning) stop()
+            framePosition = 0
+            start()
+
+            val listener = object : LineListener {
+                override fun update(event: LineEvent) {
+                    if (event.type == LineEvent.Type.STOP) {
+                        parent.removeSoundById(id)
+                        removeLineListener(this)
+                    }
+                }
+            }
+
+            addLineListener(listener)
+        }
+    }
+
     fun play(volume: Float = 0.5f) {
         setVolume(volume)
         clip?.apply {
@@ -28,10 +54,6 @@ class GameSound(val name: String, filePath: String) {
             framePosition = 0
             start()
         }
-    }
-
-    fun isPlaying(): Boolean {
-        return clip?.isRunning ?: false
     }
 
     fun loop(volume: Float = 0.5f) {
@@ -46,6 +68,10 @@ class GameSound(val name: String, filePath: String) {
 
     fun stop() {
         clip?.stop()
+    }
+
+    fun isPlaying(): Boolean {
+        return clip?.isRunning ?: false
     }
 
     fun setVolume(level: Float) {
