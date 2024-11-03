@@ -7,10 +7,10 @@ import lib.managers.sceneManager
 import lib.types.GameScene
 import lib.types.GameSound
 import lib.types.`object`.GameObject
-import objects.objOne.ObjOne
-import objects.objThree.ObjThree
-import objects.objTwo.ObjTwo
-import objects.objectFour.ObjectFour
+import objects.ObjectOne
+import objects.ObjectThree
+import objects.ObjectTwo
+import objects.ObjectFour
 
 const val SCENE_TWO = "Scene Two"
 
@@ -20,16 +20,16 @@ class SceneTwo: GameScene(SCENE_TWO) {
     private var player: GameObject? = null
 
     override fun onInit() {
-        backgroundImage = path("/backgrounds/bg.jpg")
-        musicLoop = soundManger.createSound("loop", path("/sounds/loop.wav"))
+        backgroundImage = "/scenes/backgrounds/bg.jpg"
+        musicLoop = soundManger.createSound("loop", "/scenes/sounds/loop.wav")
 
         val center = mainCamera.getCenterPoint()
 
         player = createObject("human", ObjectFour::class)
-        val enemy = createObject("reaper", ObjOne::class)
-        val wall0 = createObject("wall0", ObjTwo::class)
-        val wall1 = createObject("wall1", ObjTwo::class)
-        val box = createObject("box", ObjThree::class)
+        val enemy = createObject("reaper", ObjectOne::class)
+        val wall0 = createObject("wall0", ObjectTwo::class)
+        val wall1 = createObject("wall1", ObjectTwo::class)
+        val box = createObject("box", ObjectThree::class)
 
         player?.setAtCenterOfPoint(center.first - 200, center.second + 300)
         player?.physics?.enabled = true

@@ -2,7 +2,6 @@ package lib.types.`object`
 
 import java.awt.Graphics
 import java.awt.image.BufferedImage
-import java.io.File
 import javax.imageio.ImageIO
 
 @Suppress("unused")
@@ -13,8 +12,8 @@ class Sprite(private val parent: GameObject) {
 
     fun set(path: String, width: Int, height: Int, zIndex: Int = 0) {
         try {
-            sprite = ImageIO.read(File(path))
-            defaultSprite = ImageIO.read(File(path))
+            sprite = ImageIO.read(javaClass.getResource(path))
+            defaultSprite = ImageIO.read(javaClass.getResource(path))
             parent.width = width
             parent.height = height
             this.zIndex = zIndex

@@ -1,4 +1,4 @@
-package objects.objectFive
+package objects
 
 import lib.managers.KEY
 import lib.managers.inputManager
@@ -28,7 +28,7 @@ class ObjectFive(name: String, scene: GameScene): GameObject(name, scene) {
 
     override fun onMouseEnter() {
         sprite.set(
-            path("/sprites/start-hover.png"),
+            "/objects/objectFive/sprites/start-hover.png",
             300,
             80,
             4,
@@ -37,7 +37,7 @@ class ObjectFive(name: String, scene: GameScene): GameObject(name, scene) {
 
     override fun onMouseLeave() {
         sprite.set(
-            path("/sprites/start.png"),
+            "/objects/objectFive/sprites/start.png",
             300,
             80,
             4,

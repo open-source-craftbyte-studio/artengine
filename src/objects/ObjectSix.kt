@@ -1,4 +1,4 @@
-package objects.objectSix
+package objects
 
 import lib.game
 import lib.managers.KEY
@@ -19,7 +19,7 @@ class ObjectSix(name: String, scene: GameScene): GameObject(name, scene) {
 
     override fun onMouseEnter() {
         sprite.set(
-            path("/sprites/exit-hover.png"),
+            "/objects/objectSix/sprites/exit-hover.png",
             300,
             80,
             4,
@@ -28,7 +28,7 @@ class ObjectSix(name: String, scene: GameScene): GameObject(name, scene) {
 
     override fun onMouseLeave() {
         sprite.set(
-            path("/sprites/exit.png"),
+            "/objects/objectSix/sprites/exit.png",
             300,
             80,
             4,

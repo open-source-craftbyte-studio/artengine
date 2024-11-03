@@ -3,11 +3,10 @@ package lib.types.`object`
 import lib.managers.AnimationManager
 import lib.managers.inputManager
 import lib.types.GameScene
-import lib.utils.Utils
 import java.util.*
 
 @Suppress("LeakingThis", "unused")
-open class GameObject(val name: String, val assignedGameScene: GameScene) : Utils {
+open class GameObject(val name: String, val assignedGameScene: GameScene) {
     val id: UUID = UUID.randomUUID()
 
     var enabled: Boolean = false

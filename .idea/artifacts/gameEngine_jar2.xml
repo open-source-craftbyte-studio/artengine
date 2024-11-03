@@ -1,0 +1,12 @@
+<component name="ArtifactManager">
+  <artifact name="gameEngine:jar2">
+    <output-path>$PROJECT_DIR$/out/artifacts/gameEngine_jar2</output-path>
+    <root id="root">
+      <element id="archive" name="gameEngine.jar">
+        <element id="module-output" name="gameEngine" />
+      </element>
+      <element id="library" level="project" name="KotlinJavaRuntime" />
+      <element id="library" level="project" name="jetbrains.kotlin.reflect" />
+    </root>
+  </artifact>
+</component>

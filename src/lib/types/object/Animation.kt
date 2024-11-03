@@ -1,6 +1,5 @@
 package lib.types.`object`
 
-import java.io.File
 import java.util.concurrent.ConcurrentLinkedQueue
 import javax.imageio.ImageIO
 
@@ -19,7 +18,7 @@ class Animation(val name: String, private val parent: GameObject) {
         val elapsed = currentTime - lastUpdateTime
 
         if (elapsed >= frameInterval()) {
-            parent.sprite.sprite = ImageIO.read(File(framePaths.elementAt(frame)))
+            parent.sprite.sprite = ImageIO.read(javaClass.getResource(framePaths.elementAt(frame)))
             frame += 1
             if (frame >= framePaths.size) {
                 frame = 0

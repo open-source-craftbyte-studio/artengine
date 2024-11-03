@@ -2,8 +2,8 @@ package scenes
 
 import lib.types.GameScene
 import lib.types.GameSound
-import objects.objectFive.ObjectFive
-import objects.objectSix.ObjectSix
+import objects.ObjectFive
+import objects.ObjectSix
 import java.awt.Color
 
 const val SCENE_ONE = "Scene One"
@@ -14,7 +14,7 @@ class SceneOne: GameScene(SCENE_ONE) {
 
     override fun onInit() {
         backgroundColor = Color.BLACK
-        musicLoop = soundManger.createSound("loop", path("/sounds/ambient.wav"))
+        musicLoop = soundManger.createSound("loop", "/scenes/sounds/ambient.wav")
 
         mainCamera.enable()
         enable()

@@ -1,8 +1,8 @@
 package lib.types
+
 import lib.managers.SoundManager
 import javax.sound.sampled.AudioSystem
 import javax.sound.sampled.Clip
-import java.io.File
 import java.util.*
 import javax.sound.sampled.FloatControl
 import javax.sound.sampled.LineEvent
@@ -18,7 +18,7 @@ class GameSound(val name: String, filePath: String, val parent: SoundManager) {
 
     init {
         try {
-            val audioInputStream = AudioSystem.getAudioInputStream(File(filePath))
+            val audioInputStream = AudioSystem.getAudioInputStream(javaClass.getResource(filePath))
             clip = AudioSystem.getClip()
             clip?.open(audioInputStream)
             volumeControl = clip?.getControl(FloatControl.Type.MASTER_GAIN) as? FloatControl

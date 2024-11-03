@@ -1,7 +1,6 @@
 package lib.managers
 
 import lib.types.GameScene
-import java.io.File
 import java.util.UUID
 import java.util.concurrent.ConcurrentLinkedQueue
 
@@ -12,21 +11,6 @@ class SceneManager {
     val gameScenes: ConcurrentLinkedQueue<GameScene> = ConcurrentLinkedQueue()
 
     fun init() {
-        val folder = File("./src/scenes").absoluteFile
-        val files = folder.listFiles { _, name -> name.endsWith(".kt") }
-
-        files?.forEach { file ->
-            val className = file.nameWithoutExtension
-
-            try {
-                val clazz = Class.forName("scenes.$className")
-                val gameScene = clazz.getDeclaredConstructor().newInstance() as GameScene
-                gameScenes.add(gameScene)
-            } catch (e: Exception) {
-                error("Class not found: $className")
-            }
-        }
-
         gameScenes.forEach { scene ->
             scene.onInit()
             scene.flagInitializationDone()

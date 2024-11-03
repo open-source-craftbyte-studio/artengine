@@ -1,12 +1,12 @@
-package objects.objOne
+package objects
 
 import lib.types.GameScene
 import lib.types.`object`.GameObject
 
-class ObjOne(name: String, scene: GameScene) : GameObject(name, scene) {
+class ObjectOne(name: String, scene: GameScene) : GameObject(name, scene) {
     override fun onInit() {
         sprite.set(
-            path("/sprites/death.png"),
+            "/objects/objectOne/sprites/death.png",
             80,
             80,
             1,
@@ -16,7 +16,7 @@ class ObjOne(name: String, scene: GameScene) : GameObject(name, scene) {
     override fun onEnterCollision(other: GameObject) {
         if (other.name == "human") {
             assignedGameScene.soundManger
-                .createSound("gun", path("/sounds/gun.wav"))
+                .createSound("gun", "/objects/objectOne/sounds/gun.wav")
                 .playOneShot(0.6f)
 
             destroy()

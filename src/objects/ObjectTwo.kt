@@ -1,12 +1,12 @@
-package objects.objTwo
+package objects
 
 import lib.types.GameScene
 import lib.types.`object`.GameObject
 
-class ObjTwo(name: String, scene: GameScene): GameObject(name, scene) {
+class ObjectTwo(name: String, scene: GameScene): GameObject(name, scene) {
     override fun onInit() {
         sprite.set(
-            path("/sprites/wall.jpg"),
+            "/objects/objectTwo/sprites/wall.jpg",
             300,
             30,
             0,

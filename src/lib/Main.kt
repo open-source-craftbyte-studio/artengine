@@ -3,8 +3,6 @@ package lib
 import lib.graphics.*
 import lib.managers.inputManager
 import lib.managers.sceneManager
-import java.io.File
-import javax.swing.ImageIcon
 import kotlin.system.exitProcess
 
 val game = Lib()
@@ -15,11 +13,6 @@ class Lib {
 
     var deltaTime: Double = 0.0
         private set
-
-    init {
-        val icon = ImageIcon(File("./src/${this::class.java.`package`.name.replace('.', '/')}/icon/icon.png").absolutePath)
-        window.iconImage = icon.image
-    }
 
     fun run() {
         window.prepare()

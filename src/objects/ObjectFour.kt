@@ -1,4 +1,4 @@
-package objects.objectFour
+package objects
 
 import lib.managers.KEY
 import lib.managers.inputManager
@@ -10,7 +10,7 @@ class ObjectFour(name: String, scene: GameScene): GameObject(name, scene) {
 
     override fun onInit() {
         sprite.set(
-            path("/sprites/human.png"),
+            "/objects/objectFour/sprites/human.png",
             50,
             100,
             4,
@@ -18,7 +18,7 @@ class ObjectFour(name: String, scene: GameScene): GameObject(name, scene) {
 
         animation.addAnimation(
             "walking",
-            path("/animations/walking/kaltka"),
+            "/objects/objectFour/animations/walking/kaltka",
             ".png",
             54,
         )

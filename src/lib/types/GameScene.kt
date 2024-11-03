@@ -3,7 +3,6 @@ package lib.types
 import lib.managers.SoundManager
 import lib.managers.cameraManager
 import lib.types.`object`.GameObject
-import lib.utils.Utils
 import java.awt.Color
 import java.util.UUID
 import java.util.concurrent.ConcurrentLinkedQueue
@@ -11,7 +10,7 @@ import kotlin.reflect.KClass
 import kotlin.reflect.full.primaryConstructor
 
 @Suppress("LeakingThis", "unused")
-open class GameScene(val name: String): Utils {
+open class GameScene(val name: String) {
     val id: UUID = UUID.randomUUID()
 
     var initialized = false

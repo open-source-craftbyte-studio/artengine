@@ -2,7 +2,6 @@ package lib.graphics
 
 import lib.managers.cameraManager
 import java.awt.*
-import java.io.File
 import javax.imageio.ImageIO
 import javax.swing.*
 
@@ -18,7 +17,7 @@ class GameCanvas : JPanel() {
                 graphics.fillRect(0, 0, width, height)
 
                 scene.backgroundImage?.let { backgroundImageFile ->
-                    val backgroundImage = ImageIO.read(File(backgroundImageFile))
+                    val backgroundImage = ImageIO.read(javaClass.getResource(backgroundImageFile))
                     val imgWidth = backgroundImage.width
                     val imgHeight = backgroundImage.height
 
