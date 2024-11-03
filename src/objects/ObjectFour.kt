@@ -22,18 +22,31 @@ class ObjectFour(name: String, scene: GameScene): GameObject(name, scene) {
             ".png",
             54,
         )
-        animation.fpsRate = 100
+
+        animation.addAnimation(
+            "idle",
+            "/objects/objectFour/animations/idle/idle",
+            ".png",
+            60,
+        )
+
+        animation.playAnimation("idle")
+        animation.fpsRate =61
     }
 
     override fun update() {
         if (physics.velocityX > 30f || physics.velocityX < -30f) {
             if (!walking) {
+                animation.clearAnimation()
                 animation.playAnimation("walking")
                 walking = true
             }
         } else {
-            animation.clearAnimation()
-            walking = false
+            if (walking) {
+                animation.clearAnimation()
+                animation.playAnimation("idle")
+                walking = false
+            }
         }
 
         if (inputManager.onPress(KEY._SPACE) && physics.grounded) {

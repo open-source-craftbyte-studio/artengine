@@ -18,7 +18,9 @@ class Animation(val name: String, private val parent: GameObject) {
         val elapsed = currentTime - lastUpdateTime
 
         if (elapsed >= frameInterval()) {
-            parent.sprite.sprite = ImageIO.read(javaClass.getResource(framePaths.elementAt(frame)))
+            val source = javaClass.getResource(framePaths.elementAt(frame))
+                ?: error("Frame ${framePaths.elementAt(frame)} does not exist")
+            parent.sprite.sprite = ImageIO.read(source)
             frame += 1
             if (frame >= framePaths.size) {
                 frame = 0
