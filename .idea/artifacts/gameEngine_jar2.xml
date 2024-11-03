@@ -6,7 +6,6 @@
         <element id="module-output" name="gameEngine" />
       </element>
       <element id="library" level="project" name="KotlinJavaRuntime" />
-      <element id="library" level="project" name="jetbrains.kotlin.reflect" />
     </root>
   </artifact>
 </component>

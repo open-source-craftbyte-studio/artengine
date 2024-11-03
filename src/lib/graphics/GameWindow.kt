@@ -3,6 +3,7 @@ package lib.graphics
 import lib.managers.inputManager
 import java.awt.GraphicsDevice
 import java.awt.GraphicsEnvironment
+import javax.imageio.ImageIO
 import javax.swing.JFrame
 
 var gameWindow: GameWindow = GameWindow()
@@ -11,8 +12,10 @@ class GameWindow: JFrame() {
     var fullScreen = false
     var windowWidth: Int = 800
     var windowHeight: Int = 600
+    var icon = ImageIO.read(javaClass.getResource("/library/icon.png"))
 
     fun prepare() {
+        this.iconImage = icon
         contentPane.add(gameCanvas)
         inputManager.attachToComponent(gameCanvas)
         addWindowListener(object : java.awt.event.WindowAdapter() {

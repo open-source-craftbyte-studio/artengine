@@ -1,6 +1,7 @@
 package lib.managers
 
 import lib.types.GameScene
+import org.reflections.Reflections
 import java.util.UUID
 import java.util.concurrent.ConcurrentLinkedQueue
 
@@ -11,6 +12,14 @@ class SceneManager {
     val gameScenes: ConcurrentLinkedQueue<GameScene> = ConcurrentLinkedQueue()
 
     fun init() {
+        val reflections = Reflections("scenes")
+        val sceneClasses = reflections.getSubTypesOf(GameScene::class.java)
+
+        sceneClasses.forEach { sceneClass ->
+            val scene = sceneClass.getDeclaredConstructor().newInstance()
+            sceneManager.gameScenes.add(scene)
+        }
+
         gameScenes.forEach { scene ->
             scene.onInit()
             scene.flagInitializationDone()
