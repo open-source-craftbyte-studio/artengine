@@ -12,7 +12,7 @@ class SceneManager {
     val gameScenes: ConcurrentLinkedQueue<GameScene> = ConcurrentLinkedQueue()
 
     fun init() {
-        val reflections = Reflections("scenes")
+        val reflections = Reflections("main.kotlin")
         val sceneClasses = reflections.getSubTypesOf(GameScene::class.java)
 
         sceneClasses.forEach { sceneClass ->
