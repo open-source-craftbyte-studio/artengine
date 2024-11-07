@@ -26,32 +26,19 @@ class SceneTwo: GameScene(SCENE_TWO) {
         val center = mainCamera.getCenterPoint()
 
         player = createObject("human", ObjectFour::class)
+        player?.setAtCenterOfPoint(center.first - 100, center.second + 200)
+
         val enemy = createObject("reaper", ObjectOne::class)
-        val wall0 = createObject("wall0", ObjectTwo::class)
-        val wall1 = createObject("wall1", ObjectTwo::class)
-        val box = createObject("box", ObjectThree::class)
-
-        player?.setAtCenterOfPoint(center.first - 200, center.second + 300)
-
         enemy.setAtCenterOfPoint(center.first + 170, center.second + 280)
 
+        val wall0 = createObject("wall0", ObjectTwo::class)
         wall0.setAtCenterOfPoint(center.first - 200, center.second + 340)
-        wall0.physics.mass = 1.0
-        wall0.physics.enabled = true
-        wall0.physics.static = true
-        wall0.physics.bounciness = 0.4
 
+        val wall1 = createObject("wall1", ObjectTwo::class)
         wall1.setAtCenterOfPoint(center.first + 200, center.second + 340)
-        wall1.physics.enabled = true
-        wall1.physics.static = true
-        wall1.physics.bounciness = 0.4
-        wall1.physics.mass = 1.0
 
+        val box = createObject("box", ObjectThree::class)
         box.setAtCenterOfPoint(center.first + 250, center.second + 300)
-        box.physics.enabled = true
-        box.physics.static = false
-        box.physics.bounciness = 0.0
-        box.physics.mass = 0.4
     }
 
     override fun onEnable() {

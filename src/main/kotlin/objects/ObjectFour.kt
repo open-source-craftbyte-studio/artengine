@@ -8,7 +8,6 @@ import main.kotlin.lib.types.`object`.GameObject
 class ObjectFour(name: String, scene: GameScene) : GameObject(name, scene) {
     private var force = 200.0
 
-
     override fun onInit() {
         physics.enabled = true
         physics.static = false
