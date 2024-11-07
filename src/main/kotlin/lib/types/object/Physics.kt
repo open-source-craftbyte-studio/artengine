@@ -17,7 +17,7 @@ class Physics(private val parent: GameObject) {
     var friction: Double = 0.99
     var mass: Double = 0.2
     var bounciness: Double = 0.0
-    val gravity: Double = 9.8
+    var gravity: Double = 9.8
 
     fun updatePhysics() {
         if (!enabled || static) return
@@ -92,6 +92,7 @@ class Physics(private val parent: GameObject) {
 
         val sticking = collisionDurationWith(other) > 0.2f
 
+        // TODO bug when gravity is 0 and object start in another one
         if (minOf(overlapRight, overlapLeft) < minOf(overlapTop, overlapBottom)) {
             if ((overlapRight < overlapLeft && velocityX > 0) || (overlapLeft < overlapRight && velocityX < 0)) {
                 if (overlapRight < overlapLeft) {

@@ -4,13 +4,16 @@ import java.util.concurrent.ConcurrentLinkedQueue
 import javax.imageio.ImageIO
 
 @Suppress("unused")
-class Animation(val name: String, private val parent: GameObject) {
+class Animation(val name: String, private val parent: GameObject, var fpsRate: Int) {
     private var framePaths = ConcurrentLinkedQueue<String>()
     var frame = 0
     private var lastFrame = 0
     private var lastUpdateTime = System.nanoTime()
+
+    val initialFpsRate = fpsRate
+
     private fun frameInterval(): Int {
-        return 1_000_000_000 / parent.animation.fpsRate
+        return 1_000_000_000 / fpsRate
     }
 
     fun updateFrame() {

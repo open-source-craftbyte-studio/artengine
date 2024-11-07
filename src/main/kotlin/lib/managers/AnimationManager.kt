@@ -7,11 +7,11 @@ import java.util.concurrent.ConcurrentLinkedQueue
 @Suppress("unused")
 open class AnimationManager(private val parent: GameObject) {
     private val animations = ConcurrentLinkedQueue<Animation>()
-    private var currentPlayedAnimation: Animation? = null
-    var fpsRate: Int = 60
+    var currentPlayedAnimation: Animation? = null
+        private set
 
-    fun addAnimation(name: String, path: String, ext: String, frames: Int) {
-        val newAnimation = Animation(name, parent)
+    fun addAnimation(name: String, path: String, ext: String, frames: Int, fpsRate: Int = 60) {
+        val newAnimation = Animation(name, parent, fpsRate)
         newAnimation.setFramesPaths(path, ext, frames)
 
         animations.add(newAnimation)

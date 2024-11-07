@@ -32,10 +32,6 @@ class SceneTwo: GameScene(SCENE_TWO) {
         val box = createObject("box", ObjectThree::class)
 
         player?.setAtCenterOfPoint(center.first - 200, center.second + 300)
-        player?.physics?.enabled = true
-        player?.physics?.static = false
-        player?.physics?.bounciness = 0.0
-        player?.physics?.mass = 1.0
 
         enemy.setAtCenterOfPoint(center.first + 170, center.second + 280)
 
