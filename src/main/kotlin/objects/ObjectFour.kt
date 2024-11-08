@@ -7,7 +7,10 @@ import main.kotlin.lib.types.`object`.GameObject
 import kotlin.math.abs
 
 class ObjectFour(name: String, scene: GameScene) : GameObject(name, scene) {
-    private var force = 200.0
+    private val force = 200.0
+    private val velocityCap = 30f
+    private val speedMultiple = 2
+
 
     override fun onInit() {
         physics.enabled = true
@@ -68,11 +71,7 @@ class ObjectFour(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     override fun earlyUpdate() {
-        val absVelocityX = abs(physics.velocityX)
-        val absVelocityY = abs(physics.velocityY)
-        val velocityCap = 30f
-
-        if (absVelocityY > absVelocityX) {
+        if (abs(physics.velocityY) >  abs(physics.velocityX)) {
             if (physics.velocityY < -velocityCap) {
                 playMovement("walk_b")
             } else if (physics.velocityY > velocityCap) {
@@ -96,7 +95,7 @@ class ObjectFour(name: String, scene: GameScene) : GameObject(name, scene) {
     override fun update() {
         var calcForce = force
         if (inputManager.isPressed(KEY._SHIFT)) {
-            calcForce *= 2
+            calcForce *= speedMultiple
         }
 
         if (inputManager.isPressed(KEY._W)) {
@@ -121,7 +120,7 @@ class ObjectFour(name: String, scene: GameScene) : GameObject(name, scene) {
 
     private fun speedAnimation() {
         if ((physics.velocityX < -30f || physics.velocityX > 30f) && inputManager.isPressed(KEY._SHIFT)) {
-            animation.currentPlayedAnimation?.fpsRate = (animation.currentPlayedAnimation?.initialFpsRate ?: 0) * 2
+            animation.currentPlayedAnimation?.fpsRate = (animation.currentPlayedAnimation?.initialFpsRate ?: 0) * speedMultiple
         } else {
             animation.currentPlayedAnimation?.fpsRate = animation.currentPlayedAnimation?.initialFpsRate ?: 0
         }
