@@ -11,7 +11,6 @@ class ObjectFour(name: String, scene: GameScene) : GameObject(name, scene) {
     private val velocityCap = 30f
     private val speedMultiple = 2
 
-
     override fun onInit() {
         physics.enabled = true
         physics.static = false
