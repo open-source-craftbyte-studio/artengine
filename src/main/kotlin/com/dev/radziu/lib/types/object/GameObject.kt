@@ -1,0 +1,87 @@
+package com.dev.radziu.lib.types.`object`
+
+import com.dev.radziu.lib.managers.AnimationManager
+import com.dev.radziu.lib.managers.inputManager
+import com.dev.radziu.lib.types.GameScene
+import java.util.*
+
+@Suppress("LeakingThis", "unused")
+open class GameObject(val name: String, val assignedGameScene: GameScene) {
+    val id: UUID = UUID.randomUUID()
+
+    var enabled: Boolean = false
+        private set
+
+    val physics = Physics(this)
+    val sprite = Sprite(this)
+    var animation: AnimationManager = AnimationManager(this)
+
+    private var isMouseOver: Boolean = false
+    var x: Double = 0.0
+    var y: Double = 0.0
+    var width: Int = 0
+    var height: Int = 0
+
+    init {
+        onInit()
+    }
+
+    open fun onInit() {}
+    open fun onDestroy() {}
+
+    open fun onEnable() {}
+    open fun onDisable() {}
+
+    open fun earlyUpdate() {}
+    open fun update() {}
+    open fun lateUpdate() {}
+
+    open fun onEnterCollision(other: GameObject) {}
+    open fun onCollision(other: GameObject) {}
+    open fun onLeaveCollision(other: GameObject) {}
+
+    open fun onMouseOver() {}
+    open fun onMouseEnter() {}
+    open fun onMouseLeave() {}
+
+    fun updateMouse() {
+        val adjustedMouseX = inputManager.mouseX + assignedGameScene.mainCamera.x
+        val adjustedMouseY = inputManager.mouseY + assignedGameScene.mainCamera.y
+
+        val mouseIsInside =
+            adjustedMouseX >= x && adjustedMouseX <= x + width
+                    && adjustedMouseY >= y && adjustedMouseY <= y + height
+
+        if (mouseIsInside) {
+            if (!isMouseOver) {
+                onMouseEnter()
+                isMouseOver = true
+            }
+            onMouseOver()
+        } else if (isMouseOver) {
+            onMouseLeave()
+            isMouseOver = false
+        }
+    }
+
+    fun enable() {
+        enabled = true
+        onEnable()
+    }
+
+    fun disable() {
+        enabled = false
+        onDisable()
+    }
+
+    fun destroy() {
+        enabled = false
+        onDestroy()
+        assignedGameScene.removeObject(this)
+    }
+
+    fun setAtCenterOfPoint(xAxis: Double, yAxis: Double) {
+        x = xAxis - this.width / 2.0
+        y = yAxis - this.height / 2.0
+    }
+}
