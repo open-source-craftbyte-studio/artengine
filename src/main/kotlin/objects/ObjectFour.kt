@@ -4,6 +4,7 @@ import main.kotlin.lib.managers.KEY
 import main.kotlin.lib.managers.inputManager
 import main.kotlin.lib.types.GameScene
 import main.kotlin.lib.types.`object`.GameObject
+import kotlin.math.abs
 
 class ObjectFour(name: String, scene: GameScene) : GameObject(name, scene) {
     private var force = 200.0
@@ -36,7 +37,7 @@ class ObjectFour(name: String, scene: GameScene) : GameObject(name, scene) {
             "/objects/objectFour/animations/walk_r/walk_r",
             ".png",
             12,
-            12
+            18
         )
 
         animation.addAnimation(
@@ -44,6 +45,22 @@ class ObjectFour(name: String, scene: GameScene) : GameObject(name, scene) {
             "/objects/objectFour/animations/walk_l/walk_l",
             ".png",
             12,
+            18
+        )
+
+        animation.addAnimation(
+            "walk_b",
+            "/objects/objectFour/animations/walk_b/walk_b",
+            ".png",
+            4,
+            12
+        )
+
+        animation.addAnimation(
+            "walk_f",
+            "/objects/objectFour/animations/walk_f/walk_f",
+            ".png",
+            4,
             12
         )
 
@@ -51,12 +68,26 @@ class ObjectFour(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     override fun earlyUpdate() {
-        if (physics.velocityX < -30f) {
-            playMovement("walk_l")
-        } else if (physics.velocityX > 30f) {
-            playMovement("walk_r")
+        val absVelocityX = abs(physics.velocityX)
+        val absVelocityY = abs(physics.velocityY)
+        val velocityCap = 30f
+
+        if (absVelocityY > absVelocityX) {
+            if (physics.velocityY < -velocityCap) {
+                playMovement("walk_b")
+            } else if (physics.velocityY > velocityCap) {
+                playMovement("walk_f")
+            } else {
+                playMovement("idle")
+            }
         } else {
-            playMovement("idle")
+            if (physics.velocityX < -velocityCap) {
+                playMovement("walk_l")
+            } else if (physics.velocityX > velocityCap) {
+                playMovement("walk_r")
+            } else {
+                playMovement("idle")
+            }
         }
 
         speedAnimation()
