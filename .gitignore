@@ -33,6 +33,7 @@ bin/
 
 # Maven target directory
 /target/
+**/target/
 
 # IntelliJ IDEA files
 /.idea/
