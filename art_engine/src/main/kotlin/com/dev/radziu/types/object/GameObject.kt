@@ -5,15 +5,26 @@ import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.GameScene
 import java.util.*
 
+enum class GameObjectType {
+    OBJECT,
+    TEXT,
+}
+
 @Suppress("LeakingThis", "unused")
-open class GameObject(val name: String, val assignedGameScene: GameScene) {
+open class GameObject(
+    val name: String,
+    val assignedGameScene: GameScene,
+) {
     val id: UUID = UUID.randomUUID()
+    var type: GameObjectType = GameObjectType.OBJECT
 
     var enabled: Boolean = false
         private set
 
     val physics = Physics(this)
     val sprite = Sprite(this)
+    val text = Text(this)
+
     var animation: AnimationManager = AnimationManager(this)
 
     private var isMouseOver: Boolean = false

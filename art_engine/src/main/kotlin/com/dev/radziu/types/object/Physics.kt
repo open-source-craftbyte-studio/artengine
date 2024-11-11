@@ -92,7 +92,6 @@ class Physics(private val parent: GameObject) {
 
         val sticking = collisionDurationWith(other) > 0.2f
 
-        // TODO bug when gravity is 0 and object start in another one
         if (minOf(overlapRight, overlapLeft) < minOf(overlapTop, overlapBottom)) {
             if ((overlapRight < overlapLeft && velocityX > 0) || (overlapLeft < overlapRight && velocityX < 0)) {
                 if (overlapRight < overlapLeft) {

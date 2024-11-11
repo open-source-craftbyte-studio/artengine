@@ -1,6 +1,8 @@
 package com.dev.radziu.graphics
 
+import com.dev.radziu.game
 import com.dev.radziu.managers.cameraManager
+import com.dev.radziu.types.`object`.GameObjectType
 import java.awt.*
 import javax.imageio.ImageIO
 import javax.swing.*
@@ -9,6 +11,8 @@ import kotlin.collections.forEach
 var gameCanvas: GameCanvas = GameCanvas()
 
 class GameCanvas : JPanel() {
+    var fpsCounter = false
+
     override fun paintComponent(graphics: Graphics) {
         super.paintComponent(graphics)
 
@@ -39,15 +43,32 @@ class GameCanvas : JPanel() {
                 }
 
                 scene.gameObjects
-                    .sortedBy { it.sprite.zIndex }
+                    .sortedBy { gameObject ->
+                        if (gameObject.type == GameObjectType.OBJECT) gameObject.sprite.zIndex else gameObject.text.zIndex
+                    }
                     .forEach { gameObject ->
                         if (gameObject.enabled) {
                             graphics.translate(-camera.x, -camera.y)
-                            gameObject.sprite.draw(graphics)
+
+                            if (gameObject.type == GameObjectType.OBJECT) {
+                                gameObject.sprite.draw(graphics)
+                            } else {
+                                gameObject.text.draw(graphics)
+                            }
+
                             graphics.translate(camera.x, camera.y)
                         }
                     }
             }
+        }
+
+        if (fpsCounter) {
+            val counterDisplay = graphics as Graphics2D
+            counterDisplay.color = Color.RED
+            counterDisplay.stroke = BasicStroke(2f)
+            counterDisplay.font = Font("Arial", Font.BOLD, 16)
+            var fps = (1.0f / game.deltaTime).toInt()
+            counterDisplay.drawString("FPS: $fps", 10, 20)
         }
     }
 

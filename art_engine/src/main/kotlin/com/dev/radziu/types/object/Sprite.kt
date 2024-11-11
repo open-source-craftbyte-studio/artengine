@@ -22,9 +22,9 @@ class Sprite(private val parent: GameObject) {
         }
     }
 
-    fun draw(g: Graphics) {
+    fun draw(graphic: Graphics) {
         if (sprite == null) return
-        g.drawImage(
+        graphic.drawImage(
             sprite,
             parent.x.toInt(),
             parent.y.toInt(),
