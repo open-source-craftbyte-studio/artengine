@@ -5,18 +5,26 @@ import kotlin.concurrent.fixedRateTimer
 var timeManager: TimeManager = TimeManager()
 
 class TimeManager {
-    private var hour: Int = 0
-    private var minute: Int = 0
     private var timer: java.util.Timer? = null
+
+    var hour: Int = 0
+    var minute: Int = 0
+    var day: Int = 1
+    var month: Int = 1
+    var year: Int = 2024
+
+    private val daysOfWeek = listOf("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+    private val daysInMonth = listOf(31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
 
     fun getTime(): String {
         return String.format("%02d:%02d", hour, minute)
     }
 
-    fun startTimeLoop(currentTime :Float) {
-        hour = currentTime.toInt()
-        minute = ((currentTime - hour) * 100).toInt()
+    fun getDate(): String {
+        return String.format("%04d-%02d-%02d", year, month, day)
+    }
 
+    fun startTimeLoop() {
         if (timer != null) return
 
         timer = fixedRateTimer("TimeLoop", initialDelay = 0, period = 1000) {
@@ -40,9 +48,62 @@ class TimeManager {
 
         if (newHours >= 24) {
             newHours = 0
+            advanceDate()
         }
 
         hour = newHours
         minute = newMinutes
     }
+
+    private fun advanceDate() {
+        val maxDays = if (isLeapYear(year) && month == 2) 29 else daysInMonth[month - 1]
+
+        day++
+        if (day > maxDays) {
+            day = 1
+            month++
+        }
+        if (month > 12) {
+            month = 1
+            year++
+        }
+    }
+
+    private fun isLeapYear(year: Int): Boolean {
+        return (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0)
+    }
+
+    fun getDayOfWeek(): String {
+        val referenceYear = 2024
+        val referenceMonth = 1
+        val referenceDay = 1
+
+        val daysSinceReference = calculateDaysSince(referenceYear, referenceMonth, referenceDay, year, month, day)
+        return daysOfWeek[daysSinceReference % 7]
+    }
+
+    private fun calculateDaysSince(refYear: Int, refMonth: Int, refDay: Int, curYear: Int, curMonth: Int, curDay: Int): Int {
+        var totalDays = 0
+
+        for (y in refYear until curYear) {
+            totalDays += if (isLeapYear(y)) 366 else 365
+        }
+
+        for (y in curYear until refYear) {
+            totalDays -= if (isLeapYear(y)) 366 else 365
+        }
+
+        totalDays += (1 until curMonth).sumOf { month ->
+            if (month == 2 && isLeapYear(curYear)) 29 else daysInMonth[month - 1]
+        }
+
+        totalDays -= (1 until refMonth).sumOf { month ->
+            if (month == 2 && isLeapYear(refYear)) 29 else daysInMonth[month - 1]
+        }
+
+        totalDays += curDay - refDay
+
+        return totalDays
+    }
+
 }

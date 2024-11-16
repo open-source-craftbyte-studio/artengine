@@ -16,13 +16,13 @@ class Clock(name: String, scene: GameScene) : GameObject(name, scene) {
         type = GameObjectType.TEXT
         text?.set(
             "00:00",
-            60,
+            200,
             24,
             Color.BLACK,
             BasicStroke(24f),
             Font("Arial", Font.BOLD, 24),
             TextOverflowStyle.TRUNCATE,
-            HorizontalAlignment.LEFT,
+            HorizontalAlignment.CENTER,
             VerticalAlignment.TOP,
             4
         )
@@ -36,7 +36,7 @@ class Clock(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     override fun update() {
-        text.text = timeManager.getTime()
+        text.text = "${timeManager.getDayOfWeek()} ${timeManager.getTime()}"
     }
 }
 

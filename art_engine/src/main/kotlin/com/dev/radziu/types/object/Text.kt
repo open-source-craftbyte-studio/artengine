@@ -22,7 +22,7 @@ enum class VerticalAlignment {
 }
 
 @Suppress("unused")
-class Text(private val parent: GameObject) {
+open class Text(val parent: GameObject) {
     var text = ""
     var zIndex: Int = 0
 
@@ -61,7 +61,7 @@ class Text(private val parent: GameObject) {
         }
     }
 
-    fun draw(graphics: Graphics) {
+    open fun draw(graphics: Graphics) {
         val textRender = graphics as Graphics2D
 
         textRender.color = color

@@ -10,6 +10,21 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
     private val force = 200.0
     private val velocityCap = 30f
     private val speedMultiple = 2
+    private val speechBubble = assignedGameScene.createObject(
+        "speechBubble",
+        TextBox::class,
+        0.0,
+        0.0,
+        false,
+    )
+    private var isSpeechBubbleActive = false
+    private var index = 0
+
+    private var texts = arrayListOf<String>(
+        "Hello World",
+        "Long text coverage test. Lets check if its working correctly!",
+        "No.",
+        )
 
     override fun onInit() {
         physics.enabled = true
@@ -89,6 +104,7 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
         }
 
         speedAnimation()
+        speechBubble.setAtTopOfPoint(x + 20, y)
     }
 
     override fun update() {
@@ -108,6 +124,23 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
         }
         if (inputManager.isPressed(KEY._A)) {
             physics.addForce(-calcForce, 0.0)
+        }
+
+        if (inputManager.onPress(KEY._SPACE)) {
+            isSpeechBubbleActive = !isSpeechBubbleActive
+            if (isSpeechBubbleActive) {
+                try {
+                    speechBubble.text.text = texts[index]
+                } catch (e: Exception) {
+                    index = 0
+                    speechBubble.text.text = texts[index]
+                }
+
+                speechBubble.enable()
+            } else {
+                speechBubble.disable()
+                index += 1
+            }
         }
     }
 

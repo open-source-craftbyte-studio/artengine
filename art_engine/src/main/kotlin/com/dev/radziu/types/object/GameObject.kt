@@ -23,7 +23,7 @@ open class GameObject(
 
     val physics = Physics(this)
     val sprite = Sprite(this)
-    val text = Text(this)
+    var text = Text(this)
 
     var animation: AnimationManager = AnimationManager(this)
 
