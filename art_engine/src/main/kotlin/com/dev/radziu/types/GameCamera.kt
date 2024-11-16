@@ -25,4 +25,20 @@ open class GameCamera(val gameScene: GameScene) {
 
         return Pair(centerX.toDouble(), centerY.toDouble())
     }
+
+    fun getLeftPosition(): Double {
+        return x.toDouble()
+    }
+
+    fun getRightPosition(): Double {
+        return (x + game.window.windowWidth).toDouble()
+    }
+
+    fun getTopPosition(): Double {
+        return y.toDouble()
+    }
+
+    fun getBottomPosition(): Double {
+        return (y + game.window.windowHeight).toDouble()
+    }
 }

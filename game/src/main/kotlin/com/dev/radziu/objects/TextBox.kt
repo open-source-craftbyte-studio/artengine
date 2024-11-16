@@ -3,7 +3,9 @@ package main.kotlin.com.dev.radziu.objects
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import com.dev.radziu.types.`object`.GameObjectType
+import com.dev.radziu.types.`object`.HorizontalAlignment
 import com.dev.radziu.types.`object`.TextOverflowStyle
+import com.dev.radziu.types.`object`.VerticalAlignment
 import java.awt.BasicStroke
 import java.awt.Color
 import java.awt.Font
@@ -23,12 +25,14 @@ class TextBox (name: String, scene: GameScene): GameObject(name, scene) {
         textObject?.type = GameObjectType.TEXT
         textObject?.text?.set(
             "Test123",
-            200,
-            200,
+            400,
+            180,
             Color.RED,
-            BasicStroke(4f),
-            Font("Arial", Font.PLAIN, 16),
-            TextOverflowStyle.TRUNCATE,
+            BasicStroke(24f),
+            Font("Arial", Font.BOLD, 46),
+            TextOverflowStyle.WRAP,
+            HorizontalAlignment.CENTER,
+            VerticalAlignment.TOP,
             4
         )
     }

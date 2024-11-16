@@ -95,4 +95,44 @@ open class GameObject(
         x = xAxis - this.width / 2.0
         y = yAxis - this.height / 2.0
     }
+
+    fun setAtTopOfPoint(xAxis: Double, yAxis: Double) {
+        x = xAxis - this.width / 2.0
+        y = yAxis - this.height
+    }
+
+    fun setAtBottomOfPoint(xAxis: Double, yAxis: Double) {
+        x = xAxis - this.width / 2.0
+        y = yAxis
+    }
+
+    fun setAtLeftOfPoint(xAxis: Double, yAxis: Double) {
+        x = xAxis- this.width
+        y = yAxis - this.height / 2.0
+    }
+
+    fun setAtRightOfPoint(xAxis: Double, yAxis: Double) {
+        x = xAxis
+        y = yAxis - this.height / 2.0
+    }
+
+    fun setAtTopLeftCorner(xAxis: Double, yAxis: Double) {
+        x = xAxis- this.width
+        y = yAxis - this.height
+    }
+
+    fun setAtTopRightCorner(xAxis: Double, yAxis: Double) {
+        x = xAxis
+        y = yAxis  - this.height
+    }
+
+    fun setAtBottomLeftCorner(xAxis: Double, yAxis: Double) {
+        x = xAxis - this.width
+        y = yAxis
+    }
+
+    fun setAtBottomRightCorner(xAxis: Double, yAxis: Double) {
+        x = xAxis
+        y = yAxis
+    }
 }

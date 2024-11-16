@@ -2,10 +2,8 @@ package main.kotlin.com.dev.radziu.scenes
 
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.GameSound
-import com.dev.radziu.types.`object`.TextOverflowStyle
 import main.kotlin.com.dev.radziu.objects.ObjectFive
 import main.kotlin.com.dev.radziu.objects.ObjectSix
-import main.kotlin.com.dev.radziu.objects.TextBox
 import java.awt.Color
 
 const val SCENE_ONE = "Scene One"
@@ -22,12 +20,6 @@ class SceneOne: GameScene(SCENE_ONE) {
         enable()
 
         val center = mainCamera.getCenterPoint()
-
-        val textBox1 = createObject("textBox1", TextBox::class)
-        textBox1.setAtCenterOfPoint(
-            center.first,
-            center.second - 100,
-        )
 
         val start = createObject("start", ObjectFive::class)
         start.setAtCenterOfPoint(

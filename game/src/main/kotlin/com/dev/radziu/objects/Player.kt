@@ -6,7 +6,7 @@ import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import kotlin.math.abs
 
-class ObjectFour(name: String, scene: GameScene) : GameObject(name, scene) {
+class Player(name: String, scene: GameScene) : GameObject(name, scene) {
     private val force = 200.0
     private val velocityCap = 30f
     private val speedMultiple = 2
@@ -20,7 +20,7 @@ class ObjectFour(name: String, scene: GameScene) : GameObject(name, scene) {
         physics.friction = 0.3
 
         sprite.set(
-            "/objects/objectFour/sprites/human.png",
+            "/objects/Player/sprites/human.png",
             50,
             100,
             4,
@@ -28,7 +28,7 @@ class ObjectFour(name: String, scene: GameScene) : GameObject(name, scene) {
 
         animation.addAnimation(
             "idle",
-            "/objects/objectFour/animations/idle/idle",
+            "/objects/Player/animations/idle/idle",
             ".png",
             6,
             3
@@ -36,7 +36,7 @@ class ObjectFour(name: String, scene: GameScene) : GameObject(name, scene) {
 
         animation.addAnimation(
             "walk_r",
-            "/objects/objectFour/animations/walk_r/walk_r",
+            "/objects/Player/animations/walk_r/walk_r",
             ".png",
             12,
             18
@@ -44,7 +44,7 @@ class ObjectFour(name: String, scene: GameScene) : GameObject(name, scene) {
 
         animation.addAnimation(
             "walk_l",
-            "/objects/objectFour/animations/walk_l/walk_l",
+            "/objects/Player/animations/walk_l/walk_l",
             ".png",
             12,
             18
@@ -52,7 +52,7 @@ class ObjectFour(name: String, scene: GameScene) : GameObject(name, scene) {
 
         animation.addAnimation(
             "walk_b",
-            "/objects/objectFour/animations/walk_b/walk_b",
+            "/objects/Player/animations/walk_b/walk_b",
             ".png",
             4,
             12
@@ -60,7 +60,7 @@ class ObjectFour(name: String, scene: GameScene) : GameObject(name, scene) {
 
         animation.addAnimation(
             "walk_f",
-            "/objects/objectFour/animations/walk_f/walk_f",
+            "/objects/Player/animations/walk_f/walk_f",
             ".png",
             4,
             12

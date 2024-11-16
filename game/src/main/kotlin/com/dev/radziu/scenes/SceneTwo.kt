@@ -4,13 +4,15 @@ import com.dev.radziu.game
 import com.dev.radziu.managers.KEY
 import com.dev.radziu.managers.inputManager
 import com.dev.radziu.managers.sceneManager
-import main.kotlin.com.dev.radziu.objects.ObjectFour
+import main.kotlin.com.dev.radziu.objects.Player
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.GameSound
 import com.dev.radziu.types.`object`.GameObject
+import main.kotlin.com.dev.radziu.objects.Clock
 import main.kotlin.com.dev.radziu.objects.ObjectOne
 import main.kotlin.com.dev.radziu.objects.ObjectThree
 import main.kotlin.com.dev.radziu.objects.ObjectTwo
+import main.kotlin.com.dev.radziu.services.timeManager
 
 const val SCENE_TWO = "Scene Two"
 
@@ -25,7 +27,7 @@ class SceneTwo: GameScene(SCENE_TWO) {
 
         val center = mainCamera.getCenterPoint()
 
-        player = createObject("human", ObjectFour::class)
+        player = createObject("human", Player::class)
         player?.setAtCenterOfPoint(center.first - 100, center.second + 200)
 
         val enemy = createObject("reaper", ObjectOne::class)
@@ -39,14 +41,18 @@ class SceneTwo: GameScene(SCENE_TWO) {
 
         val box = createObject("box", ObjectThree::class)
         box.setAtCenterOfPoint(center.first + 250, center.second + 300)
+
+        createObject("clock", Clock::class)
     }
 
     override fun onEnable() {
         musicLoop?.fadeIn(4000, 0.1f, 0.7f){ volume -> musicLoop?.loop(volume)}
+        timeManager.startTimeLoop(6f)
     }
 
     override fun onDisable() {
         musicLoop?.fadeOut(1000)
+        timeManager.stopTimeLoop()
     }
 
     override fun update() {
