@@ -11,7 +11,7 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
     private val velocityCap = 30f
     private val speedMultiple = 2
     private val speechBubble = assignedGameScene.createObject(
-        "speechBubble",
+        "speechBubblePlayer",
         TextBox::class,
         0.0,
         0.0,
@@ -131,7 +131,7 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
             if (isSpeechBubbleActive) {
                 try {
                     speechBubble.text.text = texts[index]
-                } catch (e: Exception) {
+                } catch (_: Exception) {
                     index = 0
                     speechBubble.text.text = texts[index]
                 }

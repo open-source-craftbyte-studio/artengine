@@ -1,4 +1,4 @@
-package main.kotlin.com.dev.radziu.objects
+package main.kotlin.com.dev.radziu.ui
 
 import com.dev.radziu.game
 import com.dev.radziu.managers.KEY
@@ -6,7 +6,7 @@ import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 
-class ObjectSix(name: String, scene: GameScene): GameObject(name, scene) {
+class Exit(name: String, scene: GameScene): GameObject(name, scene) {
     override fun onInit() {
         onMouseLeave()
     }
@@ -19,7 +19,7 @@ class ObjectSix(name: String, scene: GameScene): GameObject(name, scene) {
 
     override fun onMouseEnter() {
         sprite.set(
-            "/objects/objectSix/sprites/exit-hover.png",
+            "/ui/Exit/sprites/exit-hover.png",
             300,
             80,
             4,
@@ -28,7 +28,7 @@ class ObjectSix(name: String, scene: GameScene): GameObject(name, scene) {
 
     override fun onMouseLeave() {
         sprite.set(
-            "/objects/objectSix/sprites/exit.png",
+            "/ui/Exit/sprites/exit.png",
             300,
             80,
             4,

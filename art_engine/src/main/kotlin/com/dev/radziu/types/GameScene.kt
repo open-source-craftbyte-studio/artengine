@@ -79,6 +79,10 @@ open class GameScene(val name: String) {
         }
     }
 
+    fun getGameObject(name: String): GameObject? {
+        return gameObjects.find { it.name == name }
+    }
+
     fun removeObject(gameObject: GameObject) {
         gameObjects.remove(gameObject)
     }

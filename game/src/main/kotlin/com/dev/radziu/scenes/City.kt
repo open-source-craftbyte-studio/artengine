@@ -8,18 +8,17 @@ import main.kotlin.com.dev.radziu.objects.Player
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.GameSound
 import com.dev.radziu.types.`object`.GameObject
-import main.kotlin.com.dev.radziu.objects.Calendar
-import main.kotlin.com.dev.radziu.objects.Clock
+import main.kotlin.com.dev.radziu.ui.Calendar
+import main.kotlin.com.dev.radziu.ui.Clock
 import main.kotlin.com.dev.radziu.objects.ObjectOne
 import main.kotlin.com.dev.radziu.objects.ObjectThree
 import main.kotlin.com.dev.radziu.objects.ObjectTwo
-import main.kotlin.com.dev.radziu.objects.TextBox
 import main.kotlin.com.dev.radziu.services.timeManager
 
-const val SCENE_TWO = "Scene Two"
+const val CITY_SCENE = "city_scene"
 
 @Suppress("unused")
-class SceneTwo: GameScene(SCENE_TWO) {
+class City: GameScene(CITY_SCENE) {
     private var musicLoop: GameSound? = null
     private var player: GameObject? = null
 
@@ -29,7 +28,7 @@ class SceneTwo: GameScene(SCENE_TWO) {
 
         val center = mainCamera.getCenterPoint()
 
-        player = createObject("human", Player::class)
+        player = createObject("player", Player::class)
         player?.setAtCenterOfPoint(center.first - 100, center.second + 200)
 
         val enemy = createObject("reaper", ObjectOne::class)
@@ -50,9 +49,6 @@ class SceneTwo: GameScene(SCENE_TWO) {
 
     override fun onEnable() {
         musicLoop?.fadeIn(4000, 0.1f, 0.7f){ volume -> musicLoop?.loop(volume)}
-        timeManager.hour = 6
-        timeManager.year = 2024
-        timeManager.month = 7
         timeManager.startTimeLoop()
     }
 
@@ -63,9 +59,17 @@ class SceneTwo: GameScene(SCENE_TWO) {
 
     override fun update() {
         if (inputManager.onPress(KEY._ESCAPE)) {
-            val sceneOne = sceneManager.getSceneByName(SCENE_ONE)
-            sceneOne?.enable()
-            sceneOne?.mainCamera?.enable()
+            val sceneMainMenu = sceneManager.getSceneByName(MAIN_MENU_SCENE)
+            sceneMainMenu?.enable()
+            sceneMainMenu?.mainCamera?.enable()
+
+            disable()
+        }
+
+        if (inputManager.onPress(KEY._X)) {
+            val sceneZabka = sceneManager.getSceneByName(ZABKA_SCENE)
+            sceneZabka?.enable()
+            sceneZabka?.mainCamera?.enable()
 
             disable()
         }

@@ -2,14 +2,14 @@ package main.kotlin.com.dev.radziu.scenes
 
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.GameSound
-import main.kotlin.com.dev.radziu.objects.ObjectFive
-import main.kotlin.com.dev.radziu.objects.ObjectSix
+import main.kotlin.com.dev.radziu.ui.Start
+import main.kotlin.com.dev.radziu.ui.Exit
 import java.awt.Color
 
-const val SCENE_ONE = "Scene One"
+const val MAIN_MENU_SCENE = "main_menu_scene"
 
 @Suppress("unused")
-class SceneOne: GameScene(SCENE_ONE) {
+class MainMenu: GameScene(MAIN_MENU_SCENE) {
     private var musicLoop: GameSound? = null
 
     override fun onInit() {
@@ -21,13 +21,13 @@ class SceneOne: GameScene(SCENE_ONE) {
 
         val center = mainCamera.getCenterPoint()
 
-        val start = createObject("start", ObjectFive::class)
+        val start = createObject("start", Start::class)
         start.setAtCenterOfPoint(
             center.first,
             center.second - 35,
         )
 
-        val exit = createObject("exit", ObjectSix::class)
+        val exit = createObject("exit", Exit::class)
         exit.setAtCenterOfPoint(
             center.first,
             center.second + 35,

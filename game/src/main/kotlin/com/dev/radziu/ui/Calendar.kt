@@ -1,4 +1,4 @@
-package main.kotlin.com.dev.radziu.objects
+package main.kotlin.com.dev.radziu.ui
 
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
@@ -11,10 +11,10 @@ import java.awt.BasicStroke
 import java.awt.Color
 import java.awt.Font
 
-class Clock(name: String, scene: GameScene) : GameObject(name, scene) {
+class Calendar(name: String, scene: GameScene) : GameObject(name, scene) {
     init {
         type = GameObjectType.TEXT
-        text?.set(
+        text.set(
             "00:00",
             200,
             24,
@@ -31,12 +31,12 @@ class Clock(name: String, scene: GameScene) : GameObject(name, scene) {
     override fun earlyUpdate() {
         setAtBottomLeftCorner(
             assignedGameScene.mainCamera.getRightPosition() - 20,
-            assignedGameScene.mainCamera.getTopPosition() + 20,
+            assignedGameScene.mainCamera.getTopPosition() + 44,
         )
     }
 
     override fun update() {
-        text.text = "${timeManager.getDayOfWeek()} ${timeManager.getTime()}"
+        text.text = timeManager.getDate()
     }
 }
 
