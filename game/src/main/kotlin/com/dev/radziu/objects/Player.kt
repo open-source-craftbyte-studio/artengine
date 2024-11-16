@@ -7,6 +7,7 @@ import com.dev.radziu.types.`object`.GameObject
 import kotlin.math.abs
 
 class Player(name: String, scene: GameScene) : GameObject(name, scene) {
+    var freezeLoop = false
     private val force = 200.0
     private val velocityCap = 30f
     private val speedMultiple = 2
@@ -108,6 +109,8 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     override fun update() {
+        if (freezeLoop) return
+
         var calcForce = force
         if (inputManager.isPressed(KEY._SHIFT)) {
             calcForce *= speedMultiple

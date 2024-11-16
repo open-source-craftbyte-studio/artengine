@@ -9,6 +9,7 @@ class Sprite(private val parent: GameObject) {
     var sprite: BufferedImage? = null
     var defaultSprite: BufferedImage? = null
     var zIndex: Int = 0
+    var opacity: Float = 1.0f
 
     fun set(path: String, width: Int, height: Int, zIndex: Int = 0) {
         try {

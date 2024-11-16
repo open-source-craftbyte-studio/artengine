@@ -15,6 +15,7 @@ class GameCanvas : JPanel() {
 
     override fun paintComponent(graphics: Graphics) {
         super.paintComponent(graphics)
+        graphics as Graphics2D
 
         cameraManager.gameCameras.forEach { camera ->
             camera.gameScene.takeIf { camera.enabled && it.enabled }?.let { scene ->
@@ -49,13 +50,17 @@ class GameCanvas : JPanel() {
                     .forEach { gameObject ->
                         if (gameObject.enabled) {
                             graphics.translate(-camera.x, -camera.y)
+                            val originalComposite = graphics.composite
 
                             if (gameObject.type == GameObjectType.OBJECT) {
+                                graphics.composite = AlphaComposite.getInstance(AlphaComposite.SRC_OVER, gameObject.sprite.opacity)
                                 gameObject.sprite.draw(graphics)
                             } else {
+                                graphics.composite = AlphaComposite.getInstance(AlphaComposite.SRC_OVER, gameObject.text.opacity)
                                 gameObject.text.draw(graphics)
                             }
 
+                            graphics.composite = originalComposite
                             graphics.translate(camera.x, camera.y)
                         }
                     }
@@ -63,7 +68,7 @@ class GameCanvas : JPanel() {
         }
 
         if (fpsCounter) {
-            val counterDisplay = graphics as Graphics2D
+            val counterDisplay = graphics
             counterDisplay.color = Color.RED
             counterDisplay.stroke = BasicStroke(2f)
             counterDisplay.font = Font("Arial", Font.BOLD, 16)

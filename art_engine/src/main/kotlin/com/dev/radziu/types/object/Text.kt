@@ -25,6 +25,7 @@ enum class VerticalAlignment {
 open class Text(val parent: GameObject) {
     var text = ""
     var zIndex: Int = 0
+    var opacity: Float = 1.0f
 
     var color: Color? = null
     var stroke: BasicStroke? = null

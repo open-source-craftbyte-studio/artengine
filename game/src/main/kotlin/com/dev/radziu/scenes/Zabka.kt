@@ -11,6 +11,10 @@ import main.kotlin.com.dev.radziu.objects.ZabkaEmployee
 import main.kotlin.com.dev.radziu.ui.Calendar
 import main.kotlin.com.dev.radziu.ui.Clock
 import main.kotlin.com.dev.radziu.services.timeManager
+import main.kotlin.com.dev.radziu.ui.EnergyDisplay
+import main.kotlin.com.dev.radziu.ui.MoneyDisplay
+import main.kotlin.com.dev.radziu.ui.MonsterDisplay
+import main.kotlin.com.dev.radziu.ui.TransitionBoard
 
 const val ZABKA_SCENE = "zabka_scene"
 
@@ -30,6 +34,10 @@ class Zabka: GameScene(ZABKA_SCENE) {
         createObject("employee", ZabkaEmployee::class, 200.0, 500.0)
         createObject("clock", Clock::class)
         createObject("calendar", Calendar::class)
+        createObject("energyDisplay", EnergyDisplay::class)
+        createObject("moneyDisplay", MoneyDisplay::class)
+        createObject("monsterDisplay", MonsterDisplay::class)
+        createObject("transitionBoard", TransitionBoard::class, 0.0, 0.0, false)
     }
 
     override fun onEnable() {

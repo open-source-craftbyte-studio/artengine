@@ -14,6 +14,9 @@ import main.kotlin.com.dev.radziu.objects.ObjectOne
 import main.kotlin.com.dev.radziu.objects.ObjectThree
 import main.kotlin.com.dev.radziu.objects.ObjectTwo
 import main.kotlin.com.dev.radziu.services.timeManager
+import main.kotlin.com.dev.radziu.ui.EnergyDisplay
+import main.kotlin.com.dev.radziu.ui.MoneyDisplay
+import main.kotlin.com.dev.radziu.ui.MonsterDisplay
 
 const val CITY_SCENE = "city_scene"
 
@@ -45,6 +48,9 @@ class City: GameScene(CITY_SCENE) {
 
         createObject("clock", Clock::class)
         createObject("calendar", Calendar::class)
+        createObject("energyDisplay", EnergyDisplay::class)
+        createObject("moneyDisplay", MoneyDisplay::class)
+        createObject("monsterDisplay", MonsterDisplay::class)
     }
 
     override fun onEnable() {
