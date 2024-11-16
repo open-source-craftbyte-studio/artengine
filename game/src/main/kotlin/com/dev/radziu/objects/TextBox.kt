@@ -10,6 +10,5 @@ class TextBox (name: String, scene: GameScene): GameObject(name, scene) {
         type = GameObjectType.TEXT
         text = SpeechBubble(this)
         text.zIndex = 200
-        text.text = "Hitler nie wiedział o holokauście!"
     }
 }
