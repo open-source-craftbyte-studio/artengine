@@ -4,6 +4,7 @@ import com.dev.radziu.managers.KEY
 import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
+import main.kotlin.com.dev.radziu.services.playerEquipment
 import main.kotlin.com.dev.radziu.services.playerStats
 import kotlin.math.abs
 
@@ -126,9 +127,17 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
 
         if (inputManager.onPress(KEY._M)) {
             try {
-                playerStats.drinkMonster()
+                playerEquipment.drinkMonster()
             } catch (_: Exception) {
                 spawnSpeechBubble("I don't have Monsters anymore, bro! ")
+            }
+        }
+
+        if (inputManager.onPress(KEY._L)) {
+            try {
+                playerStats.skillTree.levelUpEnergyCapacity()
+            } catch (_: Exception) {
+                spawnSpeechBubble("I don't have skill points anymore, bro! ")
             }
         }
     }

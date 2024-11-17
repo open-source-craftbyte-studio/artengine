@@ -6,7 +6,7 @@ import com.dev.radziu.types.`object`.GameObjectType
 import com.dev.radziu.types.`object`.HorizontalAlignment
 import com.dev.radziu.types.`object`.TextOverflowStyle
 import com.dev.radziu.types.`object`.VerticalAlignment
-import main.kotlin.com.dev.radziu.services.playerStats
+import main.kotlin.com.dev.radziu.services.playerEquipment
 import java.awt.BasicStroke
 import java.awt.Color
 import java.awt.Font
@@ -36,7 +36,7 @@ class MonsterDisplay(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     override fun update() {
-        text.text = "Monster: ${playerStats.monsters}"
+        text.text = "Monster: ${playerEquipment.monsters}"
     }
 }
 

@@ -4,6 +4,7 @@ import com.dev.radziu.managers.KEY
 import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
+import main.kotlin.com.dev.radziu.services.playerEquipment
 import main.kotlin.com.dev.radziu.services.playerStats
 import main.kotlin.com.dev.radziu.services.timeManager
 import main.kotlin.com.dev.radziu.ui.TRANSITION_BOARD_OBJECT
@@ -75,8 +76,9 @@ class ZabkaEmployee(name: String, scene: GameScene) : GameObject(name, scene) {
             transitionBoard?.enable()
             transitionBoard?.fadeInTransition("Working...") {
                 Thread.sleep(2000)
-                playerStats.addCash(60f)
+                playerEquipment.addCash(60f)
                 timeManager.skipTime(6, 0)
+                playerStats.addExp(100)
                 transitionBoard?.fadeOutTransition {
                     player?.freezeLoop = false
                     transitionBoard?.disable()
@@ -88,11 +90,11 @@ class ZabkaEmployee(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     fun handleShopping() {
-        if (!inputManager.onPress(KEY._K)) return
+        if (!inputManager.onPress(KEY._F)) return
 
         try {
-            playerStats.spendCash(30f)
-            playerStats.addMonster(1)
+            playerEquipment.spendCash(30f)
+            playerEquipment.addMonster(1)
         } catch (_: Exception) {
             player?.spawnSpeechBubble("I don't have enough cash!")
         }
