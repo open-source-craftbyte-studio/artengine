@@ -66,5 +66,4 @@ class Bed(name: String, scene: GameScene) : GameObject(name, scene) {
             }
         }
     }
-
 }

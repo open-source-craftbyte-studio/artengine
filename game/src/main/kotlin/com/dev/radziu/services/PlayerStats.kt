@@ -1,5 +1,7 @@
 package main.kotlin.com.dev.radziu.services
 
+import com.dev.radziu.managers.eventManager
+import main.kotlin.com.dev.radziu.custom.PlayerGainedLevel
 import main.kotlin.com.dev.radziu.custom.SkillTree
 
 val playerStats: PlayerStats = PlayerStats()
@@ -38,9 +40,11 @@ class PlayerStats {
         currentExp += amount
         if (currentExp >= neededExp) {
             currentExp -= neededExp
+            neededExp = neededExp + (neededExp / 3)
+
             level += 1
             skillTree.skillPoints += 1
-            neededExp = neededExp + (neededExp / 3)
+            eventManager.emit(PlayerGainedLevel(level))
         }
     }
 }

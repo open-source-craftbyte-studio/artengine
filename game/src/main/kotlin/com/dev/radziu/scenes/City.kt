@@ -24,10 +24,12 @@ class City : GameScene(CITY_SCENE) {
 
     override fun onEnable() {
         musicLoop.fadeIn(4000, 0.1f, 0.7f) { volume -> musicLoop.loop(volume) }
+        player.enable()
     }
 
     override fun onDisable() {
         musicLoop.fadeOut(1000)
+        player.disable()
     }
 
     override fun update() {

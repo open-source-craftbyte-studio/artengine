@@ -1,20 +1,29 @@
 package main.kotlin.com.dev.radziu.objects
 
 import com.dev.radziu.managers.KEY
+import com.dev.radziu.managers.eventManager
 import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
+import main.kotlin.com.dev.radziu.custom.PlayerGainedLevel
 import main.kotlin.com.dev.radziu.services.playerEquipment
 import main.kotlin.com.dev.radziu.services.playerStats
+import java.util.concurrent.ConcurrentLinkedQueue
 import kotlin.math.abs
 
 const val PLAYER_OBJECT = "player_object"
 
 class Player(name: String, scene: GameScene) : GameObject(name, scene) {
+    private var levelUpHandler: ((PlayerGainedLevel) -> Unit)? = null
     var freezeLoop = false
+
     private val force = 200.0
     private val velocityCap = 30f
     private val speedMultiple = 2
+
+    private val speechQueue = ConcurrentLinkedQueue<String>()
+    private var speechThread: Thread? = null
+    private var isSpeaking = false
     private val speechBubble = assignedGameScene.createObject(
         "speechBubblePlayer",
         SpeechBubble::class,
@@ -81,6 +90,22 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
         animation.playAnimation("idle")
     }
 
+    override fun onEnable() {
+        if (levelUpHandler == null) {
+            levelUpHandler = { event: PlayerGainedLevel ->
+                spawnSpeechBubble("I have been promoted to level ${event.newLevel}")
+            }
+            eventManager.subscribe(PlayerGainedLevel::class.java, levelUpHandler!!)
+        }
+    }
+
+    override fun onDisable() {
+        levelUpHandler?.let {
+            eventManager.unsubscribe(PlayerGainedLevel::class.java, it)
+            levelUpHandler = null
+        }
+    }
+
     override fun earlyUpdate() {
         if (abs(physics.velocityY) > abs(physics.velocityX)) {
             if (physics.velocityY < -velocityCap) {
@@ -142,19 +167,29 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
         }
     }
 
-    private var speechThread: Thread? = null
     fun spawnSpeechBubble(bubbleText: String) {
-        speechThread?.interrupt()
+        speechQueue.add(bubbleText)
+        if (speechThread == null || !speechThread!!.isAlive) {
+            isSpeaking = true
+            speechThread = Thread {
+                while (isSpeaking) {
+                    val nextText = speechQueue.poll()
+                    if (nextText != null) {
+                        displaySpeechBubble(nextText)
+                        Thread.sleep(500)
+                    } else {
+                        isSpeaking = false
+                    }
+                }
+            }.apply { start() }
+        }
+    }
 
+    private fun displaySpeechBubble(bubbleText: String) {
         speechBubble.text.text = bubbleText
         speechBubble.enable()
-
-        speechThread = Thread {
-            try {
-                Thread.sleep(2000)
-                speechBubble.disable()
-            } catch (_: Exception) {}
-        }.apply { start() }
+        Thread.sleep(2000)
+        speechBubble.disable()
     }
 
     private fun playMovement(animationName: String) {

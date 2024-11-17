@@ -12,7 +12,7 @@ class SceneManager {
     var domain = ""
 
     fun init() {
-        val reflections = org.reflections.Reflections("$domain")
+        val reflections = org.reflections.Reflections(domain)
         val sceneClasses = reflections.getSubTypesOf(GameScene::class.java)
 
         sceneClasses.forEach { sceneClass ->
@@ -35,7 +35,17 @@ class SceneManager {
     }
 
     fun removeSceneByUUID(uuid: UUID) {
-        gameScenes.removeIf { it.id == uuid }
+        val scene = gameScenes.find { it.id == uuid }
+        if (scene != null) {
+            scene.disable()
+
+            scene.gameObjects.forEach { gameObject ->{
+                gameObject.disable()
+                gameObject.destroy()
+            } }
+
+            gameScenes.removeIf { it.id == uuid }
+        }
     }
 
     fun reloadScene(uuid: UUID) {
