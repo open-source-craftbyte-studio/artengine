@@ -1,0 +1,36 @@
+package main.kotlin.com.dev.radziu.scenes
+
+import main.kotlin.com.dev.radziu.objects.Player
+import com.dev.radziu.types.GameScene
+import main.kotlin.com.dev.radziu.objects.Bed
+import main.kotlin.com.dev.radziu.objects.PLAYER_OBJECT
+import main.kotlin.com.dev.radziu.ui.HUD.HUD
+import main.kotlin.com.dev.radziu.ui.TRANSITION_BOARD_OBJECT
+import main.kotlin.com.dev.radziu.ui.TransitionBoard
+
+const val BURSA_SCENE = "bursa_scene"
+
+@Suppress("unused")
+class Bursa : GameScene(BURSA_SCENE) {
+    private var musicLoop = soundManger.createSound("loop", "/scenes/sounds/loop.wav")
+    private var player = createObject(PLAYER_OBJECT, Player::class)
+
+    override fun onInit() {
+        backgroundImage = "/scenes/backgrounds/bursa.png"
+
+        val center = mainCamera.getCenterPoint()
+        player.setAtCenterOfPoint(center.first - 100, center.second + 200)
+
+        createObject("HUD", HUD::class)
+        createObject("Bed", Bed::class)
+        createObject(TRANSITION_BOARD_OBJECT, TransitionBoard::class, 0.0, 0.0, false)
+    }
+
+    override fun onEnable() {
+        musicLoop.fadeIn(4000, 0.1f, 0.7f) { volume -> musicLoop.loop(volume) }
+    }
+
+    override fun onDisable() {
+        musicLoop.fadeOut(1000)
+    }
+}

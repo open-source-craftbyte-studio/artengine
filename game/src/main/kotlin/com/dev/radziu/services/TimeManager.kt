@@ -55,7 +55,29 @@ class TimeManager {
         minute = newMinutes
     }
 
-    private fun advanceDate() {
+    fun skipTime(skipHour: Int, skipMinutes: Int) {
+        var newHour = skipHour + hour
+        var newMinutes = skipMinutes + minute
+
+        newHour += newMinutes / 60
+        newMinutes %= 60
+
+        hour = advanceDays(newHour)
+        minute = newMinutes
+    }
+
+    fun advanceDays(hoursToAdvance: Int): Int {
+        var currentHours = hoursToAdvance
+
+        while (currentHours >= 24) {
+            advanceDate()
+            currentHours -= 24
+        }
+
+        return currentHours
+    }
+
+    fun advanceDate() {
         val maxDays = if (isLeapYear(year) && month == 2) 29 else daysInMonth[month - 1]
 
         day++
@@ -82,7 +104,14 @@ class TimeManager {
         return daysOfWeek[daysSinceReference % 7]
     }
 
-    private fun calculateDaysSince(refYear: Int, refMonth: Int, refDay: Int, curYear: Int, curMonth: Int, curDay: Int): Int {
+    private fun calculateDaysSince(
+        refYear: Int,
+        refMonth: Int,
+        refDay: Int,
+        curYear: Int,
+        curMonth: Int,
+        curDay: Int
+    ): Int {
         var totalDays = 0
 
         for (y in refYear until curYear) {

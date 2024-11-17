@@ -8,7 +8,7 @@ import java.awt.Font
 import java.awt.Graphics
 import java.awt.Graphics2D
 
-class SpeechBubble(gameObject:  GameObject): Text(gameObject)  {
+class SpeechBubbleAbstract(gameObject:  GameObject): Text(gameObject)  {
     val  borderWidth: Float = 3f
     val widthPadding: Int = 5
     val heightPadding: Int = 5

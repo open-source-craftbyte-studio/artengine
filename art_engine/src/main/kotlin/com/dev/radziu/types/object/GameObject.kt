@@ -135,4 +135,15 @@ open class GameObject(
         x = xAxis
         y = yAxis
     }
+
+    fun getDistanceTo(gameObject: GameObject): Double {
+        val thisCenterX = this.x + this.width / 2
+        val thisCenterY = this.y + this.height / 2
+        val playerCenterX = gameObject.x + gameObject.width / 2
+        val playerCenterY = gameObject.y + gameObject.height / 2
+
+        val dx = playerCenterX - thisCenterX
+        val dy = playerCenterY - thisCenterY
+        return kotlin.math.sqrt(dx * dx + dy * dy)
+    }
 }

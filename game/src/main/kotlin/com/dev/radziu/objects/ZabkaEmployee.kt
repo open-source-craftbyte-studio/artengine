@@ -6,17 +6,17 @@ import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.services.playerStats
 import main.kotlin.com.dev.radziu.services.timeManager
+import main.kotlin.com.dev.radziu.ui.TRANSITION_BOARD_OBJECT
 import main.kotlin.com.dev.radziu.ui.TransitionBoard
 
 class ZabkaEmployee(name: String, scene: GameScene) : GameObject(name, scene) {
     private var player: Player? = null
     private var transitionBoard: TransitionBoard? = null
-    var freezeLoop = false
 
-    private  var isSpeechBubbleActive = false
+    private var isSpeechBubbleActive = false
     private val speechBubble = assignedGameScene.createObject(
         "speechBubbleZabkaEmployee",
-        TextBox::class,
+        SpeechBubble::class,
         0.0,
         0.0,
         false,
@@ -27,8 +27,6 @@ class ZabkaEmployee(name: String, scene: GameScene) : GameObject(name, scene) {
         physics.static = true
         physics.bounciness = 0.0
         physics.mass = 1.0
-        physics.gravity = 0.0
-        physics.friction = 0.3
 
         sprite.set(
             "/objects/ZabkaEmployee/sprites/sprite.png",
@@ -43,28 +41,20 @@ class ZabkaEmployee(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     override fun update() {
-        if (freezeLoop) return
         if (player == null) {
-            player = assignedGameScene.getGameObject("player") as Player
+            player = assignedGameScene.getGameObject(PLAYER_OBJECT) as Player
             return
         }
 
         if (transitionBoard == null) {
-            transitionBoard = assignedGameScene.getGameObject("transitionBoard") as TransitionBoard
+            transitionBoard = assignedGameScene.getGameObject(TRANSITION_BOARD_OBJECT) as TransitionBoard
             return
         }
 
-        val thisCenterX = this.x + this.width / 2
-        val thisCenterY = this.y + this.height / 2
-        val playerCenterX = player!!.x + player!!.width / 2
-        val playerCenterY = player!!.y + player!!.height / 2
+        if (player!!.freezeLoop) return
 
-        val dx = playerCenterX - thisCenterX
-        val dy = playerCenterY - thisCenterY
-        val distance = kotlin.math.sqrt(dx * dx + dy * dy)
-
-        if (distance <= 200) {
-            speechBubble.text.text = "Jaki monsterek wariacie?"
+        if (getDistanceTo(player!!) <= 200) {
+            speechBubble.text.text = "What kind of Monster, crazy?"
             speechBubble.enable()
             isSpeechBubbleActive = true
 
@@ -77,32 +67,34 @@ class ZabkaEmployee(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     fun handleWork() {
-        if (!inputManager.onPress(KEY._P) || playerStats.energy < 20) return
-        freezeLoop = true
-        player?.freezeLoop = true
-        transitionBoard!!.enable()
-        transitionBoard!!.fadeInTransition("Working...") {}
+        if (!inputManager.onPress(KEY._P)) return
 
-        Thread {
-            try {
+        try {
+            playerStats.useEnergy(35f)
+            player?.freezeLoop = true
+            transitionBoard?.enable()
+            transitionBoard?.fadeInTransition("Working...") {
                 Thread.sleep(2000)
-                playerStats.energy -= 20f
-                playerStats.money += 60f
-                timeManager.hour += 6
-                transitionBoard!!.fadeOutTransition {
-                    player!!.freezeLoop = false
-                    freezeLoop = false
-                    transitionBoard!!.disable()
+                playerStats.addCash(60f)
+                timeManager.skipTime(6, 0)
+                transitionBoard?.fadeOutTransition {
+                    player?.freezeLoop = false
+                    transitionBoard?.disable()
                 }
-            } catch (e: InterruptedException) {
-                e.printStackTrace()
             }
-        }.start()
+        } catch (_: Exception) {
+            player?.spawnSpeechBubble("I'm tired boss!")
+        }
     }
 
     fun handleShopping() {
-        if (!inputManager.onPress(KEY._K) || playerStats.money < 20) return
-        playerStats.monsters += 1
-        playerStats.money -= 20f
+        if (!inputManager.onPress(KEY._K)) return
+
+        try {
+            playerStats.spendCash(30f)
+            playerStats.addMonster(1)
+        } catch (_: Exception) {
+            player?.spawnSpeechBubble("I don't have enough cash!")
+        }
     }
 }

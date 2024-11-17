@@ -1,7 +1,6 @@
 package main.kotlin.com.dev.radziu.scenes
 
 import com.dev.radziu.types.GameScene
-import com.dev.radziu.types.GameSound
 import main.kotlin.com.dev.radziu.ui.Start
 import main.kotlin.com.dev.radziu.ui.Exit
 import java.awt.Color
@@ -9,12 +8,11 @@ import java.awt.Color
 const val MAIN_MENU_SCENE = "main_menu_scene"
 
 @Suppress("unused")
-class MainMenu: GameScene(MAIN_MENU_SCENE) {
-    private var musicLoop: GameSound? = null
+class MainMenu : GameScene(MAIN_MENU_SCENE) {
+    private var musicLoop =  soundManger.createSound("loop", "/scenes/sounds/ambient.wav")
 
     override fun onInit() {
         backgroundColor = Color.BLACK
-        musicLoop = soundManger.createSound("loop", "/scenes/sounds/ambient.wav")
 
         mainCamera.enable()
         enable()
@@ -35,10 +33,10 @@ class MainMenu: GameScene(MAIN_MENU_SCENE) {
     }
 
     override fun onEnable() {
-        musicLoop?.fadeIn(4000, 0.1f, 0.7f){ volume -> musicLoop?.loop(volume)}
+        musicLoop.fadeIn(4000, 0.1f, 0.7f) { volume -> musicLoop.loop(volume) }
     }
 
     override fun onDisable() {
-        musicLoop?.fadeOut(1000)
+        musicLoop.fadeOut(1000)
     }
 }

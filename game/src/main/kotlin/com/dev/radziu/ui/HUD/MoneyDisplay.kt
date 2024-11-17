@@ -1,4 +1,4 @@
-package main.kotlin.com.dev.radziu.ui
+package main.kotlin.com.dev.radziu.ui.HUD
 
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
@@ -11,11 +11,11 @@ import java.awt.BasicStroke
 import java.awt.Color
 import java.awt.Font
 
-class MonsterDisplay(name: String, scene: GameScene) : GameObject(name, scene) {
+class MoneyDisplay(name: String, scene: GameScene) : GameObject(name, scene) {
     init {
         type = GameObjectType.TEXT
         text.set(
-            "Monsters: ",
+            "Money: ",
             200,
             24,
             Color.BLUE,
@@ -31,12 +31,12 @@ class MonsterDisplay(name: String, scene: GameScene) : GameObject(name, scene) {
     override fun earlyUpdate() {
         setAtBottomRightCorner(
             assignedGameScene.mainCamera.getLeftPosition() + 20,
-            assignedGameScene.mainCamera.getTopPosition() + 20,
+            assignedGameScene.mainCamera.getTopPosition() + 44,
         )
     }
 
     override fun update() {
-        text.text = "Monster: ${playerStats.monsters}"
+        text.text = "Money: ${playerStats.cash}"
     }
 }
 

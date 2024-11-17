@@ -4,7 +4,10 @@ import com.dev.radziu.managers.KEY
 import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
+import main.kotlin.com.dev.radziu.services.playerStats
 import kotlin.math.abs
+
+const val PLAYER_OBJECT = "player_object"
 
 class Player(name: String, scene: GameScene) : GameObject(name, scene) {
     var freezeLoop = false
@@ -13,19 +16,11 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
     private val speedMultiple = 2
     private val speechBubble = assignedGameScene.createObject(
         "speechBubblePlayer",
-        TextBox::class,
+        SpeechBubble::class,
         0.0,
         0.0,
         false,
     )
-    private var isSpeechBubbleActive = false
-    private var index = 0
-
-    private var texts = arrayListOf<String>(
-        "Hello World",
-        "Long text coverage test. Lets check if its working correctly!",
-        "No.",
-        )
 
     override fun onInit() {
         physics.enabled = true
@@ -47,7 +42,7 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
             "/objects/Player/animations/idle/idle",
             ".png",
             6,
-            3
+            3,
         )
 
         animation.addAnimation(
@@ -55,7 +50,7 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
             "/objects/Player/animations/walk_r/walk_r",
             ".png",
             12,
-            18
+            18,
         )
 
         animation.addAnimation(
@@ -63,7 +58,7 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
             "/objects/Player/animations/walk_l/walk_l",
             ".png",
             12,
-            18
+            18,
         )
 
         animation.addAnimation(
@@ -71,7 +66,7 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
             "/objects/Player/animations/walk_b/walk_b",
             ".png",
             4,
-            12
+            12,
         )
 
         animation.addAnimation(
@@ -79,14 +74,14 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
             "/objects/Player/animations/walk_f/walk_f",
             ".png",
             4,
-            12
+            12,
         )
 
         animation.playAnimation("idle")
     }
 
     override fun earlyUpdate() {
-        if (abs(physics.velocityY) >  abs(physics.velocityX)) {
+        if (abs(physics.velocityY) > abs(physics.velocityX)) {
             if (physics.velocityY < -velocityCap) {
                 playMovement("walk_b")
             } else if (physics.velocityY > velocityCap) {
@@ -129,33 +124,40 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
             physics.addForce(-calcForce, 0.0)
         }
 
-        if (inputManager.onPress(KEY._SPACE)) {
-            isSpeechBubbleActive = !isSpeechBubbleActive
-            if (isSpeechBubbleActive) {
-                try {
-                    speechBubble.text.text = texts[index]
-                } catch (_: Exception) {
-                    index = 0
-                    speechBubble.text.text = texts[index]
-                }
-
-                speechBubble.enable()
-            } else {
-                speechBubble.disable()
-                index += 1
+        if (inputManager.onPress(KEY._M)) {
+            try {
+                playerStats.drinkMonster()
+            } catch (_: Exception) {
+                spawnSpeechBubble("I don't have Monsters anymore, bro! ")
             }
         }
     }
 
+    private var speechThread: Thread? = null
+    fun spawnSpeechBubble(bubbleText: String) {
+        speechThread?.interrupt()
+
+        speechBubble.text.text = bubbleText
+        speechBubble.enable()
+
+        speechThread = Thread {
+            try {
+                Thread.sleep(2000)
+                speechBubble.disable()
+            } catch (_: Exception) {}
+        }.apply { start() }
+    }
+
     private fun playMovement(animationName: String) {
-        if (animation.currentPlayedAnimation?.name == animationName ) return
+        if (animation.currentPlayedAnimation?.name == animationName) return
         animation.clearAnimation()
         animation.playAnimation(animationName)
     }
 
     private fun speedAnimation() {
         if ((physics.velocityX < -30f || physics.velocityX > 30f) && inputManager.isPressed(KEY._SHIFT)) {
-            animation.currentPlayedAnimation?.fpsRate = (animation.currentPlayedAnimation?.initialFpsRate ?: 0) * speedMultiple
+            animation.currentPlayedAnimation?.fpsRate =
+                (animation.currentPlayedAnimation?.initialFpsRate ?: 0) * speedMultiple
         } else {
             animation.currentPlayedAnimation?.fpsRate = animation.currentPlayedAnimation?.initialFpsRate ?: 0
         }

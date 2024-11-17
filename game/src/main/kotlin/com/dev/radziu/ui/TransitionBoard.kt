@@ -10,6 +10,8 @@ import java.awt.BasicStroke
 import java.awt.Color
 import java.awt.Font
 
+const val TRANSITION_BOARD_OBJECT = "transition_board_object"
+
 class TransitionBoard(name: String, scene: GameScene) : GameObject(name, scene) {
     val textObject = assignedGameScene.createObject("transitionBoardText", GameObject::class)
 
@@ -20,7 +22,6 @@ class TransitionBoard(name: String, scene: GameScene) : GameObject(name, scene) 
             1300,
             400,
         )
-        sprite.opacity = 1f
 
         textObject.type = GameObjectType.TEXT
         textObject.text.set(
@@ -35,7 +36,6 @@ class TransitionBoard(name: String, scene: GameScene) : GameObject(name, scene) 
             VerticalAlignment.MIDDLE,
             401
         )
-        textObject.text.opacity = 1f
     }
 
     override fun earlyUpdate() {
