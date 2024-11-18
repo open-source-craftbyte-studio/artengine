@@ -36,10 +36,6 @@ class InputManager : MouseListener, KeyListener, MouseMotionListener {
         }
     }
 
-    override fun keyTyped(event: KeyEvent) {
-        // Optionally handle key typing events if needed
-    }
-
     override fun mousePressed(event: MouseEvent) {
         if (pressedMouseButtons.add(event.button)) {
             justPressedMouseButtons.add(event.button)
@@ -79,11 +75,11 @@ class InputManager : MouseListener, KeyListener, MouseMotionListener {
     }
 
     fun onPress(keyCode: Int): Boolean {
-        return justPressedKeys.remove(keyCode)
+        return justPressedKeys.contains(keyCode)
     }
 
     fun onRelease(keyCode: Int): Boolean {
-        return justReleasedKeys.remove(keyCode)
+        return justReleasedKeys.contains(keyCode)
     }
 
     fun attachToComponent(component: JComponent) {
@@ -112,6 +108,7 @@ class InputManager : MouseListener, KeyListener, MouseMotionListener {
     override fun mouseClicked(event: MouseEvent) {}
     override fun mouseEntered(event: MouseEvent) {}
     override fun mouseExited(event: MouseEvent) {}
+    override fun keyTyped(event: KeyEvent) {}
 }
 
 @Suppress("unused", "ConstPropertyName", "SpellCheckingInspection")

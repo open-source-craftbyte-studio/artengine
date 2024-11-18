@@ -3,7 +3,10 @@ package main.kotlin.com.dev.radziu.scenes
 import com.dev.radziu.game
 import main.kotlin.com.dev.radziu.objects.Player
 import com.dev.radziu.types.GameScene
+import main.kotlin.com.dev.radziu.objects.Bursa
 import main.kotlin.com.dev.radziu.objects.PLAYER_OBJECT
+import main.kotlin.com.dev.radziu.objects.School
+import main.kotlin.com.dev.radziu.objects.Shop
 import main.kotlin.com.dev.radziu.ui.HUD.HUD
 
 const val CITY_SCENE = "city_scene"
@@ -14,10 +17,19 @@ class City : GameScene(CITY_SCENE) {
     private var player = createObject(PLAYER_OBJECT, Player::class)
 
     override fun onInit() {
-        backgroundImage = "/scenes/backgrounds/bg.jpg"
+        backgroundImage = "/scenes/backgrounds/bg.png"
 
         val center = mainCamera.getCenterPoint()
-        player.setAtCenterOfPoint(center.first - 100, center.second + 200)
+        player.setAtCenterOfPoint(1700.0, center.second + 200)
+
+        val shop = createObject("Shop", Shop::class)
+        shop.setAtCenterOfPoint(0.0, center.second + 100)
+
+        val school = createObject("School", School::class)
+        school.setAtCenterOfPoint(900.0, center.second + 100)
+
+        val bursa = createObject("Bursa", Bursa::class)
+        bursa.setAtCenterOfPoint(1700.0, center.second + 50)
 
         createObject("HUD", HUD::class)
     }
@@ -33,7 +45,7 @@ class City : GameScene(CITY_SCENE) {
     }
 
     override fun update() {
-        mainCamera.x = player.x.toInt().minus((game.window.windowWidth / 2))
-        mainCamera.y = player.y.toInt().minus((game.window.windowHeight / 2))
+        mainCamera.x = player.x.toInt().minus((game.window.windowWidth / 2).toInt())
+        mainCamera.y = player.y.toInt().minus((game.window.windowHeight / 1.4f).toInt())
     }
 }

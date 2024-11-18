@@ -54,21 +54,21 @@ class ZabkaEmployee(name: String, scene: GameScene) : GameObject(name, scene) {
 
         if (player!!.freezeLoop) return
 
-        if (getDistanceTo(player!!) <= 200) {
+        if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
             speechBubble.text.text = "What kind of Monster, crazy?"
             speechBubble.enable()
             isSpeechBubbleActive = true
-
-            handleWork()
-            handleShopping()
-        } else if (isSpeechBubbleActive) {
+        } else if (isSpeechBubbleActive && getDistanceTo(player!!) > 200) {
             speechBubble.disable()
             isSpeechBubbleActive = false
         }
+
+        handleWork()
+        handleShopping()
     }
 
     fun handleWork() {
-        if (!inputManager.onPress(KEY._P)) return
+        if (!inputManager.onPress(KEY._P) || getDistanceTo(player!!) > 200) return
 
         try {
             playerStats.useEnergy(35f)
@@ -90,7 +90,7 @@ class ZabkaEmployee(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     fun handleShopping() {
-        if (!inputManager.onPress(KEY._F)) return
+        if (!inputManager.onPress(KEY._F) || getDistanceTo(player!!) > 200) return
 
         try {
             playerEquipment.spendCash(30f)

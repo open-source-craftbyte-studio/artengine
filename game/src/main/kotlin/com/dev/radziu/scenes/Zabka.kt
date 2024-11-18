@@ -2,6 +2,7 @@ package main.kotlin.com.dev.radziu.scenes
 
 import main.kotlin.com.dev.radziu.objects.Player
 import com.dev.radziu.types.GameScene
+import main.kotlin.com.dev.radziu.objects.Door
 import main.kotlin.com.dev.radziu.objects.PLAYER_OBJECT
 import main.kotlin.com.dev.radziu.objects.ZabkaEmployee
 import main.kotlin.com.dev.radziu.ui.HUD.HUD
@@ -19,11 +20,14 @@ class Zabka : GameScene(ZABKA_SCENE) {
         backgroundImage = "/scenes/backgrounds/shop.png"
 
         val center = mainCamera.getCenterPoint()
-        player.setAtCenterOfPoint(center.first - 100, center.second + 200)
+        player.setAtCenterOfPoint(center.first + 700, center.second + 300)
 
         createObject("HUD", HUD::class)
         createObject("employee", ZabkaEmployee::class, 200.0, 500.0)
         createObject(TRANSITION_BOARD_OBJECT, TransitionBoard::class, 0.0, 0.0, false)
+
+        val door = createObject("Door", Door::class)
+        door.setAtCenterOfPoint(center.first + 700, center.second + 300)
     }
 
     override fun onEnable() {

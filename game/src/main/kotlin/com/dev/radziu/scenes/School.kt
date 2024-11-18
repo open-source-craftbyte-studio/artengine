@@ -1,0 +1,35 @@
+package main.kotlin.com.dev.radziu.scenes
+
+import main.kotlin.com.dev.radziu.objects.Player
+import com.dev.radziu.types.GameScene
+import main.kotlin.com.dev.radziu.objects.Door
+import main.kotlin.com.dev.radziu.objects.PLAYER_OBJECT
+import main.kotlin.com.dev.radziu.ui.HUD.HUD
+
+const val SCHOOL_SCENE = "school_scene"
+
+@Suppress("unused")
+class School : GameScene(SCHOOL_SCENE) {
+    private var musicLoop = soundManger.createSound("loop", "/scenes/sounds/loop.wav")
+    private var player = createObject(PLAYER_OBJECT, Player::class)
+
+    override fun onInit() {
+        backgroundImage = "/scenes/backgrounds/bursa.png"
+
+        val center = mainCamera.getCenterPoint()
+        player.setAtCenterOfPoint(center.first + 700, center.second + 300)
+
+        createObject("HUD", HUD::class)
+
+        val door = createObject("Door", Door::class)
+        door.setAtCenterOfPoint(center.first + 700, center.second + 300)
+    }
+
+    override fun onEnable() {
+        musicLoop.fadeIn(4000, 0.1f, 0.7f) { volume -> musicLoop.loop(volume) }
+    }
+
+    override fun onDisable() {
+        musicLoop.fadeOut(1000)
+    }
+}
