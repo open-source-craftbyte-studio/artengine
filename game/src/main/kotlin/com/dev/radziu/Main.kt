@@ -4,7 +4,6 @@ import com.dev.radziu.managers.sceneManager
 import com.dev.radziu.game
 import com.dev.radziu.graphics.gameCanvas
 
-
 fun main() {
     sceneManager.domain = "main.kotlin.com.dev.radziu"
 
@@ -14,4 +13,3 @@ fun main() {
 
     game.run()
 }
-
