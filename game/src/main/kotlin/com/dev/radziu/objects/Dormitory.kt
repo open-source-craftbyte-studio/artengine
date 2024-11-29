@@ -5,13 +5,13 @@ import com.dev.radziu.managers.inputManager
 import com.dev.radziu.managers.sceneManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
-import main.kotlin.com.dev.radziu.scenes.BURSA_SCENE
+import main.kotlin.com.dev.radziu.scenes.DORMITORY_SCENE
 
-class Bursa(name: String, scene: GameScene) : GameObject(name, scene) {
+class Dormitory(name: String, scene: GameScene) : GameObject(name, scene) {
     private var player: Player? = null
     private var isSpeechBubbleActive = false
     private val speechBubble = assignedGameScene.createObject(
-        "speechBubbleBursa",
+        "speechBubbleDormitory",
         SpeechBubble::class,
         0.0,
         0.0,
@@ -20,7 +20,7 @@ class Bursa(name: String, scene: GameScene) : GameObject(name, scene) {
 
     init {
         sprite.set(
-            "/objects/Bursa/sprites/bursa.png",
+            "/objects/Dormitory/sprites/sprite.png",
             467,
             433,
             1,
@@ -44,7 +44,7 @@ class Bursa(name: String, scene: GameScene) : GameObject(name, scene) {
         }
 
         if (inputManager.onPress(KEY._F) && getDistanceTo(player!!) <= 250) {
-            val sceneBursa = sceneManager.getSceneByName(BURSA_SCENE)
+            val sceneBursa = sceneManager.getSceneByName(DORMITORY_SCENE)
             sceneBursa?.enable()
             sceneBursa?.mainCamera?.enable()
 

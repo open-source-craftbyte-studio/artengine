@@ -14,28 +14,30 @@ const val TRANSITION_BOARD_OBJECT = "transition_board_object"
 
 class TransitionBoard(name: String, scene: GameScene) : GameObject(name, scene) {
     val textObject = assignedGameScene.createObject("transitionBoardText", GameObject::class)
+    var mainText = ""
 
     init {
         sprite.set(
-            "/ui/TransitionBoard/sprites/sprite.jpg",
+            "/ui/TransitionBoard/sprites/fog.jpg",
             2000,
             1300,
-            400,
+            405,
         )
 
         textObject.type = GameObjectType.TEXT
         textObject.text.set(
             "",
-            200,
+            350,
             24,
             Color.WHITE,
             BasicStroke(24f),
-            Font("Arial", Font.BOLD, 24),
+            loadFont("/fonts/PS2P.ttf", Font.PLAIN, 24),
             TextOverflowStyle.TRUNCATE,
             HorizontalAlignment.CENTER,
             VerticalAlignment.MIDDLE,
-            401
+            406
         )
+        textObject.disable()
     }
 
     override fun earlyUpdate() {
@@ -51,9 +53,25 @@ class TransitionBoard(name: String, scene: GameScene) : GameObject(name, scene) 
         )
     }
 
+    var xd = false
     fun fadeInTransition(displayedText: String,  onComplete: () -> Unit) {
         textObject.enable()
-        textObject.text.text = displayedText
+        mainText = displayedText
+
+        xd = true
+        Thread {
+            var dotCount = 0
+            while (xd) {
+                val currentText = mainText + ".".repeat(dotCount)
+                textObject.text.text = currentText
+
+                dotCount = (dotCount + 1) % 4
+
+                Thread.sleep(1000)
+            }
+        }.start()
+
+
         Thread {
             val steps = 60
             val interval: Long = 1000 / steps.toLong()
@@ -86,6 +104,7 @@ class TransitionBoard(name: String, scene: GameScene) : GameObject(name, scene) 
             sprite.opacity = 0f
             textObject.text.opacity = 0f
             textObject.disable()
+            xd = false
             onComplete()
         }.start()
     }

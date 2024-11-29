@@ -12,14 +12,9 @@ import main.kotlin.com.dev.radziu.services.timeManager
 
 class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
     var player: Player? = null
-
-    init {
-        assignedGameScene.createObject("clock", Clock::class)
-        assignedGameScene.createObject("calendar", Calendar::class)
-        assignedGameScene.createObject("energyDisplay", EnergyDisplay::class)
-        assignedGameScene.createObject("moneyDisplay", MoneyDisplay::class)
-        assignedGameScene.createObject("monsterDisplay", MonsterDisplay::class)
-    }
+    var clock = assignedGameScene.createObject("clockHUD", Clock::class)
+    var resource = assignedGameScene.createObject("resourceHUD", Resource::class)
+    var lvl = assignedGameScene.createObject("lvlHUD", Lvl::class)
 
     override fun onEnable() {
         timeManager.startTimeLoop()
@@ -44,6 +39,12 @@ class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
 
             assignedGameScene.disable()
         }
+    }
+
+    fun updatePos() {
+        this@HUD.clock.updatePos()
+        resource.updatePos()
+        this@HUD.lvl.updatePos()
     }
 }
 

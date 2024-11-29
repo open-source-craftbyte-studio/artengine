@@ -2,41 +2,49 @@ package main.kotlin.com.dev.radziu.ui.HUD
 
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
-import com.dev.radziu.types.`object`.GameObjectType
 import com.dev.radziu.types.`object`.HorizontalAlignment
-import com.dev.radziu.types.`object`.TextOverflowStyle
-import com.dev.radziu.types.`object`.VerticalAlignment
 import main.kotlin.com.dev.radziu.services.timeManager
-import java.awt.BasicStroke
-import java.awt.Color
-import java.awt.Font
 
 class Clock(name: String, scene: GameScene) : GameObject(name, scene) {
+    var clock: TextHUD? = null
+    var calendar: TextHUD? = null
+
     init {
-        type = GameObjectType.TEXT
-        text.set(
-            "00:00",
-            200,
-            24,
-            Color.BLACK,
-            BasicStroke(24f),
-            Font("Arial", Font.BOLD, 24),
-            TextOverflowStyle.TRUNCATE,
-            HorizontalAlignment.CENTER,
-            VerticalAlignment.TOP,
-            4
+        sprite.set(
+            "/ui/Clock/sprites/sprite.png",
+            288,
+            78,
+            400,
         )
+        clock = assignedGameScene.createObject("clock", TextHUD::class)
+        clock?.set("${timeManager.getDayOfWeek()} ${timeManager.getTime()}", HorizontalAlignment.CENTER )
+        calendar = assignedGameScene.createObject("calendar", TextHUD::class)
+        calendar?.set(timeManager.getDate(), HorizontalAlignment.CENTER )
     }
 
-    override fun earlyUpdate() {
+    override fun update() {
+        clock?.textUpdate("${timeManager.getDayOfWeek()} ${timeManager.getTime()}")
+        calendar?.textUpdate(timeManager.getDate())
+    }
+
+    fun updatePos() {
         setAtBottomLeftCorner(
             assignedGameScene.mainCamera.getRightPosition() - 20,
             assignedGameScene.mainCamera.getTopPosition() + 20,
         )
-    }
 
-    override fun update() {
-        text.text = "${timeManager.getDayOfWeek()} ${timeManager.getTime()}"
+        val centerX = x + width / 2
+        val centerY = y + height / 2
+
+        clock?.setAtCenterOfPoint(
+            centerX,
+            centerY - 3,
+        )
+
+        calendar?.setAtCenterOfPoint(
+            centerX,
+            centerY + 17,
+        )
     }
 }
 

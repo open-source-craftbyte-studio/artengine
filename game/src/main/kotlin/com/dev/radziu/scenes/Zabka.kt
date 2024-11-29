@@ -15,6 +15,7 @@ const val ZABKA_SCENE = "zabka_scene"
 class Zabka : GameScene(ZABKA_SCENE) {
     private var musicLoop = soundManger.createSound("loop", "/scenes/sounds/loop.wav")
     private var player = createObject(PLAYER_OBJECT, Player::class)
+    private var hud = createObject("HUD", HUD::class)
 
     override fun onInit() {
         backgroundImage = "/scenes/backgrounds/shop.png"
@@ -22,7 +23,6 @@ class Zabka : GameScene(ZABKA_SCENE) {
         val center = mainCamera.getCenterPoint()
         player.setAtCenterOfPoint(center.first + 700, center.second + 300)
 
-        createObject("HUD", HUD::class)
         createObject("employee", ZabkaEmployee::class, 200.0, 500.0)
         createObject(TRANSITION_BOARD_OBJECT, TransitionBoard::class, 0.0, 0.0, false)
 
@@ -32,6 +32,7 @@ class Zabka : GameScene(ZABKA_SCENE) {
 
     override fun onEnable() {
         musicLoop.fadeIn(4000, 0.1f, 0.7f) { volume -> musicLoop.loop(volume) }
+        hud.updatePos()
     }
 
     override fun onDisable() {

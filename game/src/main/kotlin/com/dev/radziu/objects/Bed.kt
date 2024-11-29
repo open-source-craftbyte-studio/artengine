@@ -52,7 +52,7 @@ class Bed(name: String, scene: GameScene) : GameObject(name, scene) {
         if (!inputManager.onPress(KEY._F)) return
         player?.freezeLoop = true
         transitionBoard?.enable()
-        transitionBoard?.fadeInTransition("Sleeping...") {
+        transitionBoard?.fadeInTransition("Sleeping") {
             Thread.sleep(2000)
 
             timeManager.advanceDate()

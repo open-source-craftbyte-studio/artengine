@@ -3,6 +3,8 @@ package com.dev.radziu.types.`object`
 import com.dev.radziu.managers.AnimationManager
 import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.GameScene
+import java.awt.Font
+import java.io.InputStream
 import java.util.*
 
 enum class GameObjectType {
@@ -145,5 +147,11 @@ open class GameObject(
         val dx = playerCenterX - thisCenterX
         val dy = playerCenterY - thisCenterY
         return kotlin.math.sqrt(dx * dx + dy * dy)
+    }
+
+    fun loadFont(fontPath: String, style: Int, size: Int): Font {
+        val inputStream: InputStream = this::class.java.getResourceAsStream(fontPath)
+            ?: throw IllegalArgumentException("Font file not found at: $fontPath")
+        return Font.createFont(Font.TRUETYPE_FONT, inputStream).deriveFont(style, size.toFloat())
     }
 }

@@ -23,7 +23,12 @@ class GameCanvas : JPanel() {
                 graphics.fillRect(0, 0, width, height)
 
                 scene.backgroundImage?.let { backgroundImageFile ->
-                    val backgroundImage = ImageIO.read(javaClass.getResource(backgroundImageFile))
+                    var backgroundImage = try {
+                        ImageIO.read(javaClass.getResource(backgroundImageFile))
+                    } catch (e : Exception) {
+                        throw error("When trying to load background image: \"$backgroundImageFile\" error has occurred: ${e.message}")
+                    }
+
                     val imgWidth = backgroundImage.width
                     val imgHeight = backgroundImage.height
 
@@ -79,5 +84,14 @@ class GameCanvas : JPanel() {
 
     override fun getPreferredSize(): Dimension {
         return Dimension(800, 600)
+    }
+
+    fun setNewCursor(newCursor:  Cursor) {
+        try {
+            cursor = newCursor
+        } catch (e: Exception) {
+            e.printStackTrace()
+            println("Error occurred while setting cursor: ${e.message}.")
+        }
     }
 }

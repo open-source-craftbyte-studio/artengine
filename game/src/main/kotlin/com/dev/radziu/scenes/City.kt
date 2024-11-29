@@ -3,7 +3,7 @@ package main.kotlin.com.dev.radziu.scenes
 import com.dev.radziu.game
 import main.kotlin.com.dev.radziu.objects.Player
 import com.dev.radziu.types.GameScene
-import main.kotlin.com.dev.radziu.objects.Bursa
+import main.kotlin.com.dev.radziu.objects.Dormitory
 import main.kotlin.com.dev.radziu.objects.PLAYER_OBJECT
 import main.kotlin.com.dev.radziu.objects.School
 import main.kotlin.com.dev.radziu.objects.Shop
@@ -15,6 +15,7 @@ const val CITY_SCENE = "city_scene"
 class City : GameScene(CITY_SCENE) {
     private var musicLoop = soundManger.createSound("loop", "/scenes/sounds/loop.wav")
     private var player = createObject(PLAYER_OBJECT, Player::class)
+    private  var hud = createObject("HUD", HUD::class)
 
     override fun onInit() {
         backgroundImage = "/scenes/backgrounds/bg.png"
@@ -28,10 +29,8 @@ class City : GameScene(CITY_SCENE) {
         val school = createObject("School", School::class)
         school.setAtCenterOfPoint(900.0, center.second + 100)
 
-        val bursa = createObject("Bursa", Bursa::class)
-        bursa.setAtCenterOfPoint(1700.0, center.second + 50)
-
-        createObject("HUD", HUD::class)
+        val dormitory = createObject("Bursa", Dormitory::class)
+        dormitory.setAtCenterOfPoint(1700.0, center.second + 50)
     }
 
     override fun onEnable() {
@@ -44,8 +43,9 @@ class City : GameScene(CITY_SCENE) {
         player.disable()
     }
 
-    override fun update() {
+    override fun earlyUpdate() {
         mainCamera.x = player.x.toInt().minus((game.window.windowWidth / 2).toInt())
         mainCamera.y = player.y.toInt().minus((game.window.windowHeight / 1.4f).toInt())
+        hud.updatePos()
     }
 }

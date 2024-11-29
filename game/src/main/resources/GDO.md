@@ -1,7 +1,7 @@
 # Game Design Overview
 
 ## Tytuł gry:
-CDV simulator
+CDV Legacy
 
 ### Wstęp
 #### **Docelowa platforma**: <br>
