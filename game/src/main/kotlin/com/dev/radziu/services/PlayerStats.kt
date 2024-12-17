@@ -38,9 +38,10 @@ class PlayerStats {
 
     fun addExp(amount: Int) {
         currentExp += amount
-        if (currentExp >= neededExp) {
+
+        while (currentExp >= neededExp) {
             currentExp -= neededExp
-            neededExp = neededExp + (neededExp / 3)
+            neededExp += neededExp / 3
 
             level += 1
             skillTree.skillPoints += 1

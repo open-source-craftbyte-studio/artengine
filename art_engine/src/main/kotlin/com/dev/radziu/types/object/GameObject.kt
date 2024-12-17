@@ -77,6 +77,10 @@ open class GameObject(
         }
     }
 
+    fun isEnabled(): Boolean {
+        return enabled
+    }
+
     fun enable() {
         enabled = true
         onEnable()

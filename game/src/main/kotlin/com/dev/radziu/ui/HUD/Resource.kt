@@ -14,22 +14,22 @@ class Resource(name: String, scene: GameScene) : GameObject(name, scene) {
     init {
         sprite.set(
             "/ui/Clock/sprites/sprite.png",
-            288,
+            318,
             100,
             400,
         )
 
         energyDisplay = assignedGameScene.createObject("energyDisplay", TextHUD::class)
-        energyDisplay?.set("Energy: ${playerStats.energy}", HorizontalAlignment.LEFT )
+        energyDisplay?.set("Energy: ${playerStats.energy}", HorizontalAlignment.LEFT ,240)
         moneyDisplay = assignedGameScene.createObject("moneyDisplay", TextHUD::class)
-        moneyDisplay?.set("Money: ${playerEquipment.cash}", HorizontalAlignment.LEFT )
+        moneyDisplay?.set("Money: ${playerEquipment.cash}", HorizontalAlignment.LEFT, 240 )
         monsterDisplay = assignedGameScene.createObject("monsterDisplay", TextHUD::class)
-        monsterDisplay?.set("Monster: ${playerEquipment.monsters}", HorizontalAlignment.LEFT )
+        monsterDisplay?.set("Monster: ${playerEquipment.monsters}", HorizontalAlignment.LEFT,240)
     }
 
     override fun update() {
         moneyDisplay?.textUpdate("Money: ${playerEquipment.cash}")
-        energyDisplay?.textUpdate("Energy: ${playerStats.energy}")
+        energyDisplay?.textUpdate("Energy: ${playerStats.energy}/${playerStats.maxEnergy}")
         monsterDisplay?.textUpdate("Monster: ${playerEquipment.monsters}")
     }
 

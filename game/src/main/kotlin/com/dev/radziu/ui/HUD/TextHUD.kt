@@ -15,14 +15,14 @@ class TextHUD(name: String, scene: GameScene) : GameObject(name, scene) {
         type = GameObjectType.TEXT
     }
 
-    fun set(textValue: String, textAlignment: HorizontalAlignment) {
+    fun set(textValue: String, textAlignment: HorizontalAlignment, width: Int = 200, fontSize: Int = 24) {
         text.set(
             textValue,
-            200,
-            24,
+            width,
+            fontSize,
             Color.WHITE,
             BasicStroke(12f),
-            loadFont("/fonts/PS2P.ttf", Font.PLAIN, 12),
+            loadFont("/fonts/PS2P.ttf", Font.PLAIN, fontSize/2),
             TextOverflowStyle.TRUNCATE,
             textAlignment,
             VerticalAlignment.TOP,

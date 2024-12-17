@@ -7,7 +7,6 @@ import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.custom.PlayerGainedLevel
 import main.kotlin.com.dev.radziu.services.playerEquipment
-import main.kotlin.com.dev.radziu.services.playerStats
 import java.util.concurrent.ConcurrentLinkedQueue
 import kotlin.math.abs
 
@@ -155,14 +154,6 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
                 playerEquipment.drinkMonster()
             } catch (_: Exception) {
                 spawnSpeechBubble("I don't have Monsters anymore, bro! ")
-            }
-        }
-
-        if (inputManager.onPress(KEY._L)) {
-            try {
-                playerStats.skillTree.levelUpEnergyCapacity()
-            } catch (_: Exception) {
-                spawnSpeechBubble("I don't have skill points anymore, bro! ")
             }
         }
     }

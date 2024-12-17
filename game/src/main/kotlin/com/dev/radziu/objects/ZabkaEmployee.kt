@@ -76,9 +76,9 @@ class ZabkaEmployee(name: String, scene: GameScene) : GameObject(name, scene) {
             transitionBoard?.enable()
             transitionBoard?.fadeInTransition("Working") {
                 Thread.sleep(2000)
-                playerEquipment.addCash(60f)
-                timeManager.skipTime(6, 0)
-                playerStats.addExp(100)
+                playerEquipment.addCash(playerStats.skillTree.workCash)
+                timeManager.skipTime(playerStats.skillTree.workTimeHours, playerStats.skillTree.workTimeHours)
+                playerStats.addExp(playerStats.skillTree.workExp)
                 transitionBoard?.fadeOutTransition {
                     player?.freezeLoop = false
                     transitionBoard?.disable()

@@ -14,10 +14,11 @@ class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
     var player: Player? = null
     var clock = assignedGameScene.createObject("clockHUD", Clock::class)
     var resource = assignedGameScene.createObject("resourceHUD", Resource::class)
-    var lvl = assignedGameScene.createObject("lvlHUD", Lvl::class)
+    var skillTree = assignedGameScene.createObject("skillTree", SkillTree::class)
 
     override fun onEnable() {
         timeManager.startTimeLoop()
+        skillTree.disable()
     }
 
     override fun onDisable() {
@@ -32,6 +33,14 @@ class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
 
         if (player!!.freezeLoop) return
 
+        if (inputManager.onPress(KEY._O) && assignedGameScene.name != MAIN_MENU_SCENE) {
+            if (skillTree.isEnabled()) {
+                skillTree.disable()
+            } else {
+                skillTree.enable()
+            }
+        }
+
         if (inputManager.onPress(KEY._ESCAPE) && assignedGameScene.name != MAIN_MENU_SCENE) {
             val sceneMainMenu = sceneManager.getSceneByName(MAIN_MENU_SCENE)
             sceneMainMenu?.enable()
@@ -42,9 +51,9 @@ class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     fun updatePos() {
-        this@HUD.clock.updatePos()
+        clock.updatePos()
         resource.updatePos()
-        this@HUD.lvl.updatePos()
+        skillTree.updatePos()
     }
 }
 
