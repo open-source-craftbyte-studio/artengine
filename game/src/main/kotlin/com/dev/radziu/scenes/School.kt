@@ -25,9 +25,12 @@ class School : GameScene(SCHOOL_SCENE) {
         door.setAtCenterOfPoint(center.first + 700, center.second + 300)
     }
 
+    override fun earlyUpdate() {
+        hud.updatePos()
+    }
+
     override fun onEnable() {
         musicLoop.fadeIn(4000, 0.1f, 0.7f) { volume -> musicLoop.loop(volume) }
-        hud.updatePos()
     }
 
     override fun onDisable() {

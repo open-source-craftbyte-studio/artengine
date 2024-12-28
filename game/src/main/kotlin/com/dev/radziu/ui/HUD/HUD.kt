@@ -15,10 +15,12 @@ class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
     var clock = assignedGameScene.createObject("clockHUD", Clock::class)
     var resource = assignedGameScene.createObject("resourceHUD", Resource::class)
     var skillTree = assignedGameScene.createObject("skillTree", SkillTree::class)
+    var missionTracker = assignedGameScene.createObject("missionTracker", MissionTracker::class)
 
     override fun onEnable() {
         timeManager.startTimeLoop()
         skillTree.disable()
+        missionTracker.disable()
     }
 
     override fun onDisable() {
@@ -41,6 +43,15 @@ class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
             }
         }
 
+        if (inputManager.onPress(KEY._J) && assignedGameScene.name != MAIN_MENU_SCENE) {
+            if (missionTracker.isEnabled()) {
+                missionTracker.disable()
+            } else {
+                missionTracker.enable()
+            }
+        }
+
+        // TODO do add are u sure?
         if (inputManager.onPress(KEY._ESCAPE) && assignedGameScene.name != MAIN_MENU_SCENE) {
             val sceneMainMenu = sceneManager.getSceneByName(MAIN_MENU_SCENE)
             sceneMainMenu?.enable()
@@ -54,6 +65,7 @@ class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
         clock.updatePos()
         resource.updatePos()
         skillTree.updatePos()
+        missionTracker.updatePos()
     }
 }
 

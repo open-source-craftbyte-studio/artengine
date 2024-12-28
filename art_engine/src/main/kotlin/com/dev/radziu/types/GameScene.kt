@@ -89,15 +89,13 @@ open class GameScene(val name: String) {
 
     fun earlyUpdateScene() {
         gameObjects.forEach { gameObject ->
-            if (gameObject.enabled) {
-                gameObject.earlyUpdate()
-            }
+            if (gameObject.enabled) gameObject.earlyUpdate()
         }
 
-        gameObjects.forEach { it.physics.updateCollisions(gameObjects) }
-        gameObjects.forEach { it.physics.updatePhysics() }
-        gameObjects.forEach { it.animation.updateAnimation() }
-        gameObjects.forEach { it.updateMouse() }
+        gameObjects.forEach { if (it.enabled) it.physics.updateCollisions(gameObjects) }
+        gameObjects.forEach { if (it.enabled) it.physics.updatePhysics() }
+        gameObjects.forEach { if (it.enabled) it.animation.updateAnimation() }
+        gameObjects.forEach { if (it.enabled) it.updateMouse() }
     }
 
     fun updateScene() {

@@ -6,6 +6,7 @@ import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.custom.PlayerGainedLevel
+import main.kotlin.com.dev.radziu.services.missionManager
 import main.kotlin.com.dev.radziu.services.playerEquipment
 import java.util.concurrent.ConcurrentLinkedQueue
 import kotlin.math.abs
@@ -149,9 +150,10 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
             physics.addForce(-calcForce, 0.0)
         }
 
-        if (inputManager.onPress(KEY._M)) {
+        if (inputManager.onPress(KEY._I)) {
             try {
                 playerEquipment.drinkMonster()
+                missionManager.setMissionAsDone("2", this)
             } catch (_: Exception) {
                 spawnSpeechBubble("I don't have Monsters anymore, bro! ")
             }
@@ -174,6 +176,15 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
                 }
             }.apply { start() }
         }
+    }
+
+    fun speak(content: String) {
+        speechBubble.text.text = content
+        speechBubble.enable()
+    }
+
+    fun stopSpeak() {
+        speechBubble.disable()
     }
 
     private fun displaySpeechBubble(bubbleText: String) {

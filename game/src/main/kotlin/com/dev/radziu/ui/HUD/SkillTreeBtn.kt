@@ -21,7 +21,6 @@ class SkillTreeBtn(name: String, scene: GameScene) : GameObject(name, scene) {
             35,
             401,
         )
-
     }
 
     override fun onMouseOver() {
@@ -58,6 +57,4 @@ class SkillTreeBtn(name: String, scene: GameScene) : GameObject(name, scene) {
             }
         }
     }
-
-
 }

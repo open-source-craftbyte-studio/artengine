@@ -4,6 +4,8 @@ import com.dev.radziu.managers.KEY
 import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
+import main.kotlin.com.dev.radziu.services.MONSTER_MISSION
+import main.kotlin.com.dev.radziu.services.dialogManager
 import main.kotlin.com.dev.radziu.services.playerEquipment
 import main.kotlin.com.dev.radziu.services.playerStats
 import main.kotlin.com.dev.radziu.services.timeManager
@@ -54,17 +56,32 @@ class ZabkaEmployee(name: String, scene: GameScene) : GameObject(name, scene) {
 
         if (player!!.freezeLoop) return
 
+        if (!dialogManager.usedDialogs.contains(MONSTER_MISSION)) {
+            if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
+                dialogManager.startDialog(MONSTER_MISSION, arrayOf(this, player as Player))
+            }
+            return
+        }
+
         if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
-            speechBubble.text.text = "What kind of Monster, crazy?"
-            speechBubble.enable()
-            isSpeechBubbleActive = true
+            speak("What kind of Monster, crazy?")
         } else if (isSpeechBubbleActive && getDistanceTo(player!!) > 200) {
-            speechBubble.disable()
-            isSpeechBubbleActive = false
+            stopSpeak()
         }
 
         handleWork()
         handleShopping()
+    }
+
+    fun speak(content: String) {
+        speechBubble.text.text = content
+        speechBubble.enable()
+        isSpeechBubbleActive = true
+    }
+
+    fun stopSpeak() {
+        speechBubble.disable()
+        isSpeechBubbleActive = false
     }
 
     fun handleWork() {

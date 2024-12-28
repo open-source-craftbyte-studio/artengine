@@ -26,7 +26,7 @@ class TextHUD(name: String, scene: GameScene) : GameObject(name, scene) {
             TextOverflowStyle.TRUNCATE,
             textAlignment,
             VerticalAlignment.TOP,
-            401,
+            405,
         )
     }
 

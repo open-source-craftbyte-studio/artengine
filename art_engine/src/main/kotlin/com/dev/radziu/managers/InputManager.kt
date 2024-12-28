@@ -5,12 +5,14 @@ import java.awt.event.KeyListener
 import java.awt.event.MouseEvent
 import java.awt.event.MouseListener
 import java.awt.event.MouseMotionListener
+import java.awt.event.MouseWheelEvent
+import java.awt.event.MouseWheelListener
 import javax.swing.JComponent
 
 val inputManager = InputManager()
 
 @Suppress("unused")
-class InputManager : MouseListener, KeyListener, MouseMotionListener {
+class InputManager : MouseListener, KeyListener, MouseMotionListener, MouseWheelListener {
     private val pressedKeys = mutableSetOf<Int>()
     private val justPressedKeys = mutableSetOf<Int>()
     private val justReleasedKeys = mutableSetOf<Int>()
@@ -22,6 +24,8 @@ class InputManager : MouseListener, KeyListener, MouseMotionListener {
     var mouseX: Int = 0
         private set
     var mouseY: Int = 0
+        private set
+    var scrollDirection: Int = 0
         private set
 
     override fun keyPressed(event: KeyEvent) {
@@ -58,6 +62,22 @@ class InputManager : MouseListener, KeyListener, MouseMotionListener {
         mouseY = event.y
     }
 
+    override fun mouseWheelMoved(event: MouseWheelEvent) {
+        scrollDirection = when {
+            event.wheelRotation < 0 -> -1
+            event.wheelRotation > 0 -> 1
+            else -> 0
+        }
+    }
+
+    fun isScrollingUp(): Boolean {
+        return scrollDirection == -1
+    }
+
+    fun isScrollingDown(): Boolean {
+        return scrollDirection == 1
+    }
+
     fun isMousePressed(button: Int): Boolean {
         return pressedMouseButtons.contains(button)
     }
@@ -86,6 +106,7 @@ class InputManager : MouseListener, KeyListener, MouseMotionListener {
         component.addKeyListener(this)
         component.addMouseListener(this)
         component.addMouseMotionListener(this)
+        component.addMouseWheelListener(this)
         component.isFocusable = true
         component.requestFocusInWindow()
     }
@@ -94,6 +115,7 @@ class InputManager : MouseListener, KeyListener, MouseMotionListener {
         component.removeKeyListener(this)
         component.removeMouseListener(this)
         component.removeMouseMotionListener(this)
+        component.removeMouseWheelListener(this)
         component.isFocusable = false
     }
 
@@ -102,6 +124,7 @@ class InputManager : MouseListener, KeyListener, MouseMotionListener {
         justReleasedKeys.clear()
         justPressedMouseButtons.clear()
         justReleasedMouseButtons.clear()
+        scrollDirection = 0
     }
 
     // not needed functions from interface

@@ -1,8 +1,11 @@
 package com.dev.radziu.types.`object`
 
+import java.awt.Color
 import java.awt.Graphics
 import java.awt.image.BufferedImage
 import javax.imageio.ImageIO
+import kotlin.math.max
+import kotlin.math.min
 
 @Suppress("unused")
 class Sprite(private val parent: GameObject) {
@@ -10,6 +13,12 @@ class Sprite(private val parent: GameObject) {
     var defaultSprite: BufferedImage? = null
     var zIndex: Int = 0
     var opacity: Float = 1.0f
+    var clipOverflow: Boolean = false
+    var clipLog: Boolean = false
+    var clipLeft: Int = 0
+    var clipRight: Int = 0
+    var clipTop: Int = 0
+    var clipBottom: Int = 0
 
     fun set(path: String, width: Int, height: Int, zIndex: Int = 0) {
         try {
@@ -25,13 +34,53 @@ class Sprite(private val parent: GameObject) {
 
     fun draw(graphic: Graphics) {
         if (sprite == null) return
-        graphic.drawImage(
-            sprite,
-            parent.x.toInt(),
-            parent.y.toInt(),
-            parent.width,
-            parent.height,
-            null,
-        )
+        if (clipOverflow) {
+            val center = parent.assignedGameScene.mainCamera.getCenterPoint()
+            val centerX = center.first
+            val centerY = center.second
+
+            val clipX1 = (centerX - clipLeft).toInt()
+            val clipY1 = (centerY - clipTop).toInt()
+            val clipX2 = (centerX + clipRight).toInt()
+            val clipY2 = (centerY + clipBottom).toInt()
+
+            if (clipLog) {
+                graphic.color = Color.RED
+                graphic.drawRect(clipX1, clipY1, clipX2 - clipX1, clipY2 - clipY1)
+            }
+
+            val spriteX1 = parent.x.toInt()
+            val spriteY1 = parent.y.toInt()
+            val spriteX2 = parent.x.toInt() + parent.width
+            val spriteY2 = parent.y.toInt() + parent.height
+
+            val visibleX1 = max(clipX1, spriteX1)
+            val visibleY1 = max(clipY1, spriteY1)
+            val visibleX2 = min(clipX2, spriteX2)
+            val visibleY2 = min(clipY2, spriteY2)
+
+            if (visibleX1 < visibleX2 && visibleY1 < visibleY2) {
+                val sourceX1 = ((visibleX1 - spriteX1) * sprite!!.getWidth(null).toDouble() / parent.width).toInt()
+                val sourceY1 = ((visibleY1 - spriteY1) * sprite!!.getHeight(null).toDouble() / parent.height).toInt()
+                val sourceX2 = ((visibleX2 - spriteX1) * sprite!!.getWidth(null).toDouble() / parent.width).toInt()
+                val sourceY2 = ((visibleY2 - spriteY1) * sprite!!.getHeight(null).toDouble() / parent.height).toInt()
+
+                graphic.drawImage(
+                    sprite,
+                    visibleX1, visibleY1, visibleX2, visibleY2,
+                    sourceX1, sourceY1, sourceX2, sourceY2,
+                    null
+                )
+            }
+        } else {
+            graphic.drawImage(
+                sprite,
+                parent.x.toInt(),
+                parent.y.toInt(),
+                parent.width,
+                parent.height,
+                null
+            )
+        }
     }
 }

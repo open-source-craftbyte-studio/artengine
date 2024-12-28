@@ -53,15 +53,15 @@ class TransitionBoard(name: String, scene: GameScene) : GameObject(name, scene) 
         )
     }
 
-    var xd = false
+    var fadeTracker = false
     fun fadeInTransition(displayedText: String,  onComplete: () -> Unit) {
         textObject.enable()
         mainText = displayedText
 
-        xd = true
+        fadeTracker = true
         Thread {
             var dotCount = 0
-            while (xd) {
+            while (fadeTracker) {
                 val currentText = mainText + ".".repeat(dotCount)
                 textObject.text.text = currentText
 
@@ -104,7 +104,7 @@ class TransitionBoard(name: String, scene: GameScene) : GameObject(name, scene) 
             sprite.opacity = 0f
             textObject.text.opacity = 0f
             textObject.disable()
-            xd = false
+            fadeTracker = false
             onComplete()
         }.start()
     }
