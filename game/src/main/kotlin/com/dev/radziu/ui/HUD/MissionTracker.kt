@@ -17,14 +17,23 @@ import kotlinx.serialization.json.Json
 import java.awt.Cursor
 
 class MissionTracker(name: String, scene: GameScene) : GameObject(name, scene) {
-    val top = assignedGameScene.createObject("topJournal", GameObject::class)
-    val side = assignedGameScene.createObject("sideJournal", GameObject::class)
+    private val top = assignedGameScene.createObject("topJournal", GameObject::class)
+    private val side = assignedGameScene.createObject("sideJournal", GameObject::class)
+    private val scroll = assignedGameScene.createObject("scrollJournal", GameObject::class)
+    private val scrollButton = assignedGameScene.createObject("scrollButtonJournal", GameObject::class)
+    private var missionDescription = assignedGameScene.createObject("mission_description", TextHUD::class)
 
-    var missionTexts: MutableList<TextHUD> = mutableListOf()
-    var missionBGs: MutableList<GameObject> = mutableListOf()
-    var missionDescription = assignedGameScene.createObject("mission_description", TextHUD::class)
+    private var missionTexts: MutableList<TextHUD> = mutableListOf()
+    private var missionBGs: MutableList<GameObject> = mutableListOf()
 
-    var cacheMissions: MutableList<Mission> = mutableListOf()
+    private val scrollHistory = mutableListOf<Int>()
+    private val maxHistorySize = 20
+    private var isOver = false
+    private val maxOffset = 440
+    private var offset = 0
+    private var buttonOffset = 0
+
+    private var cacheMissions: MutableList<Mission> = mutableListOf()
 
     init {
         top.sprite.set(
@@ -48,6 +57,22 @@ class MissionTracker(name: String, scene: GameScene) : GameObject(name, scene) {
             400,
         )
 
+        scroll.sprite.set(
+            "/ui/Mission/scroll13x444.png",
+            13,
+            474,
+            401,
+        )
+
+        scrollButton.sprite.set(
+            "/ui/Mission/scrollB13x32.png",
+            13,
+            32,
+            402,
+        )
+
+        scroll.disable()
+        scrollButton.disable()
         top.disable()
         side.disable()
 
@@ -61,6 +86,8 @@ class MissionTracker(name: String, scene: GameScene) : GameObject(name, scene) {
 
     override fun onEnable() {
         top.enable()
+        scroll.enable()
+        scrollButton.enable()
 
         missionTexts.forEach { mission -> mission.enable() }
         missionBGs.forEach { mission -> mission.enable() }
@@ -72,14 +99,10 @@ class MissionTracker(name: String, scene: GameScene) : GameObject(name, scene) {
         missionBGs.forEach { mission -> mission.disable() }
         top.disable()
         side.disable()
+        scroll.disable()
+        scrollButton.disable()
         missionDescription.disable()
     }
-
-
-    private val scrollHistory = mutableListOf<Int>()
-    private val maxHistorySize = 20
-    var isOver = false
-    var offset = 0
 
     override fun earlyUpdate() {
         if (!isOver) return
@@ -108,11 +131,19 @@ class MissionTracker(name: String, scene: GameScene) : GameObject(name, scene) {
         val missionsOnPage = 6
 
         var bottomOffset = 0
-        missionManager.missions.forEach { bottomOffset -= missionHeight}
+        missionManager.missions.forEach { _ -> bottomOffset -= missionHeight}
         bottomOffset += missionHeight *missionsOnPage
 
         if (offset < bottomOffset ) offset = bottomOffset
         if (offset > 0 ) offset = 0
+
+        buttonOffset = if (bottomOffset < 0) {
+            val range = bottomOffset..0
+            val progress = 1 - (offset - range.first).toFloat() / (range.last - range.first)
+            (progress * maxOffset).toInt()
+        } else {
+            0
+        }
     }
 
     override fun onMouseOver() {
@@ -123,7 +154,7 @@ class MissionTracker(name: String, scene: GameScene) : GameObject(name, scene) {
         isOver = false
     }
 
-    fun updateMissions() {
+    private fun updateMissions() {
         val currentMissionsString = Json.encodeToString(missionManager.missions)
         val cacheMissionsString = Json.encodeToString(cacheMissions)
 
@@ -140,8 +171,8 @@ class MissionTracker(name: String, scene: GameScene) : GameObject(name, scene) {
         missionManager.missions.forEach { mission -> createMission(mission) }
     }
 
-    fun createMission(missionEntity: Mission) {
-        var missionBG = object : GameObject("mission_bg_${missionEntity.id}", assignedGameScene) {
+    private fun createMission(missionEntity: Mission) {
+        val missionBG = object : GameObject("mission_bg_${missionEntity.id}", assignedGameScene) {
             override fun onMouseOver() {
                 if (!enabled) return
                 gameCanvas.setNewCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR))
@@ -177,7 +208,7 @@ class MissionTracker(name: String, scene: GameScene) : GameObject(name, scene) {
         missionBG.sprite.clipLeft = 480
         missionBG.sprite.clipRight = 140
 
-        var missionText = assignedGameScene.createObject("mission_text_${missionEntity.id}", TextHUD::class)
+        val missionText = assignedGameScene.createObject("mission_text_${missionEntity.id}", TextHUD::class)
         missionText.set(missionEntity.text, HorizontalAlignment.LEFT, 500)
         missionText.height = 92
         missionText.text.overflowStyle = TextOverflowStyle.WRAP
@@ -207,7 +238,7 @@ class MissionTracker(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     fun updatePos() {
-        var center = assignedGameScene.mainCamera.getCenterPoint()
+        val center = assignedGameScene.mainCamera.getCenterPoint()
         top.setAtCenterOfPoint(
             center.first - 170,
             center.second - 260,
@@ -223,6 +254,14 @@ class MissionTracker(name: String, scene: GameScene) : GameObject(name, scene) {
         missionDescription.setAtCenterOfPoint(
             center.first + 320,
             center.second + 40,
+        )
+        scroll.setAtCenterOfPoint(
+            center.first + 130,
+            center.second + 45,
+        )
+        scrollButton.setAtCenterOfPoint(
+            center.first + 130,
+            center.second - 175  + buttonOffset,
         )
 
         val step = 80
