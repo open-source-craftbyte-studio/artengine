@@ -5,6 +5,7 @@ import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.services.playerStats
+import main.kotlin.com.dev.radziu.services.saveManager
 import main.kotlin.com.dev.radziu.services.timeManager
 import main.kotlin.com.dev.radziu.ui.TRANSITION_BOARD_OBJECT
 import main.kotlin.com.dev.radziu.ui.TransitionBoard
@@ -66,4 +67,10 @@ class Bed(name: String, scene: GameScene) : GameObject(name, scene) {
             }
         }
     }
+
+    fun save(fileName: String, prefix: String) {
+        saveManager.saveData(fileName, "${prefix}.game_objects.${name}.test", "test")
+    }
+
+    fun load(fileName: String, prefix: String) {}
 }

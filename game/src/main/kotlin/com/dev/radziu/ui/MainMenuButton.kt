@@ -5,6 +5,7 @@ import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import com.dev.radziu.types.`object`.GameObjectType
 import main.kotlin.com.dev.radziu.custom.Button
+import main.kotlin.com.dev.radziu.services.saveManager
 import java.awt.Color
 import java.awt.Cursor
 import kotlin.concurrent.thread
@@ -92,4 +93,10 @@ class MainMenuButton(name: String, scene: GameScene) : GameObject(name, scene) {
         this.width = newWidth
         this.method = newMethod
     }
+
+    fun save(fileName: String, prefix: String) {
+        saveManager.saveData(fileName, "${prefix}.game_objects.${name}.test", "test")
+    }
+
+    fun load(fileName: String, prefix: String) {}
 }

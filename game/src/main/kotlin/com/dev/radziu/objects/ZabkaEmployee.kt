@@ -4,11 +4,7 @@ import com.dev.radziu.managers.KEY
 import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
-import main.kotlin.com.dev.radziu.services.MONSTER_MISSION
-import main.kotlin.com.dev.radziu.services.dialogManager
-import main.kotlin.com.dev.radziu.services.playerEquipment
-import main.kotlin.com.dev.radziu.services.playerStats
-import main.kotlin.com.dev.radziu.services.timeManager
+import main.kotlin.com.dev.radziu.services.*
 import main.kotlin.com.dev.radziu.ui.TRANSITION_BOARD_OBJECT
 import main.kotlin.com.dev.radziu.ui.TransitionBoard
 
@@ -116,4 +112,10 @@ class ZabkaEmployee(name: String, scene: GameScene) : GameObject(name, scene) {
             player?.spawnSpeechBubble("I don't have enough cash!")
         }
     }
+
+    fun save(fileName: String, prefix: String) {
+        saveManager.saveData(fileName, "${prefix}.game_objects.${name}.test", "test")
+    }
+
+    fun load(fileName: String, prefix: String) {}
 }

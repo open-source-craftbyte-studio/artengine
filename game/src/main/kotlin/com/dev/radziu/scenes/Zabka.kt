@@ -5,6 +5,7 @@ import com.dev.radziu.types.GameScene
 import main.kotlin.com.dev.radziu.objects.Door
 import main.kotlin.com.dev.radziu.objects.PLAYER_OBJECT
 import main.kotlin.com.dev.radziu.objects.ZabkaEmployee
+import main.kotlin.com.dev.radziu.services.saveManager
 import main.kotlin.com.dev.radziu.ui.HUD.HUD
 import main.kotlin.com.dev.radziu.ui.TRANSITION_BOARD_OBJECT
 import main.kotlin.com.dev.radziu.ui.TransitionBoard
@@ -41,4 +42,10 @@ class Zabka : GameScene(ZABKA_SCENE) {
     override fun onDisable() {
         musicLoop.fadeOut(1000)
     }
+
+    fun save(fileName: String) {
+        saveManager.saveData(fileName, "scene.${name}.test", "test")
+    }
+
+    fun load(fileName: String) {}
 }

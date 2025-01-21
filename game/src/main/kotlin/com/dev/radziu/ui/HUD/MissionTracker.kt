@@ -14,6 +14,7 @@ import java.awt.Color
 import java.awt.font.TextAttribute
 import kotlin.concurrent.thread
 import kotlinx.serialization.json.Json
+import main.kotlin.com.dev.radziu.services.saveManager
 import java.awt.Cursor
 
 class MissionTracker(name: String, scene: GameScene) : GameObject(name, scene) {
@@ -265,7 +266,6 @@ class MissionTracker(name: String, scene: GameScene) : GameObject(name, scene) {
         )
 
         val step = 80
-
         var startX = (x + width / 2) - 15
         var startY = (y + height / 2) - 200 + offset
         missionBGs.forEach { mission ->
@@ -286,5 +286,11 @@ class MissionTracker(name: String, scene: GameScene) : GameObject(name, scene) {
             if (!isEnabled() && mission.isEnabled()) mission.disable()
         }
     }
+
+    fun save(fileName: String, prefix: String) {
+        saveManager.saveData(fileName, "${prefix}.game_objects.${name}.test", "test")
+    }
+
+    fun load(fileName: String, prefix: String) {}
 }
 

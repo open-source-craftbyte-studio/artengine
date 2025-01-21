@@ -6,6 +6,7 @@ import com.dev.radziu.types.`object`.GameObjectType
 import com.dev.radziu.types.`object`.HorizontalAlignment
 import com.dev.radziu.types.`object`.TextOverflowStyle
 import com.dev.radziu.types.`object`.VerticalAlignment
+import main.kotlin.com.dev.radziu.services.saveManager
 import java.awt.BasicStroke
 import java.awt.Color
 import java.awt.Font
@@ -108,5 +109,11 @@ class TransitionBoard(name: String, scene: GameScene) : GameObject(name, scene) 
             onComplete()
         }.start()
     }
+
+    fun save(fileName: String, prefix: String) {
+        saveManager.saveData(fileName, "${prefix}.game_objects.${name}.test", "test")
+    }
+
+    fun load(fileName: String, prefix: String) {}
 }
 

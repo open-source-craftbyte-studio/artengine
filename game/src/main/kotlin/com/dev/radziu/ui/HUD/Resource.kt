@@ -5,6 +5,7 @@ import com.dev.radziu.types.`object`.GameObject
 import com.dev.radziu.types.`object`.HorizontalAlignment
 import main.kotlin.com.dev.radziu.services.playerEquipment
 import main.kotlin.com.dev.radziu.services.playerStats
+import main.kotlin.com.dev.radziu.services.saveManager
 
 class Resource(name: String, scene: GameScene) : GameObject(name, scene) {
     var energyDisplay: TextHUD? = null
@@ -57,5 +58,11 @@ class Resource(name: String, scene: GameScene) : GameObject(name, scene) {
             centerY + 28,
         )
     }
+
+    fun save(fileName: String, prefix: String) {
+        saveManager.saveData(fileName, "${prefix}.game_objects.${name}.test", "test")
+    }
+
+    fun load(fileName: String, prefix: String) {}
 }
 

@@ -8,6 +8,7 @@ import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.custom.PlayerGainedLevel
 import main.kotlin.com.dev.radziu.services.missionManager
 import main.kotlin.com.dev.radziu.services.playerEquipment
+import main.kotlin.com.dev.radziu.services.saveManager
 import java.util.concurrent.ConcurrentLinkedQueue
 import kotlin.math.abs
 
@@ -208,4 +209,10 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
             animation.currentPlayedAnimation?.fpsRate = animation.currentPlayedAnimation?.initialFpsRate ?: 0
         }
     }
+
+    fun save(fileName: String, prefix: String) {
+        saveManager.saveData(fileName, "${prefix}.game_objects.${name}.test", "test")
+    }
+
+    fun load(fileName: String, prefix: String) {}
 }

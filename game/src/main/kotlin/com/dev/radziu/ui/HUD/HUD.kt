@@ -8,6 +8,8 @@ import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.objects.PLAYER_OBJECT
 import main.kotlin.com.dev.radziu.objects.Player
 import main.kotlin.com.dev.radziu.scenes.MAIN_MENU_SCENE
+import main.kotlin.com.dev.radziu.services.playerStats
+import main.kotlin.com.dev.radziu.services.saveManager
 import main.kotlin.com.dev.radziu.services.timeManager
 
 class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
@@ -16,6 +18,11 @@ class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
     var resource = assignedGameScene.createObject("resourceHUD", Resource::class)
     var skillTree = assignedGameScene.createObject("skillTree", SkillTree::class)
     var missionTracker = assignedGameScene.createObject("missionTracker", MissionTracker::class)
+    val saveMock = assignedGameScene.createObject("saveMock", SkillTreeBtn::class)
+
+    init {
+        saveMock.method = { saveManager.saveGame("save1") }
+    }
 
     override fun onEnable() {
         timeManager.startTimeLoop()
@@ -66,6 +73,15 @@ class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
         resource.updatePos()
         skillTree.updatePos()
         missionTracker.updatePos()
+
+        val center = assignedGameScene.mainCamera.getCenterPoint()
+        saveMock.setAtCenterOfPoint(center.first , center.second)
     }
+
+    fun save(fileName: String, prefix: String) {
+        saveManager.saveData(fileName, "${prefix}.game_objects.${name}.test", "test")
+    }
+
+    fun load(fileName: String, prefix: String) {}
 }
 

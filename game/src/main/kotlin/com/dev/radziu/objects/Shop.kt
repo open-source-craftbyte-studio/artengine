@@ -6,6 +6,7 @@ import com.dev.radziu.managers.sceneManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.scenes.ZABKA_SCENE
+import main.kotlin.com.dev.radziu.services.saveManager
 
 class Shop(name: String, scene: GameScene) : GameObject(name, scene) {
     private var player: Player? = null
@@ -51,4 +52,10 @@ class Shop(name: String, scene: GameScene) : GameObject(name, scene) {
             assignedGameScene.disable()
         }
     }
+
+    fun save(fileName: String, prefix: String) {
+        saveManager.saveData(fileName, "${prefix}.game_objects.${name}.test", "test")
+    }
+
+    fun load(fileName: String, prefix: String) {}
 }

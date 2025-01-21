@@ -135,4 +135,19 @@ class TimeManager {
         return totalDays
     }
 
+    fun save(fileName: String) {
+        saveManager.saveData(fileName, "timeManger.hour", "$hour")
+        saveManager.saveData(fileName, "timeManger.minute", "$minute")
+        saveManager.saveData(fileName, "timeManger.day", "$day")
+        saveManager.saveData(fileName, "timeManger.month", "$month")
+        saveManager.saveData(fileName, "timeManger.year", "$year")
+    }
+
+    fun load(fileName: String) {
+        hour = saveManager.loadData(fileName, "timeManger.hour")?.toInt() ?: 0
+        minute = saveManager.loadData(fileName, "timeManger.minute")?.toInt() ?: 0
+        day = saveManager.loadData(fileName, "timeManger.day")?.toInt() ?: 1
+        month = saveManager.loadData(fileName, "timeManger.month",)?.toInt() ?: 1
+        year = saveManager.loadData(fileName, "timeManger.year")?.toInt() ?: 2024
+    }
 }

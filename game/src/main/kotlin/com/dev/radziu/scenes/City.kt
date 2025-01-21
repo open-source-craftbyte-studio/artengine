@@ -7,6 +7,7 @@ import main.kotlin.com.dev.radziu.objects.Dormitory
 import main.kotlin.com.dev.radziu.objects.PLAYER_OBJECT
 import main.kotlin.com.dev.radziu.objects.School
 import main.kotlin.com.dev.radziu.objects.Shop
+import main.kotlin.com.dev.radziu.services.saveManager
 import main.kotlin.com.dev.radziu.ui.HUD.HUD
 
 const val CITY_SCENE = "city_scene"
@@ -15,7 +16,7 @@ const val CITY_SCENE = "city_scene"
 class City : GameScene(CITY_SCENE) {
     private var musicLoop = soundManger.createSound("loop", "/scenes/sounds/loop.wav")
     private var player = createObject(PLAYER_OBJECT, Player::class)
-    private  var hud = createObject("HUD", HUD::class)
+    private var hud = createObject("HUD", HUD::class)
 
     override fun onInit() {
         backgroundImage = "/scenes/backgrounds/bg.png"
@@ -48,4 +49,10 @@ class City : GameScene(CITY_SCENE) {
         mainCamera.y = player.y.toInt().minus((game.window.windowHeight / 1.4f).toInt())
         hud.updatePos()
     }
+
+    fun save(fileName: String) {
+        saveManager.saveData(fileName, "scene.${name}.test", "test")
+    }
+
+    fun load(fileName: String) {}
 }

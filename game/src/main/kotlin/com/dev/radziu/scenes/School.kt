@@ -4,6 +4,7 @@ import main.kotlin.com.dev.radziu.objects.Player
 import com.dev.radziu.types.GameScene
 import main.kotlin.com.dev.radziu.objects.Door
 import main.kotlin.com.dev.radziu.objects.PLAYER_OBJECT
+import main.kotlin.com.dev.radziu.services.saveManager
 import main.kotlin.com.dev.radziu.ui.HUD.HUD
 
 const val SCHOOL_SCENE = "school_scene"
@@ -36,4 +37,10 @@ class School : GameScene(SCHOOL_SCENE) {
     override fun onDisable() {
         musicLoop.fadeOut(1000)
     }
+
+    fun save(fileName: String) {
+        saveManager.saveData(fileName, "scene.${name}.test", "test")
+    }
+
+    fun load(fileName: String) {}
 }

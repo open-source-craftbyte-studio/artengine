@@ -4,6 +4,7 @@ import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import com.dev.radziu.types.`object`.HorizontalAlignment
 import main.kotlin.com.dev.radziu.services.playerStats
+import main.kotlin.com.dev.radziu.services.saveManager
 
 class SkillTree(name: String, scene: GameScene) : GameObject(name, scene) {
     var lvl = assignedGameScene.createObject("lvl", TextHUD::class)
@@ -133,5 +134,11 @@ class SkillTree(name: String, scene: GameScene) : GameObject(name, scene) {
         socialSkillsLvl.setAtCenterOfPoint(startTextX, startY+ 6)
         upgradeSocialSkillsLvl.setAtCenterOfPoint(startButtonX, startY)
     }
+
+    fun save(fileName: String, prefix: String) {
+        saveManager.saveData(fileName, "${prefix}.game_objects.${name}.test", "test")
+    }
+
+    fun load(fileName: String, prefix: String) {}
 }
 

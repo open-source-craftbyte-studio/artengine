@@ -5,6 +5,7 @@ import com.dev.radziu.managers.KEY
 import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
+import main.kotlin.com.dev.radziu.services.saveManager
 import java.awt.Cursor
 import kotlin.concurrent.thread
 
@@ -57,4 +58,10 @@ class SkillTreeBtn(name: String, scene: GameScene) : GameObject(name, scene) {
             }
         }
     }
+
+    fun save(fileName: String, prefix: String) {
+        saveManager.saveData(fileName, "${prefix}.game_objects.${name}.test", "test")
+    }
+
+    fun load(fileName: String, prefix: String) {}
 }
