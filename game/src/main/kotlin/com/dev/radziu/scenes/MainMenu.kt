@@ -6,6 +6,7 @@ import com.dev.radziu.managers.KEY
 import com.dev.radziu.managers.inputManager
 import com.dev.radziu.managers.sceneManager
 import com.dev.radziu.types.GameScene
+import main.kotlin.com.dev.radziu.services.gameManager
 import main.kotlin.com.dev.radziu.services.saveManager
 import main.kotlin.com.dev.radziu.services.timeManager
 import main.kotlin.com.dev.radziu.ui.MainMenuButton
@@ -49,8 +50,18 @@ class MainMenu : GameScene(MAIN_MENU_SCENE) {
         val load =  createObject("load", MainMenuButton::class)
         load.setData("Load", height, width) {
             if (inputManager.onMousePress(KEY._MOUSE_BUTTON_1)) {
+                gameManager.load("save1")
+                val sceneCheck = sceneManager.getSceneByName(gameManager.currentScene) ?: return@setData
+                sceneManager.reloadScene(sceneCheck.id)
+
                 saveManager.loadGame("save1")
-                openGame()
+                val secondScene = sceneManager.getSceneByName(gameManager.currentScene) ?: return@setData
+                secondScene.enable()
+                secondScene.mainCamera.enable()
+
+                mainCamera.disable()
+                disable()
+                gameCanvas.setNewCursor(Cursor.getDefaultCursor())
             }
         }
         load.setAtTopRightCorner(xOffset, yOffset)
@@ -62,23 +73,21 @@ class MainMenu : GameScene(MAIN_MENU_SCENE) {
                 timeManager.hour = 6
                 timeManager.year = 2024
                 timeManager.month = 7
-                openGame()
+
+                gameManager.currentScene = CITY_SCENE
+                val sceneCheck = sceneManager.getSceneByName(gameManager.currentScene) ?: return@setData
+                sceneManager.reloadScene(sceneCheck.id)
+
+                val secondScene = sceneManager.getSceneByName(gameManager.currentScene) ?: return@setData
+                secondScene.enable()
+                secondScene.mainCamera.enable()
+
+                mainCamera.disable()
+                disable()
+                gameCanvas.setNewCursor(Cursor.getDefaultCursor())
             }
         }
         play.setAtTopRightCorner(xOffset, yOffset)
-    }
-
-    private fun openGame() {
-        val sceneCheck = sceneManager.getSceneByName(CITY_SCENE) ?: return
-        sceneManager.reloadScene(sceneCheck.id)
-
-        val secondScene = sceneManager.getSceneByName(CITY_SCENE) ?: return
-        secondScene.enable()
-        secondScene.mainCamera.enable()
-
-        mainCamera.disable()
-        disable()
-        gameCanvas.setNewCursor(Cursor.getDefaultCursor())
     }
 
     override fun onEnable() {

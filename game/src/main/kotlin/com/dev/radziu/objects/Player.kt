@@ -211,8 +211,12 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     fun save(fileName: String, prefix: String) {
-        saveManager.saveData(fileName, "${prefix}.game_objects.${name}.test", "test")
+        saveManager.saveData(fileName, "${prefix}.game_objects.${name}.x", x.toString())
+        saveManager.saveData(fileName, "${prefix}.game_objects.${name}.y", y.toString())
     }
 
-    fun load(fileName: String, prefix: String) {}
+    fun load(fileName: String, prefix: String) {
+        x = saveManager.loadData(fileName, "${prefix}.game_objects.${name}.x")?.toDouble() ?: 0.0
+        y = saveManager.loadData(fileName, "${prefix}.game_objects.${name}.y")?.toDouble() ?: 0.0
+    }
 }

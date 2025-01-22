@@ -6,6 +6,7 @@ import com.dev.radziu.managers.sceneManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.scenes.CITY_SCENE
+import main.kotlin.com.dev.radziu.services.gameManager
 import main.kotlin.com.dev.radziu.services.saveManager
 
 class Door(name: String, scene: GameScene) : GameObject(name, scene) {
@@ -48,6 +49,7 @@ class Door(name: String, scene: GameScene) : GameObject(name, scene) {
             val sceneCity = sceneManager.getSceneByName(CITY_SCENE)
             sceneCity?.enable()
             sceneCity?.mainCamera?.enable()
+            gameManager.currentScene = CITY_SCENE
 
             assignedGameScene.disable()
         }

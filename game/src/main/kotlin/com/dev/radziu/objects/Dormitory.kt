@@ -6,6 +6,7 @@ import com.dev.radziu.managers.sceneManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.scenes.DORMITORY_SCENE
+import main.kotlin.com.dev.radziu.services.gameManager
 import main.kotlin.com.dev.radziu.services.saveManager
 
 class Dormitory(name: String, scene: GameScene) : GameObject(name, scene) {
@@ -48,7 +49,7 @@ class Dormitory(name: String, scene: GameScene) : GameObject(name, scene) {
             val sceneBursa = sceneManager.getSceneByName(DORMITORY_SCENE)
             sceneBursa?.enable()
             sceneBursa?.mainCamera?.enable()
-
+            gameManager.currentScene = DORMITORY_SCENE
             assignedGameScene.disable()
         }
     }

@@ -5,7 +5,9 @@ import com.dev.radziu.managers.inputManager
 import com.dev.radziu.managers.sceneManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
+import main.kotlin.com.dev.radziu.scenes.SCHOOL_SCENE
 import main.kotlin.com.dev.radziu.scenes.ZABKA_SCENE
+import main.kotlin.com.dev.radziu.services.gameManager
 import main.kotlin.com.dev.radziu.services.saveManager
 
 class Shop(name: String, scene: GameScene) : GameObject(name, scene) {
@@ -48,7 +50,7 @@ class Shop(name: String, scene: GameScene) : GameObject(name, scene) {
             val sceneZabka = sceneManager.getSceneByName(ZABKA_SCENE)
             sceneZabka?.enable()
             sceneZabka?.mainCamera?.enable()
-
+            gameManager.currentScene = ZABKA_SCENE
             assignedGameScene.disable()
         }
     }

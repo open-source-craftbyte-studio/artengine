@@ -6,7 +6,7 @@ class PlayerEquipment {
     var cash: Float = 100f
         private set
 
-    var monsterPower: Float = 10f
+    private var monsterPower: Float = 10f
     var monsters: Int = 0
         private set
 
@@ -34,4 +34,18 @@ class PlayerEquipment {
     fun addMonster(amount: Int) {
         monsters += amount
     }
+
+    fun save(fileName: String) {
+        saveManager.saveData(fileName, "playerEquipment.cash", cash.toString())
+        saveManager.saveData(fileName, "playerEquipment.monsterPower", monsterPower.toString())
+        saveManager.saveData(fileName, "playerEquipment.monsters", monsters.toString())
+
+    }
+
+    fun load(fileName: String) {
+        cash = saveManager.loadData(fileName, "playerEquipment.cash")?.toFloat() ?: 100f
+        monsterPower = saveManager.loadData(fileName, "playerEquipment.monsterPower")?.toFloat() ?: 10f
+        monsters = saveManager.loadData(fileName, "playerEquipment.monsters")?.toInt() ?: 0
+    }
+
 }

@@ -10,7 +10,7 @@ val saveManager: SaveManager = SaveManager()
 data class SaveData(var data: MutableMap<String, JsonElement> = mutableMapOf())
 
 class SaveManager {
-    private val savesDirectory: String = "saves";
+    private val savesDirectory: String = "saves"
 
     init {
         val dir = File(savesDirectory)
@@ -92,33 +92,33 @@ class SaveManager {
 
     fun saveGame(fileName: String) {
         createSave(fileName)
-        sceneManager.gameScenes.forEach { scene ->
-            try {
-                val loadMethod = scene::class.members.find { it.name == "save" }
-                loadMethod?.call(scene, fileName)
-            } catch (err: Exception) {
-                println(err.message)
-            }
 
-            scene.gameObjects.forEach{ gameObject ->
-                try {
-                    val objectLoadMethod = gameObject::class.members.find { it.name == "save" }
-                    objectLoadMethod?.call(gameObject, fileName, "scene.${scene.name}")
-                } catch (err: Exception) {
-                    println(err.message)
-                }
-            }
-        }
+        timeManager.save(fileName)
+        dialogManager.save(fileName)
+        playerEquipment.save(fileName)
+        gameManager.save(fileName)
+        playerStats.save(fileName)
+        missionManager.save(fileName)
+        runMethodForScenesAndObjects("save", fileName)
     }
 
     fun loadGame(fileName: String) {
         timeManager.load(fileName)
+        dialogManager.load(fileName)
+        playerEquipment.load(fileName)
+        gameManager.load(fileName)
+        playerStats.load(fileName)
+        missionManager.load(fileName)
+        runMethodForScenesAndObjects("load", fileName)
+    }
+
+    private fun runMethodForScenesAndObjects(methodName: String, fileName: String) {
         sceneManager.gameScenes.forEach { scene ->
-            val loadMethod = scene::class.members.find { it.name == "load" }
+            val loadMethod = scene::class.members.find { it.name == methodName }
             loadMethod?.call(scene, fileName)
 
             scene.gameObjects.forEach{ gameObject ->
-                val objectLoadMethod = gameObject::class.members.find { it.name == "load" }
+                val objectLoadMethod = gameObject::class.members.find { it.name == methodName }
                 objectLoadMethod?.call(gameObject, fileName, "scene.${scene.name}")
             }
         }

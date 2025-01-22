@@ -1,6 +1,5 @@
 package main.kotlin.com.dev.radziu.scenes
 
-import com.dev.radziu.game
 import main.kotlin.com.dev.radziu.objects.Player
 import com.dev.radziu.types.GameScene
 import main.kotlin.com.dev.radziu.objects.Bed

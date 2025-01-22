@@ -49,7 +49,7 @@ class Bed(name: String, scene: GameScene) : GameObject(name, scene) {
         }
     }
 
-    fun handleSleep() {
+    private fun handleSleep() {
         if (!inputManager.onPress(KEY._F)) return
         player?.freezeLoop = true
         transitionBoard?.enable()

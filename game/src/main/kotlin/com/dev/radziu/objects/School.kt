@@ -5,7 +5,9 @@ import com.dev.radziu.managers.inputManager
 import com.dev.radziu.managers.sceneManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
+import main.kotlin.com.dev.radziu.scenes.DORMITORY_SCENE
 import main.kotlin.com.dev.radziu.scenes.SCHOOL_SCENE
+import main.kotlin.com.dev.radziu.services.gameManager
 import main.kotlin.com.dev.radziu.services.saveManager
 
 class School(name: String, scene: GameScene) : GameObject(name, scene) {
@@ -48,7 +50,7 @@ class School(name: String, scene: GameScene) : GameObject(name, scene) {
             val sceneSchool = sceneManager.getSceneByName(SCHOOL_SCENE)
             sceneSchool?.enable()
             sceneSchool?.mainCamera?.enable()
-
+            gameManager.currentScene = SCHOOL_SCENE
             assignedGameScene.disable()
         }
     }

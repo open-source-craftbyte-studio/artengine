@@ -2,8 +2,8 @@ package main.kotlin.com.dev.radziu.custom
 
 import main.kotlin.com.dev.radziu.services.PlayerStats
 
-class SkillTree(val stats: PlayerStats) {
-    var skillPoints = 10
+class SkillTree(private val stats: PlayerStats) {
+    var skillPoints = 0
 
     var baseEnergy = 100f
     var workTimeHours = 6
@@ -70,8 +70,8 @@ class SkillTree(val stats: PlayerStats) {
             skillPoints--
             workLvl++
 
-            workCash = workCash  + 10 * workLvl
-            workExp = workExp  + 10 * workLvl
+            workCash += 10 * workLvl
+            workExp += 10 * workLvl
 
             val totalMinutes = workTimeHours * 60 + workTimeMinutes
             val reducedMinutes = (totalMinutes * 0.99).toInt()

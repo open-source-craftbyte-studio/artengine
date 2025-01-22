@@ -1,6 +1,8 @@
 package main.kotlin.com.dev.radziu.services
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
 import main.kotlin.com.dev.radziu.objects.Player
+import main.kotlin.com.dev.radziu.scenes.CITY_SCENE
 
 @Serializable
 class Mission(
@@ -22,27 +24,7 @@ class MissionManager {
     val missions = mutableListOf<Mission>()
 
     init {
-        addMission(Mission("0", "f", "xyz", "x", 20, false))
-        addMission(Mission("0", "f", "xyz", "x", 20, false))
-        addMission(Mission("0", "f", "xyz", "x", 20, false))
-        addMission(Mission("0", "f", "xyz", "x", 20, false))
-        addMission(Mission("0", "f", "xyz", "x", 20, false))
-        addMission(Mission("0", "f", "xyz", "x", 20, false))
-        addMission(Mission("0", "f", "xyz", "x", 20, false))
-        addMission(Mission("0", "f", "xyz", "x", 20, false))
-        addMission(Mission("0", "f", "xyz", "x", 20, false))
-        addMission(Mission("0", "f", "xyz", "x", 20, false))
-        addMission(Mission("0", "f", "xyz", "x", 20, false))
-        addMission(Mission("0", "f", "xyz", "x", 20, false))
-        addMission(Mission("0", "f", "xyz", "x", 20, false))
-        addMission(Mission("0", "f", "xyz", "x", 20, false))
-        addMission(Mission("0", "f", "xyz", "x", 20, false))
-        addMission(Mission("0", "f", "xyz", "x", 20, false))
-        addMission(Mission("0", "f", "xyz", "x", 20, false))
-        addMission(Mission("0", "f", "xyz", "x", 20, false))
-        addMission(Mission("0", "f", "xyz", "x", 20, false))
-        addMission(Mission("0", "f", "xyz", "x", 20, false))
-        addMission(Mission("0", "s", "Go to the roll call of the beginning of the year.", "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.", 20, false))
+        addMission(Mission("0", "s", "Go to the roll call of the beginning of the year.", "Go to school....", 20, false))
     }
 
     fun addMission(mission: Mission, player: Player? = null) {
@@ -50,7 +32,7 @@ class MissionManager {
         player?.spawnSpeechBubble("New mission added to journal.")
     }
 
-    fun getMission(id: String): Mission? {
+    private fun getMission(id: String): Mission? {
         return missions.find { it.id == id }
     }
 
@@ -70,6 +52,17 @@ class MissionManager {
                 }
             }
         }
+    }
+
+    fun save(fileName: String) {
+        val json = Json.encodeToString(missions)
+        saveManager.saveData(fileName, "missionManager.missions", json)
+    }
+
+    fun load(fileName: String) {
+        val json = saveManager.loadData(fileName, "missionManager.missions") ?: "[]"
+        missions.clear()
+        missions.addAll(Json.decodeFromString(json))
     }
 }
 

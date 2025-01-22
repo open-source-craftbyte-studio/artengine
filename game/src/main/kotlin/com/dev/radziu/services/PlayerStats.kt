@@ -48,4 +48,44 @@ class PlayerStats {
             eventManager.emit(PlayerGainedLevel(level))
         }
     }
+
+    fun save(fileName: String) {
+        saveManager.saveData(fileName, "playerStats.level", level.toString())
+        saveManager.saveData(fileName, "playerStats.neededExp", neededExp.toString())
+        saveManager.saveData(fileName, "playerStats.currentExp", currentExp.toString())
+        saveManager.saveData(fileName, "playerStats.maxEnergy", maxEnergy.toString())
+        saveManager.saveData(fileName, "playerStats.energy", energy.toString())
+        saveManager.saveData(fileName, "skillTree.skillPoints", skillTree.skillPoints.toString())
+        saveManager.saveData(fileName, "skillTree.baseEnergy", skillTree.baseEnergy.toString())
+        saveManager.saveData(fileName, "skillTree.workTimeHours", skillTree.workTimeHours.toString())
+        saveManager.saveData(fileName, "skillTree.workTimeMinutes", skillTree.workTimeMinutes.toString())
+        saveManager.saveData(fileName, "skillTree.workExp", skillTree.workExp.toString())
+        saveManager.saveData(fileName, "skillTree.workCash", skillTree.workCash.toString())
+        saveManager.saveData(fileName, "skillTree.energyLvl", skillTree.energyLvl.toString())
+        saveManager.saveData(fileName, "skillTree.learningLvl", skillTree.learningLvl.toString())
+        saveManager.saveData(fileName, "skillTree.programmingLvl", skillTree.programmingLvl.toString())
+        saveManager.saveData(fileName, "skillTree.graphicsLvl", skillTree.graphicsLvl.toString())
+        saveManager.saveData(fileName, "skillTree.socialSkillsLvl", skillTree.socialSkillsLvl.toString())
+        saveManager.saveData(fileName, "skillTree.workLvl", skillTree.workLvl.toString())
+    }
+
+    fun load(fileName: String) {
+        level = saveManager.loadData(fileName, "playerStats.level")?.toInt() ?: 1
+        neededExp = saveManager.loadData(fileName, "playerStats.neededExp")?.toInt() ?: 200
+        currentExp = saveManager.loadData(fileName, "playerStats.currentExp")?.toInt() ?: 0
+        maxEnergy = saveManager.loadData(fileName, "playerStats.maxEnergy")?.toFloat() ?: 100f
+        energy = saveManager.loadData(fileName, "playerStats.energy")?.toFloat() ?: 100f
+        skillTree.skillPoints = saveManager.loadData(fileName, "skillTree.skillPoints")?.toInt() ?: 0
+        skillTree.baseEnergy = saveManager.loadData(fileName, "skillTree.baseEnergy")?.toFloat() ?: 100f
+        skillTree.workTimeHours = saveManager.loadData(fileName, "skillTree.workTimeHours")?.toInt() ?: 6
+        skillTree.workTimeMinutes = saveManager.loadData(fileName, "skillTree.workTimeMinutes")?.toInt() ?: 0
+        skillTree.workExp = saveManager.loadData(fileName, "skillTree.workExp")?.toInt() ?: 0
+        skillTree.workCash = saveManager.loadData(fileName, "skillTree.workCash")?.toFloat() ?: 60f
+        skillTree.energyLvl = saveManager.loadData(fileName, "skillTree.energyLvl")?.toInt() ?: 0
+        skillTree.learningLvl = saveManager.loadData(fileName, "skillTree.learningLvl")?.toInt() ?: 0
+        skillTree.programmingLvl = saveManager.loadData(fileName, "skillTree.programmingLvl")?.toInt() ?: 0
+        skillTree.graphicsLvl = saveManager.loadData(fileName, "skillTree.graphicsLvl")?.toInt() ?: 0
+        skillTree.socialSkillsLvl = saveManager.loadData(fileName, "skillTree.socialSkillsLvl")?.toInt() ?: 0
+        skillTree.workLvl = saveManager.loadData(fileName, "skillTree.workLvl")?.toInt() ?: 0
+    }
 }
