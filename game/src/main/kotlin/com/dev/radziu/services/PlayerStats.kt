@@ -4,7 +4,7 @@ import com.dev.radziu.managers.eventManager
 import main.kotlin.com.dev.radziu.custom.PlayerGainedLevel
 import main.kotlin.com.dev.radziu.custom.SkillTree
 
-val playerStats: PlayerStats = PlayerStats()
+var playerStats = PlayerStats()
 
 class PlayerStats {
     var level = 1

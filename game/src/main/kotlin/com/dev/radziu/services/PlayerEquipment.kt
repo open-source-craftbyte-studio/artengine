@@ -1,6 +1,6 @@
 package main.kotlin.com.dev.radziu.services
 
-val playerEquipment = PlayerEquipment()
+var playerEquipment = PlayerEquipment()
 
 class PlayerEquipment {
     var cash: Float = 100f

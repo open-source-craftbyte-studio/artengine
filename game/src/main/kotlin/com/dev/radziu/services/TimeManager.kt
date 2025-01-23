@@ -2,7 +2,7 @@ package main.kotlin.com.dev.radziu.services
 
 import kotlin.concurrent.fixedRateTimer
 
-val timeManager: TimeManager = TimeManager()
+var timeManager: TimeManager = TimeManager()
 
 class TimeManager {
     private var timer: java.util.Timer? = null

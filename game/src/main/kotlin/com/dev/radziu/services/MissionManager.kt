@@ -2,7 +2,6 @@ package main.kotlin.com.dev.radziu.services
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import main.kotlin.com.dev.radziu.objects.Player
-import main.kotlin.com.dev.radziu.scenes.CITY_SCENE
 
 @Serializable
 class Mission(
@@ -18,7 +17,7 @@ class Mission(
     }
 }
 
-val missionManager = MissionManager()
+var missionManager = MissionManager()
 
 class MissionManager {
     val missions = mutableListOf<Mission>()

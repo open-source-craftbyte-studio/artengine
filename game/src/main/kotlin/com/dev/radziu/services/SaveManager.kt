@@ -4,7 +4,7 @@ import kotlinx.serialization.*
 import kotlinx.serialization.json.*
 import java.io.File
 
-val saveManager: SaveManager = SaveManager()
+var saveManager: SaveManager = SaveManager()
 
 @Serializable
 data class SaveData(var data: MutableMap<String, JsonElement> = mutableMapOf())

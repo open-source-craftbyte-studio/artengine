@@ -58,5 +58,7 @@ class Dormitory(name: String, scene: GameScene) : GameObject(name, scene) {
         saveManager.saveData(fileName, "${prefix}.game_objects.${name}.test", "test")
     }
 
-    fun load(fileName: String, prefix: String) {}
+    fun load(fileName: String, prefix: String) {
+        return
+    }
 }

@@ -3,7 +3,7 @@ package main.kotlin.com.dev.radziu.services
 import main.kotlin.com.dev.radziu.objects.Player
 import main.kotlin.com.dev.radziu.objects.ZabkaEmployee
 
-val dialogManager = DialogManager()
+var dialogManager = DialogManager()
 
 const val MONSTER_MISSION = "monsterMission"
 

@@ -1,9 +1,8 @@
 package main.kotlin.com.dev.radziu.services
 
-import com.dev.radziu.managers.sceneManager
 import main.kotlin.com.dev.radziu.scenes.CITY_SCENE
 
-val gameManager = GameManager()
+var gameManager = GameManager()
 
 class GameManager {
     var currentScene = CITY_SCENE
