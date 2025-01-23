@@ -8,9 +8,9 @@ import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.objects.PLAYER_OBJECT
 import main.kotlin.com.dev.radziu.objects.Player
 import main.kotlin.com.dev.radziu.scenes.MAIN_MENU_SCENE
-import main.kotlin.com.dev.radziu.services.playerStats
 import main.kotlin.com.dev.radziu.services.saveManager
 import main.kotlin.com.dev.radziu.services.timeManager
+import main.kotlin.com.dev.radziu.ui.MainMenuButton
 
 class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
     var player: Player? = null
@@ -18,10 +18,45 @@ class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
     var resource = assignedGameScene.createObject("resourceHUD", Resource::class)
     var skillTree = assignedGameScene.createObject("skillTree", SkillTree::class)
     var missionTracker = assignedGameScene.createObject("missionTracker", MissionTracker::class)
-    val saveMock = assignedGameScene.createObject("saveMock", SkillTreeBtn::class)
+
+    var isMenuOpen = false
+    val saveButton1 = assignedGameScene.createObject("saveMock", MainMenuButton::class)
+    val saveButton2 = assignedGameScene.createObject("saveMock", MainMenuButton::class)
+    val saveButton3 = assignedGameScene.createObject("saveMock", MainMenuButton::class)
+    val exitButton = assignedGameScene.createObject("saveMock", MainMenuButton::class)
+
+    private val buttonHeight = 100
+    private val buttonWidth = 600
 
     init {
-        saveMock.method = { saveManager.saveGame("save1") }
+        saveButton1.disable()
+        saveButton1.setData("Save 1", buttonHeight, buttonWidth) {
+            if (inputManager.onMousePress(KEY._MOUSE_BUTTON_1)) {
+                saveManager.saveGame("save1")
+                changeMenuDisplay()
+            }
+        }
+        saveButton2.disable()
+        saveButton2.setData("Save 2", buttonHeight, buttonWidth) {
+            if (inputManager.onMousePress(KEY._MOUSE_BUTTON_1)) {
+                saveManager.saveGame("save2")
+                changeMenuDisplay()
+            }
+        }
+        saveButton3.disable()
+        saveButton3.setData("Save 3", buttonHeight, buttonWidth) {
+            if (inputManager.onMousePress(KEY._MOUSE_BUTTON_1)) {
+                saveManager.saveGame("save3")
+                changeMenuDisplay()
+            }
+        }
+        exitButton.disable()
+        exitButton.setData("Exit", buttonHeight, buttonWidth) {
+            if (inputManager.onMousePress(KEY._MOUSE_BUTTON_1)) {
+                changeMenuDisplay()
+                exit()
+            }
+        }
     }
 
     override fun onEnable() {
@@ -35,6 +70,11 @@ class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     override fun update() {
+        if (isMenuOpen && (inputManager.onPress(KEY._ESCAPE) && assignedGameScene.name != MAIN_MENU_SCENE)) {
+            changeMenuDisplay()
+            return
+        }
+
         if (player == null) {
             player = assignedGameScene.getGameObject(PLAYER_OBJECT) as Player
             return
@@ -58,13 +98,40 @@ class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
             }
         }
 
-        // TODO do add are u sure?
         if (inputManager.onPress(KEY._ESCAPE) && assignedGameScene.name != MAIN_MENU_SCENE) {
-            val sceneMainMenu = sceneManager.getSceneByName(MAIN_MENU_SCENE)
-            sceneMainMenu?.enable()
-            sceneMainMenu?.mainCamera?.enable()
+            changeMenuDisplay()
+        }
+    }
 
-            assignedGameScene.disable()
+    fun exit() {
+        val sceneMainMenu = sceneManager.getSceneByName(MAIN_MENU_SCENE)
+        sceneMainMenu?.enable()
+        sceneMainMenu?.mainCamera?.enable()
+
+        assignedGameScene.disable()
+    }
+
+    fun changeMenuDisplay() {
+        isMenuOpen = !isMenuOpen
+
+        if (player != null && isMenuOpen) {
+            player!!.freezeLoop = true
+        }
+
+        if (player != null && !isMenuOpen) {
+            player!!.freezeLoop = false
+        }
+
+        if (isMenuOpen) {
+            saveButton1.enable()
+            saveButton2.enable()
+            saveButton3.enable()
+            exitButton.enable()
+        } else {
+            saveButton1.disable()
+            saveButton2.disable()
+            saveButton3.disable()
+            exitButton.disable()
         }
     }
 
@@ -75,7 +142,10 @@ class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
         missionTracker.updatePos()
 
         val center = assignedGameScene.mainCamera.getCenterPoint()
-        saveMock.setAtCenterOfPoint(center.first , center.second)
+        saveButton1.setAtCenterOfPoint(center.first, center.second - 220)
+        saveButton2.setAtCenterOfPoint(center.first, center.second - 70)
+        saveButton3.setAtCenterOfPoint(center.first, center.second + 70)
+        exitButton.setAtCenterOfPoint(center.first, center.second + 220)
     }
 
     fun save(fileName: String, prefix: String) {

@@ -20,7 +20,7 @@ class MainMenuButton(name: String, scene: GameScene) : GameObject(name, scene) {
     init {
         type = GameObjectType.TEXT
         text = Button(this)
-        text.zIndex = 200
+        text.zIndex = 900
 
         val button = text as Button
 
