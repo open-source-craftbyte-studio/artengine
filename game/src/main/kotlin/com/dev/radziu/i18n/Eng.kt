@@ -25,8 +25,8 @@ class Eng: Lang() {
                 "desc" to "To the bottom.",
             ),
             "2" to  mapOf(
-                "title" to "Help Anastasia.",
-                "desc" to "Anastasia has lost her graphics card. It is somewhere in the university. Find it.",
+                "title" to "Help Anastazja.",
+                "desc" to "Anastazja has lost her graphics card. It is somewhere in the university. Find it.",
             ),
         )
 
@@ -37,7 +37,7 @@ class Eng: Lang() {
                 "2" to "I have to try.",
             ),
             "1" to  mapOf(
-                "0" to "Oh, hi, are you new to graphic design classes? I'm Anastasia, I specialize in graphics for games. And you?",
+                "0" to "Oh, hi, are you new to graphic design classes? I'm Anastazja, I specialize in graphics for games. And you?",
                 "1" to "Hi, I'm Nikodem. Nice to meet you.",
                 "2" to "Nikodem can you help me with my project?",
                 "3" to "I need to render new models for the game, but I lost my graphics card somewhere at the university.",

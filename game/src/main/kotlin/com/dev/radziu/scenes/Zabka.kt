@@ -2,6 +2,7 @@ package main.kotlin.com.dev.radziu.scenes
 
 import main.kotlin.com.dev.radziu.objects.Player
 import com.dev.radziu.types.GameScene
+import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.objects.Door
 import main.kotlin.com.dev.radziu.objects.PLAYER_OBJECT
 import main.kotlin.com.dev.radziu.objects.ZabkaEmployee
@@ -18,8 +19,15 @@ class Zabka : GameScene(ZABKA_SCENE) {
     private var player = createObject(PLAYER_OBJECT, Player::class)
     private var hud = createObject("HUD", HUD::class)
 
+    private var shelf0 = createObject("shelf0", GameObject::class)
+    private var shelf1 = createObject("shelf1", GameObject::class)
+    private var shelf2 = createObject("shelf2", GameObject::class)
+    private var shelf3 = createObject("shelf3", GameObject::class)
+    private var shelf4 = createObject("shelf4", GameObject::class)
+    private var shelf5 = createObject("shelf5", GameObject::class)
+
     override fun onInit() {
-        backgroundImage = "/scenes/backgrounds/shop.png"
+        backgroundImage = "/scenes/backgrounds/frogBG.png"
 
         val center = mainCamera.getCenterPoint()
         player.setAtCenterOfPoint(center.first + 700, center.second + 300)
@@ -29,6 +37,62 @@ class Zabka : GameScene(ZABKA_SCENE) {
 
         val door = createObject("Door", Door::class)
         door.setAtCenterOfPoint(center.first + 700, center.second + 300)
+
+        shelf0.sprite.set(
+            "/objects/shelf1.png",
+            200,
+            200,
+            1,
+        )
+        shelf1.sprite.set(
+            "/objects/shelf2.png",
+            200,
+            200,
+            1,
+        )
+        shelf2.sprite.set(
+            "/objects/shelf1.png",
+            200,
+            200,
+            1,
+        )
+        shelf3.sprite.set(
+            "/objects/shelf2.png",
+            200,
+            200,
+            1,
+        )
+        shelf4.sprite.set(
+            "/objects/shelf1.png",
+            200,
+            200,
+            1,
+        )
+        shelf5.sprite.set(
+            "/objects/shelf2.png",
+            200,
+            200,
+            1,
+        )
+
+        shelf0.setAtCenterOfPoint(center.first - 600, center.second - 400)
+        shelf0.physics.enabled = true
+        shelf0.physics.static = true
+        shelf1.setAtCenterOfPoint(center.first - 350, center.second - 400)
+        shelf1.physics.enabled = true
+        shelf1.physics.static = true
+        shelf2.setAtCenterOfPoint(center.first - 100, center.second - 400)
+        shelf2.physics.enabled = true
+        shelf2.physics.static = true
+        shelf3.setAtCenterOfPoint(center.first + 150, center.second - 400)
+        shelf3.physics.enabled = true
+        shelf3.physics.static = true
+        shelf4.setAtCenterOfPoint(center.first + 400, center.second - 400)
+        shelf4.physics.enabled = true
+        shelf4.physics.static = true
+        shelf5.setAtCenterOfPoint(center.first + 650, center.second - 400)
+        shelf5.physics.enabled = true
+        shelf5.physics.static = true
     }
 
     override fun earlyUpdate() {

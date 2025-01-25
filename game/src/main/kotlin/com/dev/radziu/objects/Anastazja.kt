@@ -28,7 +28,7 @@ class Anastazja(name: String, scene: GameScene) : GameObject(name, scene) {
         sprite.set(
             "/objects/Anastazja/sprites/sprite.png",
             60,
-            100,
+            108,
             4,
         )
     }

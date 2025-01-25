@@ -2,6 +2,7 @@ package main.kotlin.com.dev.radziu.scenes
 
 import main.kotlin.com.dev.radziu.objects.Player
 import com.dev.radziu.types.GameScene
+import main.kotlin.com.dev.radziu.objects.Anastazja
 import main.kotlin.com.dev.radziu.objects.Door
 import main.kotlin.com.dev.radziu.objects.PLAYER_OBJECT
 import main.kotlin.com.dev.radziu.services.saveManager
@@ -21,6 +22,7 @@ class School : GameScene(SCHOOL_SCENE) {
         val center = mainCamera.getCenterPoint()
         player.setAtCenterOfPoint(center.first + 700, center.second + 300)
 
+        createObject("anastazja", Anastazja::class, 500.0, 500.0)
 
         val door = createObject("Door", Door::class)
         door.setAtCenterOfPoint(center.first + 700, center.second + 300)

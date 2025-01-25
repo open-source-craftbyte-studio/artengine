@@ -181,7 +181,7 @@ class MissionTracker(name: String, scene: GameScene) : GameObject(name, scene) {
                     try {
                         side.enable()
                         val line = " ".repeat(100)
-                        missionDescription.set(missionEntity.text + "\n$line\n$line\n"  + missionEntity.description + missionEntity.description, HorizontalAlignment.LEFT, 250, 24)
+                        missionDescription.set(missionEntity.text + "\n$line\n$line\n"  + missionEntity.description, HorizontalAlignment.LEFT, 250, 24)
                         missionDescription.text.overflowStyle = TextOverflowStyle.WRAP
                         missionDescription.text.color = Color.BLACK
                         missionDescription.height = 440
