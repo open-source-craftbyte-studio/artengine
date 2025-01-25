@@ -8,9 +8,9 @@ import main.kotlin.com.dev.radziu.services.saveManager
 fun main() {
     sceneManager.domain = "main.kotlin.com.dev.radziu"
 
-    game.window.title = "MyAwesomeGame"
+    game.window.title = "CDV Legacy"
     game.window.fullScreen = true
-    gameCanvas.fpsCounter = true
+    gameCanvas.fpsCounter = false
 
     game.run()
 }

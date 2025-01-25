@@ -3,19 +3,13 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import main.kotlin.com.dev.radziu.objects.Player
 
-@Serializable
-class Mission(
-    val id: String,
-    val type: String,
-    val text: String,
-    val description: String,
-    val exp: Int,
-    var done: Boolean,
-) {
-    fun deepCopy(): Mission {
-        return Mission(id, type, text, description, exp, done)
-    }
-}
+const val SCHOOL_TYPE = "s"
+const val FRIEND_TYPE = "f"
+const val FROG_TYPE = "z"
+
+val mission0 = Mission("0", SCHOOL_TYPE, i18n.T("mission.0.title"), i18n.T("mission.0.desc"), 20, false)
+val mission1 = Mission("1", FROG_TYPE, i18n.T("mission.1.title"), i18n.T("mission.1.desc"), 100, false)
+val mission2 = Mission("2", FRIEND_TYPE, i18n.T("mission.2.title"), i18n.T("mission.2.desc"), 500, false)
 
 var missionManager = MissionManager()
 
@@ -23,12 +17,12 @@ class MissionManager {
     val missions = mutableListOf<Mission>()
 
     init {
-        addMission(Mission("0", "s", "Go to the roll call of the beginning of the year.", "Go to school....", 20, false))
+        addMission(mission0)
     }
 
     fun addMission(mission: Mission, player: Player? = null) {
         missions.add(0, mission)
-        player?.spawnSpeechBubble("New mission added to journal.")
+        player?.spawnSpeechBubble(i18n.T("mission.new"))
     }
 
     private fun getMission(id: String): Mission? {
@@ -40,7 +34,7 @@ class MissionManager {
             if (!mission.done) {
                 mission.done = true
                 playerStats.addExp(mission.exp)
-                player?.spawnSpeechBubble("Mission accomplished.")
+                player?.spawnSpeechBubble(i18n.T("mission.done"))
 
                 missions.remove(mission)
                 val firstCompletedIndex = missions.indexOfFirst { it.done }
@@ -65,3 +59,16 @@ class MissionManager {
     }
 }
 
+@Serializable
+class Mission(
+    val id: String,
+    val type: String,
+    val text: String,
+    val description: String,
+    val exp: Int,
+    var done: Boolean,
+) {
+    fun deepCopy(): Mission {
+        return Mission(id, type, text, description, exp, done)
+    }
+}

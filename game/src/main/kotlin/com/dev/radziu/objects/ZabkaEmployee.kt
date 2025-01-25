@@ -60,7 +60,7 @@ class ZabkaEmployee(name: String, scene: GameScene) : GameObject(name, scene) {
         }
 
         if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
-            speak("What kind of Monster, crazy?")
+            speak(i18n.T("unique.frogText"))
         } else if (isSpeechBubbleActive && getDistanceTo(player!!) > 200) {
             stopSpeak()
         }
@@ -87,7 +87,7 @@ class ZabkaEmployee(name: String, scene: GameScene) : GameObject(name, scene) {
             playerStats.useEnergy(35f)
             player?.freezeLoop = true
             transitionBoard?.enable()
-            transitionBoard?.fadeInTransition("Working") {
+            transitionBoard?.fadeInTransition(i18n.T("unique.working")) {
                 Thread.sleep(2000)
                 playerEquipment.addCash(playerStats.skillTree.workCash)
                 timeManager.skipTime(playerStats.skillTree.workTimeHours, playerStats.skillTree.workTimeHours)
@@ -98,7 +98,7 @@ class ZabkaEmployee(name: String, scene: GameScene) : GameObject(name, scene) {
                 }
             }
         } catch (_: Exception) {
-            player?.spawnSpeechBubble("I'm tired boss!")
+            player?.spawnSpeechBubble(i18n.T("unique.tired"))
         }
     }
 
@@ -109,7 +109,7 @@ class ZabkaEmployee(name: String, scene: GameScene) : GameObject(name, scene) {
             playerEquipment.spendCash(30f)
             playerEquipment.addMonster(1)
         } catch (_: Exception) {
-            player?.spawnSpeechBubble("I don't have enough cash!")
+            player?.spawnSpeechBubble(i18n.T("unique.brokiee"))
         }
     }
 
