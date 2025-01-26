@@ -6,11 +6,30 @@ class Eng: Lang() {
     init {
         translations["unique"] = mapOf(
             "anastazjaText" to "Hi!",
+            "alexText" to "Hi!",
+            "dorianText" to "Hi!",
             "frogText" to "What kind of Monster, crazy?",
             "working" to "Working",
             "working" to "Working",
             "tired" to "I'm tired boss!",
             "brokiee" to "I don't have enough cash!",
+            "sleeping" to "Sleeping",
+            "pressFToReturn" to "Press F to return to the city",
+            "enterBursa" to "Press F to enter bursa",
+            "enterSchool" to "Press F to enter school",
+            "enterShop" to "Press F to enter shop",
+            "noMonsters" to "I don't have Monsters anymore, bro!",
+            "lvlGain" to "I have been promoted to level ",
+        )
+
+        translations["days"] = mapOf(
+            "0" to "Monday",
+            "1" to "Tuesday",
+            "2" to "Wednesday",
+            "3" to "Thursday",
+            "4" to "Friday",
+            "5" to "Saturday",
+            "6" to "Sunday",
         )
 
         translations["mission"] = mapOf(

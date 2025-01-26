@@ -13,8 +13,16 @@ class TimeManager {
     var month: Int = 1
     var year: Int = 2024
 
-    private val daysOfWeek = listOf("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
     private val daysInMonth = listOf(31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
+    private val daysOfWeek = listOf(
+        i18n.T("days.0"),
+        i18n.T("days.1"),
+        i18n.T("days.2"),
+        i18n.T("days.3"),
+        i18n.T("days.4"),
+        i18n.T("days.5"),
+        i18n.T("days.6"),
+    )
 
     fun getTime(): String {
         return String.format("%02d:%02d", hour, minute)

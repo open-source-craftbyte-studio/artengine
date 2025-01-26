@@ -106,3 +106,5 @@ class DialogManager {
 
 const val MONSTER_MISSION = "monsterMission"
 const val ANASTAZJA_MISSION_1 = "anastazjaMission1"
+const val ALEX_MISSION_1 = "alexMission1"
+const val DORIAN_MISSION_1 = "dorianMission1"

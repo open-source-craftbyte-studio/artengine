@@ -2,8 +2,10 @@ package main.kotlin.com.dev.radziu.scenes
 
 import main.kotlin.com.dev.radziu.objects.Player
 import com.dev.radziu.types.GameScene
+import main.kotlin.com.dev.radziu.objects.Alex
 import main.kotlin.com.dev.radziu.objects.Anastazja
 import main.kotlin.com.dev.radziu.objects.Door
+import main.kotlin.com.dev.radziu.objects.Dorian
 import main.kotlin.com.dev.radziu.objects.PLAYER_OBJECT
 import main.kotlin.com.dev.radziu.services.saveManager
 import main.kotlin.com.dev.radziu.ui.HUD.HUD
@@ -17,12 +19,14 @@ class School : GameScene(SCHOOL_SCENE) {
     private var hud = createObject("HUD", HUD::class)
 
     override fun onInit() {
-        backgroundImage = "/scenes/backgrounds/dormitory.png"
+        backgroundImage = "/scenes/backgrounds/schoolBG.png"
 
         val center = mainCamera.getCenterPoint()
         player.setAtCenterOfPoint(center.first + 700, center.second + 300)
 
-        createObject("anastazja", Anastazja::class, 500.0, 500.0)
+        createObject("alex", Alex::class, 100.0, 500.0)
+        createObject("dorian", Dorian::class, 400.0, 500.0)
+        createObject("anastazja", Anastazja::class, 700.0, 500.0)
 
         val door = createObject("Door", Door::class)
         door.setAtCenterOfPoint(center.first + 700, center.second + 300)

@@ -6,6 +6,7 @@ import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.custom.PlayerGainedLevel
+import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.missionManager
 import main.kotlin.com.dev.radziu.services.playerEquipment
 import main.kotlin.com.dev.radziu.services.saveManager
@@ -94,7 +95,7 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
     override fun onEnable() {
         if (levelUpHandler == null) {
             levelUpHandler = { event: PlayerGainedLevel ->
-                spawnSpeechBubble("I have been promoted to level ${event.newLevel}")
+                spawnSpeechBubble(i18n.T("unique.lvlGain") + event.newLevel)
             }
             eventManager.subscribe(PlayerGainedLevel::class.java, levelUpHandler!!)
         }
@@ -156,7 +157,7 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
                 playerEquipment.drinkMonster()
                 missionManager.setMissionAsDone("2", this)
             } catch (_: Exception) {
-                spawnSpeechBubble("I don't have Monsters anymore, bro! ")
+                spawnSpeechBubble(i18n.T("unique.noMonsters"))
             }
         }
     }

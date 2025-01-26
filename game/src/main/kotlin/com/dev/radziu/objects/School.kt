@@ -8,6 +8,7 @@ import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.scenes.DORMITORY_SCENE
 import main.kotlin.com.dev.radziu.scenes.SCHOOL_SCENE
 import main.kotlin.com.dev.radziu.services.gameManager
+import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.saveManager
 
 class School(name: String, scene: GameScene) : GameObject(name, scene) {
@@ -38,7 +39,7 @@ class School(name: String, scene: GameScene) : GameObject(name, scene) {
 
         if (getDistanceTo(player!!) <= 250 && !isSpeechBubbleActive) {
             speechBubble.setAtTopOfPoint(x + 300, y)
-            speechBubble.text.text = "Press F to enter school"
+            speechBubble.text.text = i18n.T("unique.enterSchool")
             speechBubble.enable()
             isSpeechBubbleActive = true
         } else if (isSpeechBubbleActive &&  getDistanceTo(player!!) > 250) {

@@ -4,6 +4,7 @@ import com.dev.radziu.managers.KEY
 import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
+import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.playerStats
 import main.kotlin.com.dev.radziu.services.saveManager
 import main.kotlin.com.dev.radziu.services.timeManager
@@ -53,7 +54,7 @@ class Bed(name: String, scene: GameScene) : GameObject(name, scene) {
         if (!inputManager.onPress(KEY._F)) return
         player?.freezeLoop = true
         transitionBoard?.enable()
-        transitionBoard?.fadeInTransition("Sleeping") {
+        transitionBoard?.fadeInTransition(i18n.T("unique.sleeping")) {
             Thread.sleep(2000)
 
             timeManager.advanceDate()
