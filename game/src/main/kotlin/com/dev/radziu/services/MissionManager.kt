@@ -10,6 +10,8 @@ const val FROG_TYPE = "z"
 val mission0 = Mission("0", SCHOOL_TYPE, i18n.T("mission.0.title"), i18n.T("mission.0.desc"), 20, false)
 val mission1 = Mission("1", FROG_TYPE, i18n.T("mission.1.title"), i18n.T("mission.1.desc"), 100, false)
 val mission2 = Mission("2", FRIEND_TYPE, i18n.T("mission.2.title"), i18n.T("mission.2.desc"), 500, false)
+val mission3 = Mission("3", FRIEND_TYPE, i18n.T("mission.3.title"), i18n.T("mission.3.desc"), 500, false)
+val mission4 = Mission("4", FRIEND_TYPE, i18n.T("mission.4.title"), i18n.T("mission.4.desc"), 500, false)
 
 var missionManager = MissionManager()
 

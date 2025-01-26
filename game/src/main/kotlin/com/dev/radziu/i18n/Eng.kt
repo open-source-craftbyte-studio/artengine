@@ -20,6 +20,8 @@ class Eng: Lang() {
             "enterShop" to "Press F to enter shop",
             "noMonsters" to "I don't have Monsters anymore, bro!",
             "lvlGain" to "I have been promoted to level ",
+            "cardText" to "Press F to pick",
+            "armorText" to "Press F to pick",
         )
 
         translations["days"] = mapOf(
@@ -44,8 +46,16 @@ class Eng: Lang() {
                 "desc" to "To the bottom.",
             ),
             "2" to  mapOf(
-                "title" to "Help Anastazja.",
+                "title" to "Help Anastazja 1.",
                 "desc" to "Anastazja has lost her graphics card. It is somewhere in the university. Find it.",
+            ),
+            "3" to  mapOf(
+                "title" to "Help Anastazja 2.",
+                "desc" to "Anastasia is tired, and needs to drink an energizer. Buy a can and bring it to her.",
+            ),
+            "4" to  mapOf(
+                "title" to "Help Anastazja 3.",
+                "desc" to "Anastasia has lost her venality, model for her as a knight. You will find the outfit in the dormitory.",
             ),
         )
 
@@ -64,6 +74,28 @@ class Eng: Lang() {
                 "5" to "What, how did you lose your graphics card?",
                 "6" to "Oops, clumsy me.",
                 "7" to "Ok...",
+            ),
+            "2" to  mapOf(
+                "0" to "Hey I found your card!",
+                "1" to "Hooray, now I can finish rendering the models.",
+                "2" to "But I'm exhausted now.... Can you bring me an energizer?",
+                "3" to "OK",
+            ),
+            "3" to  mapOf(
+                "0" to "Hey I have an energizer for you!",
+                "1" to "Ooo, thank you!",
+                "2" to "*gulp*, *gulp* aaa!",
+                "3" to "Now, I'm ready!",
+                "4" to "OK",
+                "5" to "Wait, I've lost the urge. You can dress up as a knight and model for me?",
+                "6" to "I think I have such a costume in the dormitory wait I will bring it",
+            ),
+            "4" to  mapOf(
+                "0" to "Hey I'm back. How do you like it?",
+                "1" to "That's what it was all about, hold still.",
+                "2" to "*hmm*, *hmmm*. Ready!",
+                "3" to "Thanks for you're help.",
+                "4" to "No problem! See you later!",
             ),
         )
     }
