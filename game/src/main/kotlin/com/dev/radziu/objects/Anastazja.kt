@@ -13,7 +13,7 @@ import main.kotlin.com.dev.radziu.services.saveManager
 
 class Anastazja(name: String, scene: GameScene) : GameObject(name, scene) {
     private var player: Player? = null
-
+    private var pc: GraphicPC? = null
     private var isSpeechBubbleActive = false
     private val speechBubble = assignedGameScene.createObject(
         "speechBubbleAnastazja",
@@ -47,6 +47,11 @@ class Anastazja(name: String, scene: GameScene) : GameObject(name, scene) {
             return
         }
 
+        if (pc == null) {
+            pc = assignedGameScene.getGameObject("GraphicPC") as GraphicPC
+            return
+        }
+
         if (player!!.freezeLoop) return
 
         if (!dialogManager.usedDialogs.contains(ANASTAZJA_DIALOG_1)) {
@@ -71,10 +76,9 @@ class Anastazja(name: String, scene: GameScene) : GameObject(name, scene) {
             dialogManager.usedDialogs.contains(ANASTAZJA_DIALOG_1) &&
             dialogManager.usedDialogs.contains(ANASTAZJA_DIALOG_2) &&
             !dialogManager.usedDialogs.contains(ANASTAZJA_DIALOG_3) &&
-            playerEquipment.monsters >= 1
+            pc!!.rigged
         ) {
             if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
-                playerEquipment.monsters--
                 dialogManager.startDialog(ANASTAZJA_DIALOG_3, arrayOf(this, player as Player))
             }
             return
@@ -85,7 +89,7 @@ class Anastazja(name: String, scene: GameScene) : GameObject(name, scene) {
             dialogManager.usedDialogs.contains(ANASTAZJA_DIALOG_2) &&
             dialogManager.usedDialogs.contains(ANASTAZJA_DIALOG_3) &&
             !dialogManager.usedDialogs.contains(ANASTAZJA_DIALOG_4) &&
-            playerEquipment.isArmorPicked
+            pc!!.shaded
         ) {
             if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
                 dialogManager.startDialog(ANASTAZJA_DIALOG_4, arrayOf(this, player as Player))

@@ -41,7 +41,6 @@ class PlayerEquipment {
         saveManager.saveData(fileName, "playerEquipment.monsterPower", monsterPower.toString())
         saveManager.saveData(fileName, "playerEquipment.monsters", monsters.toString())
         saveManager.saveData(fileName, "playerEquipment.isCardPicked", isCardPicked.toString())
-        saveManager.saveData(fileName, "playerEquipment.isArmorPicked", isArmorPicked.toString())
 
     }
 
@@ -50,6 +49,5 @@ class PlayerEquipment {
         monsterPower = saveManager.loadData(fileName, "playerEquipment.monsterPower")?.toFloat() ?: 10f
         monsters = saveManager.loadData(fileName, "playerEquipment.monsters")?.toInt() ?: 0
         isCardPicked = saveManager.loadData(fileName, "playerEquipment.isCardPicked") == "true"
-        isArmorPicked = saveManager.loadData(fileName, "playerEquipment.isArmorPicked") == "true"
     }
 }

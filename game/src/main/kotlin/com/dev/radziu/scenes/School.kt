@@ -7,6 +7,7 @@ import main.kotlin.com.dev.radziu.objects.Anastazja
 import main.kotlin.com.dev.radziu.objects.Card
 import main.kotlin.com.dev.radziu.objects.Door
 import main.kotlin.com.dev.radziu.objects.Dorian
+import main.kotlin.com.dev.radziu.objects.GraphicPC
 import main.kotlin.com.dev.radziu.objects.PLAYER_OBJECT
 import main.kotlin.com.dev.radziu.services.saveManager
 import main.kotlin.com.dev.radziu.ui.HUD.HUD
@@ -28,6 +29,7 @@ class School : GameScene(SCHOOL_SCENE) {
         createObject("alex", Alex::class, 100.0, 500.0)
         createObject("dorian", Dorian::class, 400.0, 500.0)
         createObject("anastazja", Anastazja::class, 700.0, 500.0)
+        createObject("GraphicPC", GraphicPC::class, 1300.0, 700.0)
         createObject("card", Card::class, 1000.0, 500.0)
 
         val door = createObject("Door", Door::class)

@@ -105,13 +105,12 @@ class DialogManager {
                 anastazja to "dialog.anastazja_1.10",
                 anastazja to "dialog.anastazja_1.11",
                 anastazja to "dialog.anastazja_1.12",
-                anastazja to "dialog.anastazja_1.13",
+                player to "dialog.anastazja_1.13",
                 player to "dialog.anastazja_1.14",
-                player to "dialog.anastazja_1.15",
+                anastazja to "dialog.anastazja_1.15",
                 anastazja to "dialog.anastazja_1.16",
                 anastazja to "dialog.anastazja_1.17",
-                anastazja to "dialog.anastazja_1.18",
-                player to "dialog.anastazja_1.19",
+                player to "dialog.anastazja_1.18",
             )
         )
 

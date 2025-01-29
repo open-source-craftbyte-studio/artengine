@@ -6,15 +6,14 @@ import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.missionManager
-import main.kotlin.com.dev.radziu.services.playerEquipment
 import main.kotlin.com.dev.radziu.services.playerStats
 import main.kotlin.com.dev.radziu.services.saveManager
 
 class GraphicPC(name: String, scene: GameScene) : GameObject(name, scene) {
     private var player: Player? = null
 
-    private var rigged = false
-    private var shaded = false
+    var rigged = false
+    var shaded = false
 
     private var isSpeechBubbleActive = false
     private val speechBubble = assignedGameScene.createObject(
@@ -54,6 +53,7 @@ class GraphicPC(name: String, scene: GameScene) : GameObject(name, scene) {
         if (playerStats.skillTree.graphicsLvl >= 13) {
             if (inputManager.onPress(KEY._F) && getDistanceTo(player!!) < 200 && !shaded) {
                 shaded = true
+                stopSpeak()
             }
 
             if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
@@ -70,15 +70,16 @@ class GraphicPC(name: String, scene: GameScene) : GameObject(name, scene) {
         if (playerStats.skillTree.graphicsLvl >= 7) {
             if (inputManager.onPress(KEY._F) && getDistanceTo(player!!) < 200 && !rigged) {
                 rigged = true
+                stopSpeak()
             }
 
             if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
                 if (mission2 != null && !mission2.done && !rigged) {
-                    speak(i18n.T("unique.armorText")) // TODO create riggs
+                    speak(i18n.T("unique.pc_create_riggs"))
                 }
 
                 if (mission3 != null && !mission3.done && rigged) {
-                    speak(i18n.T("unique.armorText")) // TODO reach lvl 13
+                    speak(i18n.T("unique.pc_req_lvl_13"))
                 }
             } else if (isSpeechBubbleActive && getDistanceTo(player!!) > 200) {
                 stopSpeak()
@@ -86,10 +87,9 @@ class GraphicPC(name: String, scene: GameScene) : GameObject(name, scene) {
             return
         }
 
-        var mission1 = missionManager.getMission("1")
         if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive ) {
-            if (mission1 != null && !mission1.done) {
-                speak(i18n.T("unique.armorText")) // TODO create riggs
+            if (mission2 != null && !mission2.done) {
+                speak(i18n.T("unique.pc_req_lvl_7"))
             }
         } else if (isSpeechBubbleActive && getDistanceTo(player!!) > 200) {
             stopSpeak()
