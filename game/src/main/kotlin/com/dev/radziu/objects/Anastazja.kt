@@ -2,10 +2,10 @@ package main.kotlin.com.dev.radziu.objects
 
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
-import main.kotlin.com.dev.radziu.services.ANASTAZJA_MISSION_1
-import main.kotlin.com.dev.radziu.services.ANASTAZJA_MISSION_2
-import main.kotlin.com.dev.radziu.services.ANASTAZJA_MISSION_3
-import main.kotlin.com.dev.radziu.services.ANASTAZJA_MISSION_4
+import main.kotlin.com.dev.radziu.services.ANASTAZJA_DIALOG_1
+import main.kotlin.com.dev.radziu.services.ANASTAZJA_DIALOG_2
+import main.kotlin.com.dev.radziu.services.ANASTAZJA_DIALOG_3
+import main.kotlin.com.dev.radziu.services.ANASTAZJA_DIALOG_4
 import main.kotlin.com.dev.radziu.services.dialogManager
 import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.playerEquipment
@@ -49,46 +49,46 @@ class Anastazja(name: String, scene: GameScene) : GameObject(name, scene) {
 
         if (player!!.freezeLoop) return
 
-        if (!dialogManager.usedDialogs.contains(ANASTAZJA_MISSION_1)) {
+        if (!dialogManager.usedDialogs.contains(ANASTAZJA_DIALOG_1)) {
             if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
-                dialogManager.startDialog(ANASTAZJA_MISSION_1, arrayOf(this, player as Player))
+                dialogManager.startDialog(ANASTAZJA_DIALOG_1, arrayOf(this, player as Player))
             }
             return
         }
 
         if (
-            dialogManager.usedDialogs.contains(ANASTAZJA_MISSION_1) &&
-            !dialogManager.usedDialogs.contains(ANASTAZJA_MISSION_2) &&
+            dialogManager.usedDialogs.contains(ANASTAZJA_DIALOG_1) &&
+            !dialogManager.usedDialogs.contains(ANASTAZJA_DIALOG_2) &&
             playerEquipment.isCardPicked
         ) {
             if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
-                dialogManager.startDialog(ANASTAZJA_MISSION_2, arrayOf(this, player as Player))
+                dialogManager.startDialog(ANASTAZJA_DIALOG_2, arrayOf(this, player as Player))
             }
             return
         }
 
         if (
-            dialogManager.usedDialogs.contains(ANASTAZJA_MISSION_1) &&
-            dialogManager.usedDialogs.contains(ANASTAZJA_MISSION_2) &&
-            !dialogManager.usedDialogs.contains(ANASTAZJA_MISSION_3) &&
+            dialogManager.usedDialogs.contains(ANASTAZJA_DIALOG_1) &&
+            dialogManager.usedDialogs.contains(ANASTAZJA_DIALOG_2) &&
+            !dialogManager.usedDialogs.contains(ANASTAZJA_DIALOG_3) &&
             playerEquipment.monsters >= 1
         ) {
             if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
                 playerEquipment.monsters--
-                dialogManager.startDialog(ANASTAZJA_MISSION_3, arrayOf(this, player as Player))
+                dialogManager.startDialog(ANASTAZJA_DIALOG_3, arrayOf(this, player as Player))
             }
             return
         }
 
         if (
-            dialogManager.usedDialogs.contains(ANASTAZJA_MISSION_1) &&
-            dialogManager.usedDialogs.contains(ANASTAZJA_MISSION_2) &&
-            dialogManager.usedDialogs.contains(ANASTAZJA_MISSION_3) &&
-            !dialogManager.usedDialogs.contains(ANASTAZJA_MISSION_4) &&
+            dialogManager.usedDialogs.contains(ANASTAZJA_DIALOG_1) &&
+            dialogManager.usedDialogs.contains(ANASTAZJA_DIALOG_2) &&
+            dialogManager.usedDialogs.contains(ANASTAZJA_DIALOG_3) &&
+            !dialogManager.usedDialogs.contains(ANASTAZJA_DIALOG_4) &&
             playerEquipment.isArmorPicked
         ) {
             if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
-                dialogManager.startDialog(ANASTAZJA_MISSION_4, arrayOf(this, player as Player))
+                dialogManager.startDialog(ANASTAZJA_DIALOG_4, arrayOf(this, player as Player))
             }
             return
         }

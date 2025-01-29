@@ -8,10 +8,16 @@ const val FRIEND_TYPE = "f"
 const val FROG_TYPE = "z"
 
 val mission0 = Mission("0", SCHOOL_TYPE, i18n.T("mission.0.title"), i18n.T("mission.0.desc"), 20, false)
-val mission1 = Mission("1", FROG_TYPE, i18n.T("mission.1.title"), i18n.T("mission.1.desc"), 100, false)
+val mission1 = Mission("1", FRIEND_TYPE, i18n.T("mission.1.title"), i18n.T("mission.1.desc"), 500, false)
 val mission2 = Mission("2", FRIEND_TYPE, i18n.T("mission.2.title"), i18n.T("mission.2.desc"), 500, false)
 val mission3 = Mission("3", FRIEND_TYPE, i18n.T("mission.3.title"), i18n.T("mission.3.desc"), 500, false)
 val mission4 = Mission("4", FRIEND_TYPE, i18n.T("mission.4.title"), i18n.T("mission.4.desc"), 500, false)
+val mission5 = Mission("5", FRIEND_TYPE, i18n.T("mission.5.title"), i18n.T("mission.5.desc"), 500, false)
+val mission6 = Mission("6", FRIEND_TYPE, i18n.T("mission.6.title"), i18n.T("mission.6.desc"), 500, false)
+val mission7 = Mission("7", FRIEND_TYPE, i18n.T("mission.7.title"), i18n.T("mission.7.desc"), 500, false)
+val mission8 = Mission("8", FRIEND_TYPE, i18n.T("mission.8.title"), i18n.T("mission.8.desc"), 500, false)
+val mission9 = Mission("9", FRIEND_TYPE, i18n.T("mission.9.title"), i18n.T("mission.9.desc"), 500, false)
+val mission10 = Mission("10", FROG_TYPE, i18n.T("mission.10.title"), i18n.T("mission.10.desc"), 100, false)
 
 var missionManager = MissionManager()
 
@@ -27,7 +33,7 @@ class MissionManager {
         player?.spawnSpeechBubble(i18n.T("mission.new"))
     }
 
-    private fun getMission(id: String): Mission? {
+    fun getMission(id: String): Mission? {
         return missions.find { it.id == id }
     }
 

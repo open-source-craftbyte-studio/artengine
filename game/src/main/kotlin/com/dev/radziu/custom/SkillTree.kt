@@ -3,7 +3,7 @@ package main.kotlin.com.dev.radziu.custom
 import main.kotlin.com.dev.radziu.services.PlayerStats
 
 class SkillTree(private val stats: PlayerStats) {
-    var skillPoints = 0
+    var skillPoints = 50
 
     var baseEnergy = 100f
     var workTimeHours = 6

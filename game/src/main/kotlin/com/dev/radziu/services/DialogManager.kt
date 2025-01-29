@@ -1,7 +1,9 @@
 package main.kotlin.com.dev.radziu.services
 
 import com.dev.radziu.types.`object`.GameObject
+import main.kotlin.com.dev.radziu.objects.Alex
 import main.kotlin.com.dev.radziu.objects.Anastazja
+import main.kotlin.com.dev.radziu.objects.Dorian
 import main.kotlin.com.dev.radziu.objects.Player
 import main.kotlin.com.dev.radziu.objects.ZabkaEmployee
 
@@ -11,10 +13,18 @@ class DialogManager {
     val usedDialogs: MutableSet<String> = mutableSetOf()
     private val dialogs: Map<String, (Array<Any?>) -> Unit> = mapOf(
         MONSTER_MISSION to { args -> monsterMission(args[0] as ZabkaEmployee, args[1] as Player) },
-        ANASTAZJA_MISSION_1 to { args -> anastazjaMission1(args[0] as Anastazja, args[1] as Player) },
-        ANASTAZJA_MISSION_2 to { args -> anastazjaMission2(args[0] as Anastazja, args[1] as Player) },
-        ANASTAZJA_MISSION_3 to { args -> anastazjaMission3(args[0] as Anastazja, args[1] as Player) },
-        ANASTAZJA_MISSION_4 to { args -> anastazjaMission4(args[0] as Anastazja, args[1] as Player) },
+        ANASTAZJA_DIALOG_1 to { args -> anastazjaDialog1(args[0] as Anastazja, args[1] as Player) },
+        ANASTAZJA_DIALOG_2 to { args -> anastazjaDialog2(args[0] as Anastazja, args[1] as Player) },
+        ANASTAZJA_DIALOG_3 to { args -> anastazjaDialog3(args[0] as Anastazja, args[1] as Player) },
+        ANASTAZJA_DIALOG_4 to { args -> anastazjaDialog4(args[0] as Anastazja, args[1] as Player) },
+        DORIAN_DIALOG_1 to { args -> dorianDialog1(args[0] as Dorian, args[1] as Player)},
+        DORIAN_DIALOG_2 to { args -> dorianDialog2(args[0] as Dorian, args[1] as Player)},
+        DORIAN_DIALOG_3 to { args -> dorianDialog3(args[0] as Dorian, args[1] as Player)},
+        DORIAN_DIALOG_4 to { args -> dorianDialog4(args[0] as Dorian, args[1] as Player)},
+        ALEX_DIALOG_1 to { args -> alexDialog1(args[0] as Alex, args[1] as Player)},
+        ALEX_DIALOG_2 to { args -> alexDialog2(args[0] as Alex, args[1] as Player)},
+        ALEX_DIALOG_3 to { args -> alexDialog3(args[0] as Alex, args[1] as Player)},
+        ALEX_DIALOG_4 to { args -> alexDialog4(args[0] as Alex, args[1] as Player)},
     )
 
     fun startDialog(id: String, args: Array<Any?>) {
@@ -76,33 +86,74 @@ class DialogManager {
             )
         )
 
-        missionManager.addMission(mission1, player)
+        missionManager.addMission(mission10, player)
     }
 
-    private fun anastazjaMission1(anastazja: Anastazja, player: Player) {
+    private fun anastazjaDialog1(anastazja: Anastazja, player: Player) {
         handleDialog(
             listOf(
-                anastazja to "dialog.1.0",
-                player to "dialog.1.1",
-                anastazja to "dialog.1.2",
-                anastazja to "dialog.1.3",
-                anastazja to "dialog.1.4",
-                player to "dialog.1.5",
-                anastazja to "dialog.1.6",
-                player to "dialog.1.7"
+                anastazja to "dialog.anastazja_1.0",
+                player to "dialog.anastazja_1.1",
+                anastazja to "dialog.anastazja_1.2",
+                anastazja to "dialog.anastazja_1.3",
+                anastazja to "dialog.anastazja_1.4",
+                anastazja to "dialog.anastazja_1.5",
+                player to "dialog.anastazja_1.6",
+                anastazja to "dialog.anastazja_1.7",
+                anastazja to "dialog.anastazja_1.8",
+                player to "dialog.anastazja_1.9",
+                anastazja to "dialog.anastazja_1.10",
+                anastazja to "dialog.anastazja_1.11",
+                anastazja to "dialog.anastazja_1.12",
+                anastazja to "dialog.anastazja_1.13",
+                player to "dialog.anastazja_1.14",
+                player to "dialog.anastazja_1.15",
+                anastazja to "dialog.anastazja_1.16",
+                anastazja to "dialog.anastazja_1.17",
+                anastazja to "dialog.anastazja_1.18",
+                player to "dialog.anastazja_1.19",
             )
         )
 
+        missionManager.addMission(mission1, player)
+    }
+
+    private fun anastazjaDialog2(anastazja: Anastazja, player: Player) {
+        handleDialog(
+            listOf(
+                player to "dialog.anastazja_2.0",
+                anastazja to "dialog.anastazja_2.1",
+                anastazja to "dialog.anastazja_2.2",
+                anastazja to "dialog.anastazja_2.3",
+                anastazja to "dialog.anastazja_2.4",
+                player to "dialog.anastazja_2.5",
+                anastazja to "dialog.anastazja_2.6",
+                anastazja to "dialog.anastazja_2.7",
+                player to "dialog.anastazja_2.8",
+                anastazja to "dialog.anastazja_2.9",
+                anastazja to "dialog.anastazja_2.10",
+                anastazja to "dialog.anastazja_2.11",
+                anastazja to "dialog.anastazja_2.12",
+                player to "dialog.anastazja_2.13",
+            )
+        )
+
+        missionManager.setMissionAsDone("1", player)
         missionManager.addMission(mission2, player)
     }
 
-    private fun anastazjaMission2(anastazja: Anastazja, player: Player) {
+    private fun anastazjaDialog3(anastazja: Anastazja, player: Player) {
         handleDialog(
             listOf(
-                player to "dialog.2.0",
-                anastazja to "dialog.2.1",
-                anastazja to "dialog.2.2",
-                player to "dialog.2.3",
+                player to "dialog.anastazja_3.0",
+                player to "dialog.anastazja_3.1",
+                anastazja to "dialog.anastazja_3.2",
+                anastazja to "dialog.anastazja_3.3",
+                player to "dialog.anastazja_3.4",
+                anastazja to "dialog.anastazja_3.5",
+                anastazja to "dialog.anastazja_3.6",
+                anastazja to "dialog.anastazja_3.7",
+                player to "dialog.anastazja_3.8",
             )
         )
 
@@ -110,35 +161,177 @@ class DialogManager {
         missionManager.addMission(mission3, player)
     }
 
-    private fun anastazjaMission3(anastazja: Anastazja, player: Player) {
+    private fun anastazjaDialog4(anastazja: Anastazja, player: Player) {
         handleDialog(
             listOf(
-                player to "dialog.3.0",
-                anastazja to "dialog.3.1",
-                anastazja to "dialog.3.2",
-                anastazja to "dialog.3.3",
-                player to "dialog.3.4",
-                anastazja to "dialog.3.5",
-                player to "dialog.3.6",
+                player to "dialog.anastazja_3.0",
+                anastazja to "dialog.anastazja_3.1",
+                anastazja to "dialog.anastazja_3.2",
+                anastazja to "dialog.anastazja_3.3",
             )
         )
 
         missionManager.setMissionAsDone("3", player)
+    }
+
+    private fun dorianDialog1(dorian: Dorian, player: Player) {
+        handleDialog(
+            listOf(
+                dorian to "dialog.dorian_1.0",
+                player to "dialog.dorian_1.1",
+                dorian to "dialog.dorian_1.2",
+                player to "dialog.dorian_1.3",
+                dorian to "dialog.dorian_1.4",
+                player to "dialog.dorian_1.5",
+                dorian to "dialog.dorian_1.6",
+                dorian to "dialog.dorian_1.7",
+                player to "dialog.dorian_1.8",
+            )
+        )
+
         missionManager.addMission(mission4, player)
     }
 
-    private fun anastazjaMission4(anastazja: Anastazja, player: Player) {
+    private fun dorianDialog2(dorian: Dorian, player: Player) {
         handleDialog(
             listOf(
-                player to "dialog.4.0",
-                anastazja to "dialog.4.1",
-                anastazja to "dialog.4.2",
-                anastazja to "dialog.4.3",
-                player to "dialog.4.4",
+                player to "dialog.dorian_2.0",
+                dorian to "dialog.dorian_2.1",
+                player to "dialog.dorian_2.2",
+                dorian to "dialog.dorian_2.3",
+                player to "dialog.dorian_2.4",
+                dorian to "dialog.dorian_2.5",
+                player to "dialog.dorian_2.6",
+                dorian to "dialog.dorian_2.7",
+                player to "dialog.dorian_2.8",
             )
         )
 
         missionManager.setMissionAsDone("4", player)
+        missionManager.addMission(mission5, player)
+    }
+
+    private fun dorianDialog3(dorian: Dorian, player: Player) {
+        handleDialog(
+            listOf(
+                player to "dialog.dorian_3.0",
+                dorian to "dialog.dorian_3.1",
+                player to "dialog.dorian_3.2",
+                dorian to "dialog.dorian_3.3",
+                player to "dialog.dorian_3.4",
+                dorian to "dialog.dorian_3.5",
+                player to "dialog.dorian_3.6",
+                dorian to "dialog.dorian_3.7",
+                player to "dialog.dorian_3.8",
+                dorian to "dialog.dorian_3.9",
+                player to "dialog.dorian_3.10",
+                dorian to "dialog.dorian_3.11",
+                player to "dialog.dorian_3.12",
+                dorian to "dialog.dorian_3.13",
+                player to "dialog.dorian_3.14",
+            )
+        )
+
+        missionManager.setMissionAsDone("5", player)
+        missionManager.addMission(mission6, player)
+    }
+
+    private fun dorianDialog4(dorian: Dorian, player: Player) {
+        handleDialog(
+            listOf(
+                player to "dialog.dorian_4.0",
+                dorian to "dialog.dorian_4.1",
+                dorian to "dialog.dorian_4.2",
+                player to "dialog.dorian_4.3",
+                dorian to "dialog.dorian_4.4",
+                player to "dialog.dorian_4.5",
+                dorian to "dialog.dorian_4.6",
+                player to "dialog.dorian_4.7",
+                dorian to "dialog.dorian_4.8",
+            )
+        )
+
+        missionManager.setMissionAsDone("6", player)
+    }
+
+    private fun alexDialog1(alex: Alex, player: Player) {
+        handleDialog(
+            listOf(
+                alex to "dialog.alex_1.0",
+                player to "dialog.alex_1.1",
+                alex to "dialog.alex_1.2",
+                player to "dialog.alex_1.3",
+                alex to "dialog.alex_1.4",
+                player to "dialog.alex_1.5",
+                alex to "dialog.alex_1.6",
+                player to "dialog.alex_1.7",
+                alex to "dialog.alex_1.8",
+                alex to "dialog.alex_1.9",
+                player to "dialog.alex_1.10",
+            )
+        )
+
+        missionManager.addMission(mission7, player)
+    }
+
+    private fun alexDialog2(alex: Alex, player: Player) {
+        handleDialog(
+            listOf(
+                player to "dialog.alex_2.0",
+                alex to "dialog.alex_2.1",
+                player to "dialog.alex_2.2",
+                alex to "dialog.alex_2.3",
+                player to "dialog.alex_2.4",
+                alex to "dialog.alex_2.5",
+                player to "dialog.alex_2.6",
+                alex to "dialog.alex_2.7",
+                player to "dialog.alex_2.8",
+                alex to "dialog.alex_2.9",
+                player to "dialog.alex_2.10",
+            )
+        )
+
+        missionManager.setMissionAsDone("7", player)
+        missionManager.addMission(mission8, player)
+    }
+
+    private fun alexDialog3(alex: Alex, player: Player) {
+        handleDialog(
+            listOf(
+                player to "dialog.alex_3.0",
+                alex to "dialog.alex_3.1",
+                player to "dialog.alex_3.2",
+                alex to "dialog.alex_3.3",
+                player to "dialog.alex_3.4",
+                alex to "dialog.alex_3.5",
+                player to "dialog.alex_3.6",
+                alex to "dialog.alex_3.7",
+                player to "dialog.alex_3.8",
+                alex to "dialog.alex_3.9",
+                player to "dialog.alex_3.10",
+            )
+        )
+
+        missionManager.setMissionAsDone("8", player)
+        missionManager.addMission(mission9, player)
+    }
+
+    private fun alexDialog4(alex: Alex, player: Player) {
+        handleDialog(
+            listOf(
+                player to "dialog.alex_4.0",
+                alex to "dialog.alex_4.1",
+                player to "dialog.alex_4.2",
+                alex to "dialog.alex_4.3",
+                player to "dialog.alex_4.4",
+                alex to "dialog.alex_4.5",
+                player to "dialog.alex_4.6",
+                alex to "dialog.alex_4.7",
+                player to "dialog.alex_4.8",
+            )
+        )
+
+        missionManager.setMissionAsDone("9", player)
     }
 
     fun save(fileName: String) {
@@ -153,11 +346,18 @@ class DialogManager {
 }
 
 const val MONSTER_MISSION = "monsterMission"
-const val ANASTAZJA_MISSION_1 = "anastazjaMission1"
-const val ANASTAZJA_MISSION_2 = "anastazjaMission2"
-const val ANASTAZJA_MISSION_3 = "anastazjaMission3"
-const val ANASTAZJA_MISSION_4 = "anastazjaMission4"
 
-// todo
-const val ALEX_MISSION_1 = "alexMission1"
-const val DORIAN_MISSION_1 = "dorianMission1"
+const val ANASTAZJA_DIALOG_1 = "anastazjaDialog1"
+const val ANASTAZJA_DIALOG_2 = "anastazjaDialog2"
+const val ANASTAZJA_DIALOG_3 = "anastazjaDialog3"
+const val ANASTAZJA_DIALOG_4 = "anastazjaDialog4"
+
+const val ALEX_DIALOG_1 = "alexDialog1"
+const val ALEX_DIALOG_2 = "alexDialog2"
+const val ALEX_DIALOG_3 = "alexDialog3"
+const val ALEX_DIALOG_4 = "alexDialog4"
+
+const val DORIAN_DIALOG_1 = "dorianDialog1"
+const val DORIAN_DIALOG_2 = "dorianDialog2"
+const val DORIAN_DIALOG_3 = "dorianDialog3"
+const val DORIAN_DIALOG_4 = "dorianDialog4"

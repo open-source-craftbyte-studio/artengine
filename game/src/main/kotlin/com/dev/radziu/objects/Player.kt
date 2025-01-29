@@ -155,7 +155,7 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
         if (inputManager.onPress(KEY._I)) {
             try {
                 playerEquipment.drinkMonster()
-                missionManager.setMissionAsDone("1", this)
+                missionManager.setMissionAsDone("10", this)
             } catch (_: Exception) {
                 spawnSpeechBubble(i18n.T("unique.noMonsters"))
             }

@@ -10,7 +10,6 @@ class PlayerEquipment {
     var monsters: Int = 0
 
     var isCardPicked = false
-    var isArmorPicked = false
 
     fun addCash(amount: Float) {
         cash += amount
