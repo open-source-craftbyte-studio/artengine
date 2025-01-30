@@ -73,10 +73,7 @@ class Card(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     fun load(fileName: String, prefix: String) {
-        var isPicked: Boolean = saveManager.loadData(fileName, "${prefix}.game_objects.${name}.picked") == "true"
-        picked = isPicked
-        if (isPicked) {
-            disable()
-        }
+        picked = saveManager.loadData(fileName, "${prefix}.game_objects.${name}.picked") == "true"
+        if (picked) disable()
     }
 }

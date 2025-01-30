@@ -15,6 +15,7 @@ class SkillTree(private val stats: PlayerStats) {
     var learningLvl = 0
     var programmingLvl = 0
     var graphicsLvl = 0
+    var gameDesignLvl = 0
     var socialSkillsLvl = 0
     var workLvl = 0
 
@@ -60,6 +61,15 @@ class SkillTree(private val stats: PlayerStats) {
         if (skillPoints >= 1) {
             skillPoints--
             socialSkillsLvl++
+        } else {
+            throw error("Not enough skill points")
+        }
+    }
+
+    fun levelUpGameDesign() {
+        if (skillPoints >= 1) {
+            skillPoints--
+            gameDesignLvl++
         } else {
             throw error("Not enough skill points")
         }

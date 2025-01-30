@@ -20,6 +20,8 @@ class School : GameScene(SCHOOL_SCENE) {
         player.setAtCenterOfPoint(center.first + 700, center.second + 300)
 
         createObject("alex", Alex::class, 100.0, 500.0)
+        createObject("DesignPC", DesignPC::class, 100.0, 900.0)
+        createObject("designBoard", DesignBoard::class, 100.0, 300.0)
 
         createObject("dorian", Dorian::class, 400.0, 500.0)
         createObject("ProgrammingPC", ProgrammingPC::class, 400.0, 900.0)

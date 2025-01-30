@@ -21,6 +21,8 @@ class Eng: Lang() {
             "noMonsters" to "I don't have Monsters anymore, bro!",
             "lvlGain" to "I have been promoted to level ",
             "cardText" to "Press F to pick",
+            "bookText" to "Press F to pick",
+            "designBoardText" to "Press F to pick",
             "pc_create_shaders" to "Press F to create shaders",
             "pc_create_riggs" to "Press F to create riggs",
             "pc_req_lvl_13" to "You require level 13 to create shaders",
@@ -29,6 +31,10 @@ class Eng: Lang() {
             "pcp_debug" to "Press F to debug code",
             "pcp_req_lvl_13" to "You require level 13 to develop AI",
             "pcp_req_lvl_7" to "You require level 7 to debug code",
+            "pcd_create_gdo" to "Press F to create GDO",
+            "pcd_dialogs" to "Press F to create dialogs",
+            "pcd_req_lvl_13" to "You require level 13 to create GDO",
+            "pcd_req_lvl_7" to "You require level 7 to create dialogs",
         )
 
         translations["days"] = mapOf(

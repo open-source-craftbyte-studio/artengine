@@ -14,13 +14,13 @@ class SkillTree(name: String, scene: GameScene) : GameObject(name, scene) {
     var learningLvl = assignedGameScene.createObject("learningLvl", TextHUD::class)
     var programmingLvl = assignedGameScene.createObject("programmingLvl", TextHUD::class)
     var graphicsLvl = assignedGameScene.createObject("graphicsLvl", TextHUD::class)
-    var socialSkillsLvl = assignedGameScene.createObject("socialSkillsLvl", TextHUD::class)
+    var gameDesginSkillsLvl = assignedGameScene.createObject("socialSkillsLvl", TextHUD::class)
     var workLvl = assignedGameScene.createObject("workLvl", TextHUD::class)
     val upgradeEnergyLvl = assignedGameScene.createObject("upgradeEnergyBtn", SkillTreeBtn::class)
     val upgradeLearningLvl = assignedGameScene.createObject("upgradeEnergyBtn", SkillTreeBtn::class)
     val upgradeProgrammingLvl = assignedGameScene.createObject("upgradeEnergyBtn", SkillTreeBtn::class)
     val upgradeGraphicsLvl = assignedGameScene.createObject("upgradeEnergyBtn", SkillTreeBtn::class)
-    val upgradeSocialSkillsLvl = assignedGameScene.createObject("upgradeEnergyBtn", SkillTreeBtn::class)
+    val upgradeGameDesignSkillsLvl = assignedGameScene.createObject("upgradeEnergyBtn", SkillTreeBtn::class)
     val upgradeWorkLvl = assignedGameScene.createObject("upgradeWorkBtn", SkillTreeBtn::class)
 
     init {
@@ -38,14 +38,14 @@ class SkillTree(name: String, scene: GameScene) : GameObject(name, scene) {
         learningLvl.set("", HorizontalAlignment.LEFT, 500, 30)
         programmingLvl.set("", HorizontalAlignment.LEFT, 500, 30)
         graphicsLvl.set("", HorizontalAlignment.LEFT, 500, 30)
-        socialSkillsLvl.set("", HorizontalAlignment.LEFT, 500, 30)
+        gameDesginSkillsLvl.set("", HorizontalAlignment.LEFT, 500, 30)
         workLvl.set("", HorizontalAlignment.LEFT, 500, 30)
 
         upgradeEnergyLvl.method = { playerStats.skillTree.levelUpEnergy() }
         upgradeLearningLvl.method = { playerStats.skillTree.levelUpLearning() }
         upgradeProgrammingLvl.method = { playerStats.skillTree.levelUpProgramming() }
         upgradeGraphicsLvl.method = { playerStats.skillTree.levelUpGraphics() }
-        upgradeSocialSkillsLvl.method = { playerStats.skillTree.levelUpSocialSkills() }
+        upgradeGameDesignSkillsLvl.method = { playerStats.skillTree.levelUpGameDesign() }
         upgradeWorkLvl.method = { playerStats.skillTree.levelUpWork() }
     }
 
@@ -57,7 +57,7 @@ class SkillTree(name: String, scene: GameScene) : GameObject(name, scene) {
         learningLvl.textUpdate("Learning: ${playerStats.skillTree.learningLvl}")
         programmingLvl.textUpdate("Programming LVL: ${playerStats.skillTree.programmingLvl}")
         graphicsLvl.textUpdate("Graphics LVL: ${playerStats.skillTree.graphicsLvl}")
-        socialSkillsLvl.textUpdate("Social skills LVL: ${playerStats.skillTree.socialSkillsLvl}")
+        gameDesginSkillsLvl.textUpdate("Game Design LVL: ${playerStats.skillTree.gameDesignLvl}")
         workLvl.textUpdate("Hardworking: ${playerStats.skillTree.workLvl}")
     }
 
@@ -69,12 +69,12 @@ class SkillTree(name: String, scene: GameScene) : GameObject(name, scene) {
         learningLvl.disable()
         programmingLvl.disable()
         graphicsLvl.disable()
-        socialSkillsLvl.disable()
+        gameDesginSkillsLvl.disable()
         upgradeEnergyLvl.disable()
         upgradeLearningLvl.disable()
         upgradeProgrammingLvl.disable()
         upgradeGraphicsLvl.disable()
-        upgradeSocialSkillsLvl.disable()
+        upgradeGameDesignSkillsLvl.disable()
         workLvl.disable()
         upgradeWorkLvl.disable()
     }
@@ -87,12 +87,12 @@ class SkillTree(name: String, scene: GameScene) : GameObject(name, scene) {
         learningLvl.enable()
         programmingLvl.enable()
         graphicsLvl.enable()
-        socialSkillsLvl.enable()
+        gameDesginSkillsLvl.enable()
         upgradeEnergyLvl.enable()
         upgradeLearningLvl.enable()
         upgradeProgrammingLvl.enable()
         upgradeGraphicsLvl.enable()
-        upgradeSocialSkillsLvl.enable()
+        upgradeGameDesignSkillsLvl.enable()
         workLvl.enable()
         upgradeWorkLvl.enable()
     }
@@ -131,8 +131,8 @@ class SkillTree(name: String, scene: GameScene) : GameObject(name, scene) {
         graphicsLvl.setAtCenterOfPoint(startTextX, startY+ 6)
         upgradeGraphicsLvl.setAtCenterOfPoint(startButtonX, startY)
         startY += step
-        socialSkillsLvl.setAtCenterOfPoint(startTextX, startY+ 6)
-        upgradeSocialSkillsLvl.setAtCenterOfPoint(startButtonX, startY)
+        gameDesginSkillsLvl.setAtCenterOfPoint(startTextX, startY+ 6)
+        upgradeGameDesignSkillsLvl.setAtCenterOfPoint(startButtonX, startY)
     }
 
     fun save(fileName: String, prefix: String) {

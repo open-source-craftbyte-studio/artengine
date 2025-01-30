@@ -14,7 +14,7 @@ class Book(name: String, scene: GameScene) : GameObject(name, scene) {
 
     private var isSpeechBubbleActive = false
     private val speechBubble = assignedGameScene.createObject(
-        "speechBubbleCard",
+        "speechBubbleBook",
         SpeechBubble::class,
         0.0,
         0.0,
@@ -73,10 +73,7 @@ class Book(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     fun load(fileName: String, prefix: String) {
-        var isPicked: Boolean = saveManager.loadData(fileName, "${prefix}.game_objects.${name}.picked") == "true"
-        picked = isPicked
-        if (isPicked) {
-            disable()
-        }
+        picked = saveManager.loadData(fileName, "${prefix}.game_objects.${name}.picked") == "true"
+        if (picked) disable()
     }
 }
