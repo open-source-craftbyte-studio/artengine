@@ -11,9 +11,9 @@ const val SCHOOL_PROGRAMMING_LAB = "school_programming_scene"
 
 @Suppress("unused")
 class SchoolProgrammingLab : GameScene(SCHOOL_PROGRAMMING_LAB) {
-    private var musicLoop = soundManger.createSound("loop", "/scenes/sounds/loop.wav")
-    private var player = createObject(PLAYER_OBJECT, Player::class)
-    private var hud = createObject("HUD", HUD::class)
+    private val musicLoop = soundManger.createSound("loop", "/scenes/sounds/loop.wav")
+    private val player = createObject(PLAYER_OBJECT, Player::class)
+    private val hud = createObject("HUD", HUD::class)
     private val card = createObject("card", Card::class)
     private val door = createObject("door", SchoolDoor::class)
 
@@ -28,7 +28,7 @@ class SchoolProgrammingLab : GameScene(SCHOOL_PROGRAMMING_LAB) {
         card.y = center.second - 200
         card.baseY = card.y
 
-        player.setAtCenterOfPoint(center.first + 700, center.second + 300)
+        player.setAtCenterOfPoint(center.first + 700, center.second + 380)
         door.setAtCenterOfPoint(center.first + 700, center.second + 300)
         door.directionScene = SCHOOL_SCENE
     }

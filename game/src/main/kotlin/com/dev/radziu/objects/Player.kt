@@ -16,6 +16,7 @@ import kotlin.math.abs
 const val PLAYER_OBJECT = "player_object"
 
 class Player(name: String, scene: GameScene) : GameObject(name, scene) {
+    private var spriteObject: GameObject? = null
     private var levelUpHandler: ((PlayerGainedLevel) -> Unit)? = null
     var freezeLoop = false
 
@@ -42,14 +43,19 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
         physics.gravity = 0.0
         physics.friction = 0.3
 
-        sprite.set(
+        width = 50
+        height = 20
+
+        spriteObject = assignedGameScene.createObject("sprite", GameObject::class)
+        spriteObject?.physics?.enabled = false
+        spriteObject?.sprite?.set(
             "/objects/Player/sprites/human.png",
             50,
             100,
-            4,
+            5,
         )
 
-        animation.addAnimation(
+        spriteObject?.animation?.addAnimation(
             "idle",
             "/objects/Player/animations/idle/idle",
             ".png",
@@ -57,7 +63,7 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
             3,
         )
 
-        animation.addAnimation(
+        spriteObject?.animation?.addAnimation(
             "walk_r",
             "/objects/Player/animations/walk_r/walk_r",
             ".png",
@@ -65,7 +71,7 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
             18,
         )
 
-        animation.addAnimation(
+        spriteObject?.animation?.addAnimation(
             "walk_l",
             "/objects/Player/animations/walk_l/walk_l",
             ".png",
@@ -73,7 +79,7 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
             18,
         )
 
-        animation.addAnimation(
+        spriteObject?.animation?.addAnimation(
             "walk_b",
             "/objects/Player/animations/walk_b/walk_b",
             ".png",
@@ -81,7 +87,7 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
             12,
         )
 
-        animation.addAnimation(
+        spriteObject?.animation?.addAnimation(
             "walk_f",
             "/objects/Player/animations/walk_f/walk_f",
             ".png",
@@ -89,7 +95,7 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
             12,
         )
 
-        animation.playAnimation("idle")
+        spriteObject?.animation?.playAnimation("idle")
     }
 
     override fun onEnable() {
@@ -129,6 +135,7 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
 
         speedAnimation()
         speechBubble.setAtTopOfPoint(x + 20, y)
+        spriteObject?.setAtTopOfPoint(x,y)
     }
 
     override fun update() {
@@ -197,17 +204,18 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     private fun playMovement(animationName: String) {
-        if (animation.currentPlayedAnimation?.name == animationName) return
-        animation.clearAnimation()
-        animation.playAnimation(animationName)
+        if (spriteObject?.animation?.currentPlayedAnimation?.name == animationName) return
+        spriteObject?.animation?.clearAnimation()
+        spriteObject
+            ?.animation?.playAnimation(animationName)
     }
 
     private fun speedAnimation() {
         if ((physics.velocityX < -30f || physics.velocityX > 30f) && inputManager.isPressed(KEY._SHIFT)) {
-            animation.currentPlayedAnimation?.fpsRate =
-                (animation.currentPlayedAnimation?.initialFpsRate ?: 0) * speedMultiple
+            spriteObject?.animation?.currentPlayedAnimation?.fpsRate =
+                (spriteObject!!.animation.currentPlayedAnimation?.initialFpsRate ?: 0) * speedMultiple
         } else {
-            animation.currentPlayedAnimation?.fpsRate = animation.currentPlayedAnimation?.initialFpsRate ?: 0
+            spriteObject?.animation?.currentPlayedAnimation?.fpsRate = spriteObject!!.animation.currentPlayedAnimation?.initialFpsRate ?: 0
         }
     }
 

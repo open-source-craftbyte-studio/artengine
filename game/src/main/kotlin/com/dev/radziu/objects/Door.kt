@@ -36,17 +36,17 @@ class Door(name: String, scene: GameScene) : GameObject(name, scene) {
             return
         }
 
-        if (getDistanceTo(player!!) <= 40 && !isSpeechBubbleActive) {
+        if (getDistanceTo(player!!) <= 100 && !isSpeechBubbleActive) {
             speechBubble.setAtTopOfPoint(x + 20, y)
             speechBubble.text.text = i18n.T("unique.pressFToReturn")
             speechBubble.enable()
             isSpeechBubbleActive = true
-        } else if (isSpeechBubbleActive &&  getDistanceTo(player!!) > 40) {
+        } else if (isSpeechBubbleActive &&  getDistanceTo(player!!) > 100) {
             speechBubble.disable()
             isSpeechBubbleActive = false
         }
 
-        if (inputManager.onPress(KEY._F) && getDistanceTo(player!!) <= 40) {
+        if (inputManager.onPress(KEY._F) && getDistanceTo(player!!) <= 100) {
             val sceneCity = sceneManager.getSceneByName(CITY_SCENE)
             sceneCity?.enable()
             sceneCity?.mainCamera?.enable()

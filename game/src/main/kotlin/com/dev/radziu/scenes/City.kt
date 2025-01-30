@@ -22,7 +22,7 @@ class City : GameScene(CITY_SCENE) {
         backgroundImage = "/scenes/backgrounds/bg.png"
 
         val center = mainCamera.getCenterPoint()
-        player.setAtCenterOfPoint(1700.0, center.second + 200)
+        player.setAtCenterOfPoint(1700.0, center.second + 280)
 
         val shop = createObject("Shop", Shop::class)
         shop.setAtCenterOfPoint(0.0, center.second + 100)

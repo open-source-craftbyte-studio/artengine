@@ -17,7 +17,7 @@ class School : GameScene(SCHOOL_SCENE) {
         backgroundImage = "/scenes/backgrounds/schoolBG.png"
 
         val center = mainCamera.getCenterPoint()
-        player.setAtCenterOfPoint(center.first + 700, center.second + 300)
+        player.setAtCenterOfPoint(center.first + 700, center.second + 380)
 
 
         val door = createObject("Door", Door::class)

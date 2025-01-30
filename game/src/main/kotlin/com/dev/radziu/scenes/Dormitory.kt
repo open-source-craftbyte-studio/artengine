@@ -22,7 +22,7 @@ class Dormitory : GameScene(DORMITORY_SCENE) {
         backgroundImage = "/scenes/backgrounds/dormitoryBG.png"
 
         val center = mainCamera.getCenterPoint()
-        player.setAtCenterOfPoint(center.first + 700, center.second + 300)
+        player.setAtCenterOfPoint(center.first + 700, center.second + 380)
 
         createObject("Bed", Bed::class)
         createObject(TRANSITION_BOARD_OBJECT, TransitionBoard::class, 0.0, 0.0, false)

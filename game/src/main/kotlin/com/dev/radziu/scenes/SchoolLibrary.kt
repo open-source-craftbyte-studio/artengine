@@ -31,7 +31,7 @@ class SchoolLibrary : GameScene(SCHOOL_LIBRARY) {
         book.y = center.second - 100
         book.baseY = book.y
 
-        player.setAtCenterOfPoint(center.first + 700, center.second + 300)
+        player.setAtCenterOfPoint(center.first + 700, center.second + 380)
         door.setAtCenterOfPoint(center.first + 700, center.second + 300)
         door.directionScene = SCHOOL_SCENE
     }

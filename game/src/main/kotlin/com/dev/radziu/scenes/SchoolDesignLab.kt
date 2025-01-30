@@ -21,7 +21,7 @@ class SchoolDesignLab : GameScene(SCHOOL_DESIGN_LAB) {
         createObject("alex", Alex::class, center.first + 50, center.second - 50)
         createObject("DesignPC", DesignPC::class, center.first - 600, center.second - 200)
 
-        player.setAtCenterOfPoint(center.first + 700, center.second + 300)
+        player.setAtCenterOfPoint(center.first + 700, center.second + 380)
         door.setAtCenterOfPoint(center.first + 700, center.second + 300)
         door.directionScene = SCHOOL_SCENE
     }

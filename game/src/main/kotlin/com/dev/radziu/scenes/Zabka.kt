@@ -30,7 +30,7 @@ class Zabka : GameScene(ZABKA_SCENE) {
         backgroundImage = "/scenes/backgrounds/frogBG.png"
 
         val center = mainCamera.getCenterPoint()
-        player.setAtCenterOfPoint(center.first + 700, center.second + 300)
+        player.setAtCenterOfPoint(center.first + 700, center.second + 380)
 
         createObject("employee", ZabkaEmployee::class, 200.0, 500.0)
         createObject(TRANSITION_BOARD_OBJECT, TransitionBoard::class, 0.0, 0.0, false)
