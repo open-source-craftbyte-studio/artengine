@@ -24,8 +24,8 @@ class Card(name: String, scene: GameScene) : GameObject(name, scene) {
     override fun onInit() {
         sprite.set(
             "/objects/card.png",
-            100,
-            100,
+            70,
+            70,
             4,
         )
     }

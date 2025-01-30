@@ -24,8 +24,8 @@ class DesignBoard(name: String, scene: GameScene) : GameObject(name, scene) {
     override fun onInit() {
         sprite.set(
             "/objects/design_board.png",
-            100,
-            100,
+            80,
+            80,
             4,
         )
     }

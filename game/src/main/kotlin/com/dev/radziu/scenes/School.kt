@@ -19,20 +19,25 @@ class School : GameScene(SCHOOL_SCENE) {
         val center = mainCamera.getCenterPoint()
         player.setAtCenterOfPoint(center.first + 700, center.second + 300)
 
-        createObject("alex", Alex::class, 100.0, 500.0)
-        createObject("DesignPC", DesignPC::class, 100.0, 900.0)
-        createObject("designBoard", DesignBoard::class, 100.0, 300.0)
-
-        createObject("dorian", Dorian::class, 400.0, 500.0)
-        createObject("ProgrammingPC", ProgrammingPC::class, 400.0, 900.0)
-        createObject("book", Book::class, 400.0, 300.0)
-
-        createObject("anastazja", Anastazja::class, 700.0, 500.0)
-        createObject("GraphicPC", GraphicPC::class, 700.0, 900.0)
-        createObject("card", Card::class, 700.0, 300.0)
 
         val door = createObject("Door", Door::class)
         door.setAtCenterOfPoint(center.first + 700, center.second + 300)
+
+        val door1 = createObject("Door1", SchoolDoor::class)
+        door1.directionScene = SCHOOL_LIBRARY
+        door1.setAtCenterOfPoint(center.first - 600, center.second - 300)
+
+        val door2 = createObject("Door2", SchoolDoor::class)
+        door2.directionScene = SCHOOL_GRAPHIC_LAB
+        door2.setAtCenterOfPoint(center.first - 200, center.second - 300)
+
+        val door3 = createObject("Door3", SchoolDoor::class)
+        door3.directionScene = SCHOOL_PROGRAMMING_LAB
+        door3.setAtCenterOfPoint(center.first + 200, center.second - 300)
+
+        val door4 = createObject("Door4", SchoolDoor::class)
+        door4.directionScene = SCHOOL_DESIGN_LAB
+        door4.setAtCenterOfPoint(center.first + 600, center.second - 300)
     }
 
     override fun earlyUpdate() {

@@ -15,6 +15,7 @@ class Eng: Lang() {
             "brokiee" to "I don't have enough cash!",
             "sleeping" to "Sleeping",
             "pressFToReturn" to "Press F to return to the city",
+            "pressFToEnter" to "Press F to enter",
             "enterBursa" to "Press F to enter bursa",
             "enterSchool" to "Press F to enter school",
             "enterShop" to "Press F to enter shop",
