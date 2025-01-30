@@ -70,37 +70,51 @@ class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     override fun update() {
-        if (isMenuOpen && (inputManager.onPress(KEY._ESCAPE) && assignedGameScene.name != MAIN_MENU_SCENE)) {
-            changeMenuDisplay()
-            return
-        }
-
         if (player == null) {
             player = assignedGameScene.getGameObject(PLAYER_OBJECT) as Player
             return
         }
 
-        if (player!!.freezeLoop) return
-
-        if (inputManager.onPress(KEY._O) && assignedGameScene.name != MAIN_MENU_SCENE) {
+        if ((!isAnyMenuOpen() || skillTree.isEnabled()) && inputManager.onPress(KEY._O) && assignedGameScene.name != MAIN_MENU_SCENE) {
             if (skillTree.isEnabled()) {
                 skillTree.disable()
+                player!!.freezeLoop = false
             } else {
+                closeAll()
+                player!!.freezeLoop = true
                 skillTree.enable()
             }
         }
 
-        if (inputManager.onPress(KEY._J) && assignedGameScene.name != MAIN_MENU_SCENE) {
+        if ((!isAnyMenuOpen() || missionTracker.isEnabled()) && inputManager.onPress(KEY._J) && assignedGameScene.name != MAIN_MENU_SCENE) {
             if (missionTracker.isEnabled()) {
                 missionTracker.disable()
+                player!!.freezeLoop = false
             } else {
+                closeAll()
+                player!!.freezeLoop = true
                 missionTracker.enable()
             }
         }
 
         if (inputManager.onPress(KEY._ESCAPE) && assignedGameScene.name != MAIN_MENU_SCENE) {
-            changeMenuDisplay()
+            if (isAnyMenuOpen()) {
+                player!!.freezeLoop = false
+                closeAll()
+            } else {
+                changeMenuDisplay()
+            }
         }
+    }
+
+    fun isAnyMenuOpen(): Boolean {
+        return isMenuOpen || missionTracker.isEnabled() || skillTree.isEnabled()
+    }
+
+    fun closeAll() {
+        if (isMenuOpen) changeMenuDisplay()
+        missionTracker.disable()
+        skillTree.disable()
     }
 
     fun exit() {
