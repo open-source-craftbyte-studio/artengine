@@ -119,7 +119,7 @@ class SaveManager {
 
             scene.gameObjects.forEach{ gameObject ->
                 val objectLoadMethod = gameObject::class.members.find { it.name == methodName }
-                objectLoadMethod?.call(gameObject, fileName, "scene.${scene.name}")
+                 objectLoadMethod?.call(gameObject, fileName, "scene.${scene.name}")
             }
         }
     }

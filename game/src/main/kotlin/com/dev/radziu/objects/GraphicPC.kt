@@ -49,7 +49,7 @@ class GraphicPC(name: String, scene: GameScene) : GameObject(name, scene) {
         }
         if (player!!.freezeLoop) return
 
-        var mission3 = missionManager.getMission("3")
+        val mission3 = missionManager.getMission("3")
         if (playerStats.skillTree.graphicsLvl >= 13) {
             if (inputManager.onPress(KEY._F) && getDistanceTo(player!!) < 200 && !shaded) {
                 shaded = true
@@ -57,7 +57,7 @@ class GraphicPC(name: String, scene: GameScene) : GameObject(name, scene) {
             }
 
             if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
-                if (mission3 != null && !mission3.done && !shaded) {
+                if (mission3 != null && mission3.done && !shaded) {
                     speak(i18n.T("unique.pc_create_shaders"))
                 }
             } else if (isSpeechBubbleActive && getDistanceTo(player!!) > 200) {
@@ -66,7 +66,7 @@ class GraphicPC(name: String, scene: GameScene) : GameObject(name, scene) {
             return
         }
 
-        var mission2 = missionManager.getMission("2")
+        val mission2 = missionManager.getMission("2")
         if (playerStats.skillTree.graphicsLvl >= 7) {
             if (inputManager.onPress(KEY._F) && getDistanceTo(player!!) < 200 && !rigged) {
                 rigged = true
@@ -74,11 +74,11 @@ class GraphicPC(name: String, scene: GameScene) : GameObject(name, scene) {
             }
 
             if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
-                if (mission2 != null && !mission2.done && !rigged) {
+                if (mission2 != null && mission2.done && !rigged) {
                     speak(i18n.T("unique.pc_create_riggs"))
                 }
 
-                if (mission3 != null && !mission3.done && rigged) {
+                if (mission3 != null && mission3.done && rigged) {
                     speak(i18n.T("unique.pc_req_lvl_13"))
                 }
             } else if (isSpeechBubbleActive && getDistanceTo(player!!) > 200) {

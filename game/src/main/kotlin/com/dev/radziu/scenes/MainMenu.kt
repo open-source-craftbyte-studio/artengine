@@ -143,6 +143,15 @@ class MainMenu : GameScene(MAIN_MENU_SCENE) {
             val scenes = sceneManager.gameScenes.toList()
             scenes.forEach { scene -> if (name != scene.name) sceneManager.reloadScene(scene.id) }
 
+            gameManager = GameManager()
+            dialogManager = DialogManager()
+            missionManager = MissionManager()
+            playerEquipment = PlayerEquipment()
+            playerStats = PlayerStats()
+            saveManager = SaveManager()
+            timeManager = TimeManager()
+            timeManager.startTimeLoop()
+
             saveManager.loadGame(saveName)
             val scene = sceneManager.getSceneByName(gameManager.currentScene) ?: return
             scene.enable()
@@ -153,7 +162,6 @@ class MainMenu : GameScene(MAIN_MENU_SCENE) {
             changeSettingsMenu()
             gameCanvas.setNewCursor(Cursor.getDefaultCursor())
         } catch(err: Exception) {
-            println(err.message)
             startNewGame()
             changeSettingsMenu()
         }
@@ -168,12 +176,13 @@ class MainMenu : GameScene(MAIN_MENU_SCENE) {
         missionManager = MissionManager()
         playerEquipment = PlayerEquipment()
         playerStats = PlayerStats()
-        timeManager = TimeManager()
         saveManager = SaveManager()
+        timeManager = TimeManager()
 
         timeManager.hour = 6
         timeManager.year = 2024
         timeManager.month = 7
+        timeManager.startTimeLoop()
 
         val scene = sceneManager.getSceneByName(gameManager.currentScene) ?: return
         scene.enable()

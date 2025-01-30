@@ -1,5 +1,6 @@
 package main.kotlin.com.dev.radziu.objects
 
+import com.dev.radziu.game
 import com.dev.radziu.managers.KEY
 import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.GameScene
@@ -11,6 +12,11 @@ import main.kotlin.com.dev.radziu.services.saveManager
 class DesignBoard(name: String, scene: GameScene) : GameObject(name, scene) {
     private var player: Player? = null
     private var picked = false
+
+    var baseY = y
+    private var waveTime = 0.0
+    private val waveSpeed = 5f
+    private val waveHeight = 15f
 
     private var isSpeechBubbleActive = false
     private val speechBubble = assignedGameScene.createObject(
@@ -30,11 +36,14 @@ class DesignBoard(name: String, scene: GameScene) : GameObject(name, scene) {
         )
     }
 
-    override fun onEnable() {
-        speechBubble.setAtTopOfPoint(x + 20, y)
+    override fun earlyUpdate() {
+        waveTime += game.deltaTime * waveSpeed
+        y = baseY + (waveHeight * kotlin.math.sin(waveTime))
     }
 
     override fun update() {
+        speechBubble.setAtTopOfPoint(x + 20, y)
+
         if (player == null) {
             player = assignedGameScene.getGameObject(PLAYER_OBJECT) as Player
             return

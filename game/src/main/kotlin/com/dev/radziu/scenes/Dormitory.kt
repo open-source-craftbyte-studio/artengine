@@ -5,7 +5,6 @@ import com.dev.radziu.types.GameScene
 import main.kotlin.com.dev.radziu.objects.Bed
 import main.kotlin.com.dev.radziu.objects.Door
 import main.kotlin.com.dev.radziu.objects.PLAYER_OBJECT
-import main.kotlin.com.dev.radziu.objects.GraphicPC
 import main.kotlin.com.dev.radziu.services.saveManager
 import main.kotlin.com.dev.radziu.ui.HUD.HUD
 import main.kotlin.com.dev.radziu.ui.TRANSITION_BOARD_OBJECT
@@ -25,7 +24,6 @@ class Dormitory : GameScene(DORMITORY_SCENE) {
         val center = mainCamera.getCenterPoint()
         player.setAtCenterOfPoint(center.first + 700, center.second + 300)
 
-        createObject("armor", GraphicPC::class, 300.0, 300.0)
         createObject("Bed", Bed::class)
         createObject(TRANSITION_BOARD_OBJECT, TransitionBoard::class, 0.0, 0.0, false)
 
