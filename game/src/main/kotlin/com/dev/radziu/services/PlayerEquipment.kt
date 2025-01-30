@@ -10,6 +10,7 @@ class PlayerEquipment {
     var monsters: Int = 0
 
     var isCardPicked = false
+    var isBookPicked = false
 
     fun addCash(amount: Float) {
         cash += amount
@@ -41,6 +42,7 @@ class PlayerEquipment {
         saveManager.saveData(fileName, "playerEquipment.monsterPower", monsterPower.toString())
         saveManager.saveData(fileName, "playerEquipment.monsters", monsters.toString())
         saveManager.saveData(fileName, "playerEquipment.isCardPicked", isCardPicked.toString())
+        saveManager.saveData(fileName, "playerEquipment.isBookPicked", isBookPicked.toString())
 
     }
 
@@ -49,5 +51,6 @@ class PlayerEquipment {
         monsterPower = saveManager.loadData(fileName, "playerEquipment.monsterPower")?.toFloat() ?: 10f
         monsters = saveManager.loadData(fileName, "playerEquipment.monsters")?.toInt() ?: 0
         isCardPicked = saveManager.loadData(fileName, "playerEquipment.isCardPicked") == "true"
+        isBookPicked = saveManager.loadData(fileName, "playerEquipment.isBookPicked") == "true"
     }
 }

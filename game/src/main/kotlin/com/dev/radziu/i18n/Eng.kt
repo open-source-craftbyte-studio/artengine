@@ -25,6 +25,10 @@ class Eng: Lang() {
             "pc_create_riggs" to "Press F to create riggs",
             "pc_req_lvl_13" to "You require level 13 to create shaders",
             "pc_req_lvl_7" to "You require level 7 to create riggs",
+            "pcp_create_ai" to "Press F to develop AI",
+            "pcp_debug" to "Press F to debug code",
+            "pcp_req_lvl_13" to "You require level 13 to develop AI",
+            "pcp_req_lvl_7" to "You require level 7 to debug code",
         )
 
         translations["days"] = mapOf(

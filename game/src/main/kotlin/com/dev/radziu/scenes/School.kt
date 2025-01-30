@@ -1,14 +1,7 @@
 package main.kotlin.com.dev.radziu.scenes
 
-import main.kotlin.com.dev.radziu.objects.Player
 import com.dev.radziu.types.GameScene
-import main.kotlin.com.dev.radziu.objects.Alex
-import main.kotlin.com.dev.radziu.objects.Anastazja
-import main.kotlin.com.dev.radziu.objects.Card
-import main.kotlin.com.dev.radziu.objects.Door
-import main.kotlin.com.dev.radziu.objects.Dorian
-import main.kotlin.com.dev.radziu.objects.GraphicPC
-import main.kotlin.com.dev.radziu.objects.PLAYER_OBJECT
+import main.kotlin.com.dev.radziu.objects.*
 import main.kotlin.com.dev.radziu.services.saveManager
 import main.kotlin.com.dev.radziu.ui.HUD.HUD
 
@@ -27,10 +20,14 @@ class School : GameScene(SCHOOL_SCENE) {
         player.setAtCenterOfPoint(center.first + 700, center.second + 300)
 
         createObject("alex", Alex::class, 100.0, 500.0)
+
         createObject("dorian", Dorian::class, 400.0, 500.0)
+        createObject("ProgrammingPC", ProgrammingPC::class, 400.0, 900.0)
+        createObject("book", Book::class, 400.0, 300.0)
+
         createObject("anastazja", Anastazja::class, 700.0, 500.0)
-        createObject("GraphicPC", GraphicPC::class, 1300.0, 700.0)
-        createObject("card", Card::class, 1000.0, 500.0)
+        createObject("GraphicPC", GraphicPC::class, 700.0, 900.0)
+        createObject("card", Card::class, 700.0, 300.0)
 
         val door = createObject("Door", Door::class)
         door.setAtCenterOfPoint(center.first + 700, center.second + 300)

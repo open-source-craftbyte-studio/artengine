@@ -2,13 +2,11 @@ package main.kotlin.com.dev.radziu.objects
 
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
-import main.kotlin.com.dev.radziu.services.DORIAN_DIALOG_1
-import main.kotlin.com.dev.radziu.services.dialogManager
-import main.kotlin.com.dev.radziu.services.i18n
-import main.kotlin.com.dev.radziu.services.saveManager
+import main.kotlin.com.dev.radziu.services.*
 
 class Dorian(name: String, scene: GameScene) : GameObject(name, scene) {
     private var player: Player? = null
+    private var pc: ProgrammingPC? = null
 
     private var isSpeechBubbleActive = false
     private val speechBubble = assignedGameScene.createObject(
@@ -43,11 +41,52 @@ class Dorian(name: String, scene: GameScene) : GameObject(name, scene) {
             return
         }
 
+        if (pc == null) {
+            pc = assignedGameScene.getGameObject("ProgrammingPC") as ProgrammingPC
+            return
+        }
+
         if (player!!.freezeLoop) return
 
         if (!dialogManager.usedDialogs.contains(DORIAN_DIALOG_1)) {
             if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
                 dialogManager.startDialog(DORIAN_DIALOG_1, arrayOf(this, player as Player))
+            }
+            return
+        }
+
+        if (
+            dialogManager.usedDialogs.contains(DORIAN_DIALOG_1) &&
+            !dialogManager.usedDialogs.contains(DORIAN_DIALOG_2) &&
+            playerEquipment.isBookPicked
+        ) {
+            if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
+                dialogManager.startDialog(DORIAN_DIALOG_2, arrayOf(this, player as Player))
+            }
+            return
+        }
+
+        if (
+            dialogManager.usedDialogs.contains(DORIAN_DIALOG_1) &&
+            dialogManager.usedDialogs.contains(DORIAN_DIALOG_2) &&
+            !dialogManager.usedDialogs.contains(DORIAN_DIALOG_3) &&
+            pc!!.debugged
+        ) {
+            if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
+                dialogManager.startDialog(DORIAN_DIALOG_3, arrayOf(this, player as Player))
+            }
+            return
+        }
+
+        if (
+            dialogManager.usedDialogs.contains(DORIAN_DIALOG_1) &&
+            dialogManager.usedDialogs.contains(DORIAN_DIALOG_2) &&
+            dialogManager.usedDialogs.contains(DORIAN_DIALOG_3) &&
+            !dialogManager.usedDialogs.contains(DORIAN_DIALOG_4) &&
+            pc!!.developed
+        ) {
+            if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
+                dialogManager.startDialog(DORIAN_DIALOG_4, arrayOf(this, player as Player))
             }
             return
         }
