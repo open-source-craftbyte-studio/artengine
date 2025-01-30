@@ -140,14 +140,13 @@ class MainMenu : GameScene(MAIN_MENU_SCENE) {
 
     fun readSave(saveName: String) {
         try {
-            gameManager.load(saveName)
-            val sceneCheck = sceneManager.getSceneByName(gameManager.currentScene) ?: return
-            sceneManager.reloadScene(sceneCheck.id)
+            val scenes = sceneManager.gameScenes.toList()
+            scenes.forEach { scene -> if (name != scene.name) sceneManager.reloadScene(scene.id) }
 
             saveManager.loadGame(saveName)
-            val secondScene = sceneManager.getSceneByName(gameManager.currentScene) ?: return
-            secondScene.enable()
-            secondScene.mainCamera.enable()
+            val scene = sceneManager.getSceneByName(gameManager.currentScene) ?: return
+            scene.enable()
+            scene.mainCamera.enable()
 
             mainCamera.disable()
             disable()
@@ -161,6 +160,9 @@ class MainMenu : GameScene(MAIN_MENU_SCENE) {
     }
 
     fun startNewGame() {
+        val scenes = sceneManager.gameScenes.toList()
+        scenes.forEach { scene -> if (name != scene.name) sceneManager.reloadScene(scene.id) }
+
         gameManager = GameManager()
         dialogManager = DialogManager()
         missionManager = MissionManager()
@@ -173,13 +175,9 @@ class MainMenu : GameScene(MAIN_MENU_SCENE) {
         timeManager.year = 2024
         timeManager.month = 7
 
-
-        val sceneCheck = sceneManager.getSceneByName(gameManager.currentScene) ?: return
-        sceneManager.reloadScene(sceneCheck.id)
-
-        val secondScene = sceneManager.getSceneByName(gameManager.currentScene) ?: return
-        secondScene.enable()
-        secondScene.mainCamera.enable()
+        val scene = sceneManager.getSceneByName(gameManager.currentScene) ?: return
+        scene.enable()
+        scene.mainCamera.enable()
 
         mainCamera.disable()
         disable()
