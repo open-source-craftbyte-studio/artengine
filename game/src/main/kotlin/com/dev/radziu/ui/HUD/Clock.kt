@@ -3,7 +3,6 @@ package main.kotlin.com.dev.radziu.ui.HUD
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import com.dev.radziu.types.`object`.HorizontalAlignment
-import main.kotlin.com.dev.radziu.services.saveManager
 import main.kotlin.com.dev.radziu.services.timeManager
 
 class Clock(name: String, scene: GameScene) : GameObject(name, scene) {
@@ -48,10 +47,7 @@ class Clock(name: String, scene: GameScene) : GameObject(name, scene) {
         )
     }
 
-    fun save(fileName: String, prefix: String) {
-        saveManager.saveData(fileName, "${prefix}.game_objects.${name}.test", "test")
-    }
-
+    fun save(fileName: String, prefix: String) {}
     fun load(fileName: String, prefix: String) {}
 }
 

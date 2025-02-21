@@ -38,6 +38,8 @@ class School : GameScene(SCHOOL_SCENE) {
         val door4 = createObject("Door4", SchoolDoor::class)
         door4.directionScene = SCHOOL_DESIGN_LAB
         door4.setAtCenterOfPoint(center.first + 600, center.second - 300)
+
+        createObject("Rector", Rector::class, center.first - 400, center.second - 50)
     }
 
     override fun earlyUpdate() {

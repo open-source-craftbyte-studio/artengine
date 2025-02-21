@@ -3,6 +3,7 @@ package main.kotlin.com.dev.radziu.ui.HUD
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import com.dev.radziu.types.`object`.HorizontalAlignment
+import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.playerStats
 import main.kotlin.com.dev.radziu.services.saveManager
 
@@ -50,15 +51,15 @@ class SkillTree(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     override fun update() {
-        skillPoints.textUpdate("Free SP: ${playerStats.skillTree.skillPoints}")
-        experience.textUpdate("EXP: ${playerStats.currentExp}/${playerStats.neededExp}")
-        lvl.textUpdate("LVL:  ${playerStats.level}")
-        energyLvl.textUpdate("Energy: ${playerStats.skillTree.energyLvl}")
-        learningLvl.textUpdate("Learning: ${playerStats.skillTree.learningLvl}")
-        programmingLvl.textUpdate("Programming LVL: ${playerStats.skillTree.programmingLvl}")
-        graphicsLvl.textUpdate("Graphics LVL: ${playerStats.skillTree.graphicsLvl}")
-        gameDesginSkillsLvl.textUpdate("Game Design LVL: ${playerStats.skillTree.gameDesignLvl}")
-        workLvl.textUpdate("Hardworking: ${playerStats.skillTree.workLvl}")
+        skillPoints.textUpdate("${i18n.T("ui.free_sp")} ${playerStats.skillTree.skillPoints}")
+        experience.textUpdate("${i18n.T("ui.exp")} ${playerStats.currentExp}/${playerStats.neededExp}")
+        lvl.textUpdate("${i18n.T("ui.lvl")} ${playerStats.level}")
+        energyLvl.textUpdate("${i18n.T("ui.energy_lvl")} ${playerStats.skillTree.energyLvl}")
+        learningLvl.textUpdate("${i18n.T("ui.learning_lvl")} ${playerStats.skillTree.learningLvl}")
+        programmingLvl.textUpdate("${i18n.T("ui.programming_lvl")} ${playerStats.skillTree.programmingLvl}")
+        graphicsLvl.textUpdate("${i18n.T("ui.graphics_lvl")} ${playerStats.skillTree.graphicsLvl}")
+        gameDesginSkillsLvl.textUpdate("${i18n.T("ui.game_design_lvl")} ${playerStats.skillTree.gameDesignLvl}")
+        workLvl.textUpdate("${i18n.T("ui.work_lvl")} ${playerStats.skillTree.workLvl}")
     }
 
     override fun onDisable() {
@@ -135,10 +136,7 @@ class SkillTree(name: String, scene: GameScene) : GameObject(name, scene) {
         upgradeGameDesignSkillsLvl.setAtCenterOfPoint(startButtonX, startY)
     }
 
-    fun save(fileName: String, prefix: String) {
-        saveManager.saveData(fileName, "${prefix}.game_objects.${name}.test", "test")
-    }
-
+    fun save(fileName: String, prefix: String) {}
     fun load(fileName: String, prefix: String) {}
 }
 

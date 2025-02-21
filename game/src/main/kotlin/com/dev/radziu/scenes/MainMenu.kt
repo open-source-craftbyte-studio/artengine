@@ -6,8 +6,12 @@ import com.dev.radziu.managers.KEY
 import com.dev.radziu.managers.inputManager
 import com.dev.radziu.managers.sceneManager
 import com.dev.radziu.types.GameScene
+import main.kotlin.com.dev.radziu.i18n.eng
+import main.kotlin.com.dev.radziu.i18n.pl as pl
+import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.DialogManager
 import main.kotlin.com.dev.radziu.services.GameManager
+import main.kotlin.com.dev.radziu.services.LearningManager
 import main.kotlin.com.dev.radziu.services.MissionManager
 import main.kotlin.com.dev.radziu.services.PlayerEquipment
 import main.kotlin.com.dev.radziu.services.PlayerStats
@@ -15,6 +19,7 @@ import main.kotlin.com.dev.radziu.services.SaveManager
 import main.kotlin.com.dev.radziu.services.TimeManager
 import main.kotlin.com.dev.radziu.services.dialogManager
 import main.kotlin.com.dev.radziu.services.gameManager
+import main.kotlin.com.dev.radziu.services.learningManager
 import main.kotlin.com.dev.radziu.services.missionManager
 import main.kotlin.com.dev.radziu.services.playerEquipment
 import main.kotlin.com.dev.radziu.services.playerStats
@@ -30,6 +35,7 @@ const val MAIN_MENU_SCENE = "main_menu_scene"
 class MainMenu : GameScene(MAIN_MENU_SCENE) {
     private val musicLoop = soundManger.createSound("loop", "/scenes/sounds/ambient.wav")
     private var isSaveMenuOn = false
+    private var isSettingsMenuOn = false
 
     private val play = createObject("play", MainMenuButton::class)
     private val settings = createObject("settings", MainMenuButton::class)
@@ -39,7 +45,9 @@ class MainMenu : GameScene(MAIN_MENU_SCENE) {
     private val save1 = createObject("save1", MainMenuButton::class)
     private val save2 = createObject("save2", MainMenuButton::class)
     private val save3 = createObject("save3", MainMenuButton::class)
-    private val exitSave = createObject("exitSave", MainMenuButton::class)
+    private val returnButton = createObject("exitSave", MainMenuButton::class)
+
+    private val lang = createObject("lang", MainMenuButton::class)
 
     private val space = 20
     private val height = 100
@@ -55,50 +63,72 @@ class MainMenu : GameScene(MAIN_MENU_SCENE) {
 
         yOffset -= height + space
         exit.setAtTopRightCorner(xOffset, yOffset)
-        exit.setData("Exit", height, width) {
+        exit.setData("ui.exit", height, width) {
             if (inputManager.onMousePress(KEY._MOUSE_BUTTON_1)) {
                 gameCanvas.setNewCursor(Cursor.getDefaultCursor())
                 game.exit()
             }
         }
 
-        exitSave.setAtTopRightCorner(xOffset, yOffset)
-        exitSave.setData("Return", height, width) {
+        returnButton.setAtTopRightCorner(xOffset, yOffset)
+        returnButton.setData("ui.return", height, width) {
             if (inputManager.onMousePress(KEY._MOUSE_BUTTON_1)) {
                 gameCanvas.setNewCursor(Cursor.getDefaultCursor())
-                changeSettingsMenu()
+                if (isSaveMenuOn) {
+                    changeSaveContextStatus()
+                }
+
+                if (isSettingsMenuOn) {
+                    changeSettingsContextStatus()
+                }
             }
         }
 
         yOffset -= height + space
-        exitSave.disable()
+        returnButton.disable()
 
         settings.setAtTopRightCorner(xOffset, yOffset)
-        settings.setData("Settings", height, width) {}
+        settings.setData("ui.settings", height, width) {
+            if (inputManager.onMousePress(KEY._MOUSE_BUTTON_1)) changeSettingsContextStatus()
+        }
         save3.setAtTopRightCorner(xOffset, yOffset)
-        save3.setData("Save 3", height, width) {
+        save3.setData("ui.save_3", height, width) {
             if (inputManager.onMousePress(KEY._MOUSE_BUTTON_1)) readSave("save3")
         }
+
+        lang.setAtTopRightCorner(xOffset, yOffset)
+        lang.setData("ui.lang", height, width) {
+            if (inputManager.onMousePress(KEY._MOUSE_BUTTON_1)) {
+                if (i18n.currentLanguage == eng) {
+                    i18n.changeLanguage(pl)
+                } else {
+                    i18n.changeLanguage(eng)
+                }
+            }
+        }
+
+
         yOffset -= height + space
         save3.disable()
+        lang.disable()
 
         loadButton.setAtTopRightCorner(xOffset, yOffset)
-        loadButton.setData("Load", height, width) {
-            if (inputManager.onMousePress(KEY._MOUSE_BUTTON_1)) changeSettingsMenu()
+        loadButton.setData("ui.load", height, width) {
+            if (inputManager.onMousePress(KEY._MOUSE_BUTTON_1)) changeSaveContextStatus()
         }
         save2.setAtTopRightCorner(xOffset, yOffset)
-        save2.setData("Save 2", height, width) {
+        save2.setData("ui.save_2", height, width) {
             if (inputManager.onMousePress(KEY._MOUSE_BUTTON_1)) readSave("save2")
         }
         yOffset -= height + space
         save2.disable()
 
         play.setAtTopRightCorner(xOffset, yOffset)
-        play.setData("Start", height, width) {
+        play.setData("ui.start", height, width) {
             if (inputManager.onMousePress(KEY._MOUSE_BUTTON_1)) startNewGame()
         }
         save1.setAtTopRightCorner(xOffset, yOffset)
-        save1.setData("Save 1", height, width) {
+        save1.setData("ui.save_1", height, width) {
             if (inputManager.onMousePress(KEY._MOUSE_BUTTON_1)) readSave("save1")
         }
         save1.disable()
@@ -112,7 +142,29 @@ class MainMenu : GameScene(MAIN_MENU_SCENE) {
         musicLoop.fadeOut(1000)
     }
 
-    fun changeSettingsMenu() {
+    fun changeSettingsContextStatus() {
+        isSettingsMenuOn = !isSettingsMenuOn
+
+        if (isSettingsMenuOn) {
+            play.disable()
+            loadButton.disable()
+            settings.disable()
+            exit.disable()
+
+            lang.enable()
+            returnButton.enable()
+        } else {
+            play.enable()
+            loadButton.enable()
+            settings.enable()
+            exit.enable()
+
+            lang.disable()
+            returnButton.disable()
+        }
+    }
+
+    fun changeSaveContextStatus() {
         isSaveMenuOn = !isSaveMenuOn
 
         if (isSaveMenuOn) {
@@ -124,7 +176,7 @@ class MainMenu : GameScene(MAIN_MENU_SCENE) {
             save1.enable()
             save2.enable()
             save3.enable()
-            exitSave.enable()
+            returnButton.enable()
         } else {
             play.enable()
             loadButton.enable()
@@ -134,7 +186,7 @@ class MainMenu : GameScene(MAIN_MENU_SCENE) {
             save1.disable()
             save2.disable()
             save3.disable()
-            exitSave.disable()
+            returnButton.disable()
         }
     }
 
@@ -150,6 +202,7 @@ class MainMenu : GameScene(MAIN_MENU_SCENE) {
             playerStats = PlayerStats()
             saveManager = SaveManager()
             timeManager = TimeManager()
+            learningManager = LearningManager()
             timeManager.startTimeLoop()
 
             saveManager.loadGame(saveName)
@@ -159,11 +212,11 @@ class MainMenu : GameScene(MAIN_MENU_SCENE) {
 
             mainCamera.disable()
             disable()
-            changeSettingsMenu()
+            changeSaveContextStatus()
             gameCanvas.setNewCursor(Cursor.getDefaultCursor())
         } catch(err: Exception) {
             startNewGame()
-            changeSettingsMenu()
+            changeSaveContextStatus()
         }
     }
 
@@ -178,6 +231,7 @@ class MainMenu : GameScene(MAIN_MENU_SCENE) {
         playerStats = PlayerStats()
         saveManager = SaveManager()
         timeManager = TimeManager()
+        learningManager = LearningManager()
 
         timeManager.hour = 6
         timeManager.year = 2024

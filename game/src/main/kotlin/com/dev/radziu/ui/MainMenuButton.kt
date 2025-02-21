@@ -6,6 +6,7 @@ import com.dev.radziu.types.`object`.GameObject
 import com.dev.radziu.types.`object`.GameObjectType
 import main.kotlin.com.dev.radziu.custom.Button
 import main.kotlin.com.dev.radziu.services.saveManager
+import main.kotlin.com.dev.radziu.services.i18n
 import java.awt.Color
 import java.awt.Cursor
 import kotlin.concurrent.thread
@@ -15,6 +16,7 @@ class MainMenuButton(name: String, scene: GameScene) : GameObject(name, scene) {
     private val transitionSteps = 50
     private val transitionDelay = 4L
     private val opacity = 230
+    private var textKey = ""
     var method: () -> Unit = {}
 
     init {
@@ -86,17 +88,20 @@ class MainMenuButton(name: String, scene: GameScene) : GameObject(name, scene) {
         newWidth: Int,
         newMethod: () -> Unit
     ) {
+        textKey = textValue
+
         var button = text as Button
-        button.textValue = textValue
+        button.textValue = i18n.T(textKey)
 
         this.height = newHeight
         this.width = newWidth
         this.method = newMethod
     }
 
-    fun save(fileName: String, prefix: String) {
-        saveManager.saveData(fileName, "${prefix}.game_objects.${name}.test", "test")
-    }
-
+    fun save(fileName: String, prefix: String) {}
     fun load(fileName: String, prefix: String) {}
+    fun reloadLang() {
+        var button = text as Button
+        button.textValue = i18n.T(textKey)
+    }
 }

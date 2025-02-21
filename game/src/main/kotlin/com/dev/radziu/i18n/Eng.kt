@@ -4,12 +4,35 @@ val eng = Eng()
 
 class Eng: Lang() {
     init {
+        translations["ui"] = mapOf(
+            "exit" to "Exit",
+            "return" to "Return",
+            "settings" to "Settings",
+            "lang" to "Change language to PL",
+            "load" to "Load",
+            "start" to "Start",
+            "save_1" to "Save 1",
+            "save_2" to "Save 2",
+            "save_3" to "Save 3",
+            "free_sp" to "Free SP:",
+            "exp" to "EXP:",
+            "lvl" to "LVL:",
+            "energy_lvl" to "Energy:",
+            "learning_lvl" to "Learning:",
+            "programming_lvl" to "Programming LVL:",
+            "graphics_lvl" to "Graphics LVL:",
+            "game_design_lvl" to "Game Design LVL:",
+            "work_lvl" to "Hardworking:",
+            "energy" to "Energy:",
+            "money" to "Money:",
+            "monster" to "Monster:",
+        )
+
         translations["unique"] = mapOf(
             "anastazjaText" to "Hi!",
             "alexText" to "Hi!",
             "dorianText" to "Hi!",
             "frogText" to "What kind of Monster, crazy?",
-            "working" to "Working",
             "working" to "Working",
             "tired" to "I'm tired boss!",
             "brokiee" to "I don't have enough cash!",
@@ -36,6 +59,12 @@ class Eng: Lang() {
             "pcd_dialogs" to "Press F to create dialogs",
             "pcd_req_lvl_13" to "You require level 13 to create GDO",
             "pcd_req_lvl_7" to "You require level 7 to create dialogs",
+            "hoboText" to "Manager...",
+            "belferProgrammingText" to "Press F to start exam",
+            "belferGraphicText" to "Press F to start exam",
+            "belferDesignText" to "Press F to start exam",
+            "rectorText" to "Press F to finish game",
+            "learning" to "learns",
         )
 
         translations["days"] = mapOf(
@@ -94,6 +123,58 @@ class Eng: Lang() {
             "10" to  mapOf(
                 "title" to "Buy and drink one monster in Żabka.",
                 "desc" to "To the bottom.",
+            ),
+            "11" to mapOf(
+                "title" to "Graphics Exam 1.",
+                "desc" to "Pass the first graphics exam.",
+            ),
+            "12" to mapOf(
+                "title" to "Programming Exam 1.",
+                "desc" to "Pass the first programming exam.",
+            ),
+            "13" to mapOf(
+                "title" to "Game Design Exam 1.",
+                "desc" to "Pass the first game design exam.",
+            ),
+            "14" to mapOf(
+                "title" to "Graphics Exam 2.",
+                "desc" to "Pass the second graphics exam.",
+            ),
+            "15" to mapOf(
+                "title" to "Programming Exam 2.",
+                "desc" to "Pass the second programming exam.",
+            ),
+            "16" to mapOf(
+                "title" to "Game Design Exam 2.",
+                "desc" to "Pass the second game design exam.",
+            ),
+            "17" to mapOf(
+                "title" to "Graphics Exam 3.",
+                "desc" to "Pass the third graphics exam.",
+            ),
+            "18" to mapOf(
+                "title" to "Programming Exam 3.",
+                "desc" to "Pass the third programming exam.",
+            ),
+            "19" to mapOf(
+                "title" to "Game Design Exam 3.",
+                "desc" to "Pass the third game design exam.",
+            ),
+            "20" to mapOf(
+                "title" to "Return to the rector to complete the school year.",
+                "desc" to "When you have completed all exams return to the rector to complete the game.",
+            ),
+            "21" to mapOf(
+                "title" to "Operation 'Drink of the Gods'.",
+                "desc" to "Buy a drink for Mietek that meets his criteria: flavor, price, and volume. Maybe Programming Teacher has some recommendation?",
+            ),
+            "22" to mapOf(
+                "title" to "Artifact of Lost Times.",
+                "desc" to "Find Mietek's lost bottle cap – apparently, it was unique, but it got misplaced somewhere. It will be in the dormitory.",
+            ),
+            "23" to mapOf(
+                "title" to "Discount Code.",
+                "desc" to "According to Mietek, every Żabka has a 'secret code' that grants a discount or a free product. Your task? Ask the cashier if such a thing exists and how it works!",
             ),
         )
 
@@ -257,6 +338,65 @@ class Eng: Lang() {
                 "7" to "For now! But don’t get too comfortable, I might need you again.",
                 "8" to "Yeah, I figured."
             ),
+            "rector_1" to mapOf(
+                "0" to "Nikodem, right? Welcome to the university. Well, you've taken the first step – you came.",
+                "1" to "You'll see, this place draws you in faster than the best game.",
+                "2" to "Maybe everything seems a bit overwhelming now – new faces, new rules, new challenges.",
+                "3" to "But let me tell you one thing: this course is not just about exams and grades.",
+                "4" to "It’s mainly about the people you’ll meet and the projects you’ll create together.",
+                "5" to "Of course, formalities are unavoidable – to move forward, you need to pass your courses.",
+                "6" to "From theory to practice. But what you build beyond grades is just as important.",
+                "7" to "Game development is not a sprint, it’s a marathon – full of mistakes, fixes, and surprises.",
+                "8" to "In a few years, you might be an expert in coding, design, or graphics.",
+                "9" to "But if you’re the one who can collaborate and whom others want on their team – ",
+                "10" to "then you have a real advantage.",
+                "11" to "And now – take a look around. The hall isn’t where the real magic happens.",
+                "12" to "The graphic studio, the labs – that’s where your journey begins.",
+                "13" to "Good luck, Nikodem. We’ll be watching your progress."
+            ),
+            "rector_2" to mapOf(
+                "0" to "Well, well... Nikodem. You look different than at the start of the year.",
+                "1" to "You know, it’s interesting how a person changes after facing the fire of the first year.",
+                "2" to "I remember when you stood here for the first time. Maybe a bit lost,",
+                "3" to "maybe wondering if you were in the right place. And now? Now you know.",
+                "4" to "You know what real learning is. You know that theory is one thing, but practice…",
+                "5" to "practice is a whole different beast. I saw you working on projects,",
+                "6" to "fighting bugs, sometimes cursing under your breath when something didn’t work.",
+                "7" to "But I also saw you learning from mistakes, becoming part of this community.",
+                "8" to "Congratulations, Nikodem. You’ve cleared another level of your life.",
+                "9" to "Now it’s time for the next one."
+            ),
+            "hobo_1" to mapOf(
+                "0" to "Hey, Mietek, what’s up?",
+                "1" to "Ah, finally, someone useful! Listen, I need a drink, but not just any drink...",
+                "2" to "What kind of drink are we talking about?",
+                "3" to "It has to be just right: the perfect flavor, the right price, and of course, a good size. But I can’t be bothered to choose...",
+                "4" to "So you want me to do your shopping for you?",
+                "5" to "Exactly! But don’t screw it up. Ask the Programming Teacher, he knows a thing or two about drinks. And then, hit the store!",
+            ),
+            "hobo_2" to mapOf(
+                "0" to "Here’s your drink. Happy now?",
+                "1" to "Hmm... Not bad! You might be useful after all. But I have another task for you.",
+                "2" to "Oh no... What now?",
+                "3" to "I lost something very valuable—a bottle cap. But not just any cap, it’s special. I need you to find it.",
+                "4" to "A... bottle cap? Seriously?",
+                "5" to "Dead serious. It should be somewhere in the dormitory. Now go!",
+            ),
+            "hobo_3" to mapOf(
+                "0" to "Found your bottle cap. It was in the dormitory.",
+                "1" to "You have no idea how much this means to me... Anyway, there’s one more thing.",
+                "2" to "Of course there is.",
+                "3" to "There’s a secret code in Żabka that gets you discounts or free stuff. At least, that’s what I’ve heard...",
+                "4" to "And you want me to test this urban legend?",
+                "5" to "Exactly! Go talk to a cashier and figure it out!",
+            ),
+            "hobo_4" to mapOf(
+                "0" to "Alright, I asked the cashier. There's no secret code.",
+                "1" to "WHAT?! That’s impossible! My whole life has been a lie...",
+                "2" to "Yeah, sorry to break it to you. Anyway, that’s all, right?",
+                "3" to "Yeah... I guess I owe you one. Thanks, Nikodem.",
+                "4" to "No problem. Just... no more wild theories, okay?",
+            )
         )
     }
 }

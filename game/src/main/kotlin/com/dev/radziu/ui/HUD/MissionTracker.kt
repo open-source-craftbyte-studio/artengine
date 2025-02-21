@@ -14,6 +14,7 @@ import java.awt.Color
 import java.awt.font.TextAttribute
 import kotlin.concurrent.thread
 import kotlinx.serialization.json.Json
+import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.saveManager
 import java.awt.Cursor
 
@@ -181,7 +182,7 @@ class MissionTracker(name: String, scene: GameScene) : GameObject(name, scene) {
                     try {
                         side.enable()
                         val line = " ".repeat(100)
-                        missionDescription.set(missionEntity.text + "\n$line\n$line\n"  + missionEntity.description, HorizontalAlignment.LEFT, 250, 24)
+                        missionDescription.set(i18n.T(missionEntity.text) + "\n$line\n$line\n"  + i18n.T(missionEntity.description), HorizontalAlignment.LEFT, 250, 24)
                         missionDescription.text.overflowStyle = TextOverflowStyle.WRAP
                         missionDescription.text.color = Color.BLACK
                         missionDescription.height = 440
@@ -210,7 +211,7 @@ class MissionTracker(name: String, scene: GameScene) : GameObject(name, scene) {
         missionBG.sprite.clipRight = 140
 
         val missionText = assignedGameScene.createObject("mission_text_${missionEntity.id}", TextHUD::class)
-        missionText.set(missionEntity.text, HorizontalAlignment.LEFT, 500)
+        missionText.set(i18n.T(missionEntity.text), HorizontalAlignment.LEFT, 500)
         missionText.height = 92
         missionText.text.overflowStyle = TextOverflowStyle.WRAP
         missionText.text.verticalAlignment = VerticalAlignment.MIDDLE
@@ -287,10 +288,7 @@ class MissionTracker(name: String, scene: GameScene) : GameObject(name, scene) {
         }
     }
 
-    fun save(fileName: String, prefix: String) {
-        saveManager.saveData(fileName, "${prefix}.game_objects.${name}.test", "test")
-    }
-
+    fun save(fileName: String, prefix: String) {}
     fun load(fileName: String, prefix: String) {}
 }
 

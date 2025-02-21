@@ -4,7 +4,9 @@ import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.objects.Alex
 import main.kotlin.com.dev.radziu.objects.Anastazja
 import main.kotlin.com.dev.radziu.objects.Dorian
+import main.kotlin.com.dev.radziu.objects.Hobo
 import main.kotlin.com.dev.radziu.objects.Player
+import main.kotlin.com.dev.radziu.objects.Rector
 import main.kotlin.com.dev.radziu.objects.ZabkaEmployee
 
 var dialogManager = DialogManager()
@@ -25,6 +27,12 @@ class DialogManager {
         ALEX_DIALOG_2 to { args -> alexDialog2(args[0] as Alex, args[1] as Player)},
         ALEX_DIALOG_3 to { args -> alexDialog3(args[0] as Alex, args[1] as Player)},
         ALEX_DIALOG_4 to { args -> alexDialog4(args[0] as Alex, args[1] as Player)},
+        RECTOR_DIALOG_1 to { args -> rectorDialog1(args[0] as Rector, args[1] as Player)},
+        RECTOR_DIALOG_2 to { args -> rectorDialog2(args[0] as Rector, args[1] as Player)},
+        HOBO_DIALOG_1 to { args -> dialogHobo1(args[0] as Hobo, args[1] as Player)},
+        HOBO_DIALOG_2 to { args -> dialogHobo2(args[0] as Hobo, args[1] as Player)},
+        HOBO_DIALOG_3 to { args -> dialogHobo3(args[0] as Hobo, args[1] as Player)},
+        HOBO_DIALOG_4 to { args -> dialogHobo4(args[0] as Hobo, args[1] as Player)},
     )
 
     fun startDialog(id: String, args: Array<Any?>) {
@@ -333,6 +341,117 @@ class DialogManager {
         missionManager.setMissionAsDone("9", player)
     }
 
+    fun dialogHobo1(hobo: Hobo, player: Player) {
+        handleDialog(
+            listOf(
+                player to "dialog.hobo_1.0",
+                hobo to "dialog.hobo_1.1",
+                player to "dialog.hobo_1.2",
+                hobo to "dialog.hobo_1.3",
+                player to "dialog.hobo_1.4",
+                hobo to "dialog.hobo_1.5",
+            )
+        )
+
+        missionManager.addMission(mission21, player)
+    }
+
+    fun dialogHobo2(hobo: Hobo, player: Player) {
+        handleDialog(
+            listOf(
+                player to "dialog.hobo_2.0",
+                hobo to "dialog.hobo_2.1",
+                player to "dialog.hobo_2.2",
+                hobo to "dialog.hobo_2.3",
+                player to "dialog.hobo_2.4",
+                hobo to "dialog.hobo_2.5",
+            )
+        )
+
+        missionManager.setMissionAsDone("21", player)
+        missionManager.addMission(mission22, player)
+    }
+
+
+    fun dialogHobo3(hobo: Hobo, player: Player) {
+        handleDialog(
+            listOf(
+                player to "dialog.hobo_3.0",
+                hobo to "dialog.hobo_3.1",
+                player to "dialog.hobo_3.2",
+                hobo to "dialog.hobo_3.3",
+                player to "dialog.hobo_3.4",
+                hobo to "dialog.hobo_3.5",
+            )
+        )
+
+        missionManager.setMissionAsDone("22", player)
+        missionManager.addMission(mission23, player)
+    }
+
+    fun dialogHobo4(hobo: Hobo, player: Player) {
+        handleDialog(
+            listOf(
+                player to "dialog.hobo_4.0",
+                hobo to "dialog.hobo_4.1",
+                player to "dialog.hobo_4.2",
+                hobo to "dialog.hobo_4.3",
+                player to "dialog.hobo_4.4",
+            )
+        )
+
+        missionManager.setMissionAsDone("23", player)
+    }
+
+
+    private fun rectorDialog1(rector: Rector, player: Player) {
+        handleDialog(
+            listOf(
+                rector to "dialog.rector_1.0",
+                rector to "dialog.rector_1.1",
+                rector to "dialog.rector_1.2",
+                rector to "dialog.rector_1.3",
+                rector to "dialog.rector_1.4",
+                rector to "dialog.rector_1.5",
+                rector to "dialog.rector_1.6",
+                rector to "dialog.rector_1.7",
+                rector to "dialog.rector_1.8",
+                rector to "dialog.rector_1.9",
+                rector to "dialog.rector_1.10",
+                rector to "dialog.rector_1.11",
+                rector to "dialog.rector_1.12",
+                rector to "dialog.rector_1.13",
+            )
+        )
+
+        missionManager.setMissionAsDone("0", player)
+        missionManager.addMission(mission20, player)
+        missionManager.addMission(mission11, player)
+        missionManager.addMission(mission12, player)
+        missionManager.addMission(mission13, player)
+    }
+
+    private fun rectorDialog2(rector: Rector, player: Player) {
+        handleDialog(
+            listOf(
+                rector to "dialog.rector_2.0",
+                rector to "dialog.rector_2.1",
+                rector to "dialog.rector_2.2",
+                rector to "dialog.rector_2.3",
+                rector to "dialog.rector_2.4",
+                rector to "dialog.rector_2.5",
+                rector to "dialog.rector_2.6",
+                rector to "dialog.rector_2.7",
+                rector to "dialog.rector_2.8",
+                rector to "dialog.rector_2.9",
+            )
+        )
+
+        missionManager.setMissionAsDone("20", player)
+        // todo end game
+    }
+
+
     fun save(fileName: String) {
         saveManager.saveData(fileName, "dialogManager.used", usedDialogs.joinToString(","))
     }
@@ -360,3 +479,11 @@ const val DORIAN_DIALOG_1 = "dorianDialog1"
 const val DORIAN_DIALOG_2 = "dorianDialog2"
 const val DORIAN_DIALOG_3 = "dorianDialog3"
 const val DORIAN_DIALOG_4 = "dorianDialog4"
+
+const val RECTOR_DIALOG_1 = "rectorDialog1"
+const val RECTOR_DIALOG_2 = "rectorDialog2"
+
+const val HOBO_DIALOG_1 = "hoboDialog1"
+const val HOBO_DIALOG_2 = "hoboDialog2"
+const val HOBO_DIALOG_3 = "hoboDialog3"
+const val HOBO_DIALOG_4 = "hoboDialog4"

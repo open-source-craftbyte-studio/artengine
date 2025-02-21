@@ -20,6 +20,7 @@ class SchoolGraphicLabLab : GameScene(SCHOOL_GRAPHIC_LAB) {
         val center = mainCamera.getCenterPoint()
         createObject("anastazja", Anastazja::class, center.first + 50, center.second - 50)
         createObject("GraphicPC", GraphicPC::class, center.first - 600, center.second - 200)
+        createObject("belferGraphic", BelferGraphic::class, center.first + 400, center.second - 50)
 
         player.setAtCenterOfPoint(center.first + 700, center.second + 380)
         door.setAtCenterOfPoint(center.first + 700, center.second + 300)

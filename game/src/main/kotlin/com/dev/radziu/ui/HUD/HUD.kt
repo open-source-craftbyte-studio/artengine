@@ -70,6 +70,8 @@ class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     override fun update() {
+        // TODO bug on frezze when dialog is running you can open sth and del freeze
+
         if (player == null) {
             player = assignedGameScene.getGameObject(PLAYER_OBJECT) as Player
             return
@@ -162,10 +164,7 @@ class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
         exitButton.setAtCenterOfPoint(center.first, center.second + 220)
     }
 
-    fun save(fileName: String, prefix: String) {
-        saveManager.saveData(fileName, "${prefix}.game_objects.${name}.test", "test")
-    }
-
+    fun save(fileName: String, prefix: String) {}
     fun load(fileName: String, prefix: String) {}
 }
 

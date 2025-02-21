@@ -23,6 +23,7 @@ class SchoolProgrammingLab : GameScene(SCHOOL_PROGRAMMING_LAB) {
         val center = mainCamera.getCenterPoint()
         createObject("dorian", Dorian::class, center.first + 50, center.second - 50)
         createObject("ProgrammingPC", ProgrammingPC::class, center.first - 600, center.second - 200)
+        createObject("belferProgramming", BelferProgramming::class, center.first + 400, center.second - 50)
 
         card.x = center.first + 600
         card.y = center.second - 200

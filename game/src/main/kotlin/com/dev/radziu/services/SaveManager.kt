@@ -99,6 +99,7 @@ class SaveManager {
         gameManager.save(fileName)
         playerStats.save(fileName)
         missionManager.save(fileName)
+        learningManager.save(fileName)
         runMethodForScenesAndObjects("save", fileName)
     }
 
@@ -109,6 +110,7 @@ class SaveManager {
         gameManager.load(fileName)
         playerStats.load(fileName)
         missionManager.load(fileName)
+        learningManager.load(fileName)
         runMethodForScenesAndObjects("load", fileName)
     }
 

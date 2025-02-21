@@ -40,17 +40,16 @@ Czy uda Ci się osiągnąć równowagę między nauką, życiem a zabawą i spe�
 ### Mechaniki gry
 
 **Podstawowe mechaniki:**
-- Ruch postaci (poruszanie się, skoki, interakcje).
-- System kolizji (wg Twojej implementacji w silniku).
+- Ruch postaci.
+- Interackje z światem
+- System kolizji.
 - Gromadzenie przedmiotów.
 - Rozwój postaci.
 - Zaawansowane mechaniki:
   - Fizyka
   - Interakcje z otoczeniem
   - System dźwięku
-- Unikalne cechy:
-  - Nękanie Nikodema
-
+  
 ### Fabuła i świat gry
 **Historia:**
 
@@ -63,6 +62,12 @@ To właśnie Twoim zadaniem jest poprowadzenie Nikodema przez tę wyjątkową pr
 **Postacie:**
    - Nikodem
    - Pan z Żabki
+   - Student (specjalizacja programowanie)
+   - Student (specjalizacja grafika)
+   - Student (specjalizacja game desgin)
+   - Nauczyciel (specjalizacja programowanie)
+   - Nauczyciel (specjalizacja grafika)
+   - Nauczyciel (specjalizacja game desgin)
 
 **Kluczowe lokacje:**
 - **Collegium da Vinci** – Główna uczelnia Nikodema, gdzie odbywają się wykłady, ćwiczenia i egzaminy. Miejsce, gdzie zdobywa wiedzę, ale również nawiązuje relacje z innymi studentami i wykładowcami.
@@ -90,59 +95,49 @@ Gracz wciela się w postać Nikodema i staje przed wyzwaniem pokierowania jego �
 
 Czy uda Ci się pomóc Nikodemowi odnaleźć drogę do sukcesu? Decyzje, które podejmiesz, będą miały wpływ na jego przyszłość!
 
-### Interfejs użytkownika (UI)
-   Ekran gry:
-   HUD (np. pasek zdrowia, licznik punktów).
-   Mini-mapa (jeśli dotyczy).
-   Menu gry:
-   Menu główne, ustawienia, ekran pauzy.
-   Animacje i interakcje:
-   Przejścia między ekranami.
-   Reakcje UI na wejścia gracza.
-
 ### System techniczny
-   Silnik gry: Własny, napisany w Kotlinie.
+Silnik gry: Własny, napisany w Kotlinie.
 
 Podstawowe komponenty:
+- System scen
+- Fizyka i kolizje
+- Animacje
+- Dźwięk
+- Rendering z kamerą
 
-System scen (SceneManager).
-Fizyka i kolizje (GameObject).
-Animacje (Animation).
-Dźwięk (SoundManager).
-Rendering z kamerą (GameCanvas).
 Performance i optymalizacja:
+- Docelowy FPS: 144 klatki/s.
+- Użycie wątków
 
-Docelowy FPS: 60 klatek/s.
-Użycie wątków (np. renderowanie, aktualizacja fizyki).
 ### Grafika i dźwięk
-   Styl graficzny:
-   Przykład: Minimalistyczny, inspirowany pixel-artem.
-   Animacje:
-   Lista potrzebnych animacji (chodzenie, skakanie, atak).
-   Dźwięk:
-   Efekty dźwiękowe (np. skok, kolizja).
-   Muzyka tła.
+Styl graficzny
+- Minimalistyczny, inspirowany pixel-artem.
+
+Dźwięk:
+- Styl retro.
+
+Efekty dźwiękowe:
+- Skok
+- Kolizja
+
+Muzyka:
+- Muzyka tła.
+
 ### Poziomy i projektowanie lokacji
-   Układ poziomów:
-   Liczba poziomów.
-   Wygląd i tematyka (np. poziom 1: start w mieście).
-   Przeciwnicy i wyzwania:
-   Rodzaje przeciwników i ich mechaniki.
-   Trudność (np. wzrost poziomu trudności).
-### Testy i iteracje
-   Plan testowania:
-   Testy mechanik (ruch, kolizje).
-   Testy wydajności (FPS, stabilność).
-   Testy grywalności (feedback od graczy).
-   Iteracje:
-   Harmonogram ulepszania kluczowych elementów.
-### Harmonogram
-   Kamienie milowe:
-   Prototyp: Ruch, kolizje, kamera (miesiąc 1).
-   System animacji i dźwięku (miesiąc 2).
-   Pierwszy poziom grywalny (miesiąc 3).
+Liczba lokacji: 14
 
-### Dokumentacja techniczna
-
-Opis kodu i modułów: Kluczowe klasy i ich rola.
-Diagramy UML (jeśli potrzebne): Architektura silnika.
+Układ lokacji:
+- Miasto
+    - Sklep
+    - Bursa
+        - Korytarz
+        - Pokój bohatera
+        - Pokój ucznia 1
+        - Pokój ucznia 2
+        - Pokój ucznia 3
+    - CDV
+        - Korytarz
+            - Biblioteka
+            - Pracownia Graficzna
+            - Pracownia Informatyczna
+            - Pracowania Desginerska

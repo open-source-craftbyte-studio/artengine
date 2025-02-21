@@ -4,6 +4,7 @@ import com.dev.radziu.game
 import main.kotlin.com.dev.radziu.objects.Player
 import com.dev.radziu.types.GameScene
 import main.kotlin.com.dev.radziu.objects.Dormitory
+import main.kotlin.com.dev.radziu.objects.Hobo
 import main.kotlin.com.dev.radziu.objects.PLAYER_OBJECT
 import main.kotlin.com.dev.radziu.objects.School
 import main.kotlin.com.dev.radziu.objects.Shop
@@ -26,6 +27,8 @@ class City : GameScene(CITY_SCENE) {
 
         val shop = createObject("Shop", Shop::class)
         shop.setAtCenterOfPoint(0.0, center.second + 100)
+
+        val hobo = createObject("Hobo", Hobo::class, -500.0, center.second + 200.0)
 
         val school = createObject("School", School::class)
         school.setAtCenterOfPoint(900.0, center.second + 100)

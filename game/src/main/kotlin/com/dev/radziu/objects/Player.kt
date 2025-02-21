@@ -134,7 +134,7 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
         }
 
         speedAnimation()
-        speechBubble.setAtTopOfPoint(x + 20, y)
+        speechBubble.setAtTopOfPoint(x + 20, y - 80)
         spriteObject?.setAtTopOfPoint(x,y)
     }
 
