@@ -124,23 +124,23 @@ class LearningManager {
         learnedProgramming = saveManager.loadData(fileName, "learningManager.learnedProgramming")?.toInt() ?: 0
         learnedDesign = saveManager.loadData(fileName, "learningManager.learnedDesign")?.toInt() ?: 0
 
-        isExamGraphicOneDone = saveManager.loadData(fileName, "learningManager.isExamGraphicOneDone")?.toBoolean() ?: false
-        isExamGraphicTwoDone = saveManager.loadData(fileName, "learningManager.isExamGraphicTwoDone")?.toBoolean() ?: false
-        isExamGraphicThreeDone = saveManager.loadData(fileName, "learningManager.isExamGraphicThreeDone")?.toBoolean() ?: false
+        isExamGraphicOneDone = saveManager.loadData(fileName, "learningManager.isExamGraphicOneDone")?.toBoolean() == true
+        isExamGraphicTwoDone = saveManager.loadData(fileName, "learningManager.isExamGraphicTwoDone")?.toBoolean() == true
+        isExamGraphicThreeDone = saveManager.loadData(fileName, "learningManager.isExamGraphicThreeDone")?.toBoolean() == true
         examGraphicOneMark = saveManager.loadData(fileName, "learningManager.examGraphicOneMark")?.toInt() ?: 0
         examGraphicTwoMark = saveManager.loadData(fileName, "learningManager.examGraphicTwoMark")?.toInt() ?: 0
         examGraphicThreeMark = saveManager.loadData(fileName, "learningManager.examGraphicThreeMark")?.toInt() ?: 0
 
-        isExamProgrammingOneDone = saveManager.loadData(fileName, "learningManager.isExamProgrammingOneDone")?.toBoolean() ?: false
-        isExamProgrammingTwoDone = saveManager.loadData(fileName, "learningManager.isExamProgrammingTwoDone")?.toBoolean() ?: false
-        isExamProgrammingThreeDone = saveManager.loadData(fileName, "learningManager.isExamProgrammingThreeDone")?.toBoolean() ?: false
+        isExamProgrammingOneDone = saveManager.loadData(fileName, "learningManager.isExamProgrammingOneDone")?.toBoolean() == true
+        isExamProgrammingTwoDone = saveManager.loadData(fileName, "learningManager.isExamProgrammingTwoDone")?.toBoolean() == true
+        isExamProgrammingThreeDone = saveManager.loadData(fileName, "learningManager.isExamProgrammingThreeDone")?.toBoolean() == true
         examProgrammingOneMark = saveManager.loadData(fileName, "learningManager.examProgrammingOneMark")?.toInt() ?: 0
         examProgrammingTwoMark = saveManager.loadData(fileName, "learningManager.examProgrammingTwoMark")?.toInt() ?: 0
         examProgrammingThreeMark = saveManager.loadData(fileName, "learningManager.examProgrammingThreeMark")?.toInt() ?: 0
 
-        isExamDesignOneDone = saveManager.loadData(fileName, "learningManager.isExamDesignOneDone")?.toBoolean() ?: false
-        isExamDesignTwoDone = saveManager.loadData(fileName, "learningManager.isExamDesignTwoDone")?.toBoolean() ?: false
-        isExamDesignThreeDone = saveManager.loadData(fileName, "learningManager.isExamDesignThreeDone")?.toBoolean() ?: false
+        isExamDesignOneDone = saveManager.loadData(fileName, "learningManager.isExamDesignOneDone")?.toBoolean() == true
+        isExamDesignTwoDone = saveManager.loadData(fileName, "learningManager.isExamDesignTwoDone")?.toBoolean() == true
+        isExamDesignThreeDone = saveManager.loadData(fileName, "learningManager.isExamDesignThreeDone")?.toBoolean() == true
         examDesignOneMark = saveManager.loadData(fileName, "learningManager.examDesignOneMark")?.toInt() ?: 0
         examDesignTwoMark = saveManager.loadData(fileName, "learningManager.examDesignTwoMark")?.toInt() ?: 0
         examDesignThreeMark = saveManager.loadData(fileName, "learningManager.examDesignThreeMark")?.toInt() ?: 0

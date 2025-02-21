@@ -26,7 +26,6 @@ class Pl: Lang() {
             "energy" to "Energia:",
             "money" to "Hajs:",
             "monster" to "Monsterki:",
-            "learning" to "uczy się",
         )
 
         translations["unique"] = mapOf(
@@ -60,21 +59,22 @@ class Pl: Lang() {
             "pcd_dialogs" to "Naciśnij F, aby stworzyć dialogi",
             "pcd_req_lvl_13" to "Wymagany poziom 13, aby stworzyć GDO",
             "pcd_req_lvl_7" to "Wymagany poziom 7, aby stworzyć dialogi",
-            "hoboText" to "Menadżer...",
+            "hoboText" to "Kierowniku...",
             "belferProgrammingText" to "Naciśnij F, aby rozpocząć egzamin",
             "belferGraphicText" to "Naciśnij F, aby rozpocząć egzamin",
             "belferDesignText" to "Naciśnij F, aby rozpocząć egzamin",
             "rectorText" to "Naciśnij F, aby ukończyć grę",
+            "learning" to "uczy się",
         )
 
         translations["days"] = mapOf(
-            "0" to "Poniedziałek",
-            "1" to "Wtorek",
-            "2" to "Środa",
-            "3" to "Czwartek",
-            "4" to "Piątek",
-            "5" to "Sobota",
-            "6" to "Niedziela",
+            "0" to "Pon",
+            "1" to "Wt",
+            "2" to "Śr",
+            "3" to "Czw",
+            "4" to "Pt",
+            "5" to "Sob",
+            "6" to "Niedz",
         )
 
         translations["mission"] = mapOf(

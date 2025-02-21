@@ -30,8 +30,8 @@ class Resource(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     override fun update() {
-        moneyDisplay?.textUpdate("${i18n.T("ui.energy")} ${playerEquipment.cash}")
-        energyDisplay?.textUpdate("${i18n.T("ui.money")} ${playerStats.energy}/${playerStats.maxEnergy}")
+        moneyDisplay?.textUpdate("${i18n.T("ui.money")} ${playerEquipment.cash}")
+        energyDisplay?.textUpdate("${i18n.T("ui.energy")} ${playerStats.energy}/${playerStats.maxEnergy}")
         monsterDisplay?.textUpdate("${i18n.T("ui.monster")} ${playerEquipment.monsters}")
     }
 

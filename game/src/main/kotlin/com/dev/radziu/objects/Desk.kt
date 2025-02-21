@@ -53,37 +53,41 @@ class Desk(name: String, scene: GameScene) : GameObject(name, scene) {
             } else if (inputManager.onPress(KEY._3)) {
                 handleLearning(3)
             }
-
         }
     }
 
     fun handleLearning(type: Int) {
         player?.freezeLoop = true
-        playerStats.useEnergy(35f)
-        transitionBoard?.enable()
-        transitionBoard?.fadeInTransition(i18n.T("unique.learning")) {
-            Thread.sleep(2000)
+        try {
+            playerStats.useEnergy(35f)
+            transitionBoard?.enable()
+            transitionBoard?.fadeInTransition(i18n.T("unique.learning")) {
+                Thread.sleep(2000)
 
-            if (type == 1) {
-                learningManager.learGraphic()
-            } else if (type == 2) {
-                learningManager.learProgramming()
-            } else if (type == 3) {
-                learningManager.learDesign()
+                if (type == 1) {
+                    learningManager.learGraphic()
+                } else if (type == 2) {
+                    learningManager.learProgramming()
+                } else if (type == 3) {
+                    learningManager.learDesign()
+                }
+
+                var hours = 2
+                var minutes = 30
+
+                var totalMinutes = (hours * 60) + minutes - playerStats.skillTree.learningLvl
+                var newHours = totalMinutes / 60
+                var newMinutes = totalMinutes % 60
+
+                timeManager.skipTime(newHours, newMinutes)
+                transitionBoard?.fadeOutTransition {
+                    player?.freezeLoop = false
+                    transitionBoard?.disable()
+                }
             }
-
-            var hours = 2
-            var minutes = 30
-
-            var totalMinutes = (hours * 60) + minutes - playerStats.skillTree.learningLvl
-            var newHours = totalMinutes / 60
-            var newMinutes = totalMinutes % 60
-
-            timeManager.skipTime(newHours, newMinutes)
-            transitionBoard?.fadeOutTransition {
-                player?.freezeLoop = false
-                transitionBoard?.disable()
-            }
+        } catch (e: Exception) {
+            player?.spawnSpeechBubble(i18n.T("unique.tired"))
+            player?.freezeLoop = false
         }
     }
 
