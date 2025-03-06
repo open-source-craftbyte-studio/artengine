@@ -1,10 +1,13 @@
 package main.kotlin.com.dev.radziu.ui.HUD
 
 import com.dev.radziu.managers.KEY
+import com.dev.radziu.managers.eventManager
 import com.dev.radziu.managers.inputManager
 import com.dev.radziu.managers.sceneManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
+import main.kotlin.com.dev.radziu.custom.CloseHUD
+import main.kotlin.com.dev.radziu.custom.EndGame
 import main.kotlin.com.dev.radziu.objects.PLAYER_OBJECT
 import main.kotlin.com.dev.radziu.objects.Player
 import main.kotlin.com.dev.radziu.scenes.MAIN_MENU_SCENE
@@ -14,19 +17,24 @@ import main.kotlin.com.dev.radziu.ui.MainMenuButton
 
 class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
     var player: Player? = null
-    var clock = assignedGameScene.createObject("clockHUD", Clock::class)
-    var resource = assignedGameScene.createObject("resourceHUD", Resource::class)
-    var skillTree = assignedGameScene.createObject("skillTree", SkillTree::class)
-    var missionTracker = assignedGameScene.createObject("missionTracker", MissionTracker::class)
+    val clock = assignedGameScene.createObject("clockHUD", Clock::class)
+    val resource = assignedGameScene.createObject("resourceHUD", Resource::class)
+    val skillTree = assignedGameScene.createObject("skillTreeHUD", SkillTree::class)
+    val missionTracker = assignedGameScene.createObject("missionTrackerHUD", MissionTracker::class)
+    val end = assignedGameScene.createObject("endHUD", End::class)
+    val learn = assignedGameScene.createObject("learnHUD", Learn::class)
 
     var isMenuOpen = false
-    val saveButton1 = assignedGameScene.createObject("saveMock", MainMenuButton::class)
-    val saveButton2 = assignedGameScene.createObject("saveMock", MainMenuButton::class)
-    val saveButton3 = assignedGameScene.createObject("saveMock", MainMenuButton::class)
-    val exitButton = assignedGameScene.createObject("saveMock", MainMenuButton::class)
+    val saveButton1 = assignedGameScene.createObject("saveMock1", MainMenuButton::class)
+    val saveButton2 = assignedGameScene.createObject("saveMock2", MainMenuButton::class)
+    val saveButton3 = assignedGameScene.createObject("saveMock3", MainMenuButton::class)
+    val exitButton = assignedGameScene.createObject("saveMock4", MainMenuButton::class)
 
     private val buttonHeight = 100
     private val buttonWidth = 600
+
+    private var closeHUDHandler: ((CloseHUD) -> Unit)? = null
+    private var endGameHandler: ((EndGame) -> Unit)? = null
 
     init {
         saveButton1.disable()
@@ -60,46 +68,71 @@ class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     override fun onEnable() {
+        if (closeHUDHandler == null) {
+            closeHUDHandler = { event: CloseHUD -> closeAll() }
+            eventManager.subscribe(CloseHUD::class.java, closeHUDHandler!!)
+        }
+
+        if (endGameHandler == null) {
+            endGameHandler = { event: EndGame -> endGame() }
+            eventManager.subscribe(EndGame::class.java, endGameHandler!!)
+        }
+
         timeManager.startTimeLoop()
         skillTree.disable()
         missionTracker.disable()
+        end.disable()
+        learn.disable()
     }
 
     override fun onDisable() {
+        closeHUDHandler?.let {
+            eventManager.unsubscribe(CloseHUD::class.java, it)
+            closeHUDHandler = null
+        }
+
+        endGameHandler?.let {
+            eventManager.unsubscribe(EndGame::class.java, it)
+            endGameHandler = null
+        }
+
         timeManager.stopTimeLoop()
     }
 
     override fun update() {
         // TODO bug on frezze when dialog is running you can open sth and del freeze
+        if (assignedGameScene.name == MAIN_MENU_SCENE) return
 
         if (player == null) {
             player = assignedGameScene.getGameObject(PLAYER_OBJECT) as Player
             return
         }
 
-        if ((!isAnyMenuOpen() || skillTree.isEnabled()) && inputManager.onPress(KEY._O) && assignedGameScene.name != MAIN_MENU_SCENE) {
-            if (skillTree.isEnabled()) {
-                skillTree.disable()
-                player!!.freezeLoop = false
-            } else {
-                closeAll()
-                player!!.freezeLoop = true
-                skillTree.enable()
+        if (!isAnyMenuOpen() || skillTree.isEnabled()) {
+            if (inputManager.onPress(KEY._O)) {
+                if (skillTree.isEnabled()) {
+                    skillTree.disable()
+                    player!!.freezeLoop = false
+                } else {
+                    closeAll()
+                    player!!.freezeLoop = true
+                    skillTree.enable()
+                }
+            }
+
+            if (inputManager.onPress(KEY._J)) {
+                if (missionTracker.isEnabled()) {
+                    missionTracker.disable()
+                    player!!.freezeLoop = false
+                } else {
+                    closeAll()
+                    player!!.freezeLoop = true
+                    missionTracker.enable()
+                }
             }
         }
 
-        if ((!isAnyMenuOpen() || missionTracker.isEnabled()) && inputManager.onPress(KEY._J) && assignedGameScene.name != MAIN_MENU_SCENE) {
-            if (missionTracker.isEnabled()) {
-                missionTracker.disable()
-                player!!.freezeLoop = false
-            } else {
-                closeAll()
-                player!!.freezeLoop = true
-                missionTracker.enable()
-            }
-        }
-
-        if (inputManager.onPress(KEY._ESCAPE) && assignedGameScene.name != MAIN_MENU_SCENE) {
+        if (inputManager.onPress(KEY._ESCAPE)) {
             if (isAnyMenuOpen()) {
                 player!!.freezeLoop = false
                 closeAll()
@@ -109,14 +142,21 @@ class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
         }
     }
 
+    fun endGame() {
+        player!!.freezeLoop = true
+        end.enable()
+    }
+
     fun isAnyMenuOpen(): Boolean {
-        return isMenuOpen || missionTracker.isEnabled() || skillTree.isEnabled()
+        return isMenuOpen || missionTracker.isEnabled() || skillTree.isEnabled() || end.isEnabled() || learn.isEnabled()
     }
 
     fun closeAll() {
         if (isMenuOpen) changeMenuDisplay()
         missionTracker.disable()
         skillTree.disable()
+        learn.disable()
+        end.disable()
     }
 
     fun exit() {
@@ -156,6 +196,8 @@ class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
         resource.updatePos()
         skillTree.updatePos()
         missionTracker.updatePos()
+        end.updatePos()
+        learn.updatePos()
 
         val center = assignedGameScene.mainCamera.getCenterPoint()
         saveButton1.setAtCenterOfPoint(center.first, center.second - 220)

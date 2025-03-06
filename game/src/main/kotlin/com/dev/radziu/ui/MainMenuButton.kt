@@ -5,7 +5,6 @@ import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import com.dev.radziu.types.`object`.GameObjectType
 import main.kotlin.com.dev.radziu.custom.Button
-import main.kotlin.com.dev.radziu.services.saveManager
 import main.kotlin.com.dev.radziu.services.i18n
 import java.awt.Color
 import java.awt.Cursor

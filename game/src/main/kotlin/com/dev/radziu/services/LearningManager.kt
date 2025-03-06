@@ -1,5 +1,8 @@
 package main.kotlin.com.dev.radziu.services
 
+import com.dev.radziu.managers.eventManager
+import main.kotlin.com.dev.radziu.custom.PlayerLearned
+
 var learningManager = LearningManager()
 
 class LearningManager {
@@ -29,13 +32,14 @@ class LearningManager {
     var examDesignThreeMark = 0
 
     fun getAverageMark(): Double {
+        // Todo min 2.0 max 5.5
         val marks = listOf(
             examGraphicOneMark, examGraphicTwoMark, examGraphicThreeMark,
             examProgrammingOneMark, examProgrammingTwoMark, examProgrammingThreeMark,
             examDesignOneMark, examDesignTwoMark, examDesignThreeMark
         ).filter { it > 0 }
 
-        return if (marks.isNotEmpty()) marks.average() else 0.0
+        return if (marks.isNotEmpty()) marks.average() else 2.0
     }
 
     fun passExam(type: String, minMaterialCap: Int, maxMaterialCap: Int) {
@@ -81,15 +85,18 @@ class LearningManager {
     }
 
     fun learGraphic() {
-        learnedGraphics += (playerStats.skillTree.learningLvl * 2) + playerStats.skillTree.graphicsLvl
+        learnedGraphics += (playerStats.skillTree.learningLvl * 2) + playerStats.skillTree.graphicsLvl + 1
+        eventManager.emit(PlayerLearned(learnedGraphics, "graphic design material learned: "))
     }
 
     fun learProgramming() {
-        learnedProgramming += (playerStats.skillTree.learningLvl * 2) + playerStats.skillTree.programmingLvl
+        learnedProgramming += (playerStats.skillTree.learningLvl * 2) + playerStats.skillTree.programmingLvl + 1
+        eventManager.emit(PlayerLearned(learnedProgramming, "programming material learned: "))
     }
 
     fun learDesign() {
-        learnedDesign += (playerStats.skillTree.learningLvl * 2) + playerStats.skillTree.gameDesignLvl
+        learnedDesign += (playerStats.skillTree.learningLvl * 2) + playerStats.skillTree.gameDesignLvl + 1
+        eventManager.emit(PlayerLearned(learnedDesign, "design learned: "))
     }
 
     fun save(fileName: String) {

@@ -1,9 +1,10 @@
 package main.kotlin.com.dev.radziu.objects
 
+import com.dev.radziu.managers.KEY
+import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.services.*
-import main.kotlin.com.dev.radziu.ui.HUD.HUD
 
 class Rector(name: String, scene: GameScene) : GameObject(name, scene) {
     private var player: Player? = null
@@ -41,39 +42,34 @@ class Rector(name: String, scene: GameScene) : GameObject(name, scene) {
             return
         }
 
-        if (assignedGameScene.getGameObject("HUD") == null) return
-        val hud = assignedGameScene.getGameObject("HUD") as HUD
-
         if (player!!.freezeLoop) return
 
         if (!dialogManager.usedDialogs.contains(RECTOR_DIALOG_1)) {
             if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
-                hud.closeAll()
                 dialogManager.startDialog(RECTOR_DIALOG_1, arrayOf(this, player as Player))
             }
             return
         }
 
-        val mission17 = missionManager.getMission("17")
-        val mission18 = missionManager.getMission("18")
-        val mission19 = missionManager.getMission("19")
+        val missionA = missionManager.getMission(mission17.id)
+        val missionB = missionManager.getMission(mission18.id)
+        val missionC = missionManager.getMission(mission19.id)
+
         if (
             !dialogManager.usedDialogs.contains(RECTOR_DIALOG_2)
-            && mission17 != null && mission17.done
-            && mission18 != null && mission18.done
-            && mission19 != null && mission19.done
+            && missionA != null && missionA.done
+            && missionB != null && missionB.done
+            && missionC != null && missionC.done
         ) {
             if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
-                hud.closeAll()
-                dialogManager.startDialog(RECTOR_DIALOG_1, arrayOf(this, player as Player))
+                speak(i18n.T("unique.rectorText"))
+            }
+
+            if (getDistanceTo(player!!) <= 200 && inputManager.onPress(KEY._F)) {
+                stopSpeak()
+                dialogManager.startDialog(RECTOR_DIALOG_2, arrayOf(this, player as Player))
             }
             return
-        }
-
-        if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
-            speak(i18n.T("unique.rectorText"))
-        } else if (isSpeechBubbleActive && getDistanceTo(player!!) > 200) {
-            stopSpeak()
         }
     }
 
@@ -88,10 +84,6 @@ class Rector(name: String, scene: GameScene) : GameObject(name, scene) {
         isSpeechBubbleActive = false
     }
 
-
-    fun save(fileName: String, prefix: String) {
-        saveManager.saveData(fileName, "${prefix}.game_objects.${name}.test", "test")
-    }
-
+    fun save(fileName: String, prefix: String) {}
     fun load(fileName: String, prefix: String) {}
 }

@@ -6,6 +6,7 @@ import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.custom.PlayerGainedLevel
+import main.kotlin.com.dev.radziu.custom.PlayerLearned
 import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.missionManager
 import main.kotlin.com.dev.radziu.services.playerEquipment
@@ -18,6 +19,7 @@ const val PLAYER_OBJECT = "player_object"
 class Player(name: String, scene: GameScene) : GameObject(name, scene) {
     private var spriteObject: GameObject? = null
     private var levelUpHandler: ((PlayerGainedLevel) -> Unit)? = null
+    private var learnedHandler: ((PlayerLearned) -> Unit)? = null
     var freezeLoop = false
 
     private val force = 200.0
@@ -105,12 +107,24 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
             }
             eventManager.subscribe(PlayerGainedLevel::class.java, levelUpHandler!!)
         }
+
+        if (learnedHandler == null) {
+            learnedHandler = { event: PlayerLearned ->
+                spawnSpeechBubble(event.text + " " + event.lvl)
+            }
+            eventManager.subscribe(PlayerLearned::class.java, learnedHandler!!)
+        }
     }
 
     override fun onDisable() {
         levelUpHandler?.let {
             eventManager.unsubscribe(PlayerGainedLevel::class.java, it)
             levelUpHandler = null
+        }
+
+        learnedHandler?.let {
+            eventManager.unsubscribe(PlayerLearned::class.java, it)
+            learnedHandler = null
         }
     }
 

@@ -47,14 +47,10 @@ class Alex(name: String, scene: GameScene) : GameObject(name, scene) {
             return
         }
 
-        if (assignedGameScene.getGameObject("HUD") == null) return
-        val hud = assignedGameScene.getGameObject("HUD") as HUD
-
         if (player!!.freezeLoop) return
 
         if (!dialogManager.usedDialogs.contains(ALEX_DIALOG_1)) {
             if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
-                hud.closeAll()
                 dialogManager.startDialog(ALEX_DIALOG_1, arrayOf(this, player as Player))
             }
             return
@@ -66,7 +62,6 @@ class Alex(name: String, scene: GameScene) : GameObject(name, scene) {
             playerEquipment.isDesignBoardPicked
         ) {
             if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
-                hud.closeAll()
                 dialogManager.startDialog(ALEX_DIALOG_2, arrayOf(this, player as Player))
             }
             return
@@ -79,7 +74,6 @@ class Alex(name: String, scene: GameScene) : GameObject(name, scene) {
             pc!!.dialogCreated
         ) {
             if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
-                hud.closeAll()
                 dialogManager.startDialog(ALEX_DIALOG_3, arrayOf(this, player as Player))
             }
             return
@@ -93,7 +87,6 @@ class Alex(name: String, scene: GameScene) : GameObject(name, scene) {
             pc!!.gdoCreated
         ) {
             if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
-                hud.closeAll()
                 dialogManager.startDialog(ALEX_DIALOG_4, arrayOf(this, player as Player))
             }
             return
@@ -117,10 +110,6 @@ class Alex(name: String, scene: GameScene) : GameObject(name, scene) {
         isSpeechBubbleActive = false
     }
 
-
-    fun save(fileName: String, prefix: String) {
-        saveManager.saveData(fileName, "${prefix}.game_objects.${name}.test", "test")
-    }
-
+    fun save(fileName: String, prefix: String) {}
     fun load(fileName: String, prefix: String) {}
 }

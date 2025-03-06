@@ -3,11 +3,9 @@ package main.kotlin.com.dev.radziu.objects
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.services.*
-import main.kotlin.com.dev.radziu.ui.HUD.HUD
 
 class Hobo(name: String, scene: GameScene) : GameObject(name, scene) {
     private var player: Player? = null
-    private var pc: DesignPC? = null
 
     private var isSpeechBubbleActive = false
     private val speechBubble = assignedGameScene.createObject(
@@ -42,6 +40,54 @@ class Hobo(name: String, scene: GameScene) : GameObject(name, scene) {
             return
         }
 
+        if (player!!.freezeLoop) return
+
+        if (!dialogManager.usedDialogs.contains(HOBO_DIALOG_1)) {
+            if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
+                dialogManager.startDialog(HOBO_DIALOG_1, arrayOf(this, player as Player))
+            }
+            return
+        }
+
+        if (
+            dialogManager.usedDialogs.contains(HOBO_DIALOG_1) &&
+            !dialogManager.usedDialogs.contains(HOBO_DIALOG_2) &&
+            false
+            //  first if programiing is asked and buyed from żabka employeee
+        ) {
+            if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
+                dialogManager.startDialog(HOBO_DIALOG_2, arrayOf(this, player as Player))
+            }
+            return
+        }
+
+        if (
+            dialogManager.usedDialogs.contains(HOBO_DIALOG_1) &&
+            dialogManager.usedDialogs.contains(HOBO_DIALOG_2) &&
+            !dialogManager.usedDialogs.contains(HOBO_DIALOG_3) &&
+            false
+            // find capsel
+        ) {
+            if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
+                dialogManager.startDialog(HOBO_DIALOG_3, arrayOf(this, player as Player))
+            }
+            return
+        }
+
+        if (
+            dialogManager.usedDialogs.contains(HOBO_DIALOG_1) &&
+            dialogManager.usedDialogs.contains(HOBO_DIALOG_2) &&
+            dialogManager.usedDialogs.contains(HOBO_DIALOG_3) &&
+            !dialogManager.usedDialogs.contains(HOBO_DIALOG_4) &&
+            false
+            // ask about secret code żabka man
+        ) {
+            if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
+                dialogManager.startDialog(HOBO_DIALOG_4, arrayOf(this, player as Player))
+            }
+            return
+        }
+
         if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
             speak(i18n.T("unique.hoboText"))
         } else if (isSpeechBubbleActive && getDistanceTo(player!!) > 200) {
@@ -60,10 +106,6 @@ class Hobo(name: String, scene: GameScene) : GameObject(name, scene) {
         isSpeechBubbleActive = false
     }
 
-
-    fun save(fileName: String, prefix: String) {
-        saveManager.saveData(fileName, "${prefix}.game_objects.${name}.test", "test")
-    }
-
+    fun save(fileName: String, prefix: String) {}
     fun load(fileName: String, prefix: String) {}
 }

@@ -1,28 +1,12 @@
 package main.kotlin.com.dev.radziu.objects
 
 import com.dev.radziu.types.GameScene
-import com.dev.radziu.types.`object`.GameObject
+import main.kotlin.com.dev.radziu.custom.Teacher
 import main.kotlin.com.dev.radziu.services.*
-import main.kotlin.com.dev.radziu.ui.HUD.HUD
 
-class BelferProgramming(name: String, scene: GameScene) : GameObject(name, scene) {
-    private var player: Player? = null
-
-    private var isSpeechBubbleActive = false
-    private val speechBubble = assignedGameScene.createObject(
-        "speechBubbleBelferProgramming",
-        SpeechBubble::class,
-        0.0,
-        0.0,
-        false,
-    )
-
+class BelferProgramming(name: String, scene: GameScene) : Teacher(name, scene) {
     override fun onInit() {
-        physics.enabled = true
-        physics.static = true
-        physics.bounciness = 0.0
-        physics.mass = 1.0
-
+        super.onInit()
         sprite.set(
             "/objects/belferProgramming.png",
             46,
@@ -31,37 +15,15 @@ class BelferProgramming(name: String, scene: GameScene) : GameObject(name, scene
         )
     }
 
-    override fun onEnable() {
-        speechBubble.setAtTopOfPoint(x + 20, y)
-    }
-
     override fun update() {
-        if (player == null) {
-            player = assignedGameScene.getGameObject(PLAYER_OBJECT) as Player
-            return
-        }
+        super.update()
 
-        if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
-            speak(i18n.T("unique.belferProgrammingText"))
-        } else if (isSpeechBubbleActive && getDistanceTo(player!!) > 200) {
-            stopSpeak()
-        }
+        iterateMissions(learningManager.learnedProgramming, listOf(
+            Triple(missionManager.getMission(mission12.id), "programming1", mission15),
+            Triple(missionManager.getMission(mission15.id), "programming2", mission18),
+            Triple(missionManager.getMission(mission18.id), "programming3", null)
+        ))
+
+        defaultText(i18n.T("unique.belferProgrammingText"))
     }
-
-    fun speak(content: String) {
-        speechBubble.text.text = content
-        speechBubble.enable()
-        isSpeechBubbleActive = true
-    }
-
-    fun stopSpeak() {
-        speechBubble.disable()
-        isSpeechBubbleActive = false
-    }
-
-    fun save(fileName: String, prefix: String) {
-        saveManager.saveData(fileName, "${prefix}.game_objects.${name}.test", "test")
-    }
-
-    fun load(fileName: String, prefix: String) {}
 }

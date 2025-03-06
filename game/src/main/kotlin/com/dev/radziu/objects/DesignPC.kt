@@ -49,7 +49,7 @@ class DesignPC(name: String, scene: GameScene) : GameObject(name, scene) {
         }
         if (player!!.freezeLoop) return
 
-        val mission6 = missionManager.getMission("9")
+        val mission9 = missionManager.getMission("9")
         if (playerStats.skillTree.gameDesignLvl >= 13) {
             if (inputManager.onPress(KEY._F) && getDistanceTo(player!!) < 200 && !gdoCreated) {
                 gdoCreated = true
@@ -57,7 +57,7 @@ class DesignPC(name: String, scene: GameScene) : GameObject(name, scene) {
             }
 
             if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
-                if (mission6 != null && !mission6.done && !gdoCreated) {
+                if (mission9 != null && !mission9.done && !gdoCreated) {
                     speak(i18n.T("unique.pcd_create_gdo"))
                 }
             } else if (isSpeechBubbleActive && getDistanceTo(player!!) > 200) {
@@ -66,7 +66,7 @@ class DesignPC(name: String, scene: GameScene) : GameObject(name, scene) {
             return
         }
 
-        val mission5 = missionManager.getMission("8")
+        val mission8 = missionManager.getMission("8")
         if (playerStats.skillTree.gameDesignLvl >= 7) {
             if (inputManager.onPress(KEY._F) && getDistanceTo(player!!) < 200 && !dialogCreated) {
                 dialogCreated = true
@@ -74,11 +74,11 @@ class DesignPC(name: String, scene: GameScene) : GameObject(name, scene) {
             }
 
             if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
-                if (mission5 != null && !mission5.done && !dialogCreated) {
+                if (mission8 != null && !mission8.done && !dialogCreated) {
                     speak(i18n.T("unique.pcd_dialogs"))
                 }
 
-                if (mission6 != null && !mission6.done && dialogCreated) {
+                if (mission9 != null && !mission9.done && dialogCreated) {
                     speak(i18n.T("unique.pcd_req_lvl_13"))
                 }
             } else if (isSpeechBubbleActive && getDistanceTo(player!!) > 200) {
@@ -88,7 +88,7 @@ class DesignPC(name: String, scene: GameScene) : GameObject(name, scene) {
         }
 
         if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive ) {
-            if (mission5 != null && !mission5.done) {
+            if (mission8 != null && !mission8.done) {
                 speak(i18n.T("unique.pcd_req_lvl_7"))
             }
         } else if (isSpeechBubbleActive && getDistanceTo(player!!) > 200) {

@@ -6,7 +6,6 @@ import com.dev.radziu.types.`object`.HorizontalAlignment
 import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.playerEquipment
 import main.kotlin.com.dev.radziu.services.playerStats
-import main.kotlin.com.dev.radziu.services.saveManager
 
 class Resource(name: String, scene: GameScene) : GameObject(name, scene) {
     var energyDisplay: TextHUD? = null

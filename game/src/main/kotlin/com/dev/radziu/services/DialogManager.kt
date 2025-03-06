@@ -1,6 +1,11 @@
 package main.kotlin.com.dev.radziu.services
 
+import com.dev.radziu.managers.eventManager
+import com.dev.radziu.managers.sceneManager
 import com.dev.radziu.types.`object`.GameObject
+import main.kotlin.com.dev.radziu.custom.CloseHUD
+import main.kotlin.com.dev.radziu.custom.EndGame
+import main.kotlin.com.dev.radziu.custom.PlayerGainedLevel
 import main.kotlin.com.dev.radziu.objects.Alex
 import main.kotlin.com.dev.radziu.objects.Anastazja
 import main.kotlin.com.dev.radziu.objects.Dorian
@@ -8,6 +13,7 @@ import main.kotlin.com.dev.radziu.objects.Hobo
 import main.kotlin.com.dev.radziu.objects.Player
 import main.kotlin.com.dev.radziu.objects.Rector
 import main.kotlin.com.dev.radziu.objects.ZabkaEmployee
+import main.kotlin.com.dev.radziu.ui.HUD.HUD
 
 var dialogManager = DialogManager()
 
@@ -37,7 +43,7 @@ class DialogManager {
 
     fun startDialog(id: String, args: Array<Any?>) {
         if (usedDialogs.contains(id)) return
-        // TODO close opened UI
+        eventManager.emit(CloseHUD("HUD"))
         usedDialogs.add(id)
 
         val dialog = dialogs[id]
@@ -448,7 +454,7 @@ class DialogManager {
         )
 
         missionManager.setMissionAsDone("20", player)
-        // todo end game
+        eventManager.emit(EndGame("HUD"))
     }
 
 
