@@ -23,6 +23,11 @@ class Shop(name: String, scene: GameScene) : GameObject(name, scene) {
     )
 
     init {
+        physics.enabled = true
+        physics.static = true
+        physics.bounciness = 0.0
+        physics.mass = 1.0
+
         sprite.set(
             "/objects/Shop/sprites/shop.png",
             472,

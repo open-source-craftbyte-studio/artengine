@@ -4,7 +4,6 @@ import com.dev.radziu.managers.KEY
 import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
-import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.ui.HUD.Learn
 
 class Desk(name: String, scene: GameScene) : GameObject(name, scene) {
@@ -46,7 +45,7 @@ class Desk(name: String, scene: GameScene) : GameObject(name, scene) {
         // TODO i18n
         if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
             speechBubble.setAtTopOfPoint(x + 20, y)
-            speechBubble.text.text = "learn sth"
+            speechBubble.text.text = "Press F to start learning"
             speechBubble.enable()
             isSpeechBubbleActive = true
         } else if (isSpeechBubbleActive &&  getDistanceTo(player!!) > 200) {
@@ -63,8 +62,6 @@ class Desk(name: String, scene: GameScene) : GameObject(name, scene) {
             }
         }
     }
-
-
 
     fun save(fileName: String, prefix: String) {}
     fun load(fileName: String, prefix: String) {}

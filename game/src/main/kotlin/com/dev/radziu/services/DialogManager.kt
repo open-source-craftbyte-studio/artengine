@@ -100,7 +100,7 @@ class DialogManager {
             )
         )
 
-        missionManager.addMission(mission10, player)
+        missionManager.addMission(mission10)
     }
 
     private fun anastazjaDialog1(anastazja: Anastazja, player: Player) {
@@ -128,7 +128,7 @@ class DialogManager {
             )
         )
 
-        missionManager.addMission(mission1, player)
+        missionManager.addMission(mission1)
     }
 
     private fun anastazjaDialog2(anastazja: Anastazja, player: Player) {
@@ -151,8 +151,8 @@ class DialogManager {
             )
         )
 
-        missionManager.setMissionAsDone("1", player)
-        missionManager.addMission(mission2, player)
+        missionManager.setMissionAsDone("1")
+        missionManager.addMission(mission2)
     }
 
     private fun anastazjaDialog3(anastazja: Anastazja, player: Player) {
@@ -170,8 +170,8 @@ class DialogManager {
             )
         )
 
-        missionManager.setMissionAsDone("2", player)
-        missionManager.addMission(mission3, player)
+        missionManager.setMissionAsDone("2")
+        missionManager.addMission(mission3)
     }
 
     private fun anastazjaDialog4(anastazja: Anastazja, player: Player) {
@@ -184,7 +184,7 @@ class DialogManager {
             )
         )
 
-        missionManager.setMissionAsDone("3", player)
+        missionManager.setMissionAsDone("3")
     }
 
     private fun dorianDialog1(dorian: Dorian, player: Player) {
@@ -202,7 +202,7 @@ class DialogManager {
             )
         )
 
-        missionManager.addMission(mission4, player)
+        missionManager.addMission(mission4)
     }
 
     private fun dorianDialog2(dorian: Dorian, player: Player) {
@@ -220,8 +220,8 @@ class DialogManager {
             )
         )
 
-        missionManager.setMissionAsDone("4", player)
-        missionManager.addMission(mission5, player)
+        missionManager.setMissionAsDone("4")
+        missionManager.addMission(mission5)
     }
 
     private fun dorianDialog3(dorian: Dorian, player: Player) {
@@ -245,8 +245,8 @@ class DialogManager {
             )
         )
 
-        missionManager.setMissionAsDone("5", player)
-        missionManager.addMission(mission6, player)
+        missionManager.setMissionAsDone("5")
+        missionManager.addMission(mission6)
     }
 
     private fun dorianDialog4(dorian: Dorian, player: Player) {
@@ -264,7 +264,7 @@ class DialogManager {
             )
         )
 
-        missionManager.setMissionAsDone("6", player)
+        missionManager.setMissionAsDone("6")
     }
 
     private fun alexDialog1(alex: Alex, player: Player) {
@@ -284,7 +284,7 @@ class DialogManager {
             )
         )
 
-        missionManager.addMission(mission7, player)
+        missionManager.addMission(mission7)
     }
 
     private fun alexDialog2(alex: Alex, player: Player) {
@@ -304,8 +304,8 @@ class DialogManager {
             )
         )
 
-        missionManager.setMissionAsDone("7", player)
-        missionManager.addMission(mission8, player)
+        missionManager.setMissionAsDone("7")
+        missionManager.addMission(mission8)
     }
 
     private fun alexDialog3(alex: Alex, player: Player) {
@@ -325,8 +325,8 @@ class DialogManager {
             )
         )
 
-        missionManager.setMissionAsDone("8", player)
-        missionManager.addMission(mission9, player)
+        missionManager.setMissionAsDone("8")
+        missionManager.addMission(mission9)
     }
 
     private fun alexDialog4(alex: Alex, player: Player) {
@@ -344,7 +344,7 @@ class DialogManager {
             )
         )
 
-        missionManager.setMissionAsDone("9", player)
+        missionManager.setMissionAsDone("9")
     }
 
     fun dialogHobo1(hobo: Hobo, player: Player) {
@@ -359,7 +359,7 @@ class DialogManager {
             )
         )
 
-        missionManager.addMission(mission21, player)
+        missionManager.addMission(mission21)
     }
 
     fun dialogHobo2(hobo: Hobo, player: Player) {
@@ -374,8 +374,8 @@ class DialogManager {
             )
         )
 
-        missionManager.setMissionAsDone("21", player)
-        missionManager.addMission(mission22, player)
+        missionManager.setMissionAsDone("21")
+        missionManager.addMission(mission22)
     }
 
 
@@ -391,8 +391,8 @@ class DialogManager {
             )
         )
 
-        missionManager.setMissionAsDone("22", player)
-        missionManager.addMission(mission23, player)
+        missionManager.setMissionAsDone("22")
+        missionManager.addMission(mission23)
     }
 
     fun dialogHobo4(hobo: Hobo, player: Player) {
@@ -406,7 +406,7 @@ class DialogManager {
             )
         )
 
-        missionManager.setMissionAsDone("23", player)
+        missionManager.setMissionAsDone("23")
     }
 
 
@@ -430,11 +430,11 @@ class DialogManager {
             )
         )
 
-        missionManager.setMissionAsDone("0", player)
-        missionManager.addMission(mission20, player)
-        missionManager.addMission(mission11, player)
-        missionManager.addMission(mission12, player)
-        missionManager.addMission(mission13, player)
+        missionManager.setMissionAsDone("0")
+        missionManager.addMission(mission20)
+        missionManager.addMission(mission11)
+        missionManager.addMission(mission12)
+        missionManager.addMission(mission13)
     }
 
     private fun rectorDialog2(rector: Rector, player: Player) {
@@ -453,7 +453,7 @@ class DialogManager {
             )
         )
 
-        missionManager.setMissionAsDone("20", player)
+        missionManager.setMissionAsDone("20")
         eventManager.emit(EndGame("HUD"))
     }
 

@@ -34,6 +34,14 @@ class SchoolLibrary : GameScene(SCHOOL_LIBRARY) {
         player.setAtCenterOfPoint(center.first + 700, center.second + 380)
         door.setAtCenterOfPoint(center.first + 700, center.second + 300)
         door.directionScene = SCHOOL_SCENE
+
+        val positions = listOf(800.0, 600.0, 400.0, 200.0, 0.0, -200.0, -400.0, -600.0, -800.0)
+        positions.forEachIndexed { index, x ->
+            val bookshelf = createObject("bookshelf${index + 1}", StaticObject::class)
+            bookshelf.loadSprite("/static/bookshelf.png", 100, 100)
+            bookshelf.setAtCenterOfPoint(center.first + x, center.second - 400)
+        }
+
     }
 
     override fun earlyUpdate() {
@@ -67,9 +75,6 @@ class SchoolLibrary : GameScene(SCHOOL_LIBRARY) {
         musicLoop.fadeOut(1000)
     }
 
-    fun save(fileName: String) {
-        saveManager.saveData(fileName, "scene.${name}.test", "test")
-    }
-
+    fun save(fileName: String) {}
     fun load(fileName: String) {}
 }

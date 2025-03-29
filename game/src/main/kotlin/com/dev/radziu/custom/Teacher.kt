@@ -28,6 +28,8 @@ open class Teacher(name: String, scene: GameScene): GameObject(name, scene) {
         false,
     )
 
+    var examText = ""
+
     override fun onInit() {
         physics.enabled = true
         physics.static = true
@@ -63,18 +65,32 @@ open class Teacher(name: String, scene: GameScene): GameObject(name, scene) {
     }
 
     fun checkExam(examType: String, current: Int, min: Int, max: Int, currentMission: Mission, nextMission: Mission?) {
+        if (learningManager.getExamResult(examType).first) {
+            stopSpeak()
+            examText = ""
+            return
+        }
+
         if (current >= min) {
-            speak("możesz: " + current + "/" + min + "-" + max)
+            val currentText = "Press F to start exam: $current/($min - $max)"
+            if (examText != currentText) {
+                examText = currentText
+                speak(examText)
+            }
             if (inputManager.onPress(KEY._F)) {
                 stopSpeak()
                 learningManager.passExam(examType, min, max)
-                missionManager.setMissionAsDone(currentMission.id, player)
+                missionManager.setMissionAsDone(currentMission.id)
                 if (nextMission != null) {
-                    missionManager.addMission(nextMission, player)
+                    missionManager.addMission(nextMission)
                 }
             }
         } else {
-            speak("nie możesz: " + current + "/" + min + "-" + max)
+            val currentText = "You don't have enough knowledge: $current/($min-$max)"
+            if (examText != currentText) {
+                examText = currentText
+                speak(examText)
+            }
         }
     }
 

@@ -8,12 +8,14 @@ import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.custom.CloseHUD
 import main.kotlin.com.dev.radziu.custom.EndGame
+import main.kotlin.com.dev.radziu.custom.OpenNote
 import main.kotlin.com.dev.radziu.objects.PLAYER_OBJECT
 import main.kotlin.com.dev.radziu.objects.Player
 import main.kotlin.com.dev.radziu.scenes.MAIN_MENU_SCENE
 import main.kotlin.com.dev.radziu.services.saveManager
 import main.kotlin.com.dev.radziu.services.timeManager
 import main.kotlin.com.dev.radziu.ui.MainMenuButton
+import ui.HUD.Note
 
 class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
     var player: Player? = null
@@ -23,6 +25,8 @@ class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
     val missionTracker = assignedGameScene.createObject("missionTrackerHUD", MissionTracker::class)
     val end = assignedGameScene.createObject("endHUD", End::class)
     val learn = assignedGameScene.createObject("learnHUD", Learn::class)
+    val popup = assignedGameScene.createObject("popupHUD", Popup::class)
+    val note = assignedGameScene.createObject("popupHUD", Note::class)
 
     var isMenuOpen = false
     val saveButton1 = assignedGameScene.createObject("saveMock1", MainMenuButton::class)
@@ -83,6 +87,8 @@ class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
         missionTracker.disable()
         end.disable()
         learn.disable()
+        popup.enable()
+        note.enable()
     }
 
     override fun onDisable() {
@@ -97,6 +103,8 @@ class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
         }
 
         timeManager.stopTimeLoop()
+        popup.disable()
+        note.disable()
     }
 
     override fun update() {
@@ -140,10 +148,15 @@ class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
                 changeMenuDisplay()
             }
         }
+
+        if (inputManager.onPress(KEY._C)) {
+            eventManager.emit(OpenNote("Jesteś Nikodem. Zaczynasz rok szkolny. Poruszasz się wsad. Otwórz panel zadań 'J'. Spotkaj się z dziekanem. Powodzenia."))
+        }
     }
 
     fun endGame() {
-        player!!.freezeLoop = true
+        if (player == null) player = assignedGameScene.getGameObject(PLAYER_OBJECT) as Player
+        if (player != null) player!!.freezeLoop = true
         end.enable()
     }
 
@@ -198,6 +211,7 @@ class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
         missionTracker.updatePos()
         end.updatePos()
         learn.updatePos()
+        note.updatePos()
 
         val center = assignedGameScene.mainCamera.getCenterPoint()
         saveButton1.setAtCenterOfPoint(center.first, center.second - 220)

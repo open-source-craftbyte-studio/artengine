@@ -8,6 +8,7 @@ import main.kotlin.com.dev.radziu.objects.Hobo
 import main.kotlin.com.dev.radziu.objects.PLAYER_OBJECT
 import main.kotlin.com.dev.radziu.objects.School
 import main.kotlin.com.dev.radziu.objects.Shop
+import main.kotlin.com.dev.radziu.objects.StaticObject
 import main.kotlin.com.dev.radziu.services.saveManager
 import main.kotlin.com.dev.radziu.ui.HUD.HUD
 
@@ -23,18 +24,24 @@ class City : GameScene(CITY_SCENE) {
         backgroundImage = "/scenes/backgrounds/bg.png"
 
         val center = mainCamera.getCenterPoint()
-        player.setAtCenterOfPoint(1700.0, center.second + 280)
 
-        val shop = createObject("Shop", Shop::class)
-        shop.setAtCenterOfPoint(0.0, center.second + 100)
+        val grass = createObject("grass", StaticObject::class, -4000.0, center.second + 150)
+        grass.loadSprite("/static/grass.png", 8000, 1500)
+        grass.physics.enabled = false
 
-        val hobo = createObject("Hobo", Hobo::class, -500.0, center.second + 200.0)
+        createObject("Shop", Shop::class, center.first - 2000.0, center.second - 50)
+        createObject("School", School::class, center.first -1000.0, center.second - 50)
+        createObject("Bursa", Dormitory::class, center.first, center.second - 150)
 
-        val school = createObject("School", School::class)
-        school.setAtCenterOfPoint(900.0, center.second + 100)
+        val positions = listOf(1900.0, 1500.0, 1200.0, 900.0, 500.0, 200.0, -200.0, -500.0, -700.0, -1000.0, -1400.0)
+        positions.forEachIndexed { index, x ->
+            val tree = createObject("tree${index + 1}", StaticObject::class)
+            tree.loadSprite("/static/tree.png", 400, 400)
+            tree.setAtCenterOfPoint(x, center.second + 50)
+        }
 
-        val dormitory = createObject("Bursa", Dormitory::class)
-        dormitory.setAtCenterOfPoint(1700.0, center.second + 50)
+        createObject("Hobo", Hobo::class, center.first - 2300.0, center.second + 250.0)
+        player.setAtCenterOfPoint(center.first, center.second + 380)
     }
 
     override fun onEnable() {
@@ -53,9 +60,6 @@ class City : GameScene(CITY_SCENE) {
         hud.updatePos()
     }
 
-    fun save(fileName: String) {
-        saveManager.saveData(fileName, "scene.${name}.test", "test")
-    }
-
+    fun save(fileName: String) {}
     fun load(fileName: String) {}
 }

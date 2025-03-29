@@ -7,6 +7,7 @@ import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.custom.PlayerGainedLevel
 import main.kotlin.com.dev.radziu.custom.PlayerLearned
+import main.kotlin.com.dev.radziu.custom.PopupMessage
 import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.missionManager
 import main.kotlin.com.dev.radziu.services.playerEquipment
@@ -103,14 +104,14 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
     override fun onEnable() {
         if (levelUpHandler == null) {
             levelUpHandler = { event: PlayerGainedLevel ->
-                spawnSpeechBubble(i18n.T("unique.lvlGain") + event.newLevel)
+                eventManager.emit(PopupMessage(i18n.T("unique.lvlGain") + event.newLevel))
             }
             eventManager.subscribe(PlayerGainedLevel::class.java, levelUpHandler!!)
         }
 
         if (learnedHandler == null) {
             learnedHandler = { event: PlayerLearned ->
-                spawnSpeechBubble(event.text + " " + event.lvl)
+                eventManager.emit(PopupMessage(event.text + " " + event.lvl))
             }
             eventManager.subscribe(PlayerLearned::class.java, learnedHandler!!)
         }
@@ -176,7 +177,7 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
         if (inputManager.onPress(KEY._I)) {
             try {
                 playerEquipment.drinkMonster()
-                missionManager.setMissionAsDone("10", this)
+                missionManager.setMissionAsDone("10")
             } catch (_: Exception) {
                 spawnSpeechBubble(i18n.T("unique.noMonsters"))
             }

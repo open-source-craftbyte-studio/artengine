@@ -4,7 +4,6 @@ import com.dev.radziu.types.GameScene
 import main.kotlin.com.dev.radziu.objects.*
 import main.kotlin.com.dev.radziu.services.missionManager
 import main.kotlin.com.dev.radziu.services.playerEquipment
-import main.kotlin.com.dev.radziu.services.saveManager
 import main.kotlin.com.dev.radziu.ui.HUD.HUD
 
 const val SCHOOL_PROGRAMMING_LAB = "school_programming_scene"
@@ -21,17 +20,39 @@ class SchoolProgrammingLab : GameScene(SCHOOL_PROGRAMMING_LAB) {
         backgroundImage = "/scenes/backgrounds/schoolBG.png"
 
         val center = mainCamera.getCenterPoint()
-        createObject("dorian", Dorian::class, center.first + 50, center.second - 50)
-        createObject("ProgrammingPC", ProgrammingPC::class, center.first - 600, center.second - 200)
-        createObject("belferProgramming", BelferProgramming::class, center.first + 400, center.second - 50)
-
-        card.x = center.first + 600
-        card.y = center.second - 200
-        card.baseY = card.y
-
-        player.setAtCenterOfPoint(center.first + 700, center.second + 380)
         door.setAtCenterOfPoint(center.first + 700, center.second + 300)
         door.directionScene = SCHOOL_SCENE
+
+        val positions = listOf(350.0, -150.0, -750.0)
+        positions.forEachIndexed { index, x ->
+            if (index == 2) {
+                createObject("ProgrammingPC", ProgrammingPC::class, center.first + x - 40, center.second - 230)
+            } else {
+                val desk = createObject("desk${index + 1}", StaticObject::class)
+                desk.loadSprite("/static/sdesk.png", 100, 100)
+                desk.setAtCenterOfPoint(center.first + x, center.second - 200)
+            }
+
+            val desk2 = createObject("desk${index + 4}", StaticObject::class)
+            desk2.loadSprite("/static/sdesk.png", 100, 100)
+            desk2.setAtCenterOfPoint(center.first + x, center.second)
+
+            val desk3 = createObject("desk${index + 7}", StaticObject::class)
+            desk3.loadSprite("/static/sdesk.png", 100, 100)
+            desk3.setAtCenterOfPoint(center.first + x, center.second + 200)
+        }
+
+        val desk = createObject("bdesk", StaticObject::class)
+        desk.loadSprite("/static/bdesk.png", 120, 100)
+        desk.setAtCenterOfPoint(center.first + 650, center.second - 200)
+
+        player.setAtCenterOfPoint(center.first + 700, center.second + 380)
+        createObject("belferProgramming", BelferProgramming::class, center.first + 700, center.second - 230)
+        createObject("dorian", Dorian::class, center.first -140.0, center.second - 60.0)
+
+        card.x = center.first + 350
+        card.y = center.second - 200
+        card.baseY = card.y
     }
 
     override fun earlyUpdate() {
@@ -57,9 +78,6 @@ class SchoolProgrammingLab : GameScene(SCHOOL_PROGRAMMING_LAB) {
         musicLoop.fadeOut(1000)
     }
 
-    fun save(fileName: String) {
-        saveManager.saveData(fileName, "scene.${name}.test", "test")
-    }
-
+    fun save(fileName: String) {}
     fun load(fileName: String) {}
 }

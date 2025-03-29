@@ -107,9 +107,6 @@ class Zabka : GameScene(ZABKA_SCENE) {
         musicLoop.fadeOut(1000)
     }
 
-    fun save(fileName: String) {
-        saveManager.saveData(fileName, "scene.${name}.test", "test")
-    }
-
+    fun save(fileName: String) {}
     fun load(fileName: String) {}
 }

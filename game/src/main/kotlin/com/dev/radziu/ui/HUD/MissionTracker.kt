@@ -15,7 +15,6 @@ import java.awt.font.TextAttribute
 import kotlin.concurrent.thread
 import kotlinx.serialization.json.Json
 import main.kotlin.com.dev.radziu.services.i18n
-import main.kotlin.com.dev.radziu.services.saveManager
 import java.awt.Cursor
 
 class MissionTracker(name: String, scene: GameScene) : GameObject(name, scene) {
@@ -157,6 +156,8 @@ class MissionTracker(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     private fun updateMissions() {
+        if (!isEnabled()) return
+
         val currentMissionsString = Json.encodeToString(missionManager.missions)
         val cacheMissionsString = Json.encodeToString(cacheMissions)
 
@@ -240,6 +241,8 @@ class MissionTracker(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     fun updatePos() {
+        if (!isEnabled()) return
+
         val center = assignedGameScene.mainCamera.getCenterPoint()
         top.setAtCenterOfPoint(
             center.first - 170,

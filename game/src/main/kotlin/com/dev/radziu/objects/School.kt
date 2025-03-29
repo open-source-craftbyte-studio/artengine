@@ -23,6 +23,11 @@ class School(name: String, scene: GameScene) : GameObject(name, scene) {
     )
 
     init {
+        physics.enabled = true
+        physics.static = true
+        physics.bounciness = 0.0
+        physics.mass = 1.0
+
         sprite.set(
             "/objects/School/sprites/school.png",
             486,

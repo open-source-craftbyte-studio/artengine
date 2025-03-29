@@ -6,9 +6,9 @@ import main.kotlin.com.dev.radziu.custom.PlayerLearned
 var learningManager = LearningManager()
 
 class LearningManager {
-    var learnedGraphics = 0
-    var learnedProgramming = 0
-    var learnedDesign = 0
+    var learnedGraphics = 100
+    var learnedProgramming = 100 // TODO change to 0
+    var learnedDesign = 100
 
     var isExamGraphicOneDone = false
     var isExamGraphicTwoDone = false

@@ -1,6 +1,8 @@
 package main.kotlin.com.dev.radziu.services
+import com.dev.radziu.managers.eventManager
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import main.kotlin.com.dev.radziu.custom.PopupMessage
 import main.kotlin.com.dev.radziu.objects.Player
 
 const val SCHOOL_TYPE = "s"
@@ -41,21 +43,21 @@ class MissionManager {
         addMission(mission0)
     }
 
-    fun addMission(mission: Mission, player: Player? = null) {
+    fun addMission(mission: Mission) {
         missions.add(0, mission)
-        player?.spawnSpeechBubble(i18n.T("mission.new"))
+        eventManager.emit(PopupMessage(i18n.T("mission.new")))
     }
 
     fun getMission(id: String): Mission? {
         return missions.find { it.id == id }
     }
 
-    fun setMissionAsDone(id: String, player: Player? = null) {
+    fun setMissionAsDone(id: String) {
         getMission(id)?.let { mission ->
             if (!mission.done) {
                 mission.done = true
                 playerStats.addExp(mission.exp)
-                player?.spawnSpeechBubble(i18n.T("mission.done"))
+                eventManager.emit(PopupMessage(i18n.T("mission.done")))
 
                 missions.remove(mission)
                 val firstCompletedIndex = missions.indexOfFirst { it.done }

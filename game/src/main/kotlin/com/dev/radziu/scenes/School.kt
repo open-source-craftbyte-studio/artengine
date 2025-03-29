@@ -39,7 +39,14 @@ class School : GameScene(SCHOOL_SCENE) {
         door4.directionScene = SCHOOL_DESIGN_LAB
         door4.setAtCenterOfPoint(center.first + 600, center.second - 300)
 
-        createObject("Rector", Rector::class, center.first - 400, center.second - 50)
+        createObject("Rector", Rector::class, center.first - 200, center.second)
+
+        val positions2 = listOf(400.0, -400.0)
+        positions2.forEachIndexed { index, x ->
+            val gips = createObject("gips${index + 1}", StaticObject::class)
+            gips.loadSprite("/static/gips.png", 150, 150)
+            gips.setAtCenterOfPoint(center.first + x, center.second)
+        }
     }
 
     override fun earlyUpdate() {
@@ -54,9 +61,6 @@ class School : GameScene(SCHOOL_SCENE) {
         musicLoop.fadeOut(1000)
     }
 
-    fun save(fileName: String) {
-        saveManager.saveData(fileName, "scene.${name}.test", "test")
-    }
-
+    fun save(fileName: String) {}
     fun load(fileName: String) {}
 }
