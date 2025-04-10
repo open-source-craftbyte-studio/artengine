@@ -178,6 +178,30 @@ class Pl: Lang() {
             ),
         )
 
+        translations["note"] = mapOf(
+            "welcome" to "Witaj, Nikodemie.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
+                    "Rozpoczynasz nowy rok akademicki na CDV.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
+                    "Podstawy sterowania: ${" ".repeat(100)}" +
+                    "Poruszanie: WASD${" ".repeat(100)}" +
+                    "Sprint: Shift${" ".repeat(100)}" +
+                    "Panel zadań: J${" ".repeat(100) + "\n" + " ".repeat(100)}" +
+                    "Na uniwersytecie powinien czekać na ciebie już rektor.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
+                    "Powodzenia!",
+            "dormitory_note" to "Witaj w dormitorium.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
+                    "Znajdziesz tu łóżko, które pozwala odpocząć i przespać się do następnego dnia.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
+                    "Przy biurku możesz uczyć się materiału potrzebnego na zajęcia.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
+                    "Zadbaj o energię i wiedzę – będą ci potrzebne.",
+            "shop_note" to "To lokalna Żabka.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
+                    "Możesz tu popracować na kasie – wciśnij **P** przy sprzedawcy.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
+                    "Aby kupić Monstera, naciśnij **F** również przy sprzedawcy.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
+                    "Wypicie napoju klawiszem **I** odnowi twoją energię.",
+            "school_note" to "To budynek uczelni.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
+                    "Większość twoich działań daje ci doświadczenie.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
+                    "Po zdobyciu odpowiedniej ilości EXP awansujesz na wyższy poziom.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
+                    "Każdy poziom daje punkt, który możesz wydać w drzewku rozwoju.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
+                    "Drzewko rozwoju otworzysz klawiszem O.",
+        )
+
         translations["dialog"] = mapOf(
             "0" to mapOf(
                 "0" to "Wiesz, że mieliśmy zapas Monsterów.",

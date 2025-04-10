@@ -1,20 +1,20 @@
 package ui.HUD
 
-import com.dev.radziu.managers.KEY
 import com.dev.radziu.managers.eventManager
-import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import com.dev.radziu.types.`object`.HorizontalAlignment
 import com.dev.radziu.types.`object`.TextOverflowStyle
 import main.kotlin.com.dev.radziu.custom.OpenNote
+import main.kotlin.com.dev.radziu.objects.PLAYER_OBJECT
+import main.kotlin.com.dev.radziu.objects.Player
 import main.kotlin.com.dev.radziu.ui.HUD.TextHUD
-import main.kotlin.com.dev.radziu.ui.MainMenuButton
 
 class Note(name: String, scene: GameScene) : GameObject(name, scene) {
-    private val exit = assignedGameScene.createObject("exit", MainMenuButton::class)
+    var player: Player? = null
     private val main = assignedGameScene.createObject("main", GameObject::class)
     private var noteText = assignedGameScene.createObject("noteText", TextHUD::class)
+    private val exitText = assignedGameScene.createObject("exitText", TextHUD::class)
 
     var noteMessageHandler: ((OpenNote) -> Unit)? = null
 
@@ -26,21 +26,15 @@ class Note(name: String, scene: GameScene) : GameObject(name, scene) {
             400,
         )
 
-        exit.setData("Exit", 60, 500) {
-            if (inputManager.onMousePress(KEY._MOUSE_BUTTON_1)) {
-                main.disable()
-                exit.disable()
-                noteText.disable()
-            }
-        }
-
-        noteText.set("", HorizontalAlignment.LEFT, 500, 25)
+        noteText.set("", HorizontalAlignment.LEFT, 500, 30)
         noteText.text.overflowStyle = TextOverflowStyle.WRAP
         noteText.height = 450
 
-        noteText.disable()
+        exitText.set("( press ESC to close )", HorizontalAlignment.CENTER, 500, 25)
+
         main.disable()
-        exit.disable()
+        noteText.disable()
+        exitText.disable()
     }
 
     override fun onEnable() {
@@ -49,8 +43,12 @@ class Note(name: String, scene: GameScene) : GameObject(name, scene) {
                 if (assignedGameScene.enabled) {
                     main.enable()
                     noteText.enable()
-                    exit.enable()
+                    exitText.enable()
                     noteText.textUpdate(event.message)
+                    player = assignedGameScene.getGameObject(PLAYER_OBJECT) as Player
+                    if (player != null) {
+                        player!!.freezeLoop = true
+                    }
                 }
             }
             eventManager.subscribe(OpenNote::class.java, noteMessageHandler!!)
@@ -65,9 +63,8 @@ class Note(name: String, scene: GameScene) : GameObject(name, scene) {
 
         noteText.disable()
         main.disable()
-        exit.disable()
+        exitText.disable()
     }
-
 
     fun updatePos() {
         if (!isEnabled()) return
@@ -80,10 +77,10 @@ class Note(name: String, scene: GameScene) : GameObject(name, scene) {
 
         noteText.setAtCenterOfPoint(
             center.first,
-            center.second,
+            center.second + 40,
         )
 
-        exit.setAtCenterOfPoint(
+        exitText.setAtCenterOfPoint(
             center.first,
             center.second + 200,
         )

@@ -1,16 +1,23 @@
 package main.kotlin.com.dev.radziu.scenes
 
 import com.dev.radziu.game
+import com.dev.radziu.managers.KEY
+import com.dev.radziu.managers.eventManager
+import com.dev.radziu.managers.inputManager
 import main.kotlin.com.dev.radziu.objects.Player
 import com.dev.radziu.types.GameScene
+import main.kotlin.com.dev.radziu.custom.OpenNote
 import main.kotlin.com.dev.radziu.objects.Dormitory
 import main.kotlin.com.dev.radziu.objects.Hobo
 import main.kotlin.com.dev.radziu.objects.PLAYER_OBJECT
 import main.kotlin.com.dev.radziu.objects.School
 import main.kotlin.com.dev.radziu.objects.Shop
 import main.kotlin.com.dev.radziu.objects.StaticObject
+import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.saveManager
 import main.kotlin.com.dev.radziu.ui.HUD.HUD
+import java.util.Timer
+import java.util.TimerTask
 
 const val CITY_SCENE = "city_scene"
 
@@ -19,6 +26,7 @@ class City : GameScene(CITY_SCENE) {
     private var musicLoop = soundManger.createSound("loop", "/scenes/sounds/loop.wav")
     private var player = createObject(PLAYER_OBJECT, Player::class)
     private var hud = createObject("HUD", HUD::class)
+    private var isFirstTime = false
 
     override fun onInit() {
         backgroundImage = "/scenes/backgrounds/bg.png"
@@ -47,6 +55,15 @@ class City : GameScene(CITY_SCENE) {
     override fun onEnable() {
         musicLoop.fadeIn(4000, 0.1f, 0.7f) { volume -> musicLoop.loop(volume) }
         player.enable()
+
+        if (!isFirstTime) {
+            Timer().schedule(object : TimerTask() {
+                override fun run() {
+                    eventManager.emit(OpenNote(i18n.T("note.welcome")))
+                    isFirstTime = true
+                }
+            }, 500)
+        }
     }
 
     override fun onDisable() {
@@ -60,6 +77,12 @@ class City : GameScene(CITY_SCENE) {
         hud.updatePos()
     }
 
-    fun save(fileName: String) {}
-    fun load(fileName: String) {}
+    fun save(fileName: String) {
+        saveManager.saveData(fileName, "${isFirstTime}.scenes.${name}.isFirstTime", isFirstTime.toString())
+    }
+
+    fun load(fileName: String) {
+        isFirstTime = saveManager.loadData(fileName, "${isFirstTime}.scenes.${name}.isFirstTime") == "true"
+        if (isFirstTime) disable()
+    }
 }

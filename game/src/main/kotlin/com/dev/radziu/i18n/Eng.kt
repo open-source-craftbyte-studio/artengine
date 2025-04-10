@@ -178,6 +178,30 @@ class Eng: Lang() {
             ),
         )
 
+        translations["note"] = mapOf(
+            "welcome" to "Welcome, Nikodem.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
+                    "A new academic year at CDV begins.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
+                    "Basic controls: ${" ".repeat(100)}" +
+                    "Movement: WASD${" ".repeat(100)}" +
+                    "Sprint: Shift${" ".repeat(100)}" +
+                    "Quest panel: J${" ".repeat(100) + "\n" + " ".repeat(100)}" +
+                    "The rector should be waiting for you at the university.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
+                    "Good luck!",
+            "dormitory_note" to "Welcome to the dormitory.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
+                    "Here you'll find a bed that lets you rest and sleep until the next day.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
+                    "At the desk, you can study material needed for classes.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
+                    "Manage your energy and knowledge – you'll need both.",
+            "shop_note" to "This is the local Żabka.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
+                    "You can work the register – press P near the cashier.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
+                    "To buy a Monster, press F near the cashier.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
+                    "Drink it with I to restore your energy.",
+            "school_note" to "This is the university building.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
+                    "Most of your actions grant you experience.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
+                    "Gain enough EXP to level up.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
+                    "Each level gives you a point to spend in the skill tree.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
+                    "Open the skill tree with O.",
+            )
+
         translations["dialog"] = mapOf(
             "0" to  mapOf(
                 "0" to "You know that we had a supply of Monsters.",

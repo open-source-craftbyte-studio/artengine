@@ -8,7 +8,6 @@ import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.custom.CloseHUD
 import main.kotlin.com.dev.radziu.custom.EndGame
-import main.kotlin.com.dev.radziu.custom.OpenNote
 import main.kotlin.com.dev.radziu.objects.PLAYER_OBJECT
 import main.kotlin.com.dev.radziu.objects.Player
 import main.kotlin.com.dev.radziu.scenes.MAIN_MENU_SCENE
@@ -148,10 +147,6 @@ class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
                 changeMenuDisplay()
             }
         }
-
-        if (inputManager.onPress(KEY._C)) {
-            eventManager.emit(OpenNote("Jesteś Nikodem. Zaczynasz rok szkolny. Poruszasz się wsad. Otwórz panel zadań 'J'. Spotkaj się z dziekanem. Powodzenia."))
-        }
     }
 
     fun endGame() {
@@ -161,7 +156,7 @@ class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     fun isAnyMenuOpen(): Boolean {
-        return isMenuOpen || missionTracker.isEnabled() || skillTree.isEnabled() || end.isEnabled() || learn.isEnabled()
+        return isMenuOpen || missionTracker.isEnabled() || skillTree.isEnabled() || end.isEnabled() || learn.isEnabled() || note.isEnabled()
     }
 
     fun closeAll() {
@@ -170,6 +165,7 @@ class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
         skillTree.disable()
         learn.disable()
         end.disable()
+        note.disable()
     }
 
     fun exit() {
