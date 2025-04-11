@@ -7,6 +7,7 @@ import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.custom.OpenNote
 import main.kotlin.com.dev.radziu.objects.Door
 import main.kotlin.com.dev.radziu.objects.PLAYER_OBJECT
+import main.kotlin.com.dev.radziu.objects.StaticObject
 import main.kotlin.com.dev.radziu.objects.ZabkaEmployee
 import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.saveManager
@@ -99,6 +100,23 @@ class Zabka : GameScene(ZABKA_SCENE) {
         shelf5.setAtCenterOfPoint(center.first + 650, center.second - 400)
         shelf5.physics.enabled = true
         shelf5.physics.static = true
+
+
+        val chips1 = createObject("chips1", StaticObject::class)
+        chips1.loadSprite("/static/chips.png", 200, 200)
+        chips1.setAtCenterOfPoint(center.first, center.second)
+
+        val chips2 = createObject("chips2", StaticObject::class)
+        chips2.loadSprite("/static/chips.png", 200, 200)
+        chips2.setAtCenterOfPoint(center.first + 400, center.second)
+
+        val express = createObject("express", StaticObject::class)
+        express.loadSprite("/static/express.png", 200, 200)
+        express.setAtCenterOfPoint(center.first - 500, center.second - 200)
+
+        val hotdog = createObject("hotdog", StaticObject::class)
+        hotdog.loadSprite("/static/hotdog.png", 200, 200)
+        hotdog.setAtCenterOfPoint(center.first - 500, center.second + 200)
     }
 
     override fun earlyUpdate() {

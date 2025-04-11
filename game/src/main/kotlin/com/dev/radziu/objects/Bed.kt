@@ -24,7 +24,7 @@ class Bed(name: String, scene: GameScene) : GameObject(name, scene) {
         sprite.set(
             "/objects/Bed/sprites/sprite.png",
             200,
-            102,
+            200,
             4,
         )
     }

@@ -10,7 +10,6 @@ fun main() {
 
     game.window.title = "CDV Legacy"
     game.window.fullScreen = true
-    gameCanvas.fpsCounter = true
-    game.refreshRate = 100000
+    game.refreshRate = 166
     game.run()
 }

@@ -2,7 +2,6 @@ package main.kotlin.com.dev.radziu.scenes
 
 import com.dev.radziu.types.GameScene
 import main.kotlin.com.dev.radziu.objects.*
-import main.kotlin.com.dev.radziu.services.saveManager
 import main.kotlin.com.dev.radziu.ui.HUD.HUD
 
 const val SCHOOL_DESIGN_LAB = "school_design_scene"
@@ -43,6 +42,14 @@ class SchoolDesignLab : GameScene(SCHOOL_DESIGN_LAB) {
         val desk = createObject("bdesk", StaticObject::class)
         desk.loadSprite("/static/bdesk.png", 120, 100)
         desk.setAtCenterOfPoint(center.first + 650, center.second - 200)
+
+        val board = createObject("board", StaticObject::class)
+        board.loadSprite("/static/board.png", 200, 200)
+        board.setAtCenterOfPoint(center.first + 500, center.second - 300)
+
+        val skeleton = createObject("skeleton", StaticObject::class)
+        skeleton.loadSprite("/static/sceleton.png", 150, 150)
+        skeleton.setAtCenterOfPoint(center.first - 500, center.second - 300)
 
         player.setAtCenterOfPoint(center.first + 700, center.second + 380)
         createObject("belferDesgin", BelferDesign::class, center.first + 700, center.second - 230)

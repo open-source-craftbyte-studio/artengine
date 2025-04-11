@@ -50,6 +50,16 @@ class City : GameScene(CITY_SCENE) {
 
         createObject("Hobo", Hobo::class, center.first - 2300.0, center.second + 250.0)
         player.setAtCenterOfPoint(center.first, center.second + 380)
+
+        val rock = createObject("rock", StaticObject::class)
+        rock.loadSprite("/static/rock.png", 30, 30)
+        rock.setAtCenterOfPoint(center.first - 200, center.second + 450)
+        rock.physics.enabled = true
+        rock.physics.static = false
+        rock.physics.gravity = 0.0
+        rock.physics.mass = 1.0
+        rock.physics.friction = 0.99
+        rock.physics.bounciness = 0.1
     }
 
     override fun onEnable() {

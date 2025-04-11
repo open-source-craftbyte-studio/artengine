@@ -46,6 +46,14 @@ class SchoolProgrammingLab : GameScene(SCHOOL_PROGRAMMING_LAB) {
         desk.loadSprite("/static/bdesk.png", 120, 100)
         desk.setAtCenterOfPoint(center.first + 650, center.second - 200)
 
+        val board = createObject("board", StaticObject::class)
+        board.loadSprite("/static/board.png", 200, 200)
+        board.setAtCenterOfPoint(center.first + 500, center.second - 300)
+
+        val server = createObject("server", StaticObject::class)
+        server.loadSprite("/static/server.png", 100, 100)
+        server.setAtCenterOfPoint(center.first - 500, center.second - 300)
+
         player.setAtCenterOfPoint(center.first + 700, center.second + 380)
         createObject("belferProgramming", BelferProgramming::class, center.first + 700, center.second - 230)
         createObject("dorian", Dorian::class, center.first -140.0, center.second - 60.0)

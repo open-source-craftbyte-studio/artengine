@@ -30,7 +30,7 @@ class Shop(name: String, scene: GameScene) : GameObject(name, scene) {
 
         sprite.set(
             "/objects/Shop/sprites/shop.png",
-            472,
+            537,
             354,
             1,
         )

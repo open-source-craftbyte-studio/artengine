@@ -23,7 +23,7 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
     private var learnedHandler: ((PlayerLearned) -> Unit)? = null
     var freezeLoop = false
 
-    private val force = 200.0
+    private val force = 20000.0
     private val velocityCap = 30f
     private val speedMultiple = 2
 
@@ -41,8 +41,8 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
     override fun onInit() {
         physics.enabled = true
         physics.static = false
-        physics.bounciness = 0.0
-        physics.mass = 1.0
+        physics.bounciness = 1.0
+        physics.mass = 100.0
         physics.gravity = 0.0
         physics.friction = 0.3
 

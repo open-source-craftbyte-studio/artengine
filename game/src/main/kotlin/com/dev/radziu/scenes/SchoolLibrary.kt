@@ -42,6 +42,19 @@ class SchoolLibrary : GameScene(SCHOOL_LIBRARY) {
             bookshelf.setAtCenterOfPoint(center.first + x, center.second - 400)
         }
 
+        val dock = createObject("dock", StaticObject::class)
+        dock.loadSprite("/static/dock.png", 320, 200)
+        dock.setAtCenterOfPoint(center.first - 600, center.second + 100)
+
+
+        val table = createObject("table", StaticObject::class)
+        table.loadSprite("/static/table.png", 200, 200)
+        table.setAtCenterOfPoint(center.first + 100, center.second)
+
+        val table1 = createObject("table", StaticObject::class)
+        table1.loadSprite("/static/table.png", 200, 200)
+        table1.setAtCenterOfPoint(center.first + 400, center.second)
+
     }
 
     override fun earlyUpdate() {
