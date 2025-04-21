@@ -30,9 +30,6 @@ val mission17 = Mission("17", SCHOOL_TYPE, "mission.17.title", "mission.17.desc"
 val mission18 = Mission("18", SCHOOL_TYPE, "mission.18.title", "mission.18.desc", 100, false)
 val mission19 = Mission("19", SCHOOL_TYPE, "mission.19.title", "mission.19.desc", 100, false)
 val mission20 = Mission("20", SCHOOL_TYPE, "mission.20.title", "mission.20.desc", 100, false)
-val mission21 = Mission("21", SCHOOL_TYPE, "mission.21.title", "mission.21.desc", 100, false)
-val mission22 = Mission("22", SCHOOL_TYPE, "mission.22.title", "mission.22.desc", 100, false)
-val mission23 = Mission("23", SCHOOL_TYPE, "mission.23.title", "mission.23.desc", 100, false)
 
 var missionManager = MissionManager()
 

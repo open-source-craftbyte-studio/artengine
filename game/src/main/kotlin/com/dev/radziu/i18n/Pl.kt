@@ -65,6 +65,7 @@ class Pl: Lang() {
             "belferDesignText" to "Cześć!",
             "rectorText" to "Naciśnij F, aby ukończyć grę",
             "learning" to "uczy się",
+            "deskText" to "Naciśnij F to aby zacząć nauke",
         )
 
         translations["days"] = mapOf(
@@ -163,18 +164,6 @@ class Pl: Lang() {
             "20" to mapOf(
                 "title" to "Wróć do rektora by ukończyć rok szkolny.",
                 "desc" to "Gdy ukończysz wszystkie egzaminy wróć do rektora by ukoczyć grę.",
-            ),
-            "21" to mapOf(
-                "title" to "Operacja „Napój Bogów”.",
-                "desc" to "Kup dla Mietka napój, który spełnia jego kryteria: smak, cena i objętość. Będziesz musiał zapytać Nauczyciela programowania (czarna Żubrówka) i udać się do sklepikarza.",
-            ),
-            "22" to mapOf(
-                "title" to "Artefakt Zagubionych Czasów.",
-                "desc" to "Znajdź dla Mietka zaginiony kapsel – podobno był wyjątkowy, ale gdzieś się zawieruszył. Będzie w bursie.",
-            ),
-            "23" to mapOf(
-                "title" to "Kod na Zniżkę.",
-                "desc" to "Według Mietka, w każdej Żabce istnieje „tajny kod”, który sprawia, że dostaniesz jakiś produkt taniej lub gratis. Twoje zadanie? Dowiedzieć się od kasjera, czy coś takiego istnieje i jak to działa!",
             ),
         )
 
@@ -389,37 +378,6 @@ class Pl: Lang() {
                 "7" to "Ale widziałem też, jak uczyłeś się na błędach, jak stawałeś się częścią tej społeczności.",
                 "8" to "Gratulacje, Nikodem. Przeszedłeś kolejny poziom swojego życia.",
                 "9" to "Teraz czas na następny."
-            ),
-            "hobo_1" to mapOf(
-                "0" to "Hej, Mietek, co tam?",
-                "1" to "Ah, w końcu ktoś przydatny! Słuchaj, potrzebuję napoju, ale nie byle jakiego...",
-                "2" to "O jakim napoju mówimy?",
-                "3" to "Musi być idealny: odpowiedni smak, dobra cena i oczywiście odpowiednia objętość. Ale nie chce mi się wybierać...",
-                "4" to "Czyli chcesz, żebym zrobił za ciebie zakupy?",
-                "5" to "Dokładnie! Ale nie spartol tego. Zapytaj Nauczyciela Programowania, on zna się na napojach. A potem idź do sklepu!",
-            ),
-            "hobo_2" to mapOf(
-                "0" to "Masz swój napój. Zadowolony?",
-                "1" to "Hmm... Niezłe! Może jeszcze się na coś przydasz. Ale mam dla ciebie kolejne zadanie.",
-                "2" to "O nie... Co tym razem?",
-                "3" to "Zgubiłem coś bardzo cennego – kapsel. Ale nie byle jaki, to był wyjątkowy. Musisz go znaleźć.",
-                "4" to "Kapsel? Serio?",
-                "5" to "Śmiertelnie poważnie. Powinien być gdzieś w bursie. Ruszaj!",
-            ),
-            "hobo_3" to mapOf(
-                "0" to "Znalazłem twój kapsel. Był w bursie.",
-                "1" to "Nie masz pojęcia, ile to dla mnie znaczy... Ale mam jeszcze jedno zadanie.",
-                "2" to "Oczywiście, że masz...",
-                "3" to "Słyszałem, że w każdej Żabce jest „tajny kod”, dzięki któremu dostajesz zniżki albo coś za darmo...",
-                "4" to "I chcesz, żebym sprawdził tę miejską legendę?",
-                "5" to "Dokładnie! Idź do kasjera i dowiedz się, jak to działa!",
-            ),
-            "hobo_4" to mapOf(
-                "0" to "Dobra, zapytałem kasjera. Nie ma żadnego tajnego kodu.",
-                "1" to "CO?! To niemożliwe! Całe moje życie było kłamstwem...",
-                "2" to "No cóż, przykro mi. To już wszystko, prawda?",
-                "3" to "Tak... Chyba jestem ci coś winien. Dzięki, Nikodem.",
-                "4" to "Nie ma sprawy. Tylko... bez kolejnych dzikich teorii, dobra?",
             ),
         )
     }

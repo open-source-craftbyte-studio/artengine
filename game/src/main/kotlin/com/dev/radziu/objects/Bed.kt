@@ -10,6 +10,7 @@ import main.kotlin.com.dev.radziu.services.saveManager
 import main.kotlin.com.dev.radziu.services.timeManager
 import main.kotlin.com.dev.radziu.ui.TRANSITION_BOARD_OBJECT
 import main.kotlin.com.dev.radziu.ui.TransitionBoard
+import main.kotlin.com.dev.radziu.utils.utils
 
 class Bed(name: String, scene: GameScene) : GameObject(name, scene) {
     private var player: Player? = null
@@ -21,10 +22,11 @@ class Bed(name: String, scene: GameScene) : GameObject(name, scene) {
         physics.bounciness = 0.0
         physics.mass = 1.0
 
+        val size = utils.scaleToHeight(1.3f, 445, 401)
         sprite.set(
             "/objects/Bed/sprites/sprite.png",
-            200,
-            200,
+            size.first,
+            size.second,
             4,
         )
     }
@@ -69,9 +71,6 @@ class Bed(name: String, scene: GameScene) : GameObject(name, scene) {
         }
     }
 
-    fun save(fileName: String, prefix: String) {
-        saveManager.saveData(fileName, "${prefix}.game_objects.${name}.test", "test")
-    }
-
+    fun save(fileName: String, prefix: String) {}
     fun load(fileName: String, prefix: String) {}
 }

@@ -106,6 +106,22 @@ class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
         note.disable()
     }
 
+    override fun earlyUpdate() {
+        clock.updatePos()
+        resource.updatePos()
+        skillTree.updatePos()
+        missionTracker.updatePos()
+        end.updatePos()
+        learn.updatePos()
+        note.updatePos()
+
+        val center = assignedGameScene.mainCamera.getCenterPoint()
+        saveButton1.setAtCenterOfPoint(center.first, center.second - 220)
+        saveButton2.setAtCenterOfPoint(center.first, center.second - 70)
+        saveButton3.setAtCenterOfPoint(center.first, center.second + 70)
+        exitButton.setAtCenterOfPoint(center.first, center.second + 220)
+    }
+
     override fun update() {
         // TODO bug on frezze when dialog is running you can open sth and del freeze
         if (assignedGameScene.name == MAIN_MENU_SCENE) return
@@ -198,22 +214,6 @@ class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
             saveButton3.disable()
             exitButton.disable()
         }
-    }
-
-    fun updatePos() {
-        clock.updatePos()
-        resource.updatePos()
-        skillTree.updatePos()
-        missionTracker.updatePos()
-        end.updatePos()
-        learn.updatePos()
-        note.updatePos()
-
-        val center = assignedGameScene.mainCamera.getCenterPoint()
-        saveButton1.setAtCenterOfPoint(center.first, center.second - 220)
-        saveButton2.setAtCenterOfPoint(center.first, center.second - 70)
-        saveButton3.setAtCenterOfPoint(center.first, center.second + 70)
-        exitButton.setAtCenterOfPoint(center.first, center.second + 220)
     }
 
     fun save(fileName: String, prefix: String) {}

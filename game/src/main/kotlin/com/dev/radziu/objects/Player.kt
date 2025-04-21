@@ -38,6 +38,11 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
         false,
     )
 
+    private var up: Double = 0.0
+    private var bottom: Double = 0.0
+    private var left: Double = 0.0
+    private var right: Double = 0.0
+
     override fun onInit() {
         physics.enabled = true
         physics.static = false
@@ -47,7 +52,7 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
         physics.friction = 0.3
 
         width = 50
-        height = 20
+        height = 4
 
         spriteObject = assignedGameScene.createObject("sprite", GameObject::class)
         spriteObject?.physics?.enabled = false
@@ -150,7 +155,7 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
 
         speedAnimation()
         speechBubble.setAtTopOfPoint(x + 20, y - 80)
-        spriteObject?.setAtTopOfPoint(x,y)
+        spriteObject?.setAtTopOfPoint(x + width / 2, y)
     }
 
     override fun update() {
@@ -173,6 +178,11 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
         if (inputManager.isPressed(KEY._A)) {
             physics.addForce(-calcForce, 0.0)
         }
+
+        if (y < up) y = up
+        if (y > bottom) y = bottom
+        if (x > right) x = right
+        if (x < left) x = left
 
         if (inputManager.onPress(KEY._I)) {
             try {
@@ -221,8 +231,7 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
     private fun playMovement(animationName: String) {
         if (spriteObject?.animation?.currentPlayedAnimation?.name == animationName) return
         spriteObject?.animation?.clearAnimation()
-        spriteObject
-            ?.animation?.playAnimation(animationName)
+        spriteObject?.animation?.playAnimation(animationName)
     }
 
     private fun speedAnimation() {
@@ -232,6 +241,13 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
         } else {
             spriteObject?.animation?.currentPlayedAnimation?.fpsRate = spriteObject!!.animation.currentPlayedAnimation?.initialFpsRate ?: 0
         }
+    }
+
+    fun setMoveBox(up: Double, bottom: Double, left: Double, right: Double) {
+        this.up = up
+        this.bottom = bottom
+        this.left = left
+        this.right = right
     }
 
     fun save(fileName: String, prefix: String) {

@@ -4,18 +4,13 @@ import com.dev.radziu.managers.KEY
 import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
+import main.kotlin.com.dev.radziu.custom.SpeakModule
+import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.ui.HUD.Learn
 
 class Desk(name: String, scene: GameScene) : GameObject(name, scene) {
     private var player: Player? = null
-    private var isSpeechBubbleActive = false
-    private val speechBubble = assignedGameScene.createObject(
-        "speechBubbleDesk",
-        SpeechBubble::class,
-        0.0,
-        0.0,
-        false,
-    )
+    private var speakModule = SpeakModule(this)
 
     override fun onInit() {
         physics.enabled = true
@@ -29,11 +24,13 @@ class Desk(name: String, scene: GameScene) : GameObject(name, scene) {
             96,
             4,
         )
+
+        x = 700.0
+        y = 400.0
     }
 
     override fun onEnable() {
-        x = 700.0
-        y = 400.0
+        speakModule.speechBubble.setAtTopOfPoint(x + 20, y)
     }
 
     override fun update() {
@@ -42,18 +39,7 @@ class Desk(name: String, scene: GameScene) : GameObject(name, scene) {
             return
         }
 
-        // TODO i18n
-        if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
-            speechBubble.setAtTopOfPoint(x + 20, y)
-            speechBubble.text.text = "Press F to start learning"
-            speechBubble.enable()
-            isSpeechBubbleActive = true
-        } else if (isSpeechBubbleActive &&  getDistanceTo(player!!) > 200) {
-            speechBubble.disable()
-            isSpeechBubbleActive = false
-        }
-
-
+        speakModule.displayDefault(i18n.T("unique.deskText"))
         if (!player!!.freezeLoop && getDistanceTo(player!!) <= 200) {
             val learnHUD = assignedGameScene.getGameObject("learnHUD") as Learn
             if (inputManager.onPress(KEY._F) && !learnHUD.isEnabled()) {

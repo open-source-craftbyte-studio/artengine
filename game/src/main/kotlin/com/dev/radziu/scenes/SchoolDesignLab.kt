@@ -1,63 +1,29 @@
 package main.kotlin.com.dev.radziu.scenes
 
 import com.dev.radziu.types.GameScene
+import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.objects.*
 import main.kotlin.com.dev.radziu.ui.HUD.HUD
+import main.kotlin.com.dev.radziu.utils.utils
+import kotlin.reflect.KClass
 
 const val SCHOOL_DESIGN_LAB = "school_design_scene"
 
 @Suppress("unused")
 class SchoolDesignLab : GameScene(SCHOOL_DESIGN_LAB) {
     private var musicLoop = soundManger.createSound("loop", "/scenes/sounds/loop.wav")
-    private var player = createObject(PLAYER_OBJECT, Player::class)
     private var hud = createObject("HUD", HUD::class)
-    private val door = createObject("door", SchoolDoor::class)
 
     override fun onInit() {
-        backgroundImage = "/scenes/backgrounds/schoolBG.png"
+        utils.spawnClasRoom(
+            this,
+            Triple("/static/skeleton.png", utils.scaleToHeight(1.2f, 145, 464), Pair(-500.0, -300.0)),
+            DesignPC::class as KClass<GameObject>
+        )
 
         val center = mainCamera.getCenterPoint()
-        door.setAtCenterOfPoint(center.first + 700, center.second + 300)
-        door.directionScene = SCHOOL_SCENE
-
-        val positions = listOf(350.0, -150.0, -750.0)
-        positions.forEachIndexed { index, x ->
-            if (index == 2) {
-                createObject("DesignPC", DesignPC::class, center.first + x - 40, center.second - 230)
-            } else {
-                val desk = createObject("desk${index + 1}", StaticObject::class)
-                desk.loadSprite("/static/sdesk.png", 100, 100)
-                desk.setAtCenterOfPoint(center.first + x, center.second - 200)
-            }
-
-            val desk2 = createObject("desk${index + 4}", StaticObject::class)
-            desk2.loadSprite("/static/sdesk.png", 100, 100)
-            desk2.setAtCenterOfPoint(center.first + x, center.second)
-
-            val desk3 = createObject("desk${index + 7}", StaticObject::class)
-            desk3.loadSprite("/static/sdesk.png", 100, 100)
-            desk3.setAtCenterOfPoint(center.first + x, center.second + 200)
-        }
-
-        val desk = createObject("bdesk", StaticObject::class)
-        desk.loadSprite("/static/bdesk.png", 120, 100)
-        desk.setAtCenterOfPoint(center.first + 650, center.second - 200)
-
-        val board = createObject("board", StaticObject::class)
-        board.loadSprite("/static/board.png", 200, 200)
-        board.setAtCenterOfPoint(center.first + 500, center.second - 300)
-
-        val skeleton = createObject("skeleton", StaticObject::class)
-        skeleton.loadSprite("/static/sceleton.png", 150, 150)
-        skeleton.setAtCenterOfPoint(center.first - 500, center.second - 300)
-
-        player.setAtCenterOfPoint(center.first + 700, center.second + 380)
         createObject("belferDesgin", BelferDesign::class, center.first + 700, center.second - 230)
-        createObject("alex", Alex::class, center.first -140.0, center.second - 60.0)
-    }
-
-    override fun earlyUpdate() {
-        hud.updatePos()
+        createObject("alex", Alex::class, center.first - 140.0, center.second - 60.0)
     }
 
     override fun onEnable() {

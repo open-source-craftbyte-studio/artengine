@@ -65,6 +65,7 @@ class Eng: Lang() {
             "belferDesignText" to "Hi!",
             "rectorText" to "Press F to finish game",
             "learning" to "learns",
+            "deskText" to "Press F to start learning",
         )
 
         translations["days"] = mapOf(
@@ -163,18 +164,6 @@ class Eng: Lang() {
             "20" to mapOf(
                 "title" to "Return to the rector to complete the school year.",
                 "desc" to "When you have completed all exams return to the rector to complete the game.",
-            ),
-            "21" to mapOf(
-                "title" to "Operation 'Drink of the Gods'.",
-                "desc" to "Buy a drink for Mietek that meets his criteria: flavor, price, and volume. Maybe Programming Teacher has some recommendation?",
-            ),
-            "22" to mapOf(
-                "title" to "Artifact of Lost Times.",
-                "desc" to "Find Mietek's lost bottle cap – apparently, it was unique, but it got misplaced somewhere. It will be in the dormitory.",
-            ),
-            "23" to mapOf(
-                "title" to "Discount Code.",
-                "desc" to "According to Mietek, every Żabka has a 'secret code' that grants a discount or a free product. Your task? Ask the cashier if such a thing exists and how it works!",
             ),
         )
 
@@ -390,37 +379,6 @@ class Eng: Lang() {
                 "8" to "Congratulations, Nikodem. You’ve cleared another level of your life.",
                 "9" to "Now it’s time for the next one."
             ),
-            "hobo_1" to mapOf(
-                "0" to "Hey, Mietek, what’s up?",
-                "1" to "Ah, finally, someone useful! Listen, I need a drink, but not just any drink...",
-                "2" to "What kind of drink are we talking about?",
-                "3" to "It has to be just right: the perfect flavor, the right price, and of course, a good size. But I can’t be bothered to choose...",
-                "4" to "So you want me to do your shopping for you?",
-                "5" to "Exactly! But don’t screw it up. Ask the Programming Teacher, he knows a thing or two about drinks. And then, hit the store!",
-            ),
-            "hobo_2" to mapOf(
-                "0" to "Here’s your drink. Happy now?",
-                "1" to "Hmm... Not bad! You might be useful after all. But I have another task for you.",
-                "2" to "Oh no... What now?",
-                "3" to "I lost something very valuable—a bottle cap. But not just any cap, it’s special. I need you to find it.",
-                "4" to "A... bottle cap? Seriously?",
-                "5" to "Dead serious. It should be somewhere in the dormitory. Now go!",
-            ),
-            "hobo_3" to mapOf(
-                "0" to "Found your bottle cap. It was in the dormitory.",
-                "1" to "You have no idea how much this means to me... Anyway, there’s one more thing.",
-                "2" to "Of course there is.",
-                "3" to "There’s a secret code in Żabka that gets you discounts or free stuff. At least, that’s what I’ve heard...",
-                "4" to "And you want me to test this urban legend?",
-                "5" to "Exactly! Go talk to a cashier and figure it out!",
-            ),
-            "hobo_4" to mapOf(
-                "0" to "Alright, I asked the cashier. There's no secret code.",
-                "1" to "WHAT?! That’s impossible! My whole life has been a lie...",
-                "2" to "Yeah, sorry to break it to you. Anyway, that’s all, right?",
-                "3" to "Yeah... I guess I owe you one. Thanks, Nikodem.",
-                "4" to "No problem. Just... no more wild theories, okay?",
-            )
         )
     }
 }

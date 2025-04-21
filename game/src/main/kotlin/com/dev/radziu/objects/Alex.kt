@@ -43,7 +43,7 @@ class Alex(name: String, scene: GameScene) : GameObject(name, scene) {
         }
 
         if (pc == null) {
-            pc = assignedGameScene.getGameObject("DesignPC") as DesignPC
+            pc = assignedGameScene.getGameObject("PC") as DesignPC
             return
         }
 

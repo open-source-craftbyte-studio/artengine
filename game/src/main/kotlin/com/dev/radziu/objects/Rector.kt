@@ -4,19 +4,12 @@ import com.dev.radziu.managers.KEY
 import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
+import main.kotlin.com.dev.radziu.custom.SpeakModule
 import main.kotlin.com.dev.radziu.services.*
 
 class Rector(name: String, scene: GameScene) : GameObject(name, scene) {
     private var player: Player? = null
-
-    private var isSpeechBubbleActive = false
-    private val speechBubble = assignedGameScene.createObject(
-        "speechBubbleRector",
-        SpeechBubble::class,
-        0.0,
-        0.0,
-        false,
-    )
+    private var speakModule = SpeakModule(this)
 
     override fun onInit() {
         physics.enabled = true
@@ -33,7 +26,7 @@ class Rector(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     override fun onEnable() {
-        speechBubble.setAtTopOfPoint(x + 20, y)
+        speakModule.speechBubble.setAtTopOfPoint(x + 20, y)
     }
 
     override fun update() {
@@ -45,7 +38,7 @@ class Rector(name: String, scene: GameScene) : GameObject(name, scene) {
         if (player!!.freezeLoop) return
 
         if (!dialogManager.usedDialogs.contains(RECTOR_DIALOG_1)) {
-            if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
+            if (getDistanceTo(player!!) <= 200 && !speakModule.isSpeechBubbleActive) {
                 dialogManager.startDialog(RECTOR_DIALOG_1, arrayOf(this, player as Player))
             }
             return
@@ -61,27 +54,16 @@ class Rector(name: String, scene: GameScene) : GameObject(name, scene) {
             && missionB != null && missionB.done
             && missionC != null && missionC.done
         ) {
-            if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
-                speak(i18n.T("unique.rectorText"))
+            if (getDistanceTo(player!!) <= 200 && !speakModule.isSpeechBubbleActive) {
+                speakModule.speak(i18n.T("unique.rectorText"))
             }
 
             if (getDistanceTo(player!!) <= 200 && inputManager.onPress(KEY._F)) {
-                stopSpeak()
+                speakModule.stopSpeak()
                 dialogManager.startDialog(RECTOR_DIALOG_2, arrayOf(this, player as Player))
             }
             return
         }
-    }
-
-    fun speak(content: String) {
-        speechBubble.text.text = content
-        speechBubble.enable()
-        isSpeechBubbleActive = true
-    }
-
-    fun stopSpeak() {
-        speechBubble.disable()
-        isSpeechBubbleActive = false
     }
 
     fun save(fileName: String, prefix: String) {}

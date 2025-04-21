@@ -1,6 +1,8 @@
 package main.kotlin.com.dev.radziu.services
 
+import com.dev.radziu.managers.KEY
 import com.dev.radziu.managers.eventManager
+import com.dev.radziu.managers.inputManager
 import com.dev.radziu.managers.sceneManager
 import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.custom.CloseHUD
@@ -14,6 +16,7 @@ import main.kotlin.com.dev.radziu.objects.Player
 import main.kotlin.com.dev.radziu.objects.Rector
 import main.kotlin.com.dev.radziu.objects.ZabkaEmployee
 import main.kotlin.com.dev.radziu.ui.HUD.HUD
+import kotlin.reflect.jvm.isAccessible
 
 var dialogManager = DialogManager()
 
@@ -35,10 +38,6 @@ class DialogManager {
         ALEX_DIALOG_4 to { args -> alexDialog4(args[0] as Alex, args[1] as Player)},
         RECTOR_DIALOG_1 to { args -> rectorDialog1(args[0] as Rector, args[1] as Player)},
         RECTOR_DIALOG_2 to { args -> rectorDialog2(args[0] as Rector, args[1] as Player)},
-        HOBO_DIALOG_1 to { args -> dialogHobo1(args[0] as Hobo, args[1] as Player)},
-        HOBO_DIALOG_2 to { args -> dialogHobo2(args[0] as Hobo, args[1] as Player)},
-        HOBO_DIALOG_3 to { args -> dialogHobo3(args[0] as Hobo, args[1] as Player)},
-        HOBO_DIALOG_4 to { args -> dialogHobo4(args[0] as Hobo, args[1] as Player)},
     )
 
     fun startDialog(id: String, args: Array<Any?>) {
@@ -66,29 +65,93 @@ class DialogManager {
         }
     }
 
+    fun waitOrSkip(timeoutMs: Long, skipKey: Int): Boolean {
+        var elapsed = 0L
+        val interval = 50L
+        var skipped = false
+
+        while (elapsed < timeoutMs) {
+            if (!skipped && inputManager.isPressed(skipKey)) {
+                skipped = true
+                break
+            }
+            Thread.sleep(interval)
+            elapsed += interval
+        }
+
+        while (inputManager.isPressed(skipKey)) {
+            Thread.sleep(10)
+        }
+
+        return skipped
+    }
+
+    fun callStopSpeakOrModule(target: Any) {
+        val direct = target::class.members
+            .firstOrNull { it.name == "stopSpeak" }
+            ?.apply { isAccessible = true }
+
+        if (direct != null) {
+            direct.call(target)
+            return
+        }
+
+        val speakModule = target::class.members
+            .firstOrNull { it.name == "speakModule" }
+            ?.apply { isAccessible = true }
+            ?.call(target)
+
+        speakModule?.let {
+            it::class.members
+                .firstOrNull { m -> m.name == "stopSpeak" }
+                ?.apply { isAccessible = true }
+                ?.call(it, false)
+        }
+    }
+
+    fun callSpeakOrModule(target: Any, text: String) {
+        val direct = target::class.members
+            .firstOrNull { it.name == "speak" }
+            ?.apply { isAccessible = true }
+
+        if (direct != null) {
+            direct.call(target, text)
+            return
+        }
+
+        val speakModule = target::class.members
+            .firstOrNull { it.name == "speakModule" }
+            ?.apply { isAccessible = true }
+            ?.call(target)
+
+        speakModule?.let {
+            it::class.members
+                .firstOrNull { m -> m.name == "speak" }
+                ?.apply { isAccessible = true }
+                ?.call(it, text, false)
+        }
+    }
+
     private fun handleDialog(dialogs: List<Pair<GameObject, String>>) {
         var currentSpeaker: GameObject? = null
 
         dialogs.forEach { (speaker, line) ->
-            if (currentSpeaker != null && currentSpeaker != speaker) {
-                currentSpeaker.let {
-                    it::class.members.find { it.name == "stopSpeak" }?.call(it)
-                    Thread.sleep(500)
+            if (currentSpeaker != null) {
+                callStopSpeakOrModule(currentSpeaker)
+                if (currentSpeaker != speaker) {
+                    waitOrSkip(500, KEY._SPACE)
                 }
             }
 
             currentSpeaker = speaker
-            speaker::class.members.find { it.name == "speak" }?.let { speakMethod ->
-                speakMethod.call(speaker, i18n.T(line))
-                Thread.sleep(4000)
-            }
+            callSpeakOrModule(speaker, i18n.T(line))
+            waitOrSkip(4000, KEY._SPACE)
         }
 
-        currentSpeaker?.let {
-            it::class.members.find { it.name == "stopSpeak" }?.call(it)
-            Thread.sleep(500)
+        waitOrSkip(500, KEY._SPACE)
+        if (currentSpeaker != null) {
+            callStopSpeakOrModule(currentSpeaker)
         }
-        Thread.sleep(500)
     }
 
     private fun monsterMission(frogMan: ZabkaEmployee, player: Player) {
@@ -347,68 +410,6 @@ class DialogManager {
         missionManager.setMissionAsDone("9")
     }
 
-    fun dialogHobo1(hobo: Hobo, player: Player) {
-        handleDialog(
-            listOf(
-                player to "dialog.hobo_1.0",
-                hobo to "dialog.hobo_1.1",
-                player to "dialog.hobo_1.2",
-                hobo to "dialog.hobo_1.3",
-                player to "dialog.hobo_1.4",
-                hobo to "dialog.hobo_1.5",
-            )
-        )
-
-        missionManager.addMission(mission21)
-    }
-
-    fun dialogHobo2(hobo: Hobo, player: Player) {
-        handleDialog(
-            listOf(
-                player to "dialog.hobo_2.0",
-                hobo to "dialog.hobo_2.1",
-                player to "dialog.hobo_2.2",
-                hobo to "dialog.hobo_2.3",
-                player to "dialog.hobo_2.4",
-                hobo to "dialog.hobo_2.5",
-            )
-        )
-
-        missionManager.setMissionAsDone("21")
-        missionManager.addMission(mission22)
-    }
-
-
-    fun dialogHobo3(hobo: Hobo, player: Player) {
-        handleDialog(
-            listOf(
-                player to "dialog.hobo_3.0",
-                hobo to "dialog.hobo_3.1",
-                player to "dialog.hobo_3.2",
-                hobo to "dialog.hobo_3.3",
-                player to "dialog.hobo_3.4",
-                hobo to "dialog.hobo_3.5",
-            )
-        )
-
-        missionManager.setMissionAsDone("22")
-        missionManager.addMission(mission23)
-    }
-
-    fun dialogHobo4(hobo: Hobo, player: Player) {
-        handleDialog(
-            listOf(
-                player to "dialog.hobo_4.0",
-                hobo to "dialog.hobo_4.1",
-                player to "dialog.hobo_4.2",
-                hobo to "dialog.hobo_4.3",
-                player to "dialog.hobo_4.4",
-            )
-        )
-
-        missionManager.setMissionAsDone("23")
-    }
-
 
     private fun rectorDialog1(rector: Rector, player: Player) {
         handleDialog(
@@ -488,8 +489,3 @@ const val DORIAN_DIALOG_4 = "dorianDialog4"
 
 const val RECTOR_DIALOG_1 = "rectorDialog1"
 const val RECTOR_DIALOG_2 = "rectorDialog2"
-
-const val HOBO_DIALOG_1 = "hoboDialog1"
-const val HOBO_DIALOG_2 = "hoboDialog2"
-const val HOBO_DIALOG_3 = "hoboDialog3"
-const val HOBO_DIALOG_4 = "hoboDialog4"

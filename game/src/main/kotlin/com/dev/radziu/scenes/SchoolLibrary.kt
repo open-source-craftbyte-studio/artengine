@@ -6,6 +6,7 @@ import main.kotlin.com.dev.radziu.services.missionManager
 import main.kotlin.com.dev.radziu.services.playerEquipment
 import main.kotlin.com.dev.radziu.services.saveManager
 import main.kotlin.com.dev.radziu.ui.HUD.HUD
+import main.kotlin.com.dev.radziu.utils.utils
 
 const val SCHOOL_LIBRARY = "school_library_scene"
 
@@ -22,6 +23,38 @@ class SchoolLibrary : GameScene(SCHOOL_LIBRARY) {
         backgroundImage = "/scenes/backgrounds/schoolBG.png"
 
         val center = mainCamera.getCenterPoint()
+        player.setAtCenterOfPoint(center.first + 700, center.second + 380)
+        player.setMoveBox(
+            mainCamera.getTopPosition() + 100,
+            mainCamera.getBottomPosition(),
+            mainCamera.getLeftPosition(),
+            mainCamera.getRightPosition(),
+        )
+
+        door.setAtCenterOfPoint(center.first + 700, center.second + 300)
+        door.directionScene = SCHOOL_SCENE
+
+        val bookshelfSize = utils.scaleToHeight(1.2f, 382, 475)
+        utils.generatePositionsBetween(9, 800.0, -800.0, 0f).forEachIndexed { index, x ->
+            createObject("bookshelf${index + 1}", StaticObject::class).apply {
+                loadSprite("/static/bookshelf.png", bookshelfSize.first, bookshelfSize.second)
+                setAtCenterOfPoint(center.first + x, center.second - 400)
+            }
+        }
+
+        createObject("dock", StaticObject::class).apply {
+            val size = utils.scaleToHeight(2f, 406, 328)
+            loadSprite("/static/dock.png", size.first, size.second)
+            setAtCenterOfPoint(center.first - 600, center.second + 100)
+        }
+
+        val tableSize = utils.scaleToHeight(2f, 500, 500)
+        listOf(100.0, 400.0).forEachIndexed { index, x ->
+            createObject("table${index + 1}", StaticObject::class).apply {
+                loadSprite("/static/table.png", tableSize.first, tableSize.second)
+                setAtCenterOfPoint(center.first + x, center.second)
+            }
+        }
 
         board.x = center.first - 400
         board.y = center.second - 100
@@ -30,35 +63,6 @@ class SchoolLibrary : GameScene(SCHOOL_LIBRARY) {
         book.x = center.first + 400
         book.y = center.second - 100
         book.baseY = book.y
-
-        player.setAtCenterOfPoint(center.first + 700, center.second + 380)
-        door.setAtCenterOfPoint(center.first + 700, center.second + 300)
-        door.directionScene = SCHOOL_SCENE
-
-        val positions = listOf(800.0, 600.0, 400.0, 200.0, 0.0, -200.0, -400.0, -600.0, -800.0)
-        positions.forEachIndexed { index, x ->
-            val bookshelf = createObject("bookshelf${index + 1}", StaticObject::class)
-            bookshelf.loadSprite("/static/bookshelf.png", 100, 100)
-            bookshelf.setAtCenterOfPoint(center.first + x, center.second - 400)
-        }
-
-        val dock = createObject("dock", StaticObject::class)
-        dock.loadSprite("/static/dock.png", 320, 200)
-        dock.setAtCenterOfPoint(center.first - 600, center.second + 100)
-
-
-        val table = createObject("table", StaticObject::class)
-        table.loadSprite("/static/table.png", 200, 200)
-        table.setAtCenterOfPoint(center.first + 100, center.second)
-
-        val table1 = createObject("table", StaticObject::class)
-        table1.loadSprite("/static/table.png", 200, 200)
-        table1.setAtCenterOfPoint(center.first + 400, center.second)
-
-    }
-
-    override fun earlyUpdate() {
-        hud.updatePos()
     }
 
     override fun update() {

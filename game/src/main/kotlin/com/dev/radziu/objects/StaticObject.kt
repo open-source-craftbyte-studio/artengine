@@ -7,8 +7,10 @@ class StaticObject(name: String, scene: GameScene) : GameObject(name, scene) {
     override fun onInit() {
         physics.enabled = true
         physics.static = true
-        physics.bounciness = 0.0
+        physics.bounciness = 0.1
         physics.mass = 1.0
+        physics.gravity = 0.0
+        physics.friction = 0.99
     }
 
     fun loadSprite(path: String, xSize: Int, ySize: Int, zIndex: Int = 0) {

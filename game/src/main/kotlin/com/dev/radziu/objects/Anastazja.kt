@@ -2,6 +2,7 @@ package main.kotlin.com.dev.radziu.objects
 
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
+import main.kotlin.com.dev.radziu.custom.SpeakModule
 import main.kotlin.com.dev.radziu.services.ANASTAZJA_DIALOG_1
 import main.kotlin.com.dev.radziu.services.ANASTAZJA_DIALOG_2
 import main.kotlin.com.dev.radziu.services.ANASTAZJA_DIALOG_3
@@ -15,14 +16,7 @@ import main.kotlin.com.dev.radziu.ui.HUD.HUD
 class Anastazja(name: String, scene: GameScene) : GameObject(name, scene) {
     private var player: Player? = null
     private var pc: GraphicPC? = null
-    private var isSpeechBubbleActive = false
-    private val speechBubble = assignedGameScene.createObject(
-        "speechBubbleAnastazja",
-        SpeechBubble::class,
-        0.0,
-        0.0,
-        false,
-    )
+    private var speakModule = SpeakModule(this)
 
     override fun onInit() {
         physics.enabled = true
@@ -39,7 +33,7 @@ class Anastazja(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     override fun onEnable() {
-        speechBubble.setAtTopOfPoint(x + 20, y)
+        speakModule.speechBubble.setAtTopOfPoint(x + 20, y)
     }
 
     override fun update() {
@@ -49,7 +43,7 @@ class Anastazja(name: String, scene: GameScene) : GameObject(name, scene) {
         }
 
         if (pc == null) {
-            pc = assignedGameScene.getGameObject("GraphicPC") as GraphicPC
+            pc = assignedGameScene.getGameObject("PC") as GraphicPC
             return
         }
 
@@ -59,7 +53,7 @@ class Anastazja(name: String, scene: GameScene) : GameObject(name, scene) {
         if (player!!.freezeLoop) return
 
         if (!dialogManager.usedDialogs.contains(ANASTAZJA_DIALOG_1)) {
-            if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
+            if (getDistanceTo(player!!) <= 200 && !speakModule.isSpeechBubbleActive) {
                 hud.closeAll()
                 dialogManager.startDialog(ANASTAZJA_DIALOG_1, arrayOf(this, player as Player))
             }
@@ -71,7 +65,7 @@ class Anastazja(name: String, scene: GameScene) : GameObject(name, scene) {
             !dialogManager.usedDialogs.contains(ANASTAZJA_DIALOG_2) &&
             playerEquipment.isCardPicked
         ) {
-            if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
+            if (getDistanceTo(player!!) <= 200 && !speakModule.isSpeechBubbleActive) {
                 hud.closeAll()
                 dialogManager.startDialog(ANASTAZJA_DIALOG_2, arrayOf(this, player as Player))
             }
@@ -84,7 +78,7 @@ class Anastazja(name: String, scene: GameScene) : GameObject(name, scene) {
             !dialogManager.usedDialogs.contains(ANASTAZJA_DIALOG_3) &&
             pc!!.rigged
         ) {
-            if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
+            if (getDistanceTo(player!!) <= 200 && !speakModule.isSpeechBubbleActive) {
                 hud.closeAll()
                 dialogManager.startDialog(ANASTAZJA_DIALOG_3, arrayOf(this, player as Player))
             }
@@ -98,35 +92,16 @@ class Anastazja(name: String, scene: GameScene) : GameObject(name, scene) {
             !dialogManager.usedDialogs.contains(ANASTAZJA_DIALOG_4) &&
             pc!!.shaded
         ) {
-            if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
+            if (getDistanceTo(player!!) <= 200 && !speakModule.isSpeechBubbleActive) {
                 hud.closeAll()
                 dialogManager.startDialog(ANASTAZJA_DIALOG_4, arrayOf(this, player as Player))
             }
             return
         }
 
-        if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
-            speak(i18n.T("unique.anastazjaText"))
-        } else if (isSpeechBubbleActive && getDistanceTo(player!!) > 200) {
-            stopSpeak()
-        }
+        speakModule.displayDefault(i18n.T("unique.anastazjaText"))
     }
 
-    fun speak(content: String) {
-        speechBubble.text.text = content
-        speechBubble.enable()
-        isSpeechBubbleActive = true
-    }
-
-    fun stopSpeak() {
-        speechBubble.disable()
-        isSpeechBubbleActive = false
-    }
-
-
-    fun save(fileName: String, prefix: String) {
-        saveManager.saveData(fileName, "${prefix}.game_objects.${name}.test", "test")
-    }
-
+    fun save(fileName: String, prefix: String) {}
     fun load(fileName: String, prefix: String) {}
 }

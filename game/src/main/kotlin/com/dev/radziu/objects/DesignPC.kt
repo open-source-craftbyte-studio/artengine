@@ -4,6 +4,7 @@ import com.dev.radziu.managers.KEY
 import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
+import main.kotlin.com.dev.radziu.custom.SpeakModule
 import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.missionManager
 import main.kotlin.com.dev.radziu.services.playerStats
@@ -15,14 +16,7 @@ class DesignPC(name: String, scene: GameScene) : GameObject(name, scene) {
     var dialogCreated = false
     var gdoCreated = false
 
-    private var isSpeechBubbleActive = false
-    private val speechBubble = assignedGameScene.createObject(
-        "speechBubbleDesignPC",
-        SpeechBubble::class,
-        0.0,
-        0.0,
-        false,
-    )
+    private var speakModule = SpeakModule(this)
 
     override fun onInit() {
         physics.enabled = true
@@ -39,7 +33,7 @@ class DesignPC(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     override fun onEnable() {
-        speechBubble.setAtTopOfPoint(x + 20, y)
+        speakModule.speechBubble.setAtTopOfPoint(x + 20, y)
     }
 
     override fun update() {
@@ -53,15 +47,15 @@ class DesignPC(name: String, scene: GameScene) : GameObject(name, scene) {
         if (playerStats.skillTree.gameDesignLvl >= 13) {
             if (inputManager.onPress(KEY._F) && getDistanceTo(player!!) < 200 && !gdoCreated) {
                 gdoCreated = true
-                stopSpeak()
+                speakModule.stopSpeak()
             }
 
-            if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
+            if (getDistanceTo(player!!) <= 200 && !speakModule.isSpeechBubbleActive) {
                 if (mission9 != null && !mission9.done && !gdoCreated) {
-                    speak(i18n.T("unique.pcd_create_gdo"))
+                    speakModule.speak(i18n.T("unique.pcd_create_gdo"))
                 }
-            } else if (isSpeechBubbleActive && getDistanceTo(player!!) > 200) {
-                stopSpeak()
+            } else if (speakModule.isSpeechBubbleActive && getDistanceTo(player!!) > 200) {
+                speakModule.stopSpeak()
             }
             return
         }
@@ -70,41 +64,30 @@ class DesignPC(name: String, scene: GameScene) : GameObject(name, scene) {
         if (playerStats.skillTree.gameDesignLvl >= 7) {
             if (inputManager.onPress(KEY._F) && getDistanceTo(player!!) < 200 && !dialogCreated) {
                 dialogCreated = true
-                stopSpeak()
+                speakModule.stopSpeak()
             }
 
-            if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
+            if (getDistanceTo(player!!) <= 200 && !speakModule.isSpeechBubbleActive) {
                 if (mission8 != null && !mission8.done && !dialogCreated) {
-                    speak(i18n.T("unique.pcd_dialogs"))
+                    speakModule.speak(i18n.T("unique.pcd_dialogs"))
                 }
 
                 if (mission9 != null && !mission9.done && dialogCreated) {
-                    speak(i18n.T("unique.pcd_req_lvl_13"))
+                    speakModule.speak(i18n.T("unique.pcd_req_lvl_13"))
                 }
-            } else if (isSpeechBubbleActive && getDistanceTo(player!!) > 200) {
-                stopSpeak()
+            } else if (speakModule.isSpeechBubbleActive && getDistanceTo(player!!) > 200) {
+                speakModule.stopSpeak()
             }
             return
         }
 
-        if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive ) {
+        if (getDistanceTo(player!!) <= 200 && !speakModule.isSpeechBubbleActive ) {
             if (mission8 != null && !mission8.done) {
-                speak(i18n.T("unique.pcd_req_lvl_7"))
+                speakModule.speak(i18n.T("unique.pcd_req_lvl_7"))
             }
-        } else if (isSpeechBubbleActive && getDistanceTo(player!!) > 200) {
-            stopSpeak()
+        } else if (speakModule.isSpeechBubbleActive && getDistanceTo(player!!) > 200) {
+            speakModule.stopSpeak()
         }
-    }
-
-    fun speak(content: String) {
-        speechBubble.text.text = content
-        speechBubble.enable()
-        isSpeechBubbleActive = true
-    }
-
-    fun stopSpeak() {
-        speechBubble.disable()
-        isSpeechBubbleActive = false
     }
 
 

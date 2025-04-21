@@ -6,7 +6,6 @@ import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.objects.PLAYER_OBJECT
 import main.kotlin.com.dev.radziu.objects.Player
-import main.kotlin.com.dev.radziu.objects.SpeechBubble
 import main.kotlin.com.dev.radziu.services.Mission
 import main.kotlin.com.dev.radziu.services.learningManager
 import main.kotlin.com.dev.radziu.services.missionManager
@@ -19,15 +18,7 @@ open class Teacher(name: String, scene: GameScene): GameObject(name, scene) {
         80 to 100,
     )
 
-    internal var isSpeechBubbleActive = false
-    private val speechBubble = assignedGameScene.createObject(
-        "speechBubble${name}",
-        SpeechBubble::class,
-        0.0,
-        0.0,
-        false,
-    )
-
+    internal var speakModule = SpeakModule(this)
     var examText = ""
 
     override fun onInit() {
@@ -38,7 +29,7 @@ open class Teacher(name: String, scene: GameScene): GameObject(name, scene) {
     }
 
     override fun onEnable() {
-        speechBubble.setAtTopOfPoint(x + 20, y)
+        speakModule.speechBubble.setAtTopOfPoint(x + 20, y)
     }
 
     override fun update() {
@@ -64,9 +55,11 @@ open class Teacher(name: String, scene: GameScene): GameObject(name, scene) {
         return getDistanceTo(player!!) <= 200
     }
 
+    // todo i18n
+    // todo bug cant go twice -> default is always play
     fun checkExam(examType: String, current: Int, min: Int, max: Int, currentMission: Mission, nextMission: Mission?) {
         if (learningManager.getExamResult(examType).first) {
-            stopSpeak()
+            speakModule.stopSpeak(true)
             examText = ""
             return
         }
@@ -75,10 +68,10 @@ open class Teacher(name: String, scene: GameScene): GameObject(name, scene) {
             val currentText = "Press F to start exam: $current/($min - $max)"
             if (examText != currentText) {
                 examText = currentText
-                speak(examText)
+                speakModule.speak(examText, true)
             }
             if (inputManager.onPress(KEY._F)) {
-                stopSpeak()
+                speakModule.stopSpeak(true)
                 learningManager.passExam(examType, min, max)
                 missionManager.setMissionAsDone(currentMission.id)
                 if (nextMission != null) {
@@ -89,28 +82,17 @@ open class Teacher(name: String, scene: GameScene): GameObject(name, scene) {
             val currentText = "You don't have enough knowledge: $current/($min-$max)"
             if (examText != currentText) {
                 examText = currentText
-                speak(examText)
+                speakModule.speak(examText, true)
             }
         }
     }
 
     fun defaultText(defaultText: String) {
-        if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
-            speak(defaultText)
-        } else if (isSpeechBubbleActive && getDistanceTo(player!!) > 200) {
-            stopSpeak()
+        if (getDistanceTo(player!!) <= 200 && !speakModule.isSpeechBubbleActive) {
+            speakModule.speak(defaultText)
+        } else if (speakModule.isSpeechBubbleActive && getDistanceTo(player!!) > 200) {
+            speakModule.stopSpeak()
         }
-    }
-
-    fun speak(content: String) {
-        speechBubble.text.text = content
-        speechBubble.enable()
-        isSpeechBubbleActive = true
-    }
-
-    fun stopSpeak() {
-        speechBubble.disable()
-        isSpeechBubbleActive = false
     }
 
     fun save(fileName: String, prefix: String) {}

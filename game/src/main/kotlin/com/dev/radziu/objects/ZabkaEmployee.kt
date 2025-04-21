@@ -4,6 +4,7 @@ import com.dev.radziu.managers.KEY
 import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
+import main.kotlin.com.dev.radziu.custom.SpeakModule
 import main.kotlin.com.dev.radziu.services.*
 import main.kotlin.com.dev.radziu.ui.TRANSITION_BOARD_OBJECT
 import main.kotlin.com.dev.radziu.ui.TransitionBoard
@@ -11,15 +12,7 @@ import main.kotlin.com.dev.radziu.ui.TransitionBoard
 class ZabkaEmployee(name: String, scene: GameScene) : GameObject(name, scene) {
     private var player: Player? = null
     private var transitionBoard: TransitionBoard? = null
-
-    private var isSpeechBubbleActive = false
-    private val speechBubble = assignedGameScene.createObject(
-        "speechBubbleZabkaEmployee",
-        SpeechBubble::class,
-        0.0,
-        0.0,
-        false,
-    )
+    private var speakModule = SpeakModule(this)
 
     override fun onInit() {
         physics.enabled = true
@@ -36,7 +29,7 @@ class ZabkaEmployee(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     override fun onEnable() {
-        speechBubble.setAtTopOfPoint(x + 20, y)
+        speakModule.speechBubble.setAtTopOfPoint(x + 20, y)
     }
 
     override fun update() {
@@ -53,31 +46,16 @@ class ZabkaEmployee(name: String, scene: GameScene) : GameObject(name, scene) {
         if (player!!.freezeLoop) return
 
         if (!dialogManager.usedDialogs.contains(MONSTER_MISSION)) {
-            if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
+            if (getDistanceTo(player!!) <= 200 && !speakModule.isSpeechBubbleActive) {
                 dialogManager.startDialog(MONSTER_MISSION, arrayOf(this, player as Player))
             }
             return
         }
 
-        if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
-            speak(i18n.T("unique.frogText"))
-        } else if (isSpeechBubbleActive && getDistanceTo(player!!) > 200) {
-            stopSpeak()
-        }
+        speakModule.displayDefault(i18n.T("unique.frogText"))
 
         handleWork()
         handleShopping()
-    }
-
-    fun speak(content: String) {
-        speechBubble.text.text = content
-        speechBubble.enable()
-        isSpeechBubbleActive = true
-    }
-
-    fun stopSpeak() {
-        speechBubble.disable()
-        isSpeechBubbleActive = false
     }
 
     fun handleWork() {

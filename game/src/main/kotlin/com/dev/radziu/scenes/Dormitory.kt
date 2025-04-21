@@ -14,6 +14,7 @@ import main.kotlin.com.dev.radziu.services.saveManager
 import main.kotlin.com.dev.radziu.ui.HUD.HUD
 import main.kotlin.com.dev.radziu.ui.TRANSITION_BOARD_OBJECT
 import main.kotlin.com.dev.radziu.ui.TransitionBoard
+import main.kotlin.com.dev.radziu.utils.utils
 import java.util.Timer
 import java.util.TimerTask
 
@@ -31,64 +32,43 @@ class Dormitory : GameScene(DORMITORY_SCENE) {
 
         val center = mainCamera.getCenterPoint()
         player.setAtCenterOfPoint(center.first + 700, center.second + 380)
+        player.setMoveBox(
+            mainCamera.getTopPosition() + 100,
+            mainCamera.getBottomPosition(),
+            mainCamera.getLeftPosition(),
+            mainCamera.getRightPosition(),
+        )
 
-        val bed = createObject("Bed", Bed::class)
-        bed.setAtCenterOfPoint(center.first - 600, center.second - 200)
         createObject(TRANSITION_BOARD_OBJECT, TransitionBoard::class, 0.0, 0.0, false)
+        createObject("Desk", Desk::class).setAtCenterOfPoint(center.first + 700, center.second - 300)
+        createObject("Door", Door::class).setAtCenterOfPoint(center.first + 700, center.second + 300)
+        createObject("Bed", Bed::class).setAtCenterOfPoint(center.first - 600, center.second - 200)
 
-        val desk = createObject("Desk", Desk::class)
-        desk.setAtCenterOfPoint(center.first + 700, center.second - 300)
+        val staticObjects = listOf(
+            Triple("bin", utils.scaleToHeight(0.3f, 452, 450), Pair(640.0, -280.0)),
+            Triple("book", utils.scaleToHeight(1.3f, 492, 384), Pair(400.0, -300.0)),
+            Triple("chair", utils.scaleToHeight(1f, 476, 467), Pair(-650.0, -60.0)),
+            Triple("pizza", utils.scaleToHeight(1.5f, 497, 375), Pair(0.0, 0.0)),
+            Triple("shelf", utils.scaleToHeight(0.5f, 431, 398), Pair(-750.0, -200.0)),
+            Triple("wardrobe", utils.scaleToHeight(1.3f, 218, 306), Pair(-700.0, -300.0)),
+            Triple("wardrobe", utils.scaleToHeight(1.3f, 218, 306), Pair(-550.0, -300.0)),
+            Triple("fridge", utils.scaleToHeight(0.6f, 308, 303), Pair(-700.0, -140.0)),
+        )
 
-        val door = createObject("Door", Door::class)
-        door.setAtCenterOfPoint(center.first + 700, center.second + 300)
-
-        val bin = createObject("bin", StaticObject::class)
-        bin.loadSprite("/static/bin.png", 50, 50)
-        bin.setAtCenterOfPoint(center.first + 650, center.second - 300)
-
-        val book = createObject("book", StaticObject::class)
-        book.loadSprite("/static/book.png", 200, 200)
-        book.setAtCenterOfPoint(center.first + 400, center.second - 300)
-
-        val chair = createObject("chair", StaticObject::class)
-        chair.loadSprite("/static/chair.png", 100, 100)
-        chair.setAtCenterOfPoint(center.first - 650, center.second - 60)
-
-        val pizza = createObject("pizza", StaticObject::class)
-        pizza.loadSprite("/static/pizza.png", 160, 160)
-        pizza.setAtCenterOfPoint(center.first, center.second)
-
-        val shelff = createObject("shelff", StaticObject::class)
-        shelff.loadSprite("/static/shelff.png", 100, 100)
-        shelff.setAtCenterOfPoint(center.first - 750, center.second - 200)
-
-        val wardrobe = createObject("wardrobe", StaticObject::class)
-        wardrobe.loadSprite("/static/wardrobe.png", 200, 200)
-        wardrobe.setAtCenterOfPoint(center.first - 700, center.second - 300)
-
-        val wardrobe1 = createObject("wardrobe", StaticObject::class)
-        wardrobe1.loadSprite("/static/wardrobe.png", 200, 200)
-        wardrobe1.setAtCenterOfPoint(center.first -550, center.second - 300)
-
-        val fridge = createObject("fridge", StaticObject::class)
-        fridge.loadSprite("/static/fridge.png", 100, 100)
-        fridge.setAtCenterOfPoint(center.first - 700, center.second - 140)
-    }
-
-    override fun earlyUpdate() {
-        hud.updatePos()
+        staticObjects.forEach { (name, size, offset) ->
+            createObject("${name}_${offset.first}_${offset.second}", StaticObject::class).apply {
+                loadSprite("/static/$name.png", size.first, size.second)
+                setAtCenterOfPoint(center.first + offset.first, center.second + offset.second)
+            }
+        }
     }
 
     override fun onEnable() {
         musicLoop.fadeIn(4000, 0.1f, 0.7f) { volume -> musicLoop.loop(volume) }
 
-        if (!isFirstTime) {
-            Timer().schedule(object : TimerTask() {
-                override fun run() {
-                    eventManager.emit(OpenNote(i18n.T("note.dormitory_note")))
-                    isFirstTime = true
-                }
-            }, 500)
+        if (!isFirstTime) utils.waitWithoutBlocking(500) {
+            eventManager.emit(OpenNote(i18n.T("note.dormitory_note")))
+            isFirstTime = true
         }
     }
 
