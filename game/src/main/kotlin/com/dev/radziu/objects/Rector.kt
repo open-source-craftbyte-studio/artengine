@@ -1,6 +1,5 @@
 package main.kotlin.com.dev.radziu.objects
 
-import com.dev.radziu.managers.KEY
 import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
@@ -35,8 +34,7 @@ class Rector(name: String, scene: GameScene) : GameObject(name, scene) {
             return
         }
 
-        if (player!!.freezeLoop) return
-
+        if (controlManager.isBusy(assignedGameScene)) return
         if (!dialogManager.usedDialogs.contains(RECTOR_DIALOG_1)) {
             if (getDistanceTo(player!!) <= 200 && !speakModule.isSpeechBubbleActive) {
                 dialogManager.startDialog(RECTOR_DIALOG_1, arrayOf(this, player as Player))
@@ -58,7 +56,7 @@ class Rector(name: String, scene: GameScene) : GameObject(name, scene) {
                 speakModule.speak(i18n.T("unique.rectorText"))
             }
 
-            if (getDistanceTo(player!!) <= 200 && inputManager.onPress(KEY._F)) {
+            if (getDistanceTo(player!!) <= 200 && inputManager.onPress(input.action)) {
                 speakModule.stopSpeak()
                 dialogManager.startDialog(RECTOR_DIALOG_2, arrayOf(this, player as Player))
             }

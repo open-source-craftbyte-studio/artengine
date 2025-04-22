@@ -1,26 +1,23 @@
 package main.kotlin.com.dev.radziu.services
 
-import com.dev.radziu.managers.KEY
 import com.dev.radziu.managers.eventManager
 import com.dev.radziu.managers.inputManager
-import com.dev.radziu.managers.sceneManager
 import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.custom.CloseHUD
 import main.kotlin.com.dev.radziu.custom.EndGame
-import main.kotlin.com.dev.radziu.custom.PlayerGainedLevel
 import main.kotlin.com.dev.radziu.objects.Alex
 import main.kotlin.com.dev.radziu.objects.Anastazja
 import main.kotlin.com.dev.radziu.objects.Dorian
-import main.kotlin.com.dev.radziu.objects.Hobo
 import main.kotlin.com.dev.radziu.objects.Player
 import main.kotlin.com.dev.radziu.objects.Rector
 import main.kotlin.com.dev.radziu.objects.ZabkaEmployee
-import main.kotlin.com.dev.radziu.ui.HUD.HUD
+import main.kotlin.com.dev.radziu.ui.hud.HUD_NAME
 import kotlin.reflect.jvm.isAccessible
 
 var dialogManager = DialogManager()
 
 class DialogManager {
+    var isDialogOn = false
     val usedDialogs: MutableSet<String> = mutableSetOf()
     private val dialogs: Map<String, (Array<Any?>) -> Unit> = mapOf(
         MONSTER_MISSION to { args -> monsterMission(args[0] as ZabkaEmployee, args[1] as Player) },
@@ -40,27 +37,19 @@ class DialogManager {
         RECTOR_DIALOG_2 to { args -> rectorDialog2(args[0] as Rector, args[1] as Player)},
     )
 
+    fun areAllDone(dialogs: Array<String>): Boolean = dialogs.all { it in usedDialogs }
+
     fun startDialog(id: String, args: Array<Any?>) {
         if (usedDialogs.contains(id)) return
-        eventManager.emit(CloseHUD("HUD"))
+        eventManager.emit(CloseHUD(HUD_NAME))
         usedDialogs.add(id)
 
         val dialog = dialogs[id]
         if (dialog != null) {
             Thread {
-                args.forEach { arg ->
-                    if (arg is Player) {
-                        arg.freezeLoop = true
-                    }
-                }
-
+                isDialogOn = true
                 dialog(args)
-
-                args.forEach { arg ->
-                    if (arg is Player) {
-                        arg.freezeLoop = false
-                    }
-                }
+                isDialogOn = false
             }.start()
         }
     }
@@ -105,7 +94,7 @@ class DialogManager {
             it::class.members
                 .firstOrNull { m -> m.name == "stopSpeak" }
                 ?.apply { isAccessible = true }
-                ?.call(it, false)
+                ?.call(it)
         }
     }
 
@@ -128,7 +117,7 @@ class DialogManager {
             it::class.members
                 .firstOrNull { m -> m.name == "speak" }
                 ?.apply { isAccessible = true }
-                ?.call(it, text, false)
+                ?.call(it, text)
         }
     }
 
@@ -139,16 +128,16 @@ class DialogManager {
             if (currentSpeaker != null) {
                 callStopSpeakOrModule(currentSpeaker)
                 if (currentSpeaker != speaker) {
-                    waitOrSkip(500, KEY._SPACE)
+                    waitOrSkip(500, input.skip)
                 }
             }
 
             currentSpeaker = speaker
             callSpeakOrModule(speaker, i18n.T(line))
-            waitOrSkip(4000, KEY._SPACE)
+            waitOrSkip(4000, input.skip)
         }
 
-        waitOrSkip(500, KEY._SPACE)
+        waitOrSkip(500, input.skip)
         if (currentSpeaker != null) {
             callStopSpeakOrModule(currentSpeaker)
         }
@@ -455,7 +444,7 @@ class DialogManager {
         )
 
         missionManager.setMissionAsDone("20")
-        eventManager.emit(EndGame("HUD"))
+        eventManager.emit(EndGame(HUD_NAME))
     }
 
 

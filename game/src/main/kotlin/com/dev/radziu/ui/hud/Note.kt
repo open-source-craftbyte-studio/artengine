@@ -1,4 +1,4 @@
-package ui.HUD
+package main.kotlin.com.dev.radziu.ui.hud
 
 import com.dev.radziu.managers.eventManager
 import com.dev.radziu.types.GameScene
@@ -6,13 +6,11 @@ import com.dev.radziu.types.`object`.GameObject
 import com.dev.radziu.types.`object`.HorizontalAlignment
 import com.dev.radziu.types.`object`.TextOverflowStyle
 import main.kotlin.com.dev.radziu.custom.OpenNote
-import main.kotlin.com.dev.radziu.objects.PLAYER_OBJECT
 import main.kotlin.com.dev.radziu.objects.Player
-import main.kotlin.com.dev.radziu.ui.HUD.TextHUD
 
 class Note(name: String, scene: GameScene) : GameObject(name, scene) {
     var player: Player? = null
-    private val main = assignedGameScene.createObject("main", GameObject::class)
+    val main = assignedGameScene.createObject("main", GameObject::class)
     private var noteText = assignedGameScene.createObject("noteText", TextHUD::class)
     private val exitText = assignedGameScene.createObject("exitText", TextHUD::class)
 
@@ -45,10 +43,6 @@ class Note(name: String, scene: GameScene) : GameObject(name, scene) {
                     noteText.enable()
                     exitText.enable()
                     noteText.textUpdate(event.message)
-                    player = assignedGameScene.getGameObject(PLAYER_OBJECT) as Player
-                    if (player != null) {
-                        player!!.freezeLoop = true
-                    }
                 }
             }
             eventManager.subscribe(OpenNote::class.java, noteMessageHandler!!)

@@ -67,7 +67,7 @@ class Utils {
             scene.mainCamera.getTopPosition() + 100,
             scene.mainCamera.getBottomPosition(),
             scene.mainCamera.getLeftPosition(),
-            scene.mainCamera.getRightPosition(),
+            scene.mainCamera.getRightPosition() -50,
         )
 
         val door = scene.createObject("door", SchoolDoor::class)

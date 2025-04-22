@@ -57,15 +57,6 @@ class SkillTree(private val stats: PlayerStats) {
         }
     }
 
-    fun levelUpSocialSkills() {
-        if (skillPoints >= 1) {
-            skillPoints--
-            socialSkillsLvl++
-        } else {
-            throw error("Not enough skill points")
-        }
-    }
-
     fun levelUpGameDesign() {
         if (skillPoints >= 1) {
             skillPoints--

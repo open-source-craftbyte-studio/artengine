@@ -1,16 +1,14 @@
 package main.kotlin.com.dev.radziu.objects
 
-import com.dev.radziu.managers.KEY
 import com.dev.radziu.managers.inputManager
 import com.dev.radziu.managers.sceneManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.custom.SpeakModule
-import main.kotlin.com.dev.radziu.scenes.SCHOOL_SCENE
 import main.kotlin.com.dev.radziu.scenes.ZABKA_SCENE
 import main.kotlin.com.dev.radziu.services.gameManager
 import main.kotlin.com.dev.radziu.services.i18n
-import main.kotlin.com.dev.radziu.services.saveManager
+import main.kotlin.com.dev.radziu.services.input
 
 class Shop(name: String, scene: GameScene) : GameObject(name, scene) {
     private var player: Player? = null
@@ -41,7 +39,7 @@ class Shop(name: String, scene: GameScene) : GameObject(name, scene) {
         }
 
         speakModule.displayDefault(i18n.T("unique.enterShop"), 250)
-        if (inputManager.onPress(KEY._F) && getDistanceTo(player!!) <= 250) {
+        if (inputManager.onPress(input.action) && getDistanceTo(player!!) <= 250) {
             val sceneZabka = sceneManager.getSceneByName(ZABKA_SCENE)
             sceneZabka?.enable()
             sceneZabka?.mainCamera?.enable()

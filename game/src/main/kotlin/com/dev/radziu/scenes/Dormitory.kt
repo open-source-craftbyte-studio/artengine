@@ -11,12 +11,9 @@ import main.kotlin.com.dev.radziu.objects.PLAYER_OBJECT
 import main.kotlin.com.dev.radziu.objects.StaticObject
 import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.saveManager
-import main.kotlin.com.dev.radziu.ui.HUD.HUD
-import main.kotlin.com.dev.radziu.ui.TRANSITION_BOARD_OBJECT
-import main.kotlin.com.dev.radziu.ui.TransitionBoard
+import main.kotlin.com.dev.radziu.ui.hud.HUD
+import main.kotlin.com.dev.radziu.ui.hud.HUD_NAME
 import main.kotlin.com.dev.radziu.utils.utils
-import java.util.Timer
-import java.util.TimerTask
 
 const val DORMITORY_SCENE = "dormitory_scene"
 
@@ -24,7 +21,7 @@ const val DORMITORY_SCENE = "dormitory_scene"
 class Dormitory : GameScene(DORMITORY_SCENE) {
     private var musicLoop = soundManger.createSound("loop", "/scenes/sounds/loop.wav")
     private var player = createObject(PLAYER_OBJECT, Player::class)
-    private var hud = createObject("HUD", HUD::class)
+    private var hud = createObject(HUD_NAME, HUD::class)
     private var isFirstTime = false
 
     override fun onInit() {
@@ -36,10 +33,9 @@ class Dormitory : GameScene(DORMITORY_SCENE) {
             mainCamera.getTopPosition() + 100,
             mainCamera.getBottomPosition(),
             mainCamera.getLeftPosition(),
-            mainCamera.getRightPosition(),
+            mainCamera.getRightPosition() -50,
         )
 
-        createObject(TRANSITION_BOARD_OBJECT, TransitionBoard::class, 0.0, 0.0, false)
         createObject("Desk", Desk::class).setAtCenterOfPoint(center.first + 700, center.second - 300)
         createObject("Door", Door::class).setAtCenterOfPoint(center.first + 700, center.second + 300)
         createObject("Bed", Bed::class).setAtCenterOfPoint(center.first - 600, center.second - 200)
@@ -65,7 +61,6 @@ class Dormitory : GameScene(DORMITORY_SCENE) {
 
     override fun onEnable() {
         musicLoop.fadeIn(4000, 0.1f, 0.7f) { volume -> musicLoop.loop(volume) }
-
         if (!isFirstTime) utils.waitWithoutBlocking(500) {
             eventManager.emit(OpenNote(i18n.T("note.dormitory_note")))
             isFirstTime = true

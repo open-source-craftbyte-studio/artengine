@@ -5,7 +5,8 @@ import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.objects.*
 import main.kotlin.com.dev.radziu.services.missionManager
 import main.kotlin.com.dev.radziu.services.playerEquipment
-import main.kotlin.com.dev.radziu.ui.HUD.HUD
+import main.kotlin.com.dev.radziu.ui.hud.HUD
+import main.kotlin.com.dev.radziu.ui.hud.HUD_NAME
 import main.kotlin.com.dev.radziu.utils.utils
 import kotlin.reflect.KClass
 
@@ -14,7 +15,7 @@ const val SCHOOL_PROGRAMMING_LAB = "school_programming_scene"
 @Suppress("unused")
 class SchoolProgrammingLab : GameScene(SCHOOL_PROGRAMMING_LAB) {
     private val musicLoop = soundManger.createSound("loop", "/scenes/sounds/loop.wav")
-    private val hud = createObject("HUD", HUD::class)
+    private val hud = createObject(HUD_NAME, HUD::class)
     private val card = createObject("card", Card::class)
 
     override fun onInit() {

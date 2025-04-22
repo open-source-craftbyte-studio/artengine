@@ -4,11 +4,11 @@ import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.custom.SpeakModule
 import main.kotlin.com.dev.radziu.services.*
-import main.kotlin.com.dev.radziu.ui.HUD.HUD
+import main.kotlin.com.dev.radziu.ui.hud.HUD
+import main.kotlin.com.dev.radziu.ui.hud.HUD_NAME
 
 class Dorian(name: String, scene: GameScene) : GameObject(name, scene) {
     private var player: Player? = null
-    private var pc: ProgrammingPC? = null
     private var speakModule = SpeakModule(this)
 
     override fun onInit() {
@@ -35,61 +35,28 @@ class Dorian(name: String, scene: GameScene) : GameObject(name, scene) {
             return
         }
 
-        if (pc == null) {
-            pc = assignedGameScene.getGameObject("PC") as ProgrammingPC
-            return
-        }
-
-        if (assignedGameScene.getGameObject("HUD") == null) return
-        val hud = assignedGameScene.getGameObject("HUD") as HUD
-
-        if (player!!.freezeLoop) return
-
-        if (!dialogManager.usedDialogs.contains(DORIAN_DIALOG_1)) {
-            if (getDistanceTo(player!!) <= 200 && !speakModule.isSpeechBubbleActive) {
-                hud.closeAll()
-                dialogManager.startDialog(DORIAN_DIALOG_1, arrayOf(this, player as Player))
+        if (controlManager.isBusy(assignedGameScene)) return
+        if (getDistanceTo(player!!) <= 200 && !speakModule.isSpeechBubbleActive) {
+            listOf(
+                DORIAN_DIALOG_1 to { true },
+                DORIAN_DIALOG_2 to {
+                    dialogManager.usedDialogs.contains(DORIAN_DIALOG_1)
+                            && playerEquipment.isBookPicked
+                },
+                DORIAN_DIALOG_3 to {
+                    dialogManager.areAllDone(arrayOf(DORIAN_DIALOG_1, DORIAN_DIALOG_2))
+                            && (assignedGameScene.getGameObject("PC") as ProgrammingPC).debugged
+                },
+                DORIAN_DIALOG_4 to {
+                    dialogManager.areAllDone(arrayOf(DORIAN_DIALOG_1, DORIAN_DIALOG_2, DORIAN_DIALOG_3))
+                    && (assignedGameScene.getGameObject("PC") as ProgrammingPC).developed
+                },
+            ).firstOrNull { (id, condition) ->
+                !dialogManager.usedDialogs.contains(id) && condition()
+            }?.let { (id, _) ->
+                (assignedGameScene.getGameObject(HUD_NAME) as HUD).closeAll()
+                dialogManager.startDialog(id, arrayOf(this, player))
             }
-            return
-        }
-
-        if (
-            dialogManager.usedDialogs.contains(DORIAN_DIALOG_1) &&
-            !dialogManager.usedDialogs.contains(DORIAN_DIALOG_2) &&
-            playerEquipment.isBookPicked
-        ) {
-            if (getDistanceTo(player!!) <= 200 && !speakModule.isSpeechBubbleActive) {
-                hud.closeAll()
-                dialogManager.startDialog(DORIAN_DIALOG_2, arrayOf(this, player as Player))
-            }
-            return
-        }
-
-        if (
-            dialogManager.usedDialogs.contains(DORIAN_DIALOG_1) &&
-            dialogManager.usedDialogs.contains(DORIAN_DIALOG_2) &&
-            !dialogManager.usedDialogs.contains(DORIAN_DIALOG_3) &&
-            pc!!.debugged
-        ) {
-            if (getDistanceTo(player!!) <= 200 && !speakModule.isSpeechBubbleActive) {
-                hud.closeAll()
-                dialogManager.startDialog(DORIAN_DIALOG_3, arrayOf(this, player as Player))
-            }
-            return
-        }
-
-        if (
-            dialogManager.usedDialogs.contains(DORIAN_DIALOG_1) &&
-            dialogManager.usedDialogs.contains(DORIAN_DIALOG_2) &&
-            dialogManager.usedDialogs.contains(DORIAN_DIALOG_3) &&
-            !dialogManager.usedDialogs.contains(DORIAN_DIALOG_4) &&
-            pc!!.developed
-        ) {
-            if (getDistanceTo(player!!) <= 200 && !speakModule.isSpeechBubbleActive) {
-                hud.closeAll()
-                dialogManager.startDialog(DORIAN_DIALOG_4, arrayOf(this, player as Player))
-            }
-            return
         }
 
         speakModule.displayDefault(i18n.T("unique.dorianText"))

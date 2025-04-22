@@ -24,6 +24,6 @@ class BelferDesign(name: String, scene: GameScene) : Teacher(name, scene) {
             Triple(missionManager.getMission(mission19.id), "design3", null)
         ))
 
-        defaultText(i18n.T("unique.belferDesignText"))
+        speakModule.displayDefault(i18n.T("unique.belferDesignText"))
     }
 }

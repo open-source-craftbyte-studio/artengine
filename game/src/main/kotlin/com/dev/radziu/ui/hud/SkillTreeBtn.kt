@@ -1,11 +1,10 @@
-package main.kotlin.com.dev.radziu.ui.HUD
+package main.kotlin.com.dev.radziu.ui.hud
 
 import com.dev.radziu.graphics.gameCanvas
-import com.dev.radziu.managers.KEY
 import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
-import main.kotlin.com.dev.radziu.services.saveManager
+import main.kotlin.com.dev.radziu.services.input
 import java.awt.Cursor
 import kotlin.concurrent.thread
 
@@ -26,7 +25,7 @@ class SkillTreeBtn(name: String, scene: GameScene) : GameObject(name, scene) {
 
     override fun onMouseOver() {
         gameCanvas.setNewCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR))
-        if (inputManager.onMousePress(KEY._MOUSE_BUTTON_1)) {
+        if (inputManager.onMousePress(input.mouseAction)) {
             try {
                 method()
             } catch (e: Exception) {}

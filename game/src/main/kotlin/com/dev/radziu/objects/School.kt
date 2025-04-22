@@ -9,6 +9,7 @@ import main.kotlin.com.dev.radziu.custom.SpeakModule
 import main.kotlin.com.dev.radziu.scenes.SCHOOL_SCENE
 import main.kotlin.com.dev.radziu.services.gameManager
 import main.kotlin.com.dev.radziu.services.i18n
+import main.kotlin.com.dev.radziu.services.input
 
 class School(name: String, scene: GameScene) : GameObject(name, scene) {
     private var player: Player? = null
@@ -39,7 +40,7 @@ class School(name: String, scene: GameScene) : GameObject(name, scene) {
         }
 
         speakModule.displayDefault(i18n.T("unique.enterSchool"), 250)
-        if (inputManager.onPress(KEY._F) && getDistanceTo(player!!) <= 250) {
+        if (inputManager.onPress(input.action) && getDistanceTo(player!!) <= 250) {
             val sceneSchool = sceneManager.getSceneByName(SCHOOL_SCENE)
             sceneSchool?.enable()
             sceneSchool?.mainCamera?.enable()

@@ -8,6 +8,7 @@ import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.custom.SpeakModule
 import main.kotlin.com.dev.radziu.services.gameManager
 import main.kotlin.com.dev.radziu.services.i18n
+import main.kotlin.com.dev.radziu.services.input
 
 class SchoolDoor(name: String, scene: GameScene) : GameObject(name, scene) {
     private var player: Player? = null
@@ -35,7 +36,7 @@ class SchoolDoor(name: String, scene: GameScene) : GameObject(name, scene) {
         }
 
         speakModule.displayDefault(i18n.T("unique.pressFToEnter"), 100)
-        if (inputManager.onPress(KEY._F) && getDistanceTo(player!!) <= 100) {
+        if (inputManager.onPress(input.action) && getDistanceTo(player!!) <= 100) {
             if (directionScene == null) return
 
             val scene = sceneManager.getSceneByName(directionScene!!)

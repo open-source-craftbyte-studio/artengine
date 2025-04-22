@@ -6,7 +6,8 @@ import main.kotlin.com.dev.radziu.custom.OpenNote
 import main.kotlin.com.dev.radziu.objects.*
 import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.saveManager
-import main.kotlin.com.dev.radziu.ui.HUD.HUD
+import main.kotlin.com.dev.radziu.ui.hud.HUD
+import main.kotlin.com.dev.radziu.ui.hud.HUD_NAME
 import main.kotlin.com.dev.radziu.utils.utils
 
 const val SCHOOL_SCENE = "school_scene"
@@ -22,7 +23,7 @@ data class StaticBatch(
 class School : GameScene(SCHOOL_SCENE) {
     private var musicLoop = soundManger.createSound("loop", "/scenes/sounds/loop.wav")
     private var player = createObject(PLAYER_OBJECT, Player::class)
-    private var hud = createObject("HUD", HUD::class)
+    private var hud = createObject(HUD_NAME, HUD::class)
     private var isFirstTime = false
 
     override fun onInit() {
@@ -34,7 +35,7 @@ class School : GameScene(SCHOOL_SCENE) {
             mainCamera.getTopPosition() + 100,
             mainCamera.getBottomPosition(),
             mainCamera.getLeftPosition(),
-            mainCamera.getRightPosition(),
+            mainCamera.getRightPosition() -50,
         )
 
         createObject("Door", Door::class).setAtCenterOfPoint(center.first + 700, center.second + 300)

@@ -1,23 +1,18 @@
-package main.kotlin.com.dev.radziu.ui.HUD
+package main.kotlin.com.dev.radziu.ui.hud
 
-import com.dev.radziu.managers.KEY
 import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.objects.PLAYER_OBJECT
 import main.kotlin.com.dev.radziu.objects.Player
 import main.kotlin.com.dev.radziu.services.i18n
+import main.kotlin.com.dev.radziu.services.input
 import main.kotlin.com.dev.radziu.services.learningManager
 import main.kotlin.com.dev.radziu.services.playerStats
 import main.kotlin.com.dev.radziu.services.timeManager
 import main.kotlin.com.dev.radziu.ui.MainMenuButton
-import main.kotlin.com.dev.radziu.ui.TRANSITION_BOARD_OBJECT
-import main.kotlin.com.dev.radziu.ui.TransitionBoard
 
 class Learn(name: String, scene: GameScene) : GameObject(name, scene) {
-    private var transitionBoard: TransitionBoard? = null
-    private var player: Player? = null
-
     val learnGraphic = assignedGameScene.createObject("learnGraphic", MainMenuButton::class)
     val learnProgramming = assignedGameScene.createObject("learnProgramming", MainMenuButton::class)
     val learnDesign = assignedGameScene.createObject("learnDesign", MainMenuButton::class)
@@ -26,10 +21,9 @@ class Learn(name: String, scene: GameScene) : GameObject(name, scene) {
     private val buttonWidth = 600
 
     init {
-
         learnGraphic.disable()
         learnGraphic.setData("Graphic", buttonHeight, buttonWidth) {
-            if (inputManager.onMousePress(KEY._MOUSE_BUTTON_1)) {
+            if (inputManager.onMousePress(input.mouseAction)) {
                 handleLearning(1)
                 disable()
             }
@@ -37,7 +31,7 @@ class Learn(name: String, scene: GameScene) : GameObject(name, scene) {
 
         learnProgramming.disable()
         learnProgramming.setData("Programming", buttonHeight, buttonWidth) {
-            if (inputManager.onMousePress(KEY._MOUSE_BUTTON_1)) {
+            if (inputManager.onMousePress(input.mouseAction)) {
                 handleLearning(2)
                 disable()
             }
@@ -45,7 +39,7 @@ class Learn(name: String, scene: GameScene) : GameObject(name, scene) {
 
         learnDesign.disable()
         learnDesign.setData("Design", buttonHeight, buttonWidth) {
-            if (inputManager.onMousePress(KEY._MOUSE_BUTTON_1)) {
+            if (inputManager.onMousePress(input.mouseAction)) {
                 handleLearning(3)
                 disable()
             }
@@ -64,18 +58,6 @@ class Learn(name: String, scene: GameScene) : GameObject(name, scene) {
         learnDesign.disable()
     }
 
-    override fun update() {
-        if (player == null) {
-            player = assignedGameScene.getGameObject(PLAYER_OBJECT) as Player
-            return
-        }
-
-        if (transitionBoard == null) {
-            transitionBoard = assignedGameScene.getGameObject(TRANSITION_BOARD_OBJECT) as TransitionBoard
-            return
-        }
-    }
-
      fun updatePos() {
          val center = assignedGameScene.mainCamera.getCenterPoint()
          setAtCenterOfPoint(
@@ -89,13 +71,9 @@ class Learn(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     fun handleLearning(type: Int) {
-        player?.freezeLoop = true
         try {
             playerStats.useEnergy(35f)
-            transitionBoard?.enable()
-            transitionBoard?.fadeInTransition(i18n.T("unique.learning")) {
-                Thread.sleep(2000)
-
+            (assignedGameScene.getGameObject(HUD_NAME) as HUD).startTransition(i18n.T("unique.learning")) {
                 if (type == 1) {
                     learningManager.learGraphic()
                 } else if (type == 2) {
@@ -112,14 +90,9 @@ class Learn(name: String, scene: GameScene) : GameObject(name, scene) {
                 var newMinutes = totalMinutes % 60
 
                 timeManager.skipTime(newHours, newMinutes)
-                transitionBoard?.fadeOutTransition {
-                    player?.freezeLoop = false
-                    transitionBoard?.disable()
-                }
             }
-        } catch (e: Exception) {
-            player?.spawnSpeechBubble(i18n.T("unique.tired"))
-            player?.freezeLoop = false
+        } catch (_: Exception) {
+            (assignedGameScene.getGameObject(PLAYER_OBJECT) as Player).spawnSpeechBubble(i18n.T("unique.tired"))
         }
     }
 }

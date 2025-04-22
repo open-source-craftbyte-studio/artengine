@@ -1,7 +1,6 @@
-package main.kotlin.com.dev.radziu.ui.HUD
+package main.kotlin.com.dev.radziu.ui.hud
 
 import com.dev.radziu.graphics.gameCanvas
-import com.dev.radziu.managers.KEY
 import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
@@ -15,6 +14,7 @@ import java.awt.font.TextAttribute
 import kotlin.concurrent.thread
 import kotlinx.serialization.json.Json
 import main.kotlin.com.dev.radziu.services.i18n
+import main.kotlin.com.dev.radziu.services.input
 import java.awt.Cursor
 
 class MissionTracker(name: String, scene: GameScene) : GameObject(name, scene) {
@@ -179,7 +179,7 @@ class MissionTracker(name: String, scene: GameScene) : GameObject(name, scene) {
             override fun onMouseOver() {
                 if (!enabled) return
                 gameCanvas.setNewCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR))
-                if (inputManager.onMousePress(KEY._MOUSE_BUTTON_1)) {
+                if (inputManager.onMousePress(input.mouseAction)) {
                     try {
                         side.enable()
                         val line = " ".repeat(100)

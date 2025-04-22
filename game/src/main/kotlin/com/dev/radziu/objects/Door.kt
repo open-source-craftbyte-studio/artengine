@@ -9,6 +9,7 @@ import main.kotlin.com.dev.radziu.custom.SpeakModule
 import main.kotlin.com.dev.radziu.scenes.CITY_SCENE
 import main.kotlin.com.dev.radziu.services.gameManager
 import main.kotlin.com.dev.radziu.services.i18n
+import main.kotlin.com.dev.radziu.services.input
 
 class Door(name: String, scene: GameScene) : GameObject(name, scene) {
     private var player: Player? = null
@@ -30,7 +31,7 @@ class Door(name: String, scene: GameScene) : GameObject(name, scene) {
         }
 
         speakModule.displayDefault(i18n.T("unique.pressFToReturn"), 100)
-        if (inputManager.onPress(KEY._F) && getDistanceTo(player!!) <= 100) {
+        if (inputManager.onPress(input.action) && getDistanceTo(player!!) <= 100) {
             val sceneCity = sceneManager.getSceneByName(CITY_SCENE)
             sceneCity?.enable()
             sceneCity?.mainCamera?.enable()

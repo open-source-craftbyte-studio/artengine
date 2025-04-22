@@ -6,9 +6,9 @@ import main.kotlin.com.dev.radziu.custom.PlayerLearned
 var learningManager = LearningManager()
 
 class LearningManager {
-    var learnedGraphics = 100
-    var learnedProgramming = 100 // TODO change to 0
-    var learnedDesign = 100
+    var learnedGraphics = 0
+    var learnedProgramming = 0
+    var learnedDesign = 0
 
     var isExamGraphicOneDone = false
     var isExamGraphicTwoDone = false
@@ -32,14 +32,14 @@ class LearningManager {
     var examDesignThreeMark = 0
 
     fun getAverageMark(): Double {
-        // Todo min 2.0 max 5.5
         val marks = listOf(
             examGraphicOneMark, examGraphicTwoMark, examGraphicThreeMark,
             examProgrammingOneMark, examProgrammingTwoMark, examProgrammingThreeMark,
             examDesignOneMark, examDesignTwoMark, examDesignThreeMark
         ).filter { it > 0 }
 
-        return if (marks.isNotEmpty()) marks.average() else 2.0
+        val avg = if (marks.isNotEmpty()) marks.average() else 2.0
+        return avg.coerceIn(2.0, 5.5)
     }
 
     fun passExam(type: String, minMaterialCap: Int, maxMaterialCap: Int) {
@@ -86,17 +86,17 @@ class LearningManager {
 
     fun learGraphic() {
         learnedGraphics += (playerStats.skillTree.learningLvl * 2) + playerStats.skillTree.graphicsLvl + 1
-        eventManager.emit(PlayerLearned(learnedGraphics, "graphic design material learned: "))
+        eventManager.emit(PlayerLearned(learnedGraphics, i18n.T("unique.graphic_design_material")))
     }
 
     fun learProgramming() {
         learnedProgramming += (playerStats.skillTree.learningLvl * 2) + playerStats.skillTree.programmingLvl + 1
-        eventManager.emit(PlayerLearned(learnedProgramming, "programming material learned: "))
+        eventManager.emit(PlayerLearned(learnedProgramming, i18n.T("unique.programming_material")))
     }
 
     fun learDesign() {
         learnedDesign += (playerStats.skillTree.learningLvl * 2) + playerStats.skillTree.gameDesignLvl + 1
-        eventManager.emit(PlayerLearned(learnedDesign, "design learned: "))
+        eventManager.emit(PlayerLearned(learnedDesign, i18n.T("unique.design_material")))
     }
 
     fun save(fileName: String) {

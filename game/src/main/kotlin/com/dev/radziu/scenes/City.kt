@@ -13,7 +13,9 @@ import main.kotlin.com.dev.radziu.objects.Shop
 import main.kotlin.com.dev.radziu.objects.StaticObject
 import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.saveManager
-import main.kotlin.com.dev.radziu.ui.HUD.HUD
+import main.kotlin.com.dev.radziu.services.timeManager
+import main.kotlin.com.dev.radziu.ui.hud.HUD
+import main.kotlin.com.dev.radziu.ui.hud.HUD_NAME
 import main.kotlin.com.dev.radziu.utils.utils
 
 const val CITY_SCENE = "city_scene"
@@ -22,7 +24,7 @@ const val CITY_SCENE = "city_scene"
 class City : GameScene(CITY_SCENE) {
     private var musicLoop = soundManger.createSound("loop", "/scenes/sounds/loop.wav")
     private var player = createObject(PLAYER_OBJECT, Player::class)
-    private var hud = createObject("HUD", HUD::class)
+    private var hud = createObject(HUD_NAME, HUD::class)
     private var isFirstTime = false
 
     override fun onInit() {
@@ -77,6 +79,23 @@ class City : GameScene(CITY_SCENE) {
     override fun earlyUpdate() {
         mainCamera.x = player.x.toInt().minus((game.window.windowWidth / 2).toInt())
         mainCamera.y = player.y.toInt().minus((game.window.windowHeight / 1.4f).toInt())
+
+        backgroundImage = "/scenes/backgrounds/bg-night.png"
+        if (timeManager.hour > 6) {
+            backgroundImage = "/scenes/backgrounds/bg-mid.png"
+        }
+
+        if (timeManager.hour > 10) {
+            backgroundImage = "/scenes/backgrounds/bg.png"
+        }
+
+        if (timeManager.hour > 17) {
+            backgroundImage = "/scenes/backgrounds/bg-mid.png"
+        }
+
+        if (timeManager.hour > 20) {
+            backgroundImage = "/scenes/backgrounds/bg-night.png"
+        }
     }
 
     fun save(fileName: String) {

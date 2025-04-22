@@ -1,6 +1,5 @@
 package main.kotlin.com.dev.radziu.objects
 
-import com.dev.radziu.managers.KEY
 import com.dev.radziu.managers.eventManager
 import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.GameScene
@@ -8,7 +7,10 @@ import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.custom.PlayerGainedLevel
 import main.kotlin.com.dev.radziu.custom.PlayerLearned
 import main.kotlin.com.dev.radziu.custom.PopupMessage
+import main.kotlin.com.dev.radziu.services.controlManager
+import main.kotlin.com.dev.radziu.services.gameManager
 import main.kotlin.com.dev.radziu.services.i18n
+import main.kotlin.com.dev.radziu.services.input
 import main.kotlin.com.dev.radziu.services.missionManager
 import main.kotlin.com.dev.radziu.services.playerEquipment
 import main.kotlin.com.dev.radziu.services.saveManager
@@ -21,7 +23,6 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
     private var spriteObject: GameObject? = null
     private var levelUpHandler: ((PlayerGainedLevel) -> Unit)? = null
     private var learnedHandler: ((PlayerLearned) -> Unit)? = null
-    var freezeLoop = false
 
     private val force = 20000.0
     private val velocityCap = 30f
@@ -109,14 +110,16 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
     override fun onEnable() {
         if (levelUpHandler == null) {
             levelUpHandler = { event: PlayerGainedLevel ->
-                eventManager.emit(PopupMessage(i18n.T("unique.lvlGain") + event.newLevel))
+                if (gameManager.currentScene == assignedGameScene.name) eventManager.emit(PopupMessage(i18n.T("unique.lvlGain") + event.newLevel))
             }
             eventManager.subscribe(PlayerGainedLevel::class.java, levelUpHandler!!)
         }
 
         if (learnedHandler == null) {
             learnedHandler = { event: PlayerLearned ->
-                eventManager.emit(PopupMessage(event.text + " " + event.lvl))
+                if (gameManager.currentScene == assignedGameScene.name) {
+                    eventManager.emit(PopupMessage("${event.text} ${event.lvl}"))
+                }
             }
             eventManager.subscribe(PlayerLearned::class.java, learnedHandler!!)
         }
@@ -159,23 +162,23 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     override fun update() {
-        if (freezeLoop) return
+        if (controlManager.isBusy(assignedGameScene)) return
 
         var calcForce = force
-        if (inputManager.isPressed(KEY._SHIFT)) {
+        if (inputManager.isPressed(input.sprint)) {
             calcForce *= speedMultiple
         }
 
-        if (inputManager.isPressed(KEY._W)) {
+        if (inputManager.isPressed(input.moveForward)) {
             physics.addForce(0.0, -calcForce)
         }
-        if (inputManager.isPressed(KEY._S)) {
+        if (inputManager.isPressed(input.moveBackward)) {
             physics.addForce(0.0, calcForce)
         }
-        if (inputManager.isPressed(KEY._D)) {
+        if (inputManager.isPressed(input.moveRight)) {
             physics.addForce(calcForce, 0.0)
         }
-        if (inputManager.isPressed(KEY._A)) {
+        if (inputManager.isPressed(input.moveLeft)) {
             physics.addForce(-calcForce, 0.0)
         }
 
@@ -184,7 +187,7 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
         if (x > right) x = right
         if (x < left) x = left
 
-        if (inputManager.onPress(KEY._I)) {
+        if (inputManager.onPress(input.drinkMonster)) {
             try {
                 playerEquipment.drinkMonster()
                 missionManager.setMissionAsDone("10")
@@ -235,7 +238,7 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     private fun speedAnimation() {
-        if ((physics.velocityX < -30f || physics.velocityX > 30f) && inputManager.isPressed(KEY._SHIFT)) {
+        if ((physics.velocityX < -30f || physics.velocityX > 30f) && inputManager.isPressed(input.sprint)) {
             spriteObject?.animation?.currentPlayedAnimation?.fpsRate =
                 (spriteObject!!.animation.currentPlayedAnimation?.initialFpsRate ?: 0) * speedMultiple
         } else {

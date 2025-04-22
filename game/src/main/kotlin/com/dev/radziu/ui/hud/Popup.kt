@@ -1,4 +1,4 @@
-package main.kotlin.com.dev.radziu.ui.HUD
+package main.kotlin.com.dev.radziu.ui.hud
 
 import com.dev.radziu.game
 import com.dev.radziu.managers.eventManager

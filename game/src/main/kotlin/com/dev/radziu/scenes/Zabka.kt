@@ -11,9 +11,8 @@ import main.kotlin.com.dev.radziu.objects.StaticObject
 import main.kotlin.com.dev.radziu.objects.ZabkaEmployee
 import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.saveManager
-import main.kotlin.com.dev.radziu.ui.HUD.HUD
-import main.kotlin.com.dev.radziu.ui.TRANSITION_BOARD_OBJECT
-import main.kotlin.com.dev.radziu.ui.TransitionBoard
+import main.kotlin.com.dev.radziu.ui.hud.HUD
+import main.kotlin.com.dev.radziu.ui.hud.HUD_NAME
 import main.kotlin.com.dev.radziu.utils.utils
 
 const val ZABKA_SCENE = "zabka_scene"
@@ -22,7 +21,7 @@ const val ZABKA_SCENE = "zabka_scene"
 class Zabka : GameScene(ZABKA_SCENE) {
     private var musicLoop = soundManger.createSound("loop", "/scenes/sounds/loop.wav")
     private var player = createObject(PLAYER_OBJECT, Player::class)
-    private var hud = createObject("HUD", HUD::class)
+    private var hud = createObject(HUD_NAME, HUD::class)
     private var isFirstTime = false
 
     override fun onInit() {
@@ -34,12 +33,11 @@ class Zabka : GameScene(ZABKA_SCENE) {
             mainCamera.getTopPosition() + 100,
             mainCamera.getBottomPosition(),
             mainCamera.getLeftPosition(),
-            mainCamera.getRightPosition(),
+            mainCamera.getRightPosition() -50,
         )
 
         createObject("employee", ZabkaEmployee::class, 200.0, 500.0)
         createObject("Door", Door::class).setAtCenterOfPoint(center.first + 700, center.second + 300)
-        createObject(TRANSITION_BOARD_OBJECT, TransitionBoard::class, 0.0, 0.0, false)
 
         val shelfData = listOf(
             Triple("shelf0", "/objects/shelf1.png", -600.0),

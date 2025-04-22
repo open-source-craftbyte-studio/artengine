@@ -66,6 +66,11 @@ class Pl: Lang() {
             "rectorText" to "Naciśnij F, aby ukończyć grę",
             "learning" to "uczy się",
             "deskText" to "Naciśnij F to aby zacząć nauke",
+            "teacher_start_exam" to "Naciśnij F to aby przystąpić do egzaminu:",
+            "teacher_no_exam" to "Nie posiadasz wystarczająco wiedzy:",
+            "graphic_design_material" to "Poznane materiały graficzne: ",
+            "programming_material" to "Poznane materiały programistyczne: ",
+            "design_material" to "Poznane materiały desginerskie: ",
         )
 
         translations["days"] = mapOf(

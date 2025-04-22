@@ -22,7 +22,7 @@ class TransitionBoard(name: String, scene: GameScene) : GameObject(name, scene) 
             "/ui/TransitionBoard/sprites/fog.jpg",
             2000,
             1300,
-            405,
+            410,
         )
 
         textObject.type = GameObjectType.TEXT
@@ -36,7 +36,7 @@ class TransitionBoard(name: String, scene: GameScene) : GameObject(name, scene) 
             TextOverflowStyle.TRUNCATE,
             HorizontalAlignment.CENTER,
             VerticalAlignment.MIDDLE,
-            406
+            411
         )
         textObject.disable()
     }

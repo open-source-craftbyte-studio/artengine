@@ -19,6 +19,7 @@ import main.kotlin.com.dev.radziu.services.SaveManager
 import main.kotlin.com.dev.radziu.services.TimeManager
 import main.kotlin.com.dev.radziu.services.dialogManager
 import main.kotlin.com.dev.radziu.services.gameManager
+import main.kotlin.com.dev.radziu.services.input
 import main.kotlin.com.dev.radziu.services.learningManager
 import main.kotlin.com.dev.radziu.services.missionManager
 import main.kotlin.com.dev.radziu.services.playerEquipment
@@ -64,7 +65,7 @@ class MainMenu : GameScene(MAIN_MENU_SCENE) {
         yOffset -= height + space
         exit.setAtTopRightCorner(xOffset, yOffset)
         exit.setData("ui.exit", height, width) {
-            if (inputManager.onMousePress(KEY._MOUSE_BUTTON_1)) {
+            if (inputManager.onMousePress(input.mouseAction)) {
                 gameCanvas.setNewCursor(Cursor.getDefaultCursor())
                 game.exit()
             }
@@ -72,7 +73,7 @@ class MainMenu : GameScene(MAIN_MENU_SCENE) {
 
         returnButton.setAtTopRightCorner(xOffset, yOffset)
         returnButton.setData("ui.return", height, width) {
-            if (inputManager.onMousePress(KEY._MOUSE_BUTTON_1)) {
+            if (inputManager.onMousePress(input.mouseAction)) {
                 gameCanvas.setNewCursor(Cursor.getDefaultCursor())
                 if (isSaveMenuOn) {
                     changeSaveContextStatus()
@@ -89,16 +90,16 @@ class MainMenu : GameScene(MAIN_MENU_SCENE) {
 
         settings.setAtTopRightCorner(xOffset, yOffset)
         settings.setData("ui.settings", height, width) {
-            if (inputManager.onMousePress(KEY._MOUSE_BUTTON_1)) changeSettingsContextStatus()
+            if (inputManager.onMousePress(input.mouseAction)) changeSettingsContextStatus()
         }
         save3.setAtTopRightCorner(xOffset, yOffset)
         save3.setData("ui.save_3", height, width) {
-            if (inputManager.onMousePress(KEY._MOUSE_BUTTON_1)) readSave("save3")
+            if (inputManager.onMousePress(input.mouseAction)) readSave("save3")
         }
 
         lang.setAtTopRightCorner(xOffset, yOffset)
         lang.setData("ui.lang", height, width) {
-            if (inputManager.onMousePress(KEY._MOUSE_BUTTON_1)) {
+            if (inputManager.onMousePress(input.mouseAction)) {
                 if (i18n.currentLanguage == eng) {
                     i18n.changeLanguage(pl)
                 } else {
@@ -114,22 +115,22 @@ class MainMenu : GameScene(MAIN_MENU_SCENE) {
 
         loadButton.setAtTopRightCorner(xOffset, yOffset)
         loadButton.setData("ui.load", height, width) {
-            if (inputManager.onMousePress(KEY._MOUSE_BUTTON_1)) changeSaveContextStatus()
+            if (inputManager.onMousePress(input.mouseAction)) changeSaveContextStatus()
         }
         save2.setAtTopRightCorner(xOffset, yOffset)
         save2.setData("ui.save_2", height, width) {
-            if (inputManager.onMousePress(KEY._MOUSE_BUTTON_1)) readSave("save2")
+            if (inputManager.onMousePress(input.mouseAction)) readSave("save2")
         }
         yOffset -= height + space
         save2.disable()
 
         play.setAtTopRightCorner(xOffset, yOffset)
         play.setData("ui.start", height, width) {
-            if (inputManager.onMousePress(KEY._MOUSE_BUTTON_1)) startNewGame()
+            if (inputManager.onMousePress(input.mouseAction)) startNewGame()
         }
         save1.setAtTopRightCorner(xOffset, yOffset)
         save1.setData("ui.save_1", height, width) {
-            if (inputManager.onMousePress(KEY._MOUSE_BUTTON_1)) readSave("save1")
+            if (inputManager.onMousePress(input.mouseAction)) readSave("save1")
         }
         save1.disable()
     }
@@ -193,7 +194,15 @@ class MainMenu : GameScene(MAIN_MENU_SCENE) {
     fun readSave(saveName: String) {
         try {
             val scenes = sceneManager.gameScenes.toList()
-            scenes.forEach { scene -> if (name != scene.name) sceneManager.reloadScene(scene.id) }
+            scenes.forEach { scene ->
+                if (name != scene.name) {
+                    scene.disable()
+                    scene.gameObjects.forEach { gameObject ->
+                        gameObject.disable()
+                    }
+                    sceneManager.reloadScene(scene.id)
+                }
+            }
 
             gameManager = GameManager()
             dialogManager = DialogManager()
@@ -222,7 +231,15 @@ class MainMenu : GameScene(MAIN_MENU_SCENE) {
 
     fun startNewGame() {
         val scenes = sceneManager.gameScenes.toList()
-        scenes.forEach { scene -> if (name != scene.name) sceneManager.reloadScene(scene.id) }
+        scenes.forEach { scene ->
+            if (name != scene.name) {
+                scene.disable()
+                scene.gameObjects.forEach { gameObject ->
+                    gameObject.disable()
+                }
+                sceneManager.reloadScene(scene.id)
+            }
+        }
 
         gameManager = GameManager()
         dialogManager = DialogManager()
@@ -233,7 +250,7 @@ class MainMenu : GameScene(MAIN_MENU_SCENE) {
         timeManager = TimeManager()
         learningManager = LearningManager()
 
-        timeManager.hour = 6
+        timeManager.hour = 7
         timeManager.year = 2024
         timeManager.month = 7
         timeManager.startTimeLoop()

@@ -38,15 +38,15 @@ class SpeakModule(val parent: GameObject) {
         else stopSpeak()
     }
 
-    fun speak(content: String, force: Boolean = false) {
-        if (isSpeechBubbleActive && !force) return
+    fun speak(content: String) {
+        if (isSpeechBubbleActive) return
         speechBubble.text.text = content
         speechBubble.enable()
         isSpeechBubbleActive = true
     }
 
-    fun stopSpeak(force: Boolean = false) {
-        if (!isSpeechBubbleActive && !force) return
+    fun stopSpeak() {
+        if (!isSpeechBubbleActive) return
         speechBubble.disable()
         isSpeechBubbleActive = false
     }

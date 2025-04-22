@@ -7,15 +7,15 @@ import main.kotlin.com.dev.radziu.services.ANASTAZJA_DIALOG_1
 import main.kotlin.com.dev.radziu.services.ANASTAZJA_DIALOG_2
 import main.kotlin.com.dev.radziu.services.ANASTAZJA_DIALOG_3
 import main.kotlin.com.dev.radziu.services.ANASTAZJA_DIALOG_4
+import main.kotlin.com.dev.radziu.services.controlManager
 import main.kotlin.com.dev.radziu.services.dialogManager
 import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.playerEquipment
-import main.kotlin.com.dev.radziu.services.saveManager
-import main.kotlin.com.dev.radziu.ui.HUD.HUD
+import main.kotlin.com.dev.radziu.ui.hud.HUD
+import main.kotlin.com.dev.radziu.ui.hud.HUD_NAME
 
 class Anastazja(name: String, scene: GameScene) : GameObject(name, scene) {
     private var player: Player? = null
-    private var pc: GraphicPC? = null
     private var speakModule = SpeakModule(this)
 
     override fun onInit() {
@@ -42,61 +42,28 @@ class Anastazja(name: String, scene: GameScene) : GameObject(name, scene) {
             return
         }
 
-        if (pc == null) {
-            pc = assignedGameScene.getGameObject("PC") as GraphicPC
-            return
-        }
-
-        if (assignedGameScene.getGameObject("HUD") == null) return
-        val hud = assignedGameScene.getGameObject("HUD") as HUD
-
-        if (player!!.freezeLoop) return
-
-        if (!dialogManager.usedDialogs.contains(ANASTAZJA_DIALOG_1)) {
-            if (getDistanceTo(player!!) <= 200 && !speakModule.isSpeechBubbleActive) {
-                hud.closeAll()
-                dialogManager.startDialog(ANASTAZJA_DIALOG_1, arrayOf(this, player as Player))
+        if (controlManager.isBusy(assignedGameScene)) return
+        if (getDistanceTo(player!!) <= 200 && !speakModule.isSpeechBubbleActive) {
+            listOf(
+                ANASTAZJA_DIALOG_1 to { true },
+                ANASTAZJA_DIALOG_2 to {
+                    dialogManager.usedDialogs.contains(ANASTAZJA_DIALOG_1)
+                            && playerEquipment.isCardPicked
+                },
+                ANASTAZJA_DIALOG_3 to {
+                    dialogManager.areAllDone(arrayOf(ANASTAZJA_DIALOG_1, ANASTAZJA_DIALOG_2))
+                            && (assignedGameScene.getGameObject("PC") as GraphicPC).rigged
+                },
+                ANASTAZJA_DIALOG_4 to {
+                    dialogManager.areAllDone(arrayOf(ANASTAZJA_DIALOG_1, ANASTAZJA_DIALOG_2, ANASTAZJA_DIALOG_3))
+                            && (assignedGameScene.getGameObject("PC") as GraphicPC).shaded
+                }
+            ).firstOrNull { (id, condition) ->
+                !dialogManager.usedDialogs.contains(id) && condition()
+            }?.let { (id, _) ->
+                (assignedGameScene.getGameObject(HUD_NAME) as HUD).closeAll()
+                dialogManager.startDialog(id, arrayOf(this, player))
             }
-            return
-        }
-
-        if (
-            dialogManager.usedDialogs.contains(ANASTAZJA_DIALOG_1) &&
-            !dialogManager.usedDialogs.contains(ANASTAZJA_DIALOG_2) &&
-            playerEquipment.isCardPicked
-        ) {
-            if (getDistanceTo(player!!) <= 200 && !speakModule.isSpeechBubbleActive) {
-                hud.closeAll()
-                dialogManager.startDialog(ANASTAZJA_DIALOG_2, arrayOf(this, player as Player))
-            }
-            return
-        }
-
-        if (
-            dialogManager.usedDialogs.contains(ANASTAZJA_DIALOG_1) &&
-            dialogManager.usedDialogs.contains(ANASTAZJA_DIALOG_2) &&
-            !dialogManager.usedDialogs.contains(ANASTAZJA_DIALOG_3) &&
-            pc!!.rigged
-        ) {
-            if (getDistanceTo(player!!) <= 200 && !speakModule.isSpeechBubbleActive) {
-                hud.closeAll()
-                dialogManager.startDialog(ANASTAZJA_DIALOG_3, arrayOf(this, player as Player))
-            }
-            return
-        }
-
-        if (
-            dialogManager.usedDialogs.contains(ANASTAZJA_DIALOG_1) &&
-            dialogManager.usedDialogs.contains(ANASTAZJA_DIALOG_2) &&
-            dialogManager.usedDialogs.contains(ANASTAZJA_DIALOG_3) &&
-            !dialogManager.usedDialogs.contains(ANASTAZJA_DIALOG_4) &&
-            pc!!.shaded
-        ) {
-            if (getDistanceTo(player!!) <= 200 && !speakModule.isSpeechBubbleActive) {
-                hud.closeAll()
-                dialogManager.startDialog(ANASTAZJA_DIALOG_4, arrayOf(this, player as Player))
-            }
-            return
         }
 
         speakModule.displayDefault(i18n.T("unique.anastazjaText"))

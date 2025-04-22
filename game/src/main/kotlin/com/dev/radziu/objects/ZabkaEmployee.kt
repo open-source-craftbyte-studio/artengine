@@ -1,17 +1,15 @@
 package main.kotlin.com.dev.radziu.objects
 
-import com.dev.radziu.managers.KEY
 import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.custom.SpeakModule
 import main.kotlin.com.dev.radziu.services.*
-import main.kotlin.com.dev.radziu.ui.TRANSITION_BOARD_OBJECT
-import main.kotlin.com.dev.radziu.ui.TransitionBoard
+import main.kotlin.com.dev.radziu.ui.hud.HUD
+import main.kotlin.com.dev.radziu.ui.hud.HUD_NAME
 
 class ZabkaEmployee(name: String, scene: GameScene) : GameObject(name, scene) {
     private var player: Player? = null
-    private var transitionBoard: TransitionBoard? = null
     private var speakModule = SpeakModule(this)
 
     override fun onInit() {
@@ -38,12 +36,7 @@ class ZabkaEmployee(name: String, scene: GameScene) : GameObject(name, scene) {
             return
         }
 
-        if (transitionBoard == null) {
-            transitionBoard = assignedGameScene.getGameObject(TRANSITION_BOARD_OBJECT) as TransitionBoard
-            return
-        }
-
-        if (player!!.freezeLoop) return
+        if (controlManager.isBusy(assignedGameScene)) return
 
         if (!dialogManager.usedDialogs.contains(MONSTER_MISSION)) {
             if (getDistanceTo(player!!) <= 200 && !speakModule.isSpeechBubbleActive) {
@@ -59,21 +52,14 @@ class ZabkaEmployee(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     fun handleWork() {
-        if (!inputManager.onPress(KEY._P) || getDistanceTo(player!!) > 200) return
+        if (!inputManager.onPress(input.startWork) || getDistanceTo(player!!) > 200) return
 
         try {
             playerStats.useEnergy(35f)
-            player?.freezeLoop = true
-            transitionBoard?.enable()
-            transitionBoard?.fadeInTransition(i18n.T("unique.working")) {
-                Thread.sleep(2000)
+            (assignedGameScene.getGameObject(HUD_NAME) as HUD).startTransition(i18n.T("unique.working")) {
                 playerEquipment.addCash(playerStats.skillTree.workCash)
                 timeManager.skipTime(playerStats.skillTree.workTimeHours, playerStats.skillTree.workTimeMinutes)
                 playerStats.addExp(playerStats.skillTree.workExp)
-                transitionBoard?.fadeOutTransition {
-                    player?.freezeLoop = false
-                    transitionBoard?.disable()
-                }
             }
         } catch (_: Exception) {
             player?.spawnSpeechBubble(i18n.T("unique.tired"))
@@ -81,7 +67,7 @@ class ZabkaEmployee(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     fun handleShopping() {
-        if (!inputManager.onPress(KEY._F) || getDistanceTo(player!!) > 200) return
+        if (!inputManager.onPress(input.action) || getDistanceTo(player!!) > 200) return
 
         try {
             playerEquipment.spendCash(30f)

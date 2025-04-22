@@ -66,6 +66,15 @@ class Eng: Lang() {
             "rectorText" to "Press F to finish game",
             "learning" to "learns",
             "deskText" to "Press F to start learning",
+            "teacher_start_exam" to "Press F to start exam:",
+            "teacher_no_exam" to "You don't have enough knowledge:",
+            "graphic_grade" to "Graphic grade",
+            "programming_grade" to "Programming grade",
+            "design_grades" to "Design grades",
+            "score_grade" to "You're score is",
+            "graphic_design_material" to "graphic design material learned: ",
+            "programming_material" to "programming material learned: ",
+            "design_material" to "design material learned: ",
         )
 
         translations["days"] = mapOf(

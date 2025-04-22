@@ -1,11 +1,12 @@
 package main.kotlin.com.dev.radziu.objects
 
-import com.dev.radziu.managers.KEY
 import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.custom.SpeakModule
+import main.kotlin.com.dev.radziu.services.controlManager
 import main.kotlin.com.dev.radziu.services.i18n
+import main.kotlin.com.dev.radziu.services.input
 import main.kotlin.com.dev.radziu.services.missionManager
 import main.kotlin.com.dev.radziu.services.playerStats
 import main.kotlin.com.dev.radziu.services.saveManager
@@ -41,11 +42,11 @@ class GraphicPC(name: String, scene: GameScene) : GameObject(name, scene) {
             player = assignedGameScene.getGameObject(PLAYER_OBJECT) as Player
             return
         }
-        if (player!!.freezeLoop) return
+        if (controlManager.isBusy(assignedGameScene)) return
 
         val mission3 = missionManager.getMission("3")
         if (playerStats.skillTree.graphicsLvl >= 13) {
-            if (inputManager.onPress(KEY._F) && getDistanceTo(player!!) < 200 && !shaded) {
+            if (inputManager.onPress(input.action) && getDistanceTo(player!!) < 200 && !shaded) {
                 shaded = true
                 speakModule.stopSpeak()
             }
@@ -62,7 +63,7 @@ class GraphicPC(name: String, scene: GameScene) : GameObject(name, scene) {
 
         val mission2 = missionManager.getMission("2")
         if (playerStats.skillTree.graphicsLvl >= 7) {
-            if (inputManager.onPress(KEY._F) && getDistanceTo(player!!) < 200 && !rigged) {
+            if (inputManager.onPress(input.action) && getDistanceTo(player!!) < 200 && !rigged) {
                 rigged = true
                 speakModule.stopSpeak()
             }

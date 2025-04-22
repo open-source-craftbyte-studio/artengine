@@ -2,21 +2,14 @@ package main.kotlin.com.dev.radziu.objects
 
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
+import main.kotlin.com.dev.radziu.custom.SpeakModule
 import main.kotlin.com.dev.radziu.services.*
-import main.kotlin.com.dev.radziu.ui.HUD.HUD
+import main.kotlin.com.dev.radziu.ui.hud.HUD
+import main.kotlin.com.dev.radziu.ui.hud.HUD_NAME
 
 class Alex(name: String, scene: GameScene) : GameObject(name, scene) {
     private var player: Player? = null
-    private var pc: DesignPC? = null
-
-    private var isSpeechBubbleActive = false
-    private val speechBubble = assignedGameScene.createObject(
-        "speechBubbleAlex",
-        SpeechBubble::class,
-        0.0,
-        0.0,
-        false,
-    )
+    private var speakModule = SpeakModule(this)
 
     override fun onInit() {
         physics.enabled = true
@@ -33,7 +26,7 @@ class Alex(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     override fun onEnable() {
-        speechBubble.setAtTopOfPoint(x + 20, y)
+        speakModule.speechBubble.setAtTopOfPoint(x + 20, y)
     }
 
     override fun update() {
@@ -42,72 +35,31 @@ class Alex(name: String, scene: GameScene) : GameObject(name, scene) {
             return
         }
 
-        if (pc == null) {
-            pc = assignedGameScene.getGameObject("PC") as DesignPC
-            return
-        }
-
-        if (player!!.freezeLoop) return
-
-        if (!dialogManager.usedDialogs.contains(ALEX_DIALOG_1)) {
-            if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
-                dialogManager.startDialog(ALEX_DIALOG_1, arrayOf(this, player as Player))
+        if (controlManager.isBusy(assignedGameScene)) return
+        if (getDistanceTo(player!!) <= 200 && !speakModule.isSpeechBubbleActive) {
+            listOf(
+                ALEX_DIALOG_1 to { true },
+                ALEX_DIALOG_2 to {
+                    dialogManager.usedDialogs.contains(ALEX_DIALOG_1)
+                            && playerEquipment.isDesignBoardPicked
+                },
+                ALEX_DIALOG_3 to {
+                    dialogManager.areAllDone(arrayOf(ALEX_DIALOG_1, ALEX_DIALOG_2))
+                            && (assignedGameScene.getGameObject("PC") as DesignPC).dialogCreated
+                },
+                ALEX_DIALOG_4 to {
+                    dialogManager.areAllDone(arrayOf(ALEX_DIALOG_1, ALEX_DIALOG_2, ALEX_DIALOG_3))
+                            && (assignedGameScene.getGameObject("PC") as DesignPC).gdoCreated
+                }
+            ).firstOrNull { (id, condition) ->
+                !dialogManager.usedDialogs.contains(id) && condition()
+            }?.let { (id, _) ->
+                (assignedGameScene.getGameObject(HUD_NAME) as HUD).closeAll()
+                dialogManager.startDialog(id, arrayOf(this, player))
             }
-            return
         }
 
-        if (
-            dialogManager.usedDialogs.contains(ALEX_DIALOG_1) &&
-            !dialogManager.usedDialogs.contains(ALEX_DIALOG_2) &&
-            playerEquipment.isDesignBoardPicked
-        ) {
-            if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
-                dialogManager.startDialog(ALEX_DIALOG_2, arrayOf(this, player as Player))
-            }
-            return
-        }
-
-        if (
-            dialogManager.usedDialogs.contains(ALEX_DIALOG_1) &&
-            dialogManager.usedDialogs.contains(ALEX_DIALOG_2) &&
-            !dialogManager.usedDialogs.contains(ALEX_DIALOG_3) &&
-            pc!!.dialogCreated
-        ) {
-            if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
-                dialogManager.startDialog(ALEX_DIALOG_3, arrayOf(this, player as Player))
-            }
-            return
-        }
-
-        if (
-            dialogManager.usedDialogs.contains(ALEX_DIALOG_1) &&
-            dialogManager.usedDialogs.contains(ALEX_DIALOG_2) &&
-            dialogManager.usedDialogs.contains(ALEX_DIALOG_3) &&
-            !dialogManager.usedDialogs.contains(ALEX_DIALOG_4) &&
-            pc!!.gdoCreated
-        ) {
-            if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
-                dialogManager.startDialog(ALEX_DIALOG_4, arrayOf(this, player as Player))
-            }
-            return
-        }
-
-        if (getDistanceTo(player!!) <= 200 && !isSpeechBubbleActive) {
-            speak(i18n.T("unique.alexText"))
-        } else if (isSpeechBubbleActive && getDistanceTo(player!!) > 200) {
-            stopSpeak()
-        }
-    }
-
-    fun speak(content: String) {
-        speechBubble.text.text = content
-        speechBubble.enable()
-        isSpeechBubbleActive = true
-    }
-
-    fun stopSpeak() {
-        speechBubble.disable()
-        isSpeechBubbleActive = false
+        speakModule.displayDefault(i18n.T("unique.alexText"))
     }
 
     fun save(fileName: String, prefix: String) {}

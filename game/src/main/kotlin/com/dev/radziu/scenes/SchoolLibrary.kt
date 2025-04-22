@@ -4,8 +4,8 @@ import com.dev.radziu.types.GameScene
 import main.kotlin.com.dev.radziu.objects.*
 import main.kotlin.com.dev.radziu.services.missionManager
 import main.kotlin.com.dev.radziu.services.playerEquipment
-import main.kotlin.com.dev.radziu.services.saveManager
-import main.kotlin.com.dev.radziu.ui.HUD.HUD
+import main.kotlin.com.dev.radziu.ui.hud.HUD
+import main.kotlin.com.dev.radziu.ui.hud.HUD_NAME
 import main.kotlin.com.dev.radziu.utils.utils
 
 const val SCHOOL_LIBRARY = "school_library_scene"
@@ -14,7 +14,7 @@ const val SCHOOL_LIBRARY = "school_library_scene"
 class SchoolLibrary : GameScene(SCHOOL_LIBRARY) {
     private val musicLoop = soundManger.createSound("loop", "/scenes/sounds/loop.wav")
     private val player = createObject(PLAYER_OBJECT, Player::class)
-    private val hud = createObject("HUD", HUD::class)
+    private val hud = createObject(HUD_NAME, HUD::class)
     private val door = createObject("door", SchoolDoor::class)
     private val board = createObject("designBoard", DesignBoard::class)
     private val book = createObject("book", Book::class)
@@ -28,7 +28,7 @@ class SchoolLibrary : GameScene(SCHOOL_LIBRARY) {
             mainCamera.getTopPosition() + 100,
             mainCamera.getBottomPosition(),
             mainCamera.getLeftPosition(),
-            mainCamera.getRightPosition(),
+            mainCamera.getRightPosition() -50,
         )
 
         door.setAtCenterOfPoint(center.first + 700, center.second + 300)

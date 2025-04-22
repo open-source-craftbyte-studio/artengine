@@ -1,12 +1,12 @@
 package main.kotlin.com.dev.radziu.objects
 
 import com.dev.radziu.game
-import com.dev.radziu.managers.KEY
 import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.custom.SpeakModule
 import main.kotlin.com.dev.radziu.services.i18n
+import main.kotlin.com.dev.radziu.services.input
 import main.kotlin.com.dev.radziu.services.playerEquipment
 import main.kotlin.com.dev.radziu.services.saveManager
 
@@ -42,9 +42,8 @@ class Book(name: String, scene: GameScene) : GameObject(name, scene) {
             player = assignedGameScene.getGameObject(PLAYER_OBJECT) as Player
             return
         }
-        if (player!!.freezeLoop) return
 
-        if (inputManager.onPress(KEY._F) && getDistanceTo(player!!) < 200) {
+        if (inputManager.onPress(input.action) && getDistanceTo(player!!) < 200) {
             speakModule.stopSpeak()
             playerEquipment.isBookPicked = true
             picked = true
