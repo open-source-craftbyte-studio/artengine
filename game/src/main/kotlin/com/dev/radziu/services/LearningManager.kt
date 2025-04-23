@@ -2,6 +2,7 @@ package main.kotlin.com.dev.radziu.services
 
 import com.dev.radziu.managers.eventManager
 import main.kotlin.com.dev.radziu.custom.PlayerLearned
+import main.kotlin.com.dev.radziu.utils.config
 
 var learningManager = LearningManager()
 
@@ -85,17 +86,17 @@ class LearningManager {
     }
 
     fun learGraphic() {
-        learnedGraphics += (playerStats.skillTree.learningLvl * 2) + playerStats.skillTree.graphicsLvl + 1
+        learnedGraphics += (playerStats.skillTree.learningLvl * config.commonLearnMultiplayer) + playerStats.skillTree.graphicsLvl + 1
         eventManager.emit(PlayerLearned(learnedGraphics, i18n.T("unique.graphic_design_material")))
     }
 
     fun learProgramming() {
-        learnedProgramming += (playerStats.skillTree.learningLvl * 2) + playerStats.skillTree.programmingLvl + 1
+        learnedProgramming += (playerStats.skillTree.learningLvl * config.commonLearnMultiplayer) + playerStats.skillTree.programmingLvl + 1
         eventManager.emit(PlayerLearned(learnedProgramming, i18n.T("unique.programming_material")))
     }
 
     fun learDesign() {
-        learnedDesign += (playerStats.skillTree.learningLvl * 2) + playerStats.skillTree.gameDesignLvl + 1
+        learnedDesign += (playerStats.skillTree.learningLvl * config.commonLearnMultiplayer) + playerStats.skillTree.gameDesignLvl + 1
         eventManager.emit(PlayerLearned(learnedDesign, i18n.T("unique.design_material")))
     }
 

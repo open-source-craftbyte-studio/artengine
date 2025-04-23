@@ -1,15 +1,17 @@
-package main.kotlin.com.dev.radziu.objects
+package main.kotlin.com.dev.radziu.objects.pickable
 
 import com.dev.radziu.game
-import com.dev.radziu.managers.KEY
 import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.custom.SpeakModule
+import main.kotlin.com.dev.radziu.objects.peoples.PLAYER_OBJECT
+import main.kotlin.com.dev.radziu.objects.peoples.Player
 import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.input
 import main.kotlin.com.dev.radziu.services.playerEquipment
 import main.kotlin.com.dev.radziu.services.saveManager
+import kotlin.math.sin
 
 class Card(name: String, scene: GameScene) : GameObject(name, scene) {
     private var player: Player? = null
@@ -33,7 +35,7 @@ class Card(name: String, scene: GameScene) : GameObject(name, scene) {
 
     override fun earlyUpdate() {
         waveTime += game.deltaTime * waveSpeed
-        y = baseY + (waveHeight * kotlin.math.sin(waveTime))
+        y = baseY + (waveHeight * sin(waveTime))
     }
 
     override fun update() {

@@ -3,12 +3,15 @@ package main.kotlin.com.dev.radziu.objects
 import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
+import main.kotlin.com.dev.radziu.objects.peoples.PLAYER_OBJECT
+import main.kotlin.com.dev.radziu.objects.peoples.Player
 import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.input
 import main.kotlin.com.dev.radziu.services.playerStats
 import main.kotlin.com.dev.radziu.services.timeManager
 import main.kotlin.com.dev.radziu.ui.hud.HUD
 import main.kotlin.com.dev.radziu.ui.hud.HUD_NAME
+import main.kotlin.com.dev.radziu.utils.config
 import main.kotlin.com.dev.radziu.utils.utils
 
 class Bed(name: String, scene: GameScene) : GameObject(name, scene) {
@@ -50,8 +53,8 @@ class Bed(name: String, scene: GameScene) : GameObject(name, scene) {
         (assignedGameScene.getGameObject(HUD_NAME) as HUD).startTransition(i18n.T("unique.sleeping")) {
             timeManager.advanceDate()
             playerStats.fullRefillEnergy()
-            timeManager.hour = 7
-            timeManager.minute = 0
+            timeManager.hour = config.sleepTillHour
+            timeManager.minute = config.sleepTillMinute
         }
     }
 

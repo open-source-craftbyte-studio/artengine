@@ -1,14 +1,17 @@
 package main.kotlin.com.dev.radziu.scenes
 
 import com.dev.radziu.types.GameScene
-import com.dev.radziu.types.`object`.GameObject
-import main.kotlin.com.dev.radziu.objects.*
+import main.kotlin.com.dev.radziu.objects.PC
+import main.kotlin.com.dev.radziu.objects.PC_STRING
+import main.kotlin.com.dev.radziu.objects.kids.Dorian
+import main.kotlin.com.dev.radziu.objects.pickable.Card
+import main.kotlin.com.dev.radziu.objects.teachers.BelferProgramming
 import main.kotlin.com.dev.radziu.services.missionManager
 import main.kotlin.com.dev.radziu.services.playerEquipment
+import main.kotlin.com.dev.radziu.services.timeManager
 import main.kotlin.com.dev.radziu.ui.hud.HUD
 import main.kotlin.com.dev.radziu.ui.hud.HUD_NAME
 import main.kotlin.com.dev.radziu.utils.utils
-import kotlin.reflect.KClass
 
 const val SCHOOL_PROGRAMMING_LAB = "school_programming_scene"
 
@@ -17,17 +20,23 @@ class SchoolProgrammingLab : GameScene(SCHOOL_PROGRAMMING_LAB) {
     private val musicLoop = soundManger.createSound("loop", "/scenes/sounds/loop.wav")
     private val hud = createObject(HUD_NAME, HUD::class)
     private val card = createObject("card", Card::class)
+    private val teacher = createObject("teacher", BelferProgramming::class)
+    private val dorian = createObject("dorian", Dorian::class)
 
     override fun onInit() {
         utils.spawnClasRoom(
             this,
             Triple("/static/server.png", utils.scaleToHeight(1.2f, 365, 455), Pair(-500.0, -300.0)),
-            ProgrammingPC::class as KClass<GameObject>
         )
 
         val center = mainCamera.getCenterPoint()
-        createObject("belferProgramming", BelferProgramming::class, center.first + 700, center.second - 230)
-        createObject("dorian", Dorian::class, center.first -140.0, center.second - 60.0)
+        teacher.setAtCenterOfPoint(center.first + 600, center.second - 200)
+        dorian.setAtCenterOfPoint(center.first -140, center.second - 30)
+
+        val pc = createObject(PC_STRING, PC::class, center.first + -750.0 - 40, center.second - 230)
+        pc.firstMissionId = "5"
+        pc.secondMissionId = "6"
+        pc.i18nPrefix = "pcp"
 
         card.x = center.first + 350
         card.y = center.second - 200
@@ -42,6 +51,14 @@ class SchoolProgrammingLab : GameScene(SCHOOL_PROGRAMMING_LAB) {
 
         if (card.isEnabled() && ((mission == null || mission.done) || playerEquipment.isCardPicked)) {
             card.disable()
+        }
+
+        if (timeManager.hour in 8..16) {
+            if (!teacher.isEnabled()) teacher.enable()
+            if (!dorian.isEnabled()) dorian.enable()
+        } else {
+            if (teacher.isEnabled()) teacher.disable()
+            if (dorian.isEnabled()) dorian.disable()
         }
     }
 

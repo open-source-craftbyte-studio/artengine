@@ -29,7 +29,7 @@ class Popup(name: String, scene: GameScene) : GameObject(name, scene) {
 
     init {
         sprite.set(
-            "/ui/popup.png",
+            "/ui/Popup/sprites/popup.png",
             500,
             50,
             400,

@@ -1,15 +1,16 @@
 package main.kotlin.com.dev.radziu.custom
 
 import main.kotlin.com.dev.radziu.services.PlayerStats
+import main.kotlin.com.dev.radziu.utils.config
 
 class SkillTree(private val stats: PlayerStats) {
-    var skillPoints = 50
+    var skillPoints = config.initSkillPoints
 
-    var baseEnergy = 100f
-    var workTimeHours = 6
-    var workTimeMinutes = 0
-    var workExp = 0
-    var workCash = 60f
+    var baseEnergy = config.initEnergy
+    var workTimeHours = config.initWorkTime
+    var workTimeMinutes = config.initWorkMinutes
+    var workCash = config.initWorkCash
+    var workExp = config.initWorkExp
 
     var energyLvl = 0
     var learningLvl = 0
@@ -24,7 +25,7 @@ class SkillTree(private val stats: PlayerStats) {
             skillPoints--
             energyLvl++
 
-            stats.maxEnergy = baseEnergy + (energyLvl * 20)
+            stats.maxEnergy = baseEnergy + (energyLvl * config.incrementEnergyMultiplayer)
         } else {
             throw error("Not enough skill points")
         }
@@ -71,13 +72,14 @@ class SkillTree(private val stats: PlayerStats) {
             skillPoints--
             workLvl++
 
-            workCash += 10 * workLvl
-            workExp += 10 * workLvl
+            workCash += config.initWorkCashMultiplayer * workLvl
+            workExp += config.initWorkExpMultiplayer * workLvl
 
-            val totalMinutes = workTimeHours * 60 + workTimeMinutes
-            val reducedMinutes = (totalMinutes * 0.99).toInt()
-            workTimeHours = reducedMinutes / 60
-            workTimeMinutes = reducedMinutes % 60
+            val minutesInHour = 60
+            val totalMinutes = workTimeHours * minutesInHour + workTimeMinutes
+            val reducedMinutes = (totalMinutes * config.initWorkTimeMultiplayer).toInt()
+            workTimeHours = reducedMinutes / minutesInHour
+            workTimeMinutes = reducedMinutes % minutesInHour
         } else {
             throw error("Not enough skill points")
         }

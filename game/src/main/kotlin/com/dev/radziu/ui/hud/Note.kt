@@ -6,7 +6,8 @@ import com.dev.radziu.types.`object`.GameObject
 import com.dev.radziu.types.`object`.HorizontalAlignment
 import com.dev.radziu.types.`object`.TextOverflowStyle
 import main.kotlin.com.dev.radziu.custom.OpenNote
-import main.kotlin.com.dev.radziu.objects.Player
+import main.kotlin.com.dev.radziu.objects.peoples.Player
+import main.kotlin.com.dev.radziu.services.i18n
 
 class Note(name: String, scene: GameScene) : GameObject(name, scene) {
     var player: Player? = null
@@ -28,7 +29,7 @@ class Note(name: String, scene: GameScene) : GameObject(name, scene) {
         noteText.text.overflowStyle = TextOverflowStyle.WRAP
         noteText.height = 450
 
-        exitText.set("( press ESC to close )", HorizontalAlignment.CENTER, 500, 25)
+        exitText.set(i18n.T("unique.esc_to_close"), HorizontalAlignment.CENTER, 500, 25)
 
         main.disable()
         noteText.disable()

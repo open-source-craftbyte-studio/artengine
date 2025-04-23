@@ -14,7 +14,7 @@ class Resource(name: String, scene: GameScene) : GameObject(name, scene) {
 
     init {
         sprite.set(
-            "/ui/Clock/sprites/sprite.png",
+            "/ui/Resource/sprites/sprite.png",
             318,
             100,
             400,

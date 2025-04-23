@@ -3,18 +3,19 @@ package main.kotlin.com.dev.radziu.services
 import com.dev.radziu.managers.eventManager
 import main.kotlin.com.dev.radziu.custom.PlayerGainedLevel
 import main.kotlin.com.dev.radziu.custom.SkillTree
+import main.kotlin.com.dev.radziu.utils.config
 
 var playerStats = PlayerStats()
 
 class PlayerStats {
-    var level = 1
-    var neededExp = 200
+    var level = config.initLevel
+    var neededExp = config.expToLevelUp
     var currentExp = 0
 
     var skillTree = SkillTree(this)
 
-    var maxEnergy = 100f
-    var energy: Float = 100f
+    var maxEnergy = config.initEnergy
+    var energy: Float = config.initEnergy
         private set
 
     fun useEnergy(amount: Float) {
@@ -41,7 +42,7 @@ class PlayerStats {
 
         while (currentExp >= neededExp) {
             currentExp -= neededExp
-            neededExp += neededExp / 3
+            neededExp += neededExp / config.incrementExpToLevelUpDivider
 
             level += 1
             skillTree.skillPoints += 1

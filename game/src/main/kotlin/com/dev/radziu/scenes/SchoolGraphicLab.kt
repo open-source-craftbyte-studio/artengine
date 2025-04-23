@@ -1,12 +1,14 @@
 package main.kotlin.com.dev.radziu.scenes
 
 import com.dev.radziu.types.GameScene
-import com.dev.radziu.types.`object`.GameObject
-import main.kotlin.com.dev.radziu.objects.*
+import main.kotlin.com.dev.radziu.objects.PC
+import main.kotlin.com.dev.radziu.objects.PC_STRING
+import main.kotlin.com.dev.radziu.objects.kids.Anastazja
+import main.kotlin.com.dev.radziu.objects.teachers.BelferGraphic
+import main.kotlin.com.dev.radziu.services.timeManager
 import main.kotlin.com.dev.radziu.ui.hud.HUD
 import main.kotlin.com.dev.radziu.ui.hud.HUD_NAME
 import main.kotlin.com.dev.radziu.utils.utils
-import kotlin.reflect.KClass
 
 const val SCHOOL_GRAPHIC_LAB = "school_graphic_scene"
 
@@ -14,17 +16,23 @@ const val SCHOOL_GRAPHIC_LAB = "school_graphic_scene"
 class SchoolGraphicLabLab : GameScene(SCHOOL_GRAPHIC_LAB) {
     private var musicLoop = soundManger.createSound("loop", "/scenes/sounds/loop.wav")
     private var hud = createObject(HUD_NAME, HUD::class)
+    private var teacher = createObject("teacher", BelferGraphic::class)
+    private var anastazja = createObject("anastazja", Anastazja::class)
 
     override fun onInit() {
         utils.spawnClasRoom(
             this,
             Triple("/static/art.png", utils.scaleToHeight(1.2f, 289, 479), Pair(-500.0, -300.0)),
-            GraphicPC::class as KClass<GameObject>
         )
 
         val center = mainCamera.getCenterPoint()
-        createObject("belferGraphic", BelferGraphic::class, center.first + 700, center.second - 230)
-        createObject("anastazja", Anastazja::class, center.first -140.0, center.second - 60.0)
+        val pc = createObject(PC_STRING, PC::class, center.first + -750.0 - 40, center.second - 230)
+        pc.firstMissionId = "2"
+        pc.secondMissionId = "3"
+        pc.i18nPrefix = "pc"
+
+        teacher.setAtCenterOfPoint(center.first + 600, center.second - 200)
+        anastazja.setAtCenterOfPoint(center.first -140, center.second - 30)
     }
 
     override fun onEnable() {
@@ -33,6 +41,16 @@ class SchoolGraphicLabLab : GameScene(SCHOOL_GRAPHIC_LAB) {
 
     override fun onDisable() {
         musicLoop.fadeOut(1000)
+    }
+
+    override fun update() {
+        if (timeManager.hour in 8..16) {
+            if (!teacher.isEnabled()) teacher.enable()
+            if (!anastazja.isEnabled()) anastazja.enable()
+        } else {
+            if (teacher.isEnabled()) teacher.disable()
+            if (anastazja.isEnabled()) anastazja.disable()
+        }
     }
 
     fun save(fileName: String) {}

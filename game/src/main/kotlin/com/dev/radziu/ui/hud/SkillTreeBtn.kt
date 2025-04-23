@@ -16,7 +16,7 @@ class SkillTreeBtn(name: String, scene: GameScene) : GameObject(name, scene) {
 
     init {
         sprite.set(
-            "/ui/spb.png",
+            "/ui/SkillTree/sprites/button.png",
             35,
             35,
             401,

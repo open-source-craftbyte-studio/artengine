@@ -1,10 +1,8 @@
-package main.kotlin.com.dev.radziu.objects
+package main.kotlin.com.dev.radziu.custom
 
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import com.dev.radziu.types.`object`.GameObjectType
-import main.kotlin.com.dev.radziu.custom.SpeechBubbleAbstract
-import main.kotlin.com.dev.radziu.services.saveManager
 
 class SpeechBubble (name: String, scene: GameScene): GameObject(name, scene) {
     override fun onInit() {

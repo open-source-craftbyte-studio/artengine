@@ -1,4 +1,4 @@
-package main.kotlin.com.dev.radziu.objects
+package main.kotlin.com.dev.radziu.objects.peoples
 
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
@@ -22,11 +22,8 @@ class Hobo(name: String, scene: GameScene) : GameObject(name, scene) {
         )
     }
 
-    override fun onEnable() {
-        speakModule.speechBubble.setAtTopOfPoint(x + 20, y)
-    }
-
     override fun update() {
+        speakModule.speechBubble.setAtTopOfPoint(x + 20, y)
         speakModule.displayDefault(i18n.T("unique.hoboText"))
     }
 

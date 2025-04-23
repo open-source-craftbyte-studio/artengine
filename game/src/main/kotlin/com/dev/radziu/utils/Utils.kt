@@ -2,10 +2,10 @@ package main.kotlin.com.dev.radziu.utils
 
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
-import main.kotlin.com.dev.radziu.objects.PLAYER_OBJECT
-import main.kotlin.com.dev.radziu.objects.Player
+import main.kotlin.com.dev.radziu.objects.peoples.PLAYER_OBJECT
+import main.kotlin.com.dev.radziu.objects.peoples.Player
 import main.kotlin.com.dev.radziu.objects.SchoolDoor
-import main.kotlin.com.dev.radziu.objects.StaticObject
+import main.kotlin.com.dev.radziu.custom.StaticObject
 import main.kotlin.com.dev.radziu.scenes.SCHOOL_SCENE
 import java.util.Timer
 import java.util.TimerTask
@@ -57,11 +57,11 @@ class Utils {
         return ((hash % 1000) / 500.0) - 1.0
     }
 
-    fun spawnClasRoom(scene: GameScene, triple: Triple<String, Pair<Int, Int>, Pair<Double, Double>>, klass: KClass<GameObject>) {
+    fun spawnClasRoom(scene: GameScene, triple: Triple<String, Pair<Int, Int>, Pair<Double, Double>>) {
         scene.backgroundImage = "/scenes/backgrounds/schoolBG.png"
         val center = scene.mainCamera.getCenterPoint()
 
-        var player = scene.createObject(PLAYER_OBJECT, Player::class)
+        val player = scene.createObject(PLAYER_OBJECT, Player::class)
         player.setAtCenterOfPoint(center.first + 700, center.second + 380)
         player.setMoveBox(
             scene.mainCamera.getTopPosition() + 100,
@@ -77,9 +77,7 @@ class Utils {
         val deskPositions = listOf(350.0, -150.0, -750.0)
         deskPositions.forEachIndexed { index, x ->
             val size =  utils.scaleToHeight(0.5f, 366, 246)
-            if (index == 2) {
-                scene.createObject("PC", klass, center.first + x - 40, center.second - 230)
-            } else {
+            if (index != 2) {
                 scene.createObject("desk${index + 1}", StaticObject::class).apply {
                     loadSprite("/static/sdesk.png", size.first, size.second)
                     setAtCenterOfPoint(center.first + x, center.second - 200)

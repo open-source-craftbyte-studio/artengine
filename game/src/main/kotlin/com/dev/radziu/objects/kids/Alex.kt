@@ -1,9 +1,20 @@
-package main.kotlin.com.dev.radziu.objects
+package main.kotlin.com.dev.radziu.objects.kids
 
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.custom.SpeakModule
-import main.kotlin.com.dev.radziu.services.*
+import main.kotlin.com.dev.radziu.objects.PC
+import main.kotlin.com.dev.radziu.objects.PC_STRING
+import main.kotlin.com.dev.radziu.objects.peoples.PLAYER_OBJECT
+import main.kotlin.com.dev.radziu.objects.peoples.Player
+import main.kotlin.com.dev.radziu.services.ALEX_DIALOG_1
+import main.kotlin.com.dev.radziu.services.ALEX_DIALOG_2
+import main.kotlin.com.dev.radziu.services.ALEX_DIALOG_3
+import main.kotlin.com.dev.radziu.services.ALEX_DIALOG_4
+import main.kotlin.com.dev.radziu.services.controlManager
+import main.kotlin.com.dev.radziu.services.dialogManager
+import main.kotlin.com.dev.radziu.services.i18n
+import main.kotlin.com.dev.radziu.services.playerEquipment
 import main.kotlin.com.dev.radziu.ui.hud.HUD
 import main.kotlin.com.dev.radziu.ui.hud.HUD_NAME
 
@@ -25,11 +36,9 @@ class Alex(name: String, scene: GameScene) : GameObject(name, scene) {
         )
     }
 
-    override fun onEnable() {
-        speakModule.speechBubble.setAtTopOfPoint(x + 20, y)
-    }
-
     override fun update() {
+        speakModule.speechBubble.setAtTopOfPoint(x + 20, y)
+
         if (player == null) {
             player = assignedGameScene.getGameObject(PLAYER_OBJECT) as Player
             return
@@ -45,11 +54,11 @@ class Alex(name: String, scene: GameScene) : GameObject(name, scene) {
                 },
                 ALEX_DIALOG_3 to {
                     dialogManager.areAllDone(arrayOf(ALEX_DIALOG_1, ALEX_DIALOG_2))
-                            && (assignedGameScene.getGameObject("PC") as DesignPC).dialogCreated
+                            && (assignedGameScene.getGameObject(PC_STRING) as PC).condition1
                 },
                 ALEX_DIALOG_4 to {
                     dialogManager.areAllDone(arrayOf(ALEX_DIALOG_1, ALEX_DIALOG_2, ALEX_DIALOG_3))
-                            && (assignedGameScene.getGameObject("PC") as DesignPC).gdoCreated
+                            && (assignedGameScene.getGameObject(PC_STRING) as PC).condition2
                 }
             ).firstOrNull { (id, condition) ->
                 !dialogManager.usedDialogs.contains(id) && condition()

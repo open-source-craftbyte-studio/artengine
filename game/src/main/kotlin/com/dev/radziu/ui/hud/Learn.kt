@@ -3,14 +3,15 @@ package main.kotlin.com.dev.radziu.ui.hud
 import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
-import main.kotlin.com.dev.radziu.objects.PLAYER_OBJECT
-import main.kotlin.com.dev.radziu.objects.Player
+import main.kotlin.com.dev.radziu.objects.peoples.PLAYER_OBJECT
+import main.kotlin.com.dev.radziu.objects.peoples.Player
 import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.input
 import main.kotlin.com.dev.radziu.services.learningManager
 import main.kotlin.com.dev.radziu.services.playerStats
 import main.kotlin.com.dev.radziu.services.timeManager
 import main.kotlin.com.dev.radziu.ui.MainMenuButton
+import main.kotlin.com.dev.radziu.utils.config
 
 class Learn(name: String, scene: GameScene) : GameObject(name, scene) {
     val learnGraphic = assignedGameScene.createObject("learnGraphic", MainMenuButton::class)
@@ -89,6 +90,7 @@ class Learn(name: String, scene: GameScene) : GameObject(name, scene) {
                 var newHours = totalMinutes / 60
                 var newMinutes = totalMinutes % 60
 
+                playerStats.addExp(config.learnExp)
                 timeManager.skipTime(newHours, newMinutes)
             }
         } catch (_: Exception) {

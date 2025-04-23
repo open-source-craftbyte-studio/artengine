@@ -13,8 +13,6 @@ import main.kotlin.com.dev.radziu.services.input
 import main.kotlin.com.dev.radziu.services.saveManager
 import main.kotlin.com.dev.radziu.services.timeManager
 import main.kotlin.com.dev.radziu.ui.MainMenuButton
-import main.kotlin.com.dev.radziu.ui.TRANSITION_BOARD_OBJECT
-import main.kotlin.com.dev.radziu.ui.TransitionBoard
 
 var HUD_NAME = "HUD"
 class HUD(name: String, scene: GameScene) : GameObject(name, scene) {

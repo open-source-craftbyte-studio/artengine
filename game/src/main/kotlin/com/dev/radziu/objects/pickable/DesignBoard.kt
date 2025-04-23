@@ -1,16 +1,19 @@
-package main.kotlin.com.dev.radziu.objects
+package main.kotlin.com.dev.radziu.objects.pickable
 
 import com.dev.radziu.game
 import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.custom.SpeakModule
+import main.kotlin.com.dev.radziu.objects.peoples.PLAYER_OBJECT
+import main.kotlin.com.dev.radziu.objects.peoples.Player
 import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.input
 import main.kotlin.com.dev.radziu.services.playerEquipment
 import main.kotlin.com.dev.radziu.services.saveManager
+import kotlin.math.sin
 
-class Book(name: String, scene: GameScene) : GameObject(name, scene) {
+class DesignBoard(name: String, scene: GameScene) : GameObject(name, scene) {
     private var player: Player? = null
     private var picked = false
 
@@ -23,16 +26,16 @@ class Book(name: String, scene: GameScene) : GameObject(name, scene) {
 
     override fun onInit() {
         sprite.set(
-            "/objects/book.png",
-            70,
-            70,
+            "/objects/design_board.png",
+            80,
+            80,
             4,
         )
     }
 
     override fun earlyUpdate() {
         waveTime += game.deltaTime * waveSpeed
-        y = baseY + (waveHeight * kotlin.math.sin(waveTime))
+        y = baseY + (waveHeight * sin(waveTime))
     }
 
     override fun update() {
@@ -44,16 +47,15 @@ class Book(name: String, scene: GameScene) : GameObject(name, scene) {
         }
 
         if (inputManager.onPress(input.action) && getDistanceTo(player!!) < 200) {
-            speakModule.stopSpeak()
-            playerEquipment.isBookPicked = true
+            playerEquipment.isDesignBoardPicked = true
             picked = true
+            speakModule.stopSpeak()
             disable()
             return
         }
 
-        speakModule.displayDefault(i18n.T("unique.bookText"))
+        speakModule.displayDefault(i18n.T("unique.designBoardText"))
     }
-
 
     fun save(fileName: String, prefix: String) {
         saveManager.saveData(fileName, "${prefix}.game_objects.${name}.picked", picked.toString())

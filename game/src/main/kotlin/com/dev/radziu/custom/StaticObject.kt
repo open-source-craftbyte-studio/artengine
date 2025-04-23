@@ -1,4 +1,4 @@
-package main.kotlin.com.dev.radziu.objects
+package main.kotlin.com.dev.radziu.custom
 
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject

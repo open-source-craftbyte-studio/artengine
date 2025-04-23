@@ -27,6 +27,7 @@ import main.kotlin.com.dev.radziu.services.playerStats
 import main.kotlin.com.dev.radziu.services.saveManager
 import main.kotlin.com.dev.radziu.services.timeManager
 import main.kotlin.com.dev.radziu.ui.MainMenuButton
+import main.kotlin.com.dev.radziu.utils.config
 import java.awt.Color
 import java.awt.Cursor
 
@@ -250,9 +251,10 @@ class MainMenu : GameScene(MAIN_MENU_SCENE) {
         timeManager = TimeManager()
         learningManager = LearningManager()
 
-        timeManager.hour = 7
-        timeManager.year = 2024
-        timeManager.month = 7
+        timeManager.hour = config.initHour
+        timeManager.minute = config.initMinute
+        timeManager.month = config.initMonth
+        timeManager.year = config.initYear
         timeManager.startTimeLoop()
 
         val scene = sceneManager.getSceneByName(gameManager.currentScene) ?: return

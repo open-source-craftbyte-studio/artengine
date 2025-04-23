@@ -1,4 +1,4 @@
-package main.kotlin.com.dev.radziu.objects
+package main.kotlin.com.dev.radziu.objects.peoples
 
 import com.dev.radziu.managers.eventManager
 import com.dev.radziu.managers.inputManager
@@ -7,6 +7,7 @@ import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.custom.PlayerGainedLevel
 import main.kotlin.com.dev.radziu.custom.PlayerLearned
 import main.kotlin.com.dev.radziu.custom.PopupMessage
+import main.kotlin.com.dev.radziu.custom.SpeechBubble
 import main.kotlin.com.dev.radziu.services.controlManager
 import main.kotlin.com.dev.radziu.services.gameManager
 import main.kotlin.com.dev.radziu.services.i18n

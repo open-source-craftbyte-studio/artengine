@@ -1,9 +1,8 @@
 package main.kotlin.com.dev.radziu.custom
 
 import com.dev.radziu.types.`object`.GameObject
-import main.kotlin.com.dev.radziu.objects.PLAYER_OBJECT
-import main.kotlin.com.dev.radziu.objects.Player
-import main.kotlin.com.dev.radziu.objects.SpeechBubble
+import main.kotlin.com.dev.radziu.objects.peoples.PLAYER_OBJECT
+import main.kotlin.com.dev.radziu.objects.peoples.Player
 
 class SpeakModule(val parent: GameObject) {
     private var lastSpeakUpdate = System.currentTimeMillis()
@@ -32,9 +31,7 @@ class SpeakModule(val parent: GameObject) {
             return
         }
 
-        val dist = parent.getDistanceTo(player!!)
-
-        if (dist <= distance) speak(text)
+        if (parent.getDistanceTo(player!!) <= distance) speak(text)
         else stopSpeak()
     }
 

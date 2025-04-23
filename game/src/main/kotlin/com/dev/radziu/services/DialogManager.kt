@@ -5,12 +5,12 @@ import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.custom.CloseHUD
 import main.kotlin.com.dev.radziu.custom.EndGame
-import main.kotlin.com.dev.radziu.objects.Alex
-import main.kotlin.com.dev.radziu.objects.Anastazja
-import main.kotlin.com.dev.radziu.objects.Dorian
-import main.kotlin.com.dev.radziu.objects.Player
-import main.kotlin.com.dev.radziu.objects.Rector
-import main.kotlin.com.dev.radziu.objects.ZabkaEmployee
+import main.kotlin.com.dev.radziu.objects.kids.Alex
+import main.kotlin.com.dev.radziu.objects.kids.Anastazja
+import main.kotlin.com.dev.radziu.objects.kids.Dorian
+import main.kotlin.com.dev.radziu.objects.peoples.Player
+import main.kotlin.com.dev.radziu.objects.teachers.Rector
+import main.kotlin.com.dev.radziu.objects.peoples.Employee
 import main.kotlin.com.dev.radziu.ui.hud.HUD_NAME
 import kotlin.reflect.jvm.isAccessible
 
@@ -20,7 +20,7 @@ class DialogManager {
     var isDialogOn = false
     val usedDialogs: MutableSet<String> = mutableSetOf()
     private val dialogs: Map<String, (Array<Any?>) -> Unit> = mapOf(
-        MONSTER_MISSION to { args -> monsterMission(args[0] as ZabkaEmployee, args[1] as Player) },
+        MONSTER_MISSION to { args -> monsterMission(args[0] as Employee, args[1] as Player) },
         ANASTAZJA_DIALOG_1 to { args -> anastazjaDialog1(args[0] as Anastazja, args[1] as Player) },
         ANASTAZJA_DIALOG_2 to { args -> anastazjaDialog2(args[0] as Anastazja, args[1] as Player) },
         ANASTAZJA_DIALOG_3 to { args -> anastazjaDialog3(args[0] as Anastazja, args[1] as Player) },
@@ -143,7 +143,7 @@ class DialogManager {
         }
     }
 
-    private fun monsterMission(frogMan: ZabkaEmployee, player: Player) {
+    private fun monsterMission(frogMan: Employee, player: Player) {
         handleDialog(
             listOf(
                 frogMan to "dialog.0.0",
@@ -399,7 +399,6 @@ class DialogManager {
         missionManager.setMissionAsDone("9")
     }
 
-
     private fun rectorDialog1(rector: Rector, player: Player) {
         handleDialog(
             listOf(
@@ -446,7 +445,6 @@ class DialogManager {
         missionManager.setMissionAsDone("20")
         eventManager.emit(EndGame(HUD_NAME))
     }
-
 
     fun save(fileName: String) {
         saveManager.saveData(fileName, "dialogManager.used", usedDialogs.joinToString(","))

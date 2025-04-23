@@ -3,7 +3,6 @@ import com.dev.radziu.managers.eventManager
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import main.kotlin.com.dev.radziu.custom.PopupMessage
-import main.kotlin.com.dev.radziu.objects.Player
 
 const val SCHOOL_TYPE = "s"
 const val FRIEND_TYPE = "f"

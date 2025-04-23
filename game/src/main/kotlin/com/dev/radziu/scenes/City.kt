@@ -2,15 +2,15 @@ package main.kotlin.com.dev.radziu.scenes
 
 import com.dev.radziu.game
 import com.dev.radziu.managers.eventManager
-import main.kotlin.com.dev.radziu.objects.Player
+import main.kotlin.com.dev.radziu.objects.peoples.Player
 import com.dev.radziu.types.GameScene
 import main.kotlin.com.dev.radziu.custom.OpenNote
-import main.kotlin.com.dev.radziu.objects.Dormitory
-import main.kotlin.com.dev.radziu.objects.Hobo
-import main.kotlin.com.dev.radziu.objects.PLAYER_OBJECT
-import main.kotlin.com.dev.radziu.objects.School
-import main.kotlin.com.dev.radziu.objects.Shop
-import main.kotlin.com.dev.radziu.objects.StaticObject
+import main.kotlin.com.dev.radziu.objects.buildings.Dormitory
+import main.kotlin.com.dev.radziu.objects.peoples.Hobo
+import main.kotlin.com.dev.radziu.objects.peoples.PLAYER_OBJECT
+import main.kotlin.com.dev.radziu.objects.buildings.School
+import main.kotlin.com.dev.radziu.objects.buildings.Shop
+import main.kotlin.com.dev.radziu.custom.StaticObject
 import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.saveManager
 import main.kotlin.com.dev.radziu.services.timeManager
@@ -24,6 +24,7 @@ const val CITY_SCENE = "city_scene"
 class City : GameScene(CITY_SCENE) {
     private var musicLoop = soundManger.createSound("loop", "/scenes/sounds/loop.wav")
     private var player = createObject(PLAYER_OBJECT, Player::class)
+    private var hobo = createObject("Hobo", Hobo::class)
     private var hud = createObject(HUD_NAME, HUD::class)
     private var isFirstTime = false
 
@@ -46,7 +47,7 @@ class City : GameScene(CITY_SCENE) {
                 tree.setAtCenterOfPoint(x, center.second + 50)
             }
 
-        createObject("Hobo", Hobo::class, center.first - 2300.0, center.second + 250.0)
+        hobo.setAtCenterOfPoint(center.first - 2300.0, center.second + 250.0)
         player.setAtCenterOfPoint(center.first, center.second + 380)
         player.setMoveBox(
             center.second + 200,
@@ -55,9 +56,10 @@ class City : GameScene(CITY_SCENE) {
             center.first + 500,
         )
 
+        val size = utils.scaleToHeight(0.2f, 394, 285)
         val rock = createObject("rock", StaticObject::class)
-        rock.loadSprite("/static/rock.png", 30, 30)
-        rock.setAtCenterOfPoint(center.first - 200, center.second + 450)
+        rock.loadSprite("/static/rock.png", size.first, size.second)
+        rock.setAtCenterOfPoint(center.first - 200, center.second + 390)
         rock.physics.static = false
     }
 
@@ -80,21 +82,18 @@ class City : GameScene(CITY_SCENE) {
         mainCamera.x = player.x.toInt().minus((game.window.windowWidth / 2).toInt())
         mainCamera.y = player.y.toInt().minus((game.window.windowHeight / 1.4f).toInt())
 
-        backgroundImage = "/scenes/backgrounds/bg-night.png"
-        if (timeManager.hour > 6) {
-            backgroundImage = "/scenes/backgrounds/bg-mid.png"
+        backgroundImage = when (timeManager.hour) {
+            in 21..23, in 0..6 -> "/scenes/backgrounds/bg-night.png"
+            in 18..20 -> "/scenes/backgrounds/bg-mid.png"
+            in 11..17 -> "/scenes/backgrounds/bg.png"
+            in 7..10 -> "/scenes/backgrounds/bg-mid.png"
+            else -> backgroundImage
         }
 
-        if (timeManager.hour > 10) {
-            backgroundImage = "/scenes/backgrounds/bg.png"
-        }
-
-        if (timeManager.hour > 17) {
-            backgroundImage = "/scenes/backgrounds/bg-mid.png"
-        }
-
-        if (timeManager.hour > 20) {
-            backgroundImage = "/scenes/backgrounds/bg-night.png"
+        if (timeManager.hour in 17..23 || timeManager.hour in 0..4) {
+            if (!hobo.isEnabled()) hobo.enable()
+        } else {
+            if (hobo.isEnabled()) hobo.disable()
         }
     }
 
@@ -104,6 +103,5 @@ class City : GameScene(CITY_SCENE) {
 
     fun load(fileName: String) {
         isFirstTime = saveManager.loadData(fileName, "${isFirstTime}.scenes.${name}.isFirstTime") == "true"
-        if (isFirstTime) disable()
     }
 }

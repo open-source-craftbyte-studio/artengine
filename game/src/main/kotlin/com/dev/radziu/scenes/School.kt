@@ -3,9 +3,14 @@ package main.kotlin.com.dev.radziu.scenes
 import com.dev.radziu.managers.eventManager
 import com.dev.radziu.types.GameScene
 import main.kotlin.com.dev.radziu.custom.OpenNote
+import main.kotlin.com.dev.radziu.custom.StaticObject
 import main.kotlin.com.dev.radziu.objects.*
+import main.kotlin.com.dev.radziu.objects.peoples.PLAYER_OBJECT
+import main.kotlin.com.dev.radziu.objects.peoples.Player
+import main.kotlin.com.dev.radziu.objects.teachers.Rector
 import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.saveManager
+import main.kotlin.com.dev.radziu.services.timeManager
 import main.kotlin.com.dev.radziu.ui.hud.HUD
 import main.kotlin.com.dev.radziu.ui.hud.HUD_NAME
 import main.kotlin.com.dev.radziu.utils.utils
@@ -25,6 +30,7 @@ class School : GameScene(SCHOOL_SCENE) {
     private var player = createObject(PLAYER_OBJECT, Player::class)
     private var hud = createObject(HUD_NAME, HUD::class)
     private var isFirstTime = false
+    private var rector = createObject("Rector", Rector::class)
 
     override fun onInit() {
         backgroundImage = "/scenes/backgrounds/schoolBG.png"
@@ -39,7 +45,7 @@ class School : GameScene(SCHOOL_SCENE) {
         )
 
         createObject("Door", Door::class).setAtCenterOfPoint(center.first + 700, center.second + 300)
-        createObject("Rector", Rector::class, center.first - 570, center.second + 100)
+        rector.setAtCenterOfPoint(center.first - 550, center.second + 200)
 
         listOf(
             Triple("Door1", SCHOOL_LIBRARY, -600.0),
@@ -54,7 +60,7 @@ class School : GameScene(SCHOOL_SCENE) {
         }
 
         listOf(
-            StaticBatch("gips", utils.scaleToHeight(1f, 194, 477), listOf(-500.0, -600.0), 100.0),
+            StaticBatch("gips", utils.scaleToHeight(1.4f, 194, 477), listOf(-500.0, -600.0), 100.0),
             StaticBatch("coffe", utils.scaleToHeight(1.3f, 215, 368), listOf(-50.0, 50.0), -300.0),
             StaticBatch("bench", utils.scaleToHeight(0.4f, 311, 179), listOf(-140.0, 140.0), -286.0),
             StaticBatch("fire", utils.scaleToHeight(0.3f, 220, 353), listOf(400.0, -400.0), -300.0)
@@ -72,8 +78,8 @@ class School : GameScene(SCHOOL_SCENE) {
         musicLoop.fadeIn(4000, 0.1f, 0.7f) { volume -> musicLoop.loop(volume) }
 
         if (!isFirstTime) utils.waitWithoutBlocking(500) {
-            eventManager.emit(OpenNote(i18n.T("note.school_note")))
             isFirstTime = true
+            eventManager.emit(OpenNote(i18n.T("note.school_note")))
         }
     }
 
@@ -81,12 +87,22 @@ class School : GameScene(SCHOOL_SCENE) {
         musicLoop.fadeOut(1000)
     }
 
+    override fun update() {
+        if (timeManager.hour in 8..16) {
+            if (!rector.isEnabled()) rector.enable()
+        } else {
+            if (rector.isEnabled()) rector.disable()
+        }
+    }
+
     fun save(fileName: String) {
-        saveManager.saveData(fileName, "${isFirstTime}.scenes.${name}.isFirstTime", isFirstTime.toString())
+        saveManager.saveData(fileName, "scenes.${name}.isFirstTime", isFirstTime.toString())
+        println(isFirstTime.toString())
     }
 
     fun load(fileName: String) {
-        isFirstTime = saveManager.loadData(fileName, "${isFirstTime}.scenes.${name}.isFirstTime") == "true"
-        if (isFirstTime) disable()
+        isFirstTime = saveManager.loadData(fileName, "scenes.${name}.isFirstTime") == "true"
+        println(saveManager.loadData(fileName, "scenes.${name}.isFirstTime") == "true")
+        println(isFirstTime)
     }
 }

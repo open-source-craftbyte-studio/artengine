@@ -3,8 +3,8 @@ package main.kotlin.com.dev.radziu.custom
 import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
-import main.kotlin.com.dev.radziu.objects.PLAYER_OBJECT
-import main.kotlin.com.dev.radziu.objects.Player
+import main.kotlin.com.dev.radziu.objects.peoples.PLAYER_OBJECT
+import main.kotlin.com.dev.radziu.objects.peoples.Player
 import main.kotlin.com.dev.radziu.services.Mission
 import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.input
@@ -29,11 +29,9 @@ open class Teacher(name: String, scene: GameScene): GameObject(name, scene) {
         physics.mass = 1.0
     }
 
-    override fun onEnable() {
-        speakModule.speechBubble.setAtTopOfPoint(x + 20, y)
-    }
-
     override fun update() {
+        speakModule.speechBubble.setAtTopOfPoint(x + 20, y)
+
         if (player == null) {
             player = assignedGameScene.getGameObject(PLAYER_OBJECT) as Player
             return
@@ -51,8 +49,6 @@ open class Teacher(name: String, scene: GameScene): GameObject(name, scene) {
                 examText = ""
             }
         }
-
-        speakModule.stopSpeak()
     }
 
     fun canOpenDialogForMission(mission: Mission?): Boolean {

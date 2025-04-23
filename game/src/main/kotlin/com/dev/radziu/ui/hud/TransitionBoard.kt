@@ -1,4 +1,4 @@
-package main.kotlin.com.dev.radziu.ui
+package main.kotlin.com.dev.radziu.ui.hud
 
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
