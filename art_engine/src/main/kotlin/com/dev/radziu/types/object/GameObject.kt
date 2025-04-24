@@ -29,7 +29,7 @@ open class GameObject(
 
     var animation: AnimationManager = AnimationManager(this)
 
-    private var isMouseOver: Boolean = false
+    var isMouseOver: Boolean = false
     var x: Double = 0.0
     var y: Double = 0.0
     var width: Int = 0
@@ -87,11 +87,15 @@ open class GameObject(
     }
 
     fun disable() {
+        onMouseLeave()
+        isMouseOver = false
         enabled = false
         onDisable()
     }
 
     fun destroy() {
+        onMouseLeave()
+        isMouseOver = false
         enabled = false
         onDestroy()
         assignedGameScene.removeObject(this)

@@ -8,7 +8,7 @@ class StaticObject(name: String, scene: GameScene) : GameObject(name, scene) {
         physics.enabled = true
         physics.static = true
         physics.bounciness = 0.1
-        physics.mass = 1.0
+        physics.mass = 0.3
         physics.gravity = 0.0
         physics.friction = 0.2
     }

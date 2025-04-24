@@ -51,7 +51,7 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
         physics.bounciness = 1.0
         physics.mass = 100.0
         physics.gravity = 0.0
-        physics.friction = 0.001
+        physics.friction = 0.0001
 
         width = 50
         height = 4
