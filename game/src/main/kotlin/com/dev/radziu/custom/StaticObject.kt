@@ -21,7 +21,4 @@ class StaticObject(name: String, scene: GameScene) : GameObject(name, scene) {
             zIndex,
         )
     }
-
-    fun save(fileName: String, prefix: String) {}
-    fun load(fileName: String, prefix: String) {}
 }

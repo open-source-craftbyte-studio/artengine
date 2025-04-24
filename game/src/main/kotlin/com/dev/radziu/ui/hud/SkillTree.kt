@@ -98,7 +98,7 @@ class SkillTree(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     fun updatePos() {
-        var center = assignedGameScene.mainCamera.getCenterPoint()
+        val center = assignedGameScene.mainCamera.getCenterPoint()
         setAtCenterOfPoint(
             center.first,
             center.second
@@ -134,8 +134,5 @@ class SkillTree(name: String, scene: GameScene) : GameObject(name, scene) {
         gameDesginSkillsLvl.setAtCenterOfPoint(startTextX, startY+ 6)
         upgradeGameDesignSkillsLvl.setAtCenterOfPoint(startButtonX, startY)
     }
-
-    fun save(fileName: String, prefix: String) {}
-    fun load(fileName: String, prefix: String) {}
 }
 

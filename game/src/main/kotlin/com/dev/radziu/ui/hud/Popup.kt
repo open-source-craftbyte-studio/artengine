@@ -108,7 +108,4 @@ class Popup(name: String, scene: GameScene) : GameObject(name, scene) {
             x = targetX
         }
     }
-
-    fun save(fileName: String, prefix: String) {}
-    fun load(fileName: String, prefix: String) {}
 }

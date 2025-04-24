@@ -193,8 +193,5 @@ class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
             exitButton.disable()
         }
     }
-
-    fun save(fileName: String, prefix: String) {}
-    fun load(fileName: String, prefix: String) {}
 }
 

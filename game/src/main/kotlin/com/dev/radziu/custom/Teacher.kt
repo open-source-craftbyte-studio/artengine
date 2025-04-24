@@ -4,19 +4,18 @@ import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.objects.peoples.PLAYER_OBJECT
-import main.kotlin.com.dev.radziu.objects.peoples.Player
 import main.kotlin.com.dev.radziu.services.Mission
 import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.input
 import main.kotlin.com.dev.radziu.services.learningManager
 import main.kotlin.com.dev.radziu.services.missionManager
 import main.kotlin.com.dev.radziu.utils.config
+import main.kotlin.com.dev.radziu.utils.utils
 
 open class Teacher(name: String, scene: GameScene): GameObject(name, scene) {
-    internal var player: Player? = null
+    internal val speakModule = SpeakModule(this)
     val minMaxPairs = config.minMaxExamThresholds
 
-    internal var speakModule = SpeakModule(this)
     var examText = ""
 
     override fun onInit() {
@@ -28,11 +27,6 @@ open class Teacher(name: String, scene: GameScene): GameObject(name, scene) {
 
     override fun update() {
         speakModule.speechBubble.setAtTopOfPoint(x + 20, y)
-
-        if (player == null) {
-            player = assignedGameScene.getGameObject(PLAYER_OBJECT) as Player
-            return
-        }
     }
 
     fun iterateMissions(current: Int, missions: List<Triple<Mission?, String, Mission?>>) {
@@ -50,7 +44,7 @@ open class Teacher(name: String, scene: GameScene): GameObject(name, scene) {
 
     fun canOpenDialogForMission(mission: Mission?): Boolean {
         if (mission == null || mission.done) return false
-        return getDistanceTo(player!!) <= 200
+        return utils.isInDistance(this, PLAYER_OBJECT, 200.0)
     }
 
     fun checkExam(examType: String, current: Int, min: Int, max: Int, currentMission: Mission, nextMission: Mission?) {
@@ -82,7 +76,4 @@ open class Teacher(name: String, scene: GameScene): GameObject(name, scene) {
             }
         }
     }
-
-    fun save(fileName: String, prefix: String) {}
-    fun load(fileName: String, prefix: String) {}
 }

@@ -33,7 +33,4 @@ class TextHUD(name: String, scene: GameScene) : GameObject(name, scene) {
     fun textUpdate(textValue: String) {
         text.text = textValue
     }
-
-    fun save(fileName: String, prefix: String) {}
-    fun load(fileName: String, prefix: String) {}
 }

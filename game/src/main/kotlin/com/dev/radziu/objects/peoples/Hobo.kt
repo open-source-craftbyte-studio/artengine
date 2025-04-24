@@ -6,7 +6,7 @@ import main.kotlin.com.dev.radziu.custom.SpeakModule
 import main.kotlin.com.dev.radziu.services.*
 
 class Hobo(name: String, scene: GameScene) : GameObject(name, scene) {
-    private var speakModule = SpeakModule(this)
+    private val speakModule = SpeakModule(this)
 
     override fun onInit() {
         physics.enabled = true
@@ -26,7 +26,4 @@ class Hobo(name: String, scene: GameScene) : GameObject(name, scene) {
         speakModule.speechBubble.setAtTopOfPoint(x + 20, y)
         speakModule.displayDefault(i18n.T("unique.hoboText"))
     }
-
-    fun save(fileName: String, prefix: String) {}
-    fun load(fileName: String, prefix: String) {}
 }

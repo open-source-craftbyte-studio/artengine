@@ -33,39 +33,27 @@ class Bed(name: String, scene: GameScene) : GameObject(name, scene) {
         )
     }
 
-    override fun onEnable() {
-        x = 700.0
-        y = 400.0
-    }
-
     override fun update() {
         if (player == null) {
             player = assignedGameScene.getGameObject(PLAYER_OBJECT) as Player
             return
         }
 
-        if (inputManager.onPress(input.action) && getDistanceTo(player!!) <= 200) {
-            handleSleep()
-        }
-    }
+        if (inputManager.onPress(input.action) && utils.isInDistance(this, PLAYER_OBJECT, 200.0)) {
+            (assignedGameScene.getGameObject(HUD_NAME) as HUD).startTransition(i18n.T("unique.sleeping")) {
+                if (config.breakfastPrice <= playerEquipment.cash) {
+                    playerStats.isHungry = false
+                    playerEquipment.spendCash(config.breakfastPrice)
+                } else {
+                    playerStats.isHungry = true
+                    player!!.spawnSpeechBubble(i18n.T("unique.sleep_brokiee"))
+                }
 
-    private fun handleSleep() {
-        (assignedGameScene.getGameObject(HUD_NAME) as HUD).startTransition(i18n.T("unique.sleeping")) {
-            if (config.breakfastPrice <= playerEquipment.cash) {
-                playerStats.isHungry = false
-                playerEquipment.spendCash(config.breakfastPrice)
-            } else {
-                playerStats.isHungry = true
-                player!!.spawnSpeechBubble(i18n.T("unique.sleep_brokiee"))
+                timeManager.advanceDate()
+                playerStats.fullRefillEnergy()
+                timeManager.hour = config.sleepTillHour
+                timeManager.minute = config.sleepTillMinute
             }
-
-            timeManager.advanceDate()
-            playerStats.fullRefillEnergy()
-            timeManager.hour = config.sleepTillHour
-            timeManager.minute = config.sleepTillMinute
         }
     }
-
-    fun save(fileName: String, prefix: String) {}
-    fun load(fileName: String, prefix: String) {}
 }

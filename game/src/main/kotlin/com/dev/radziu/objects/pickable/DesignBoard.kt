@@ -6,23 +6,21 @@ import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.custom.SpeakModule
 import main.kotlin.com.dev.radziu.objects.peoples.PLAYER_OBJECT
-import main.kotlin.com.dev.radziu.objects.peoples.Player
 import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.input
 import main.kotlin.com.dev.radziu.services.playerEquipment
 import main.kotlin.com.dev.radziu.services.saveManager
+import main.kotlin.com.dev.radziu.utils.utils
 import kotlin.math.sin
 
 class DesignBoard(name: String, scene: GameScene) : GameObject(name, scene) {
-    private var player: Player? = null
+    private val speakModule = SpeakModule(this)
     private var picked = false
 
-    var baseY = y
     private var waveTime = 0.0
     private val waveSpeed = 5f
     private val waveHeight = 15f
-
-    private var speakModule = SpeakModule(this)
+    var baseY = y
 
     override fun onInit() {
         sprite.set(
@@ -41,12 +39,7 @@ class DesignBoard(name: String, scene: GameScene) : GameObject(name, scene) {
     override fun update() {
         speakModule.speechBubble.setAtTopOfPoint(x + 20, y)
 
-        if (player == null) {
-            player = assignedGameScene.getGameObject(PLAYER_OBJECT) as Player
-            return
-        }
-
-        if (inputManager.onPress(input.action) && getDistanceTo(player!!) < 200) {
+        if (inputManager.onPress(input.action) && utils.isInDistance(this, PLAYER_OBJECT, 200.0)) {
             playerEquipment.isDesignBoardPicked = true
             picked = true
             speakModule.stopSpeak()

@@ -28,7 +28,7 @@ class SkillTreeBtn(name: String, scene: GameScene) : GameObject(name, scene) {
         if (inputManager.onMousePress(input.mouseAction)) {
             try {
                 method()
-            } catch (e: Exception) {}
+            } catch (_: Exception) {}
         }
     }
 
@@ -57,7 +57,4 @@ class SkillTreeBtn(name: String, scene: GameScene) : GameObject(name, scene) {
             }
         }
     }
-
-    fun save(fileName: String, prefix: String) {}
-    fun load(fileName: String, prefix: String) {}
 }

@@ -7,7 +7,7 @@ import main.kotlin.com.dev.radziu.custom.SpeakModule
 import main.kotlin.com.dev.radziu.services.*
 
 class Employee(name: String, scene: GameScene) : GameObject(name, scene) {
-    private var speakModule = SpeakModule(this)
+    private val speakModule = SpeakModule(this)
 
     override fun onInit() {
         physics.enabled = true
@@ -43,7 +43,4 @@ class Employee(name: String, scene: GameScene) : GameObject(name, scene) {
 
         speakModule.displayDefault(i18n.T("unique.frogText"))
     }
-
-    fun save(fileName: String, prefix: String) {}
-    fun load(fileName: String, prefix: String) {}
 }

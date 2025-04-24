@@ -10,7 +10,4 @@ class SpeechBubble (name: String, scene: GameScene): GameObject(name, scene) {
         text = SpeechBubbleAbstract(this)
         text.zIndex = 200
     }
-
-    fun save(fileName: String, prefix: String) {}
-    fun load(fileName: String, prefix: String) {}
 }

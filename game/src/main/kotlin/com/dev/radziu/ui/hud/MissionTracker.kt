@@ -11,7 +11,6 @@ import main.kotlin.com.dev.radziu.services.Mission
 import main.kotlin.com.dev.radziu.services.missionManager
 import java.awt.Color
 import java.awt.font.TextAttribute
-import kotlin.concurrent.thread
 import kotlinx.serialization.json.Json
 import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.input
@@ -284,8 +283,5 @@ class MissionTracker(name: String, scene: GameScene) : GameObject(name, scene) {
             if (!isEnabled() && mission.isEnabled()) mission.disable()
         }
     }
-
-    fun save(fileName: String, prefix: String) {}
-    fun load(fileName: String, prefix: String) {}
 }
 

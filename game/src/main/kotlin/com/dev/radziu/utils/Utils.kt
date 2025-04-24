@@ -14,10 +14,10 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
-var utils = Utils()
+val utils = Utils()
 
 class Utils {
-    private var playerHeight = 100.0
+    private val playerHeight = 100.0
 
     fun scaleToHeight(
         scale: Float,
@@ -125,5 +125,17 @@ class Utils {
             entity.x += dx * t
             entity.y += dy * t
         }
+    }
+
+    fun isInDistance(parent: GameObject, label: String, distance: Double, offsetX: Double = 0.0, offsetY: Double = 0.0): Boolean {
+        val objectA = parent.assignedGameScene.getGameObject(label)
+        if (objectA == null) return false
+        return parent.getDistanceTo(objectA, offsetX, offsetY) <= distance
+    }
+
+    fun getDistance(parent: GameObject, label: String, offsetX: Double = 0.0, offsetY: Double = 0.0): Double {
+        val objectA = parent.assignedGameScene.getGameObject(label)
+        if (objectA == null) return 10000000.0
+        return parent.getDistanceTo(objectA, offsetX, offsetY)
     }
 }

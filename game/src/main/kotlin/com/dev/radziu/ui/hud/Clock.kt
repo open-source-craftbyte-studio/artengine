@@ -46,8 +46,5 @@ class Clock(name: String, scene: GameScene) : GameObject(name, scene) {
             centerY + 17,
         )
     }
-
-    fun save(fileName: String, prefix: String) {}
-    fun load(fileName: String, prefix: String) {}
 }
 

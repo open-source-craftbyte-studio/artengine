@@ -58,8 +58,5 @@ class Resource(name: String, scene: GameScene) : GameObject(name, scene) {
             centerY + 28,
         )
     }
-
-    fun save(fileName: String, prefix: String) {}
-    fun load(fileName: String, prefix: String) {}
 }
 

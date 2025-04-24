@@ -80,7 +80,4 @@ class Note(name: String, scene: GameScene) : GameObject(name, scene) {
             center.second + 200,
         )
     }
-
-    fun save(fileName: String, prefix: String) {}
-    fun load(fileName: String, prefix: String) {}
 }
