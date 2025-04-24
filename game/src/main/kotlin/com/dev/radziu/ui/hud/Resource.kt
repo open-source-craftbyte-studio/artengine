@@ -21,17 +21,17 @@ class Resource(name: String, scene: GameScene) : GameObject(name, scene) {
         )
 
         energyDisplay = assignedGameScene.createObject("energyDisplay", TextHUD::class)
-        energyDisplay?.set("${i18n.T("ui.energy")} ${playerStats.energy}", HorizontalAlignment.LEFT ,240)
+        energyDisplay?.set("${i18n.t("ui.energy")} ${playerStats.energy}", HorizontalAlignment.LEFT ,240)
         moneyDisplay = assignedGameScene.createObject("moneyDisplay", TextHUD::class)
-        moneyDisplay?.set("${i18n.T("ui.money")} ${playerEquipment.cash}", HorizontalAlignment.LEFT, 240 )
+        moneyDisplay?.set("${i18n.t("ui.money")} ${playerEquipment.cash}", HorizontalAlignment.LEFT, 240 )
         monsterDisplay = assignedGameScene.createObject("monsterDisplay", TextHUD::class)
-        monsterDisplay?.set("${i18n.T("ui.monster")} ${playerEquipment.monsters}", HorizontalAlignment.LEFT,240)
+        monsterDisplay?.set("${i18n.t("ui.monster")} ${playerEquipment.monsters}", HorizontalAlignment.LEFT,240)
     }
 
     override fun update() {
-        moneyDisplay?.textUpdate("${i18n.T("ui.money")} ${playerEquipment.cash}")
-        energyDisplay?.textUpdate("${i18n.T("ui.energy")} ${playerStats.energy}/${playerStats.maxEnergy}")
-        monsterDisplay?.textUpdate("${i18n.T("ui.monster")} ${playerEquipment.monsters}")
+        moneyDisplay?.textUpdate("${i18n.t("ui.money")} ${playerEquipment.cash}")
+        energyDisplay?.textUpdate("${i18n.t("ui.energy")} ${playerStats.energy}/${playerStats.maxEnergy}")
+        monsterDisplay?.textUpdate("${i18n.t("ui.monster")} ${playerEquipment.monsters}")
     }
 
     fun updatePos() {

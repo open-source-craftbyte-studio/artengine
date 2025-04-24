@@ -13,13 +13,13 @@ class WorkManager {
     fun startWork(assignedGameScene: GameScene) {
         try {
             playerStats.useEnergy(config.workEnergy)
-            (assignedGameScene.getGameObject(HUD_NAME) as HUD).startTransition(i18n.T("unique.working")) {
+            (assignedGameScene.getGameObject(HUD_NAME) as HUD).startTransition(i18n.t("unique.working")) {
                 playerEquipment.addCash(playerStats.skillTree.workCash)
                 timeManager.skipTime(playerStats.skillTree.workTimeHours, playerStats.skillTree.workTimeMinutes)
                 playerStats.addExp(playerStats.skillTree.workExp)
             }
         } catch (_: Exception) {
-            (assignedGameScene.getGameObject(PLAYER_OBJECT) as Player).spawnSpeechBubble(i18n.T("unique.tired"))
+            (assignedGameScene.getGameObject(PLAYER_OBJECT) as Player).spawnSpeechBubble(i18n.t("unique.tired"))
         }
     }
 }

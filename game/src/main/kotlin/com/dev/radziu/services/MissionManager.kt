@@ -41,7 +41,7 @@ class MissionManager {
 
     fun addMission(mission: Mission) {
         missions.add(0, mission)
-        eventManager.emit(PopupMessage(i18n.T("mission.new")))
+        eventManager.emit(PopupMessage(i18n.t("mission.new")))
     }
 
     fun getMission(id: String): Mission? {
@@ -53,7 +53,7 @@ class MissionManager {
             if (!mission.done) {
                 mission.done = true
                 playerStats.addExp(mission.exp)
-                eventManager.emit(PopupMessage(i18n.T("mission.done")))
+                eventManager.emit(PopupMessage(i18n.t("mission.done")))
 
                 missions.remove(mission)
                 val firstCompletedIndex = missions.indexOfFirst { it.done }

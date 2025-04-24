@@ -24,6 +24,6 @@ class Hobo(name: String, scene: GameScene) : GameObject(name, scene) {
 
     override fun update() {
         speakModule.speechBubble.setAtTopOfPoint(x + 20, y)
-        speakModule.displayDefault(i18n.T("unique.hoboText"))
+        speakModule.displayDefault(i18n.t("unique.hoboText"))
     }
 }

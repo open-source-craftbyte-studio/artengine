@@ -87,7 +87,4 @@ class SchoolLibrary : GameScene(SCHOOL_LIBRARY) {
             book.disable()
         }
     }
-
-    fun save(fileName: String) {}
-    fun load(fileName: String) {}
 }

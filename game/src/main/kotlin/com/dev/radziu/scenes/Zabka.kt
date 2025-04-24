@@ -80,7 +80,7 @@ class Zabka : GameScene(ZABKA_SCENE) {
 
     override fun onEnable() {
         if (!isFirstTime) utils.waitWithoutBlocking(500) {
-            eventManager.emit(OpenNote(i18n.T("note.shop_note")))
+            eventManager.emit(OpenNote(i18n.t("note.shop_note")))
             isFirstTime = true
         }
 

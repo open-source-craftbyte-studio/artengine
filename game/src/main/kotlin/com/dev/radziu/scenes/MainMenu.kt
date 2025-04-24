@@ -266,7 +266,4 @@ class MainMenu : GameScene(MAIN_MENU_SCENE) {
         disable()
         gameCanvas.setNewCursor(Cursor.getDefaultCursor())
     }
-
-    fun save(fileName: String) {}
-    fun load(fileName: String) {}
 }

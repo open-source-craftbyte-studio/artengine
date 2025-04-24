@@ -133,7 +133,7 @@ class DialogManager {
             }
 
             currentSpeaker = speaker
-            callSpeakOrModule(speaker, i18n.T(line))
+            callSpeakOrModule(speaker, i18n.t(line))
             waitOrSkip(4000, input.skip)
         }
 

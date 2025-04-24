@@ -62,7 +62,7 @@ class Rector(name: String, scene: GameScene) : GameObject(name, scene) {
             && missionC != null && missionC.done
         ) {
             if (getDistanceTo(player!!) <= 200 && !speakModule.isSpeechBubbleActive) {
-                speakModule.speak(i18n.T("unique.rectorText"))
+                speakModule.speak(i18n.t("unique.rectorText"))
             }
 
             if (getDistanceTo(player!!) <= 200 && inputManager.onPress(input.action)) {
@@ -72,7 +72,4 @@ class Rector(name: String, scene: GameScene) : GameObject(name, scene) {
             return
         }
     }
-
-    fun save(fileName: String, prefix: String) {}
-    fun load(fileName: String, prefix: String) {}
 }

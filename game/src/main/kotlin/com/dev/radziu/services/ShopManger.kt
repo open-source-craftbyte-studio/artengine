@@ -13,7 +13,7 @@ class ShopManger {
             playerEquipment.spendCash(config.monsterPrice)
             playerEquipment.addMonster(1)
         } catch (_: Exception) {
-            (scene.getGameObject(PLAYER_OBJECT) as Player).spawnSpeechBubble(i18n.T("unique.brokiee"))
+            (scene.getGameObject(PLAYER_OBJECT) as Player).spawnSpeechBubble(i18n.t("unique.brokiee"))
         }
     }
 }

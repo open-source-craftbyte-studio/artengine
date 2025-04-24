@@ -24,6 +24,6 @@ class BelferGraphic(name: String, scene: GameScene) : Teacher(name, scene) {
             Triple(missionManager.getMission(mission17.id), "graphic3", null)
         ))
 
-        speakModule.displayDefault(i18n.T("unique.belferGraphicText"))
+        speakModule.displayDefault(i18n.t("unique.belferGraphicText"))
     }
 }

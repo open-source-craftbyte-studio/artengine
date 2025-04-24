@@ -74,7 +74,7 @@ class PC(name: String, scene: GameScene) : GameObject(name, scene) {
 
         if (isInRange && !speakModule.isSpeechBubbleActive) {
             if (second != null && !second.done && !condition2) {
-                speakModule.speak(i18n.T("unique.${i18nPrefix}_secund"))
+                speakModule.speak(i18n.t("unique.${i18nPrefix}_secund"))
             }
         } else {
             stopIfSpeakingAndOutOfRange()
@@ -93,10 +93,10 @@ class PC(name: String, scene: GameScene) : GameObject(name, scene) {
         if (isInRange && !speakModule.isSpeechBubbleActive) {
             when {
                 first != null && !first.done && !condition1 ->
-                    speakModule.speak(i18n.T("unique.${i18nPrefix}_first"))
+                    speakModule.speak(i18n.t("unique.${i18nPrefix}_first"))
 
                 second != null && !second.done && condition1 ->
-                    speakModule.speak(i18n.T("unique.${i18nPrefix}_req_lvl_13"))
+                    speakModule.speak(i18n.t("unique.${i18nPrefix}_req_lvl_13"))
             }
         } else {
             stopIfSpeakingAndOutOfRange()
@@ -108,7 +108,7 @@ class PC(name: String, scene: GameScene) : GameObject(name, scene) {
 
         if (isInRange && !speakModule.isSpeechBubbleActive) {
             if (first != null && !first.done) {
-                speakModule.speak(i18n.T("unique.${i18nPrefix}_req_lvl_7"))
+                speakModule.speak(i18n.t("unique.${i18nPrefix}_req_lvl_7"))
             }
         } else {
             stopIfSpeakingAndOutOfRange()

@@ -68,7 +68,7 @@ class City : GameScene(CITY_SCENE) {
 
     override fun onEnable() {
         if (!isFirstTime) utils.waitWithoutBlocking(500) {
-            eventManager.emit(OpenNote(i18n.T("note.welcome")))
+            eventManager.emit(OpenNote(i18n.t("note.welcome")))
             isFirstTime = true
         }
 

@@ -15,13 +15,13 @@ class TimeManager {
 
     private val daysInMonth = listOf(31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
     private val daysOfWeek = listOf(
-        i18n.T("days.0"),
-        i18n.T("days.1"),
-        i18n.T("days.2"),
-        i18n.T("days.3"),
-        i18n.T("days.4"),
-        i18n.T("days.5"),
-        i18n.T("days.6"),
+        i18n.t("days.0"),
+        i18n.t("days.1"),
+        i18n.t("days.2"),
+        i18n.t("days.3"),
+        i18n.t("days.4"),
+        i18n.t("days.5"),
+        i18n.t("days.6"),
     )
 
     fun getTime(): String {
@@ -155,7 +155,7 @@ class TimeManager {
         hour = saveManager.loadData(fileName, "timeManger.hour")?.toInt() ?: 0
         minute = saveManager.loadData(fileName, "timeManger.minute")?.toInt() ?: 0
         day = saveManager.loadData(fileName, "timeManger.day")?.toInt() ?: 1
-        month = saveManager.loadData(fileName, "timeManger.month",)?.toInt() ?: 1
+        month = saveManager.loadData(fileName, "timeManger.month")?.toInt() ?: 1
         year = saveManager.loadData(fileName, "timeManger.year")?.toInt() ?: 2024
     }
 }

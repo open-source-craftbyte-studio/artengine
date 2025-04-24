@@ -32,7 +32,7 @@ class Desk(name: String, scene: GameScene) : GameObject(name, scene) {
 
     override fun update() {
         speakModule.speechBubble.setAtTopOfPoint(x + 20, y)
-        speakModule.displayDefault(i18n.T("unique.deskText"))
+        speakModule.displayDefault(i18n.t("unique.deskText"))
 
         if (utils.isInDistance(this, PLAYER_OBJECT, 200.0)) {
             val learnHUD = assignedGameScene.getGameObject("learnHUD") as Learn

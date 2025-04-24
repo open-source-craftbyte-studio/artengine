@@ -68,9 +68,6 @@ class Dorian(name: String, scene: GameScene) : GameObject(name, scene) {
             }
         }
 
-        speakModule.displayDefault(i18n.T("unique.dorianText"))
+        speakModule.displayDefault(i18n.t("unique.dorianText"))
     }
-
-    fun save(fileName: String, prefix: String) {}
-    fun load(fileName: String, prefix: String) {}
 }

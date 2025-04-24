@@ -40,13 +40,13 @@ class Bed(name: String, scene: GameScene) : GameObject(name, scene) {
         }
 
         if (inputManager.onPress(input.action) && utils.isInDistance(this, PLAYER_OBJECT, 200.0)) {
-            (assignedGameScene.getGameObject(HUD_NAME) as HUD).startTransition(i18n.T("unique.sleeping")) {
+            (assignedGameScene.getGameObject(HUD_NAME) as HUD).startTransition(i18n.t("unique.sleeping")) {
                 if (config.breakfastPrice <= playerEquipment.cash) {
                     playerStats.isHungry = false
                     playerEquipment.spendCash(config.breakfastPrice)
                 } else {
                     playerStats.isHungry = true
-                    player!!.spawnSpeechBubble(i18n.T("unique.sleep_brokiee"))
+                    player!!.spawnSpeechBubble(i18n.t("unique.sleep_brokiee"))
                 }
 
                 timeManager.advanceDate()

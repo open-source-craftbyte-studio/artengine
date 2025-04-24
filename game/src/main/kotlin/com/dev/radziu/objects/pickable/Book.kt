@@ -47,7 +47,7 @@ class Book(name: String, scene: GameScene) : GameObject(name, scene) {
             return
         }
 
-        speakModule.displayDefault(i18n.T("unique.bookText"))
+        speakModule.displayDefault(i18n.t("unique.bookText"))
     }
 
 

@@ -55,7 +55,7 @@ open class Teacher(name: String, scene: GameScene): GameObject(name, scene) {
         }
 
         if (current >= min) {
-            val currentText = "${i18n.T("unique.teacher_start_exam")} $current/($min - $max)"
+            val currentText = "${i18n.t("unique.teacher_start_exam")} $current/($min - $max)"
             if (examText != currentText) {
                 examText = currentText
                 speakModule.speak(examText)
@@ -69,7 +69,7 @@ open class Teacher(name: String, scene: GameScene): GameObject(name, scene) {
                 }
             }
         } else {
-            val currentText = "${i18n.T("unique.teacher_no_exam")} $current/($min - $max)"
+            val currentText = "${i18n.t("unique.teacher_no_exam")} $current/($min - $max)"
             if (examText != currentText) {
                 examText = currentText
                 speakModule.speak(examText)

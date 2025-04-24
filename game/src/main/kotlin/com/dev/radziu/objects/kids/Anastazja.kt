@@ -68,9 +68,6 @@ class Anastazja(name: String, scene: GameScene) : GameObject(name, scene) {
             }
         }
 
-        speakModule.displayDefault(i18n.T("unique.anastazjaText"))
+        speakModule.displayDefault(i18n.t("unique.anastazjaText"))
     }
-
-    fun save(fileName: String, prefix: String) {}
-    fun load(fileName: String, prefix: String) {}
 }

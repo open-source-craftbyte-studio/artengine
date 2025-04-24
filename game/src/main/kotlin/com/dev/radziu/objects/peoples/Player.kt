@@ -111,7 +111,7 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
     override fun onEnable() {
         if (levelUpHandler == null) {
             levelUpHandler = { event: PlayerGainedLevel ->
-                if (gameManager.currentScene == assignedGameScene.name) eventManager.emit(PopupMessage(i18n.T("unique.lvlGain") + event.newLevel))
+                if (gameManager.currentScene == assignedGameScene.name) eventManager.emit(PopupMessage(i18n.t("unique.lvlGain") + event.newLevel))
             }
             eventManager.subscribe(PlayerGainedLevel::class.java, levelUpHandler!!)
         }
@@ -190,7 +190,7 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
                 playerEquipment.drinkMonster()
                 missionManager.setMissionAsDone("10")
             } catch (_: Exception) {
-                spawnSpeechBubble(i18n.T("unique.noMonsters"))
+                spawnSpeechBubble(i18n.t("unique.noMonsters"))
             }
         }
     }

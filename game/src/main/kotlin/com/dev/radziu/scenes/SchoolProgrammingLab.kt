@@ -81,7 +81,4 @@ class SchoolProgrammingLab : GameScene(SCHOOL_PROGRAMMING_LAB) {
             200.0,
         )
     }
-
-    fun save(fileName: String) {}
-    fun load(fileName: String) {}
 }

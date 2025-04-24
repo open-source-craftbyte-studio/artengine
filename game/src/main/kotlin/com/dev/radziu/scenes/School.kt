@@ -79,7 +79,7 @@ class School : GameScene(SCHOOL_SCENE) {
     override fun onEnable() {
         if (!isFirstTime) utils.waitWithoutBlocking(500) {
             isFirstTime = true
-            eventManager.emit(OpenNote(i18n.T("note.school_note")))
+            eventManager.emit(OpenNote(i18n.t("note.school_note")))
         }
 
         val targetCenter = if (timeManager.day >= 5 || timeManager.hour !in 8..16) pausePosition else workPosition

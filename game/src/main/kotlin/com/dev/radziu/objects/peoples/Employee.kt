@@ -41,6 +41,6 @@ class Employee(name: String, scene: GameScene) : GameObject(name, scene) {
             if (inputManager.onPress(input.action)) shopManger.buyMonster(assignedGameScene)
         }
 
-        speakModule.displayDefault(i18n.T("unique.frogText"))
+        speakModule.displayDefault(i18n.t("unique.frogText"))
     }
 }

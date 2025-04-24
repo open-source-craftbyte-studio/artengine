@@ -32,7 +32,7 @@ class Dormitory(name: String, scene: GameScene) : GameObject(name, scene) {
 
     override fun update() {
         speakModule.speechBubble.setAtTopOfPoint(x + 300, y)
-        speakModule.displayDefault(i18n.T("unique.enterBursa"), 250)
+        speakModule.displayDefault(i18n.t("unique.enterBursa"), 250)
 
         if (inputManager.onPress(input.action) && utils.isInDistance(this, PLAYER_OBJECT, 250.0)) {
             soundMixer.playDoorSound()

@@ -31,7 +31,7 @@ class Door(name: String, scene: GameScene) : GameObject(name, scene) {
 
     override fun update() {
         speakModule.speechBubble.setAtTopOfPoint(x + 20, y)
-        speakModule.displayDefault(i18n.T("unique.pressFToEnter"), 30, 0.0, 50.0)
+        speakModule.displayDefault(i18n.t("unique.pressFToEnter"), 30, 0.0, 50.0)
 
         if (
             utils.isInDistance(this, PLAYER_OBJECT, 30.0, 0.0, 50.0)

@@ -85,12 +85,12 @@ class Learn(name: String, scene: GameScene) : GameObject(name, scene) {
         val player = (assignedGameScene.getGameObject(PLAYER_OBJECT) as Player)
 
         if (playerStats.isHungry) {
-            player.spawnSpeechBubble(i18n.T("unique.hungry"))
+            player.spawnSpeechBubble(i18n.t("unique.hungry"))
             return
         }
 
         if (config.energyToLearn > playerStats.energy) {
-            player.spawnSpeechBubble(i18n.T("unique.tired"))
+            player.spawnSpeechBubble(i18n.t("unique.tired"))
             return
         }
 
@@ -103,7 +103,7 @@ class Learn(name: String, scene: GameScene) : GameObject(name, scene) {
                 )
                 val cap = calculateCap(missions)
                 if (cap <= learningManager.learnedGraphics) {
-                    player.spawnSpeechBubble(i18n.T("unique.finish_exam"))
+                    player.spawnSpeechBubble(i18n.t("unique.finish_exam"))
                     return
                 }
             }
@@ -116,7 +116,7 @@ class Learn(name: String, scene: GameScene) : GameObject(name, scene) {
                 )
                 val cap = calculateCap(missions)
                 if (cap <= learningManager.learnedProgramming) {
-                    player.spawnSpeechBubble(i18n.T("unique.finish_exam"))
+                    player.spawnSpeechBubble(i18n.t("unique.finish_exam"))
                     return
                 }
             }
@@ -129,7 +129,7 @@ class Learn(name: String, scene: GameScene) : GameObject(name, scene) {
                 )
                 val cap = calculateCap(missions)
                 if (cap <= learningManager.learnedDesign) {
-                    player.spawnSpeechBubble(i18n.T("unique.finish_exam"))
+                    player.spawnSpeechBubble(i18n.t("unique.finish_exam"))
                     return
                 }
             }
@@ -137,7 +137,7 @@ class Learn(name: String, scene: GameScene) : GameObject(name, scene) {
             else -> throw IllegalArgumentException("Unsupported learning type: $type")
         }
 
-        (assignedGameScene.getGameObject(HUD_NAME) as HUD).startTransition(i18n.T("unique.learning")) {
+        (assignedGameScene.getGameObject(HUD_NAME) as HUD).startTransition(i18n.t("unique.learning")) {
             when (type) {
                 1 -> learningManager.learGraphic()
                 2 -> learningManager.learProgramming()

@@ -87,17 +87,17 @@ class LearningManager {
 
     fun learGraphic() {
         learnedGraphics += (playerStats.skillTree.learningLvl * config.commonLearnMultiplayer) + playerStats.skillTree.graphicsLvl + 1
-        eventManager.emit(PlayerLearned(learnedGraphics, i18n.T("unique.graphic_design_material")))
+        eventManager.emit(PlayerLearned(learnedGraphics, i18n.t("unique.graphic_design_material")))
     }
 
     fun learProgramming() {
         learnedProgramming += (playerStats.skillTree.learningLvl * config.commonLearnMultiplayer) + playerStats.skillTree.programmingLvl + 1
-        eventManager.emit(PlayerLearned(learnedProgramming, i18n.T("unique.programming_material")))
+        eventManager.emit(PlayerLearned(learnedProgramming, i18n.t("unique.programming_material")))
     }
 
     fun learDesign() {
         learnedDesign += (playerStats.skillTree.learningLvl * config.commonLearnMultiplayer) + playerStats.skillTree.gameDesignLvl + 1
-        eventManager.emit(PlayerLearned(learnedDesign, i18n.T("unique.design_material")))
+        eventManager.emit(PlayerLearned(learnedDesign, i18n.t("unique.design_material")))
     }
 
     fun save(fileName: String) {

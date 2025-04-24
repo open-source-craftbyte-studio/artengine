@@ -4,7 +4,6 @@ var playerEquipment = PlayerEquipment()
 
 class PlayerEquipment {
     var cash: Float = 100f
-        private set
 
     private var monsterPower: Float = 10f
     var monsters: Int = 0

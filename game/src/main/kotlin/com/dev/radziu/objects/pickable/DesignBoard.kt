@@ -47,7 +47,7 @@ class DesignBoard(name: String, scene: GameScene) : GameObject(name, scene) {
             return
         }
 
-        speakModule.displayDefault(i18n.T("unique.designBoardText"))
+        speakModule.displayDefault(i18n.t("unique.designBoardText"))
     }
 
     fun save(fileName: String, prefix: String) {

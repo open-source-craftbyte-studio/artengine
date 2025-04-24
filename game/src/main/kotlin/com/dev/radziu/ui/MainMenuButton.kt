@@ -90,17 +90,15 @@ class MainMenuButton(name: String, scene: GameScene) : GameObject(name, scene) {
         textKey = textValue
 
         val button = text as Button
-        button.textValue = i18n.T(textKey)
+        button.textValue = i18n.t(textKey)
 
         this.height = newHeight
         this.width = newWidth
         this.method = newMethod
     }
 
-    fun save(fileName: String, prefix: String) {}
-    fun load(fileName: String, prefix: String) {}
     fun reloadLang() {
         val button = text as Button
-        button.textValue = i18n.T(textKey)
+        button.textValue = i18n.t(textKey)
     }
 }

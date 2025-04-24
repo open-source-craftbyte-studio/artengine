@@ -60,7 +60,7 @@ class Dormitory : GameScene(DORMITORY_SCENE) {
 
     override fun onEnable() {
         if (!isFirstTime) utils.waitWithoutBlocking(500) {
-            eventManager.emit(OpenNote(i18n.T("note.dormitory_note")))
+            eventManager.emit(OpenNote(i18n.t("note.dormitory_note")))
             isFirstTime = true
         }
     }

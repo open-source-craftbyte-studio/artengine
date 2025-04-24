@@ -28,18 +28,6 @@ class SaveManager {
         return true
     }
 
-    fun countSaves(): Int {
-        return File(savesDirectory).listFiles { _, name ->
-            name.endsWith(".json")
-        }?.size ?: 0
-    }
-
-    fun listSaves(): List<String> {
-        return File(savesDirectory).listFiles { _, name ->
-            name.endsWith(".json")
-        }?.map { it.nameWithoutExtension } ?: emptyList()
-    }
-
     fun saveData(saveName: String, key: String, value: String) {
         val saveFile = File("$savesDirectory/$saveName.json")
         if (!saveFile.exists()) throw Exception("Save $saveName does not exist")

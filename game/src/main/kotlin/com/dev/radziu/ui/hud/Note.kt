@@ -29,7 +29,7 @@ class Note(name: String, scene: GameScene) : GameObject(name, scene) {
         noteText.text.overflowStyle = TextOverflowStyle.WRAP
         noteText.height = 450
 
-        exitText.set(i18n.T("unique.esc_to_close"), HorizontalAlignment.CENTER, 500, 25)
+        exitText.set(i18n.t("unique.esc_to_close"), HorizontalAlignment.CENTER, 500, 25)
 
         main.disable()
         noteText.disable()

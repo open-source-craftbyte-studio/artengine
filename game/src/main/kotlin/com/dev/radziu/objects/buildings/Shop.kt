@@ -32,7 +32,7 @@ class Shop(name: String, scene: GameScene) : GameObject(name, scene) {
 
     override fun update() {
         speakModule.speechBubble.setAtTopOfPoint(x + 200, y)
-        speakModule.displayDefault(i18n.T("unique.enterShop"), 250)
+        speakModule.displayDefault(i18n.t("unique.enterShop"), 250)
 
         if (inputManager.onPress(input.action) && utils.isInDistance(this, PLAYER_OBJECT, 250.0)) {
             soundMixer.playDoorSound()

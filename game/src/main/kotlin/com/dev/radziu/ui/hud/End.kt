@@ -85,16 +85,16 @@ class End(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     override fun update() {
-        endText1.textUpdate("${i18n.T("unique.graphic_grade")} 1: " + learningManager.getExamResult("graphic1").second)
-        endText2.textUpdate("${i18n.T("unique.graphic_grade")} 2: " + learningManager.getExamResult("graphic2").second)
-        endText3.textUpdate("${i18n.T("unique.graphic_grade")} 3: " + learningManager.getExamResult("graphic3").second)
-        endText4.textUpdate("${i18n.T("unique.programming_grade")} 1: " + learningManager.getExamResult("programming1").second)
-        endText5.textUpdate("${i18n.T("unique.programming_grade")} 2: " + learningManager.getExamResult("programming2").second)
-        endText6.textUpdate("${i18n.T("unique.programming_grade")} 3: " + learningManager.getExamResult("programming3").second)
-        endText7.textUpdate("${i18n.T("unique.design_grades")} 1: " + learningManager.getExamResult("design1").second)
-        endText8.textUpdate("${i18n.T("unique.design_grades")} 2: " + learningManager.getExamResult("design2").second)
-        endText9.textUpdate("${i18n.T("unique.design_grades")} 3: " + learningManager.getExamResult("design3").second)
-        endText.textUpdate("${i18n.T("unique.score_grade")}: " + learningManager.getAverageMark())
+        endText1.textUpdate("${i18n.t("unique.graphic_grade")} 1: " + learningManager.getExamResult("graphic1").second)
+        endText2.textUpdate("${i18n.t("unique.graphic_grade")} 2: " + learningManager.getExamResult("graphic2").second)
+        endText3.textUpdate("${i18n.t("unique.graphic_grade")} 3: " + learningManager.getExamResult("graphic3").second)
+        endText4.textUpdate("${i18n.t("unique.programming_grade")} 1: " + learningManager.getExamResult("programming1").second)
+        endText5.textUpdate("${i18n.t("unique.programming_grade")} 2: " + learningManager.getExamResult("programming2").second)
+        endText6.textUpdate("${i18n.t("unique.programming_grade")} 3: " + learningManager.getExamResult("programming3").second)
+        endText7.textUpdate("${i18n.t("unique.design_grades")} 1: " + learningManager.getExamResult("design1").second)
+        endText8.textUpdate("${i18n.t("unique.design_grades")} 2: " + learningManager.getExamResult("design2").second)
+        endText9.textUpdate("${i18n.t("unique.design_grades")} 3: " + learningManager.getExamResult("design3").second)
+        endText.textUpdate("${i18n.t("unique.score_grade")}: " + learningManager.getAverageMark())
     }
 
      fun updatePos() {

@@ -69,6 +69,6 @@ class Alex(name: String, scene: GameScene) : GameObject(name, scene) {
             }
         }
 
-        speakModule.displayDefault(i18n.T("unique.alexText"))
+        speakModule.displayDefault(i18n.t("unique.alexText"))
     }
 }

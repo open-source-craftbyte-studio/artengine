@@ -23,7 +23,7 @@ class I18n {
         }
     }
 
-    fun T(key: String): String {
+    fun t(key: String): String {
         val parts = key.split(".")
         var current: Any? = currentLanguage.translations
 

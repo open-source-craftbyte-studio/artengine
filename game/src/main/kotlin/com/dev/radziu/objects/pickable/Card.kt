@@ -47,7 +47,7 @@ class Card(name: String, scene: GameScene) : GameObject(name, scene) {
             return
         }
 
-        speakModule.displayDefault(i18n.T("unique.cardText"))
+        speakModule.displayDefault(i18n.t("unique.cardText"))
     }
 
     fun save(fileName: String, prefix: String) {
