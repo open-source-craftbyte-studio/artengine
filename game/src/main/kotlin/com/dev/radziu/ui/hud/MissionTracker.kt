@@ -76,19 +76,13 @@ class MissionTracker(name: String, scene: GameScene) : GameObject(name, scene) {
         scrollButton.disable()
         top.disable()
         side.disable()
-
-        thread(start = true) {
-            while (true) {
-                updateMissions()
-                Thread.sleep(1000)
-            }
-        }
     }
 
     override fun onEnable() {
         top.enable()
         scroll.enable()
         scrollButton.enable()
+        updateMissions()
 
         missionTexts.forEach { mission -> mission.enable() }
         missionBGs.forEach { mission -> mission.enable() }

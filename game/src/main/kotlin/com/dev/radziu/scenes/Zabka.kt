@@ -20,7 +20,6 @@ const val ZABKA_SCENE = "zabka_scene"
 
 @Suppress("unused")
 class Zabka : GameScene(ZABKA_SCENE) {
-    private var musicLoop = soundManger.createSound("loop", "/scenes/sounds/loop.wav")
     private var player = createObject(PLAYER_OBJECT, Player::class)
     private var hud = createObject(HUD_NAME, HUD::class)
     private var isFirstTime = false
@@ -80,8 +79,6 @@ class Zabka : GameScene(ZABKA_SCENE) {
     }
 
     override fun onEnable() {
-        musicLoop.fadeIn(4000, 0.1f, 0.7f) { volume -> musicLoop.loop(volume) }
-
         if (!isFirstTime) utils.waitWithoutBlocking(500) {
             eventManager.emit(OpenNote(i18n.T("note.shop_note")))
             isFirstTime = true
@@ -89,10 +86,6 @@ class Zabka : GameScene(ZABKA_SCENE) {
 
         val targetCenter = if (timeManager.hour in 6..22) workPosition else pausePosition
         employee.setAtCenterOfPoint(targetCenter[0], targetCenter[1])
-    }
-
-    override fun onDisable() {
-        musicLoop.fadeOut(1000)
     }
 
     override fun update() {

@@ -11,6 +11,7 @@ import main.kotlin.com.dev.radziu.scenes.DORMITORY_SCENE
 import main.kotlin.com.dev.radziu.services.gameManager
 import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.input
+import main.kotlin.com.dev.radziu.services.soundMixer
 
 class Dormitory(name: String, scene: GameScene) : GameObject(name, scene) {
     private var player: Player? = null
@@ -42,6 +43,7 @@ class Dormitory(name: String, scene: GameScene) : GameObject(name, scene) {
 
         speakModule.displayDefault(i18n.T("unique.enterBursa"), 250)
         if (inputManager.onPress(input.action) && getDistanceTo(player!!) <= 250) {
+            soundMixer.playDoorSound()
             val sceneBursa = sceneManager.getSceneByName(DORMITORY_SCENE)
             sceneBursa?.enable()
             sceneBursa?.mainCamera?.enable()

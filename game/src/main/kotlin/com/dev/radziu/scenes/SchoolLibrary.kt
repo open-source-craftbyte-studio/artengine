@@ -17,7 +17,6 @@ const val SCHOOL_LIBRARY = "school_library_scene"
 
 @Suppress("unused")
 class SchoolLibrary : GameScene(SCHOOL_LIBRARY) {
-    private val musicLoop = soundManger.createSound("loop", "/scenes/sounds/loop.wav")
     private val player = createObject(PLAYER_OBJECT, Player::class)
     private val hud = createObject(HUD_NAME, HUD::class)
     private val door = createObject("door", Door::class)
@@ -87,14 +86,6 @@ class SchoolLibrary : GameScene(SCHOOL_LIBRARY) {
         if (book.isEnabled() && ((mission4 == null || mission4.done) || playerEquipment.isBookPicked)) {
             book.disable()
         }
-    }
-
-    override fun onEnable() {
-        musicLoop.fadeIn(4000, 0.1f, 0.7f) { volume -> musicLoop.loop(volume) }
-    }
-
-    override fun onDisable() {
-        musicLoop.fadeOut(1000)
     }
 
     fun save(fileName: String) {}

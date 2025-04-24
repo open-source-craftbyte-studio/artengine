@@ -11,6 +11,7 @@ import main.kotlin.com.dev.radziu.scenes.CITY_SCENE
 import main.kotlin.com.dev.radziu.services.gameManager
 import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.input
+import main.kotlin.com.dev.radziu.services.soundMixer
 
 class Door(name: String, scene: GameScene) : GameObject(name, scene) {
     private var player: Player? = null
@@ -24,6 +25,9 @@ class Door(name: String, scene: GameScene) : GameObject(name, scene) {
             92,
             1,
         )
+
+        physics.enabled = true
+        physics.static = true
     }
 
     override fun update() {
@@ -36,11 +40,11 @@ class Door(name: String, scene: GameScene) : GameObject(name, scene) {
         speakModule.displayDefault(i18n.T("unique.pressFToEnter"), 30, 0.0, +50.0)
 
         if (getDistanceTo(player!!, 0.0, +50.0) <= 30 && inputManager.onPress(input.action)) {
+            soundMixer.playDoorSound()
             val scene = sceneManager.getSceneByName(directionScene)
             scene?.enable()
             scene?.mainCamera?.enable()
             gameManager.currentScene = directionScene
-
             assignedGameScene.disable()
         }
     }

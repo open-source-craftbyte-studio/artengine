@@ -17,7 +17,6 @@ const val SCHOOL_PROGRAMMING_LAB = "school_programming_scene"
 
 @Suppress("unused")
 class SchoolProgrammingLab : GameScene(SCHOOL_PROGRAMMING_LAB) {
-    private val musicLoop = soundManger.createSound("loop", "/scenes/sounds/loop.wav")
     private val hud = createObject(HUD_NAME, HUD::class)
     private val card = createObject("card", Card::class)
     private val teacher = createObject("teacher", BelferProgramming::class)
@@ -48,16 +47,11 @@ class SchoolProgrammingLab : GameScene(SCHOOL_PROGRAMMING_LAB) {
     }
 
     override fun onEnable() {
-        musicLoop.fadeIn(4000, 0.1f, 0.7f) { volume -> musicLoop.loop(volume) }
         val targetStudentCenter = if (timeManager.day >= 5 || timeManager.hour !in 8..16) pausePosition else workStudentPosition
         val targetTeacherCenter = if (timeManager.day >= 5 || timeManager.hour !in 8..16) pausePosition else workTeacherPosition
 
         teacher.setAtCenterOfPoint(targetTeacherCenter[0], targetTeacherCenter[1])
         student.setAtCenterOfPoint(targetStudentCenter[0], targetStudentCenter[1])
-    }
-
-    override fun onDisable() {
-        musicLoop.fadeOut(1000)
     }
 
     override fun update() {

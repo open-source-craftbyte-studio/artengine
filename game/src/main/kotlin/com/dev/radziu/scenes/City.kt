@@ -22,7 +22,6 @@ const val CITY_SCENE = "city_scene"
 
 @Suppress("unused")
 class City : GameScene(CITY_SCENE) {
-    private var musicLoop = soundManger.createSound("loop", "/scenes/sounds/loop.wav")
     private var player = createObject(PLAYER_OBJECT, Player::class)
     private var hobo = createObject("Hobo", Hobo::class)
     private var hud = createObject(HUD_NAME, HUD::class)
@@ -68,8 +67,6 @@ class City : GameScene(CITY_SCENE) {
     }
 
     override fun onEnable() {
-        musicLoop.fadeIn(4000, 0.1f, 0.7f) { volume -> musicLoop.loop(volume) }
-
         if (!isFirstTime) utils.waitWithoutBlocking(500) {
             eventManager.emit(OpenNote(i18n.T("note.welcome")))
             isFirstTime = true
@@ -77,10 +74,6 @@ class City : GameScene(CITY_SCENE) {
 
         val targetCenter = if (timeManager.hour in 17..23 || timeManager.hour in 0..4) workPosition else pausePosition
         hobo.setAtCenterOfPoint(targetCenter[0], targetCenter[1])
-    }
-
-    override fun onDisable() {
-        musicLoop.fadeOut(1000)
     }
 
     override fun earlyUpdate() {

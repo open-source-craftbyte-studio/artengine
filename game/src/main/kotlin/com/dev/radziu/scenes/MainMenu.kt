@@ -2,7 +2,6 @@ package main.kotlin.com.dev.radziu.scenes
 
 import com.dev.radziu.game
 import com.dev.radziu.graphics.gameCanvas
-import com.dev.radziu.managers.KEY
 import com.dev.radziu.managers.inputManager
 import com.dev.radziu.managers.sceneManager
 import com.dev.radziu.types.GameScene
@@ -22,6 +21,7 @@ import main.kotlin.com.dev.radziu.services.gameManager
 import main.kotlin.com.dev.radziu.services.input
 import main.kotlin.com.dev.radziu.services.learningManager
 import main.kotlin.com.dev.radziu.services.missionManager
+import main.kotlin.com.dev.radziu.services.soundMixer
 import main.kotlin.com.dev.radziu.services.playerEquipment
 import main.kotlin.com.dev.radziu.services.playerStats
 import main.kotlin.com.dev.radziu.services.saveManager
@@ -35,7 +35,7 @@ const val MAIN_MENU_SCENE = "main_menu_scene"
 
 @Suppress("unused")
 class MainMenu : GameScene(MAIN_MENU_SCENE) {
-    private val musicLoop = soundManger.createSound("loop", "/scenes/sounds/ambient.wav")
+
     private var isSaveMenuOn = false
     private var isSettingsMenuOn = false
 
@@ -109,7 +109,6 @@ class MainMenu : GameScene(MAIN_MENU_SCENE) {
             }
         }
 
-
         yOffset -= height + space
         save3.disable()
         lang.disable()
@@ -137,11 +136,13 @@ class MainMenu : GameScene(MAIN_MENU_SCENE) {
     }
 
     override fun onEnable() {
-        musicLoop.fadeIn(4000, 0.1f, 0.7f) { volume -> musicLoop.loop(volume) }
+        soundMixer.playMainMenuMusic()
+        soundMixer.stopGameMusic()
     }
 
     override fun onDisable() {
-        musicLoop.fadeOut(1000)
+        soundMixer.stopMainMenuMusic()
+        soundMixer.playGameMusic()
     }
 
     fun changeSettingsContextStatus() {

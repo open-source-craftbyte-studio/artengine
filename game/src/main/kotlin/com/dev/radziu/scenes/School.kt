@@ -26,7 +26,6 @@ data class StaticBatch(
 
 @Suppress("unused")
 class School : GameScene(SCHOOL_SCENE) {
-    private val musicLoop = soundManger.createSound("loop", "/scenes/sounds/loop.wav")
     private val player = createObject(PLAYER_OBJECT, Player::class)
     private val hud = createObject(HUD_NAME, HUD::class)
     private var isFirstTime = false
@@ -78,8 +77,6 @@ class School : GameScene(SCHOOL_SCENE) {
     }
 
     override fun onEnable() {
-        musicLoop.fadeIn(4000, 0.1f, 0.7f) { volume -> musicLoop.loop(volume) }
-
         if (!isFirstTime) utils.waitWithoutBlocking(500) {
             isFirstTime = true
             eventManager.emit(OpenNote(i18n.T("note.school_note")))
@@ -87,10 +84,6 @@ class School : GameScene(SCHOOL_SCENE) {
 
         val targetCenter = if (timeManager.day >= 5 || timeManager.hour !in 8..16) pausePosition else workPosition
         rector.setAtCenterOfPoint(targetCenter[0], targetCenter[1])
-    }
-
-    override fun onDisable() {
-        musicLoop.fadeOut(1000)
     }
 
     override fun update() {

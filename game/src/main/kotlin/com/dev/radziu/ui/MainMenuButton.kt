@@ -89,7 +89,7 @@ class MainMenuButton(name: String, scene: GameScene) : GameObject(name, scene) {
     ) {
         textKey = textValue
 
-        var button = text as Button
+        val button = text as Button
         button.textValue = i18n.T(textKey)
 
         this.height = newHeight
@@ -100,7 +100,7 @@ class MainMenuButton(name: String, scene: GameScene) : GameObject(name, scene) {
     fun save(fileName: String, prefix: String) {}
     fun load(fileName: String, prefix: String) {}
     fun reloadLang() {
-        var button = text as Button
+        val button = text as Button
         button.textValue = i18n.T(textKey)
     }
 }

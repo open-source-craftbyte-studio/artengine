@@ -23,7 +23,7 @@ open class GameScene(val name: String) {
     var backgroundImage: String? = null
 
     val gameObjects: ConcurrentLinkedQueue<GameObject> = ConcurrentLinkedQueue()
-    val soundManger = SoundManager()
+    val soundManager = SoundManager()
 
     init {
         cameraManager.addGameCamera(mainCamera)
