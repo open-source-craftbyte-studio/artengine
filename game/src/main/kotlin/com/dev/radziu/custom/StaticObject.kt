@@ -10,7 +10,7 @@ class StaticObject(name: String, scene: GameScene) : GameObject(name, scene) {
         physics.bounciness = 0.1
         physics.mass = 1.0
         physics.gravity = 0.0
-        physics.friction = 0.99
+        physics.friction = 0.2
     }
 
     fun loadSprite(path: String, xSize: Int, ySize: Int, zIndex: Int = 0) {

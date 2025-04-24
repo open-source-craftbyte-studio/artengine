@@ -5,7 +5,7 @@ import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.objects.peoples.PLAYER_OBJECT
 import main.kotlin.com.dev.radziu.objects.peoples.Player
-import main.kotlin.com.dev.radziu.objects.SchoolDoor
+import main.kotlin.com.dev.radziu.objects.Door
 import main.kotlin.com.dev.radziu.custom.StaticObject
 import main.kotlin.com.dev.radziu.scenes.SCHOOL_SCENE
 import java.util.Timer
@@ -13,7 +13,6 @@ import java.util.TimerTask
 import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
-import kotlin.reflect.KClass
 
 var utils = Utils()
 
@@ -73,7 +72,7 @@ class Utils {
             scene.mainCamera.getRightPosition() -50,
         )
 
-        val door = scene.createObject("door", SchoolDoor::class)
+        val door = scene.createObject("door", Door::class)
         door.setAtCenterOfPoint(center.first + 700, center.second + 300)
         door.directionScene = SCHOOL_SCENE
 

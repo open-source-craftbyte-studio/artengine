@@ -21,7 +21,7 @@ class SpeakModule(val parent: GameObject) {
         isSpeechBubbleActive = false
     }
 
-    fun displayDefault(text: String, distance: Int = 200) {
+    fun displayDefault(text: String, distance: Int = 200, offsetX: Double = 0.0, offsetY: Double = 0.0) {
         val now = System.currentTimeMillis()
         if (now - lastSpeakUpdate < 500) return
         lastSpeakUpdate = now
@@ -31,7 +31,7 @@ class SpeakModule(val parent: GameObject) {
             return
         }
 
-        if (parent.getDistanceTo(player!!) <= distance) speak(text)
+        if (parent.getDistanceTo(player!!, offsetX, offsetY) <= distance) speak(text)
         else stopSpeak()
     }
 

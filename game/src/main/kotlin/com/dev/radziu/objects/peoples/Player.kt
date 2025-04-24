@@ -25,7 +25,7 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
     private var levelUpHandler: ((PlayerGainedLevel) -> Unit)? = null
     private var learnedHandler: ((PlayerLearned) -> Unit)? = null
 
-    private val force = 20000.0
+    private val force = 60000.0
     private val velocityCap = 30f
     private val speedMultiple = 2
 
@@ -51,7 +51,7 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
         physics.bounciness = 1.0
         physics.mass = 100.0
         physics.gravity = 0.0
-        physics.friction = 0.3
+        physics.friction = 0.001
 
         width = 50
         height = 4
@@ -165,10 +165,7 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
     override fun update() {
         if (controlManager.isBusy(assignedGameScene)) return
 
-        var calcForce = force
-        if (inputManager.isPressed(input.sprint)) {
-            calcForce *= speedMultiple
-        }
+        val calcForce = if (inputManager.isPressed(input.sprint)) force * speedMultiple else force
 
         if (inputManager.isPressed(input.moveForward)) {
             physics.addForce(0.0, -calcForce)

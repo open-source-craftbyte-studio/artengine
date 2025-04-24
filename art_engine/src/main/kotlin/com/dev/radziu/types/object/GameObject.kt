@@ -142,9 +142,9 @@ open class GameObject(
         y = yAxis
     }
 
-    fun getDistanceTo(gameObject: GameObject): Double {
-        val thisCenterX = this.x + this.width / 2
-        val thisCenterY = this.y + this.height / 2
+    fun getDistanceTo(gameObject: GameObject, offsetX: Double = 0.0, offsetY: Double = 0.0): Double {
+        val thisCenterX = this.x + offsetX + this.width / 2
+        val thisCenterY = this.y + offsetY + this.height / 2
         val playerCenterX = gameObject.x + gameObject.width / 2
         val playerCenterY = gameObject.y + gameObject.height / 2
 

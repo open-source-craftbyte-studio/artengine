@@ -56,7 +56,7 @@ class School : GameScene(SCHOOL_SCENE) {
             Triple("Door3", SCHOOL_PROGRAMMING_LAB, 500.0),
             Triple("Door4", SCHOOL_DESIGN_LAB, 600.0)
         ).forEach { (name, direction, xOffset) ->
-            createObject(name, SchoolDoor::class).apply {
+            createObject(name, Door::class).apply {
                 directionScene = direction
                 setAtCenterOfPoint(center.first + xOffset, center.second - 300)
             }

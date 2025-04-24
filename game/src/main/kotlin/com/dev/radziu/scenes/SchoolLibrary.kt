@@ -20,7 +20,7 @@ class SchoolLibrary : GameScene(SCHOOL_LIBRARY) {
     private val musicLoop = soundManger.createSound("loop", "/scenes/sounds/loop.wav")
     private val player = createObject(PLAYER_OBJECT, Player::class)
     private val hud = createObject(HUD_NAME, HUD::class)
-    private val door = createObject("door", SchoolDoor::class)
+    private val door = createObject("door", Door::class)
     private val board = createObject("designBoard", DesignBoard::class)
     private val book = createObject("book", Book::class)
 

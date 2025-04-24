@@ -15,6 +15,7 @@ import main.kotlin.com.dev.radziu.services.input
 class Door(name: String, scene: GameScene) : GameObject(name, scene) {
     private var player: Player? = null
     private var speakModule = SpeakModule(this)
+    var directionScene: String = CITY_SCENE
 
     init {
         sprite.set(
@@ -31,12 +32,14 @@ class Door(name: String, scene: GameScene) : GameObject(name, scene) {
             return
         }
 
-        speakModule.displayDefault(i18n.T("unique.pressFToReturn"), 100)
-        if (inputManager.onPress(input.action) && getDistanceTo(player!!) <= 100) {
-            val sceneCity = sceneManager.getSceneByName(CITY_SCENE)
-            sceneCity?.enable()
-            sceneCity?.mainCamera?.enable()
-            gameManager.currentScene = CITY_SCENE
+        speakModule.speechBubble.setAtTopOfPoint(x + 20, y)
+        speakModule.displayDefault(i18n.T("unique.pressFToEnter"), 30, 0.0, +50.0)
+
+        if (getDistanceTo(player!!, 0.0, +50.0) <= 30 && inputManager.onPress(input.action)) {
+            val scene = sceneManager.getSceneByName(directionScene)
+            scene?.enable()
+            scene?.mainCamera?.enable()
+            gameManager.currentScene = directionScene
 
             assignedGameScene.disable()
         }

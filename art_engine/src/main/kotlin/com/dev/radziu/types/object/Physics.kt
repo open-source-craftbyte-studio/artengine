@@ -2,6 +2,7 @@ package com.dev.radziu.types.`object`
 
 import com.dev.radziu.game
 import java.util.concurrent.ConcurrentLinkedQueue
+import kotlin.math.pow
 
 @Suppress("unused")
 class Physics(private val parent: GameObject) {
@@ -22,18 +23,19 @@ class Physics(private val parent: GameObject) {
     fun updatePhysics() {
         if (!enabled || static) return
 
-        velocityY += gravity * mass
+        velocityY += gravity * mass * game.deltaTime
 
-        velocityX *= friction
-        velocityY *= friction
+        val effectiveFriction = friction.pow(game.deltaTime)
+        velocityX *= effectiveFriction
+        velocityY *= effectiveFriction
 
         parent.x += velocityX * game.deltaTime
         parent.y += velocityY * game.deltaTime
     }
 
     fun addForce(forceX: Double, forceY: Double) {
-        velocityX += forceX / mass
-        velocityY += forceY / mass
+        velocityX += (forceX / mass) * game.deltaTime
+        velocityY += (forceY / mass) * game.deltaTime
     }
 
     private fun isColliding(other: GameObject): Boolean {

@@ -60,7 +60,7 @@ class City : GameScene(CITY_SCENE) {
             center.first + 500,
         )
 
-        val size = utils.scaleToHeight(0.2f, 394, 285)
+        val size = utils.scaleToHeight(0.15f, 394, 285)
         val rock = createObject("rock", StaticObject::class)
         rock.loadSprite("/static/rock.png", size.first, size.second)
         rock.setAtCenterOfPoint(center.first - 200, center.second + 390)
