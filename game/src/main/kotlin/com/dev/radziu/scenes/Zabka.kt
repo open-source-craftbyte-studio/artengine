@@ -25,6 +25,8 @@ class Zabka : GameScene(ZABKA_SCENE) {
     private var hud = createObject(HUD_NAME, HUD::class)
     private var isFirstTime = false
     private var employee = createObject("employee", Employee::class, 200.0, 500.0)
+    private var workPosition = listOf(0.0, 0.0)
+    private var pausePosition = listOf(0.0, 0.0)
 
     override fun onInit() {
         backgroundImage = "/scenes/backgrounds/frogBG.png"
@@ -59,6 +61,9 @@ class Zabka : GameScene(ZABKA_SCENE) {
             }
         }
 
+        workPosition = listOf(200.0, 500.0)
+        pausePosition = listOf(-400.0, 500.0)
+
         val staticObjects = listOf(
             Triple("/static/chips.png", utils.scaleToHeight(1.7f, 380, 491), Pair(0.0, 0.0)),
             Triple("/static/chips.png", utils.scaleToHeight(1.7f, 380, 491), Pair(400.0, 0.0)),
@@ -81,6 +86,9 @@ class Zabka : GameScene(ZABKA_SCENE) {
             eventManager.emit(OpenNote(i18n.T("note.shop_note")))
             isFirstTime = true
         }
+
+        val targetCenter = if (timeManager.hour in 6..22) workPosition else pausePosition
+        employee.setAtCenterOfPoint(targetCenter[0], targetCenter[1])
     }
 
     override fun onDisable() {
@@ -88,11 +96,13 @@ class Zabka : GameScene(ZABKA_SCENE) {
     }
 
     override fun update() {
-        if (timeManager.hour in 6..22) {
-            if (!employee.isEnabled()) employee.enable()
-        } else {
-            if (employee.isEnabled()) employee.disable()
-        }
+        val targetCenter = if (timeManager.hour in 6..22) workPosition else pausePosition
+        utils.moveWithSpeedToCenter(
+            employee,
+            targetCenter[0],
+            targetCenter[1],
+            200.0,
+        )
     }
 
     fun save(fileName: String) {

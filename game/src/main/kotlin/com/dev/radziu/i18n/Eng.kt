@@ -76,6 +76,9 @@ class Eng: Lang() {
             "programming_material" to "programming material learned: ",
             "design_material" to "design material learned: ",
             "esc_to_close" to "( press ESC to close )",
+            "hungry" to "I'm too hungry to study",
+            "sleep_brokiee" to "I can't afford breakfast today",
+            "finish_exam" to "I have to complete the exam first"
         )
 
         translations["days"] = mapOf(

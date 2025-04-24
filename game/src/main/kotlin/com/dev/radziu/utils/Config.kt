@@ -33,6 +33,11 @@ data class Config(
 
     val pcMission1RequiredLvl: Int,
     val pcMission2RequiredLvl: Int,
+
+    val breakfastPrice: Float,
+
+    val minMaxExamThresholds: List<Pair<Int, Int>>,
+    val energyToLearn: Float,
 )
 
 val config = Config(
@@ -68,5 +73,14 @@ val config = Config(
 
     pcMission1RequiredLvl = 7,
     pcMission2RequiredLvl = 13,
+
+    breakfastPrice = 30f,
+
+    minMaxExamThresholds = listOf(
+        30 to 50,
+        50 to 80,
+        80 to 100,
+    ),
+    energyToLearn = 35f
 )
 

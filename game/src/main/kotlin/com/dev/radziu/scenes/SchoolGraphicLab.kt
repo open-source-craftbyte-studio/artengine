@@ -17,7 +17,10 @@ class SchoolGraphicLabLab : GameScene(SCHOOL_GRAPHIC_LAB) {
     private var musicLoop = soundManger.createSound("loop", "/scenes/sounds/loop.wav")
     private var hud = createObject(HUD_NAME, HUD::class)
     private var teacher = createObject("teacher", BelferGraphic::class)
-    private var anastazja = createObject("anastazja", Anastazja::class)
+    private var student = createObject("anastazja", Anastazja::class)
+    private var pausePosition = listOf(0.0, 0.0)
+    private var workStudentPosition = listOf(0.0, 0.0)
+    private var workTeacherPosition = listOf(0.0, 0.0)
 
     override fun onInit() {
         utils.spawnClasRoom(
@@ -31,12 +34,18 @@ class SchoolGraphicLabLab : GameScene(SCHOOL_GRAPHIC_LAB) {
         pc.secondMissionId = "3"
         pc.i18nPrefix = "pc"
 
-        teacher.setAtCenterOfPoint(center.first + 600, center.second - 200)
-        anastazja.setAtCenterOfPoint(center.first -140, center.second - 30)
+        workStudentPosition = listOf(center.first - 140, center.second - 30)
+        workTeacherPosition = listOf(center.first + 600, center.second - 200)
+        pausePosition = listOf(center.first + 1000, center.second + 1000)
     }
 
     override fun onEnable() {
         musicLoop.fadeIn(4000, 0.1f, 0.7f) { volume -> musicLoop.loop(volume) }
+        val targetStudentCenter = if (timeManager.day >= 5 || timeManager.hour !in 8..16) pausePosition else workStudentPosition
+        val targetTeacherCenter = if (timeManager.day >= 5 || timeManager.hour !in 8..16) pausePosition else workTeacherPosition
+
+        teacher.setAtCenterOfPoint(targetTeacherCenter[0], targetTeacherCenter[1])
+        student.setAtCenterOfPoint(targetStudentCenter[0], targetStudentCenter[1])
     }
 
     override fun onDisable() {
@@ -44,13 +53,22 @@ class SchoolGraphicLabLab : GameScene(SCHOOL_GRAPHIC_LAB) {
     }
 
     override fun update() {
-        if (timeManager.hour in 8..16) {
-            if (!teacher.isEnabled()) teacher.enable()
-            if (!anastazja.isEnabled()) anastazja.enable()
-        } else {
-            if (teacher.isEnabled()) teacher.disable()
-            if (anastazja.isEnabled()) anastazja.disable()
-        }
+        val targetStudentCenter = if (timeManager.day >= 5 || timeManager.hour !in 8..16) pausePosition else workStudentPosition
+        val targetTeacherCenter = if (timeManager.day >= 5 || timeManager.hour !in 8..16) pausePosition else workTeacherPosition
+
+        utils.moveWithSpeedToCenter(
+            student,
+            targetStudentCenter[0],
+            targetStudentCenter[1],
+            200.0,
+        )
+
+        utils.moveWithSpeedToCenter(
+            teacher,
+            targetTeacherCenter[0],
+            targetTeacherCenter[1],
+            200.0,
+        )
     }
 
     fun save(fileName: String) {}

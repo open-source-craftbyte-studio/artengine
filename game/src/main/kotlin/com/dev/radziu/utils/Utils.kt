@@ -1,5 +1,6 @@
 package main.kotlin.com.dev.radziu.utils
 
+import com.dev.radziu.game
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.objects.peoples.PLAYER_OBJECT
@@ -9,7 +10,9 @@ import main.kotlin.com.dev.radziu.custom.StaticObject
 import main.kotlin.com.dev.radziu.scenes.SCHOOL_SCENE
 import java.util.Timer
 import java.util.TimerTask
+import kotlin.math.min
 import kotlin.math.roundToInt
+import kotlin.math.sqrt
 import kotlin.reflect.KClass
 
 var utils = Utils()
@@ -102,6 +105,26 @@ class Utils {
                 setAtCenterOfPoint(center.first + offset.first, center.second + offset.second)
             }
         }
+    }
 
+    fun moveWithSpeedToCenter(
+        entity: GameObject,
+        targetCenterX: Double,
+        targetCenterY: Double,
+        speed: Double
+    ) {
+        val targetX = targetCenterX - entity.width / 2.0
+        val targetY = targetCenterY - entity.height / 2.0
+
+        val dx = targetX - entity.x
+        val dy = targetY - entity.y
+        val dist = sqrt(dx * dx + dy * dy)
+
+        if (dist > 1.0) {
+            val maxStep = speed * game.deltaTime
+            val t = min(1.0, maxStep / dist)
+            entity.x += dx * t
+            entity.y += dy * t
+        }
     }
 }

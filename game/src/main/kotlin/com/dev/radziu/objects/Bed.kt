@@ -7,6 +7,7 @@ import main.kotlin.com.dev.radziu.objects.peoples.PLAYER_OBJECT
 import main.kotlin.com.dev.radziu.objects.peoples.Player
 import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.input
+import main.kotlin.com.dev.radziu.services.playerEquipment
 import main.kotlin.com.dev.radziu.services.playerStats
 import main.kotlin.com.dev.radziu.services.timeManager
 import main.kotlin.com.dev.radziu.ui.hud.HUD
@@ -43,14 +44,21 @@ class Bed(name: String, scene: GameScene) : GameObject(name, scene) {
             return
         }
 
-        if (getDistanceTo(player!!) <= 200) {
+        if (inputManager.onPress(input.action) && getDistanceTo(player!!) <= 200) {
             handleSleep()
         }
     }
 
     private fun handleSleep() {
-        if (!inputManager.onPress(input.action)) return
         (assignedGameScene.getGameObject(HUD_NAME) as HUD).startTransition(i18n.T("unique.sleeping")) {
+            if (config.breakfastPrice <= playerEquipment.cash) {
+                playerStats.isHungry = false
+                playerEquipment.spendCash(config.breakfastPrice)
+            } else {
+                playerStats.isHungry = true
+                player!!.spawnSpeechBubble(i18n.T("unique.sleep_brokiee"))
+            }
+
             timeManager.advanceDate()
             playerStats.fullRefillEnergy()
             timeManager.hour = config.sleepTillHour

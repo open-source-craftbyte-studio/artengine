@@ -72,6 +72,9 @@ class Pl: Lang() {
             "programming_material" to "Poznane materiały programistyczne: ",
             "design_material" to "Poznane materiały desginerskie: ",
             "esc_to_close" to "( naciśnij ESC by zamknąć )",
+            "hungry" to "Jestem zbyt głodny by się uczyć",
+            "sleep_brokiee" to "Nie stać mnie na dzisiejsze śniadanie",
+            "finish_exam" to "Muszę ukończyć egzamin najpierw"
         )
 
         translations["days"] = mapOf(

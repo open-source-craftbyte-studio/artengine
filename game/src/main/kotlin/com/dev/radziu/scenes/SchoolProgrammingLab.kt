@@ -21,7 +21,10 @@ class SchoolProgrammingLab : GameScene(SCHOOL_PROGRAMMING_LAB) {
     private val hud = createObject(HUD_NAME, HUD::class)
     private val card = createObject("card", Card::class)
     private val teacher = createObject("teacher", BelferProgramming::class)
-    private val dorian = createObject("dorian", Dorian::class)
+    private val student = createObject("dorian", Dorian::class)
+    private var pausePosition = listOf(0.0, 0.0)
+    private var workStudentPosition = listOf(0.0, 0.0)
+    private var workTeacherPosition = listOf(0.0, 0.0)
 
     override fun onInit() {
         utils.spawnClasRoom(
@@ -30,8 +33,9 @@ class SchoolProgrammingLab : GameScene(SCHOOL_PROGRAMMING_LAB) {
         )
 
         val center = mainCamera.getCenterPoint()
-        teacher.setAtCenterOfPoint(center.first + 600, center.second - 200)
-        dorian.setAtCenterOfPoint(center.first -140, center.second - 30)
+        workStudentPosition = listOf(center.first - 140, center.second - 30)
+        workTeacherPosition = listOf(center.first + 600, center.second - 200)
+        pausePosition = listOf(center.first + 1000, center.second + 1000)
 
         val pc = createObject(PC_STRING, PC::class, center.first + -750.0 - 40, center.second - 230)
         pc.firstMissionId = "5"
@@ -41,6 +45,19 @@ class SchoolProgrammingLab : GameScene(SCHOOL_PROGRAMMING_LAB) {
         card.x = center.first + 350
         card.y = center.second - 200
         card.baseY = card.y
+    }
+
+    override fun onEnable() {
+        musicLoop.fadeIn(4000, 0.1f, 0.7f) { volume -> musicLoop.loop(volume) }
+        val targetStudentCenter = if (timeManager.day >= 5 || timeManager.hour !in 8..16) pausePosition else workStudentPosition
+        val targetTeacherCenter = if (timeManager.day >= 5 || timeManager.hour !in 8..16) pausePosition else workTeacherPosition
+
+        teacher.setAtCenterOfPoint(targetTeacherCenter[0], targetTeacherCenter[1])
+        student.setAtCenterOfPoint(targetStudentCenter[0], targetStudentCenter[1])
+    }
+
+    override fun onDisable() {
+        musicLoop.fadeOut(1000)
     }
 
     override fun update() {
@@ -53,21 +70,22 @@ class SchoolProgrammingLab : GameScene(SCHOOL_PROGRAMMING_LAB) {
             card.disable()
         }
 
-        if (timeManager.hour in 8..16) {
-            if (!teacher.isEnabled()) teacher.enable()
-            if (!dorian.isEnabled()) dorian.enable()
-        } else {
-            if (teacher.isEnabled()) teacher.disable()
-            if (dorian.isEnabled()) dorian.disable()
-        }
-    }
+        val targetStudentCenter = if (timeManager.day >= 5 || timeManager.hour !in 8..16) pausePosition else workStudentPosition
+        val targetTeacherCenter = if (timeManager.day >= 5 || timeManager.hour !in 8..16) pausePosition else workTeacherPosition
 
-    override fun onEnable() {
-        musicLoop.fadeIn(4000, 0.1f, 0.7f) { volume -> musicLoop.loop(volume) }
-    }
+        utils.moveWithSpeedToCenter(
+            student,
+            targetStudentCenter[0],
+            targetStudentCenter[1],
+            200.0,
+        )
 
-    override fun onDisable() {
-        musicLoop.fadeOut(1000)
+        utils.moveWithSpeedToCenter(
+            teacher,
+            targetTeacherCenter[0],
+            targetTeacherCenter[1],
+            200.0,
+        )
     }
 
     fun save(fileName: String) {}

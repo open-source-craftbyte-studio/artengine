@@ -26,11 +26,13 @@ data class StaticBatch(
 
 @Suppress("unused")
 class School : GameScene(SCHOOL_SCENE) {
-    private var musicLoop = soundManger.createSound("loop", "/scenes/sounds/loop.wav")
-    private var player = createObject(PLAYER_OBJECT, Player::class)
-    private var hud = createObject(HUD_NAME, HUD::class)
+    private val musicLoop = soundManger.createSound("loop", "/scenes/sounds/loop.wav")
+    private val player = createObject(PLAYER_OBJECT, Player::class)
+    private val hud = createObject(HUD_NAME, HUD::class)
     private var isFirstTime = false
-    private var rector = createObject("Rector", Rector::class)
+    private val rector = createObject("Rector", Rector::class)
+    private var workPosition = listOf(0.0, 0.0)
+    private var pausePosition = listOf(0.0, 0.0)
 
     override fun onInit() {
         backgroundImage = "/scenes/backgrounds/schoolBG.png"
@@ -41,11 +43,12 @@ class School : GameScene(SCHOOL_SCENE) {
             mainCamera.getTopPosition() + 100,
             mainCamera.getBottomPosition(),
             mainCamera.getLeftPosition(),
-            mainCamera.getRightPosition() -50,
+            mainCamera.getRightPosition() - 50,
         )
 
         createObject("Door", Door::class).setAtCenterOfPoint(center.first + 700, center.second + 300)
-        rector.setAtCenterOfPoint(center.first - 550, center.second + 200)
+        workPosition = listOf(center.first - 550, center.second + 200)
+        pausePosition = listOf(center.first - 1000, center.second + 200)
 
         listOf(
             Triple("Door1", SCHOOL_LIBRARY, -600.0),
@@ -81,6 +84,9 @@ class School : GameScene(SCHOOL_SCENE) {
             isFirstTime = true
             eventManager.emit(OpenNote(i18n.T("note.school_note")))
         }
+
+        val targetCenter = if (timeManager.day >= 5 || timeManager.hour !in 8..16) pausePosition else workPosition
+        rector.setAtCenterOfPoint(targetCenter[0], targetCenter[1])
     }
 
     override fun onDisable() {
@@ -88,21 +94,21 @@ class School : GameScene(SCHOOL_SCENE) {
     }
 
     override fun update() {
-        if (timeManager.hour in 8..16) {
-            if (!rector.isEnabled()) rector.enable()
-        } else {
-            if (rector.isEnabled()) rector.disable()
-        }
+        val targetCenter = if (timeManager.day >= 5 || timeManager.hour !in 8..16) pausePosition else workPosition
+
+        utils.moveWithSpeedToCenter(
+            rector,
+            targetCenter[0],
+            targetCenter[1],
+            200.0,
+        )
     }
 
     fun save(fileName: String) {
         saveManager.saveData(fileName, "scenes.${name}.isFirstTime", isFirstTime.toString())
-        println(isFirstTime.toString())
     }
 
     fun load(fileName: String) {
         isFirstTime = saveManager.loadData(fileName, "scenes.${name}.isFirstTime") == "true"
-        println(saveManager.loadData(fileName, "scenes.${name}.isFirstTime") == "true")
-        println(isFirstTime)
     }
 }

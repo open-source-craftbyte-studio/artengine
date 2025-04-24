@@ -10,14 +10,11 @@ import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.input
 import main.kotlin.com.dev.radziu.services.learningManager
 import main.kotlin.com.dev.radziu.services.missionManager
+import main.kotlin.com.dev.radziu.utils.config
 
 open class Teacher(name: String, scene: GameScene): GameObject(name, scene) {
     internal var player: Player? = null
-    val minMaxPairs = listOf(
-        30 to 50,
-        50 to 80,
-        80 to 100,
-    )
+    val minMaxPairs = config.minMaxExamThresholds
 
     internal var speakModule = SpeakModule(this)
     var examText = ""
@@ -78,7 +75,7 @@ open class Teacher(name: String, scene: GameScene): GameObject(name, scene) {
                 }
             }
         } else {
-            val currentText = "${i18n.T("unique.teacher_no_exam")} $current/($min-$max)"
+            val currentText = "${i18n.T("unique.teacher_no_exam")} $current/($min - $max)"
             if (examText != currentText) {
                 examText = currentText
                 speakModule.speak(examText)
