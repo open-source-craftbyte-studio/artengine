@@ -123,8 +123,14 @@ class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
             if (inputManager.onPress(input.openJournal)) missionTracker.disable()
         } else {
             if (inputManager.onPress(input.escape)) changeMenuDisplay()
-            if (inputManager.onPress(input.openSkillTree)) closeAll{skillTree.enable()}
-            if (inputManager.onPress(input.openJournal)) closeAll{missionTracker.enable()}
+            if (inputManager.onPress(input.openSkillTree)) {
+                soundMixer.playNoteSound()
+                closeAll{skillTree.enable()}
+            }
+            if (inputManager.onPress(input.openJournal)) {
+                soundMixer.playNoteSound()
+                closeAll{missionTracker.enable()}
+            }
         }
     }
 

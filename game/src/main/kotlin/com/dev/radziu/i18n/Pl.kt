@@ -77,7 +77,8 @@ class Pl : Lang() {
             "finish_exam" to "Muszę ukończyć egzamin najpierw",
             "hobo_dev" to "Rozwinąłeś umiejętność",
             "hobo_request" to "Dej na piwo, no weź... tylko",
-            "hobo_response" to "Mam tylko kartę, sorry ziomek"
+            "hobo_response" to "Mam tylko kartę, sorry ziomek",
+            "buy_monster" to "Naciśnij F by kupić Monster'a",
         )
 
         translations["days"] = mapOf(

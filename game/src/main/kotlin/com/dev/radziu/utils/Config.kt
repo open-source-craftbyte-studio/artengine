@@ -24,6 +24,7 @@ data class Config(
     val initMinute: Int,
     val initYear: Int,
     val initMonth: Int,
+    val initDay: Int,
 
     val sleepTillHour: Int,
     val sleepTillMinute: Int,
@@ -66,6 +67,7 @@ val config = Config(
     initMinute = 40,
     initMonth = 7,
     initYear = 2024,
+    initDay = 1,
 
     sleepTillHour = 7,
     sleepTillMinute = 0,

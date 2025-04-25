@@ -47,8 +47,8 @@ class SchoolProgrammingLab : GameScene(SCHOOL_PROGRAMMING_LAB) {
     }
 
     override fun onEnable() {
-        val targetStudentCenter = if (timeManager.day >= 5 || timeManager.hour !in 8..16) pausePosition else workStudentPosition
-        val targetTeacherCenter = if (timeManager.day >= 5 || timeManager.hour !in 8..16) pausePosition else workTeacherPosition
+        val targetStudentCenter = if (timeManager.getDayOfWeekInt() >= 5 || timeManager.hour !in 8..16) pausePosition else workStudentPosition
+        val targetTeacherCenter = if (timeManager.getDayOfWeekInt() >= 5 || timeManager.hour !in 8..16) pausePosition else workTeacherPosition
 
         teacher.setAtCenterOfPoint(targetTeacherCenter[0], targetTeacherCenter[1])
         student.setAtCenterOfPoint(targetStudentCenter[0], targetStudentCenter[1])
@@ -64,8 +64,8 @@ class SchoolProgrammingLab : GameScene(SCHOOL_PROGRAMMING_LAB) {
             card.disable()
         }
 
-        val targetStudentCenter = if (timeManager.day >= 5 || timeManager.hour !in 8..16) pausePosition else workStudentPosition
-        val targetTeacherCenter = if (timeManager.day >= 5 || timeManager.hour !in 8..16) pausePosition else workTeacherPosition
+        val targetStudentCenter = if (timeManager.getDayOfWeekInt() >= 5 || timeManager.hour !in 8..16) pausePosition else workStudentPosition
+        val targetTeacherCenter = if (timeManager.getDayOfWeekInt() >= 5 || timeManager.hour !in 8..16) pausePosition else workTeacherPosition
 
         utils.moveWithSpeedToCenter(
             student,

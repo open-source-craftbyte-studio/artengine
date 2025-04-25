@@ -5,6 +5,7 @@ import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.objects.peoples.PLAYER_OBJECT
 import main.kotlin.com.dev.radziu.objects.peoples.Player
+import main.kotlin.com.dev.radziu.services.controlManager
 import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.input
 import main.kotlin.com.dev.radziu.services.playerEquipment
@@ -39,6 +40,8 @@ class Bed(name: String, scene: GameScene) : GameObject(name, scene) {
             player = assignedGameScene.getGameObject(PLAYER_OBJECT) as Player
             return
         }
+
+        if (controlManager.isBusy(assignedGameScene)) return
 
         if (inputManager.onPress(input.action) && utils.isInDistance(this, PLAYER_OBJECT, 200.0)) {
             soundMixer.playSleepSound()

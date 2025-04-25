@@ -63,7 +63,6 @@ class School : GameScene(SCHOOL_SCENE) {
 
         listOf(
             StaticBatch("gips", utils.scaleToHeight(1.4f, 194, 477), listOf(-500.0, -600.0), 100.0),
-            StaticBatch("coffe", utils.scaleToHeight(1.3f, 215, 368), listOf(-50.0, 50.0), -300.0),
             StaticBatch("bench", utils.scaleToHeight(0.4f, 311, 179), listOf(-140.0, 140.0), -286.0),
             StaticBatch("fire", utils.scaleToHeight(0.3f, 220, 353), listOf(400.0, -400.0), -300.0)
         ).forEach { batch ->
@@ -74,6 +73,18 @@ class School : GameScene(SCHOOL_SCENE) {
                 }
             }
         }
+        val size = utils.scaleToHeight(1.3f, 215, 368)
+        createObject("coffe", StaticObject::class).apply {
+            loadSprite("/static/coffe.png", size.first, size.second)
+            setAtCenterOfPoint(center.first - 50.0, center.second -300.0)
+            isVendingMachine = true
+        }
+
+        createObject("coffe", StaticObject::class).apply {
+            loadSprite("/static/coffe.png", size.first, size.second)
+            setAtCenterOfPoint(center.first + 50.0, center.second -300.0)
+            isVendingMachine = true
+        }
     }
 
     override fun onEnable() {
@@ -82,12 +93,12 @@ class School : GameScene(SCHOOL_SCENE) {
             eventManager.emit(OpenNote(i18n.t("note.school_note")))
         }
 
-        val targetCenter = if (timeManager.day >= 5 || timeManager.hour !in 8..16) pausePosition else workPosition
+        val targetCenter = if (timeManager.getDayOfWeekInt() >= 5 || timeManager.hour !in 8..16) pausePosition else workPosition
         rector.setAtCenterOfPoint(targetCenter[0], targetCenter[1])
     }
 
     override fun update() {
-        val targetCenter = if (timeManager.day >= 5 || timeManager.hour !in 8..16) pausePosition else workPosition
+        val targetCenter = if (timeManager.getDayOfWeekInt() >= 5 || timeManager.hour !in 8..16) pausePosition else workPosition
 
         utils.moveWithSpeedToCenter(
             rector,

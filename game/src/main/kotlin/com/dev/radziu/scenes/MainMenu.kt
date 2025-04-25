@@ -246,6 +246,7 @@ class MainMenu : GameScene(MAIN_MENU_SCENE) {
 
         timeManager.hour = config.initHour
         timeManager.minute = config.initMinute
+        timeManager.day = config.initDay
         timeManager.month = config.initMonth
         timeManager.year = config.initYear
         timeManager.startTimeLoop()

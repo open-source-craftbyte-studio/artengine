@@ -112,7 +112,17 @@ class TimeManager {
         return daysOfWeek[daysSinceReference % 7]
     }
 
-    private fun calculateDaysSince(
+    fun getDayOfWeekInt(): Int {
+        // 2024-01-01 is a Monday
+        val referenceYear = 2024
+        val referenceMonth = 1
+        val referenceDay = 1
+
+        val daysSinceReference = calculateDaysSince(referenceYear, referenceMonth, referenceDay, year, month, day)
+        return daysSinceReference % 7
+    }
+
+    fun calculateDaysSince(
         refYear: Int,
         refMonth: Int,
         refDay: Int,
