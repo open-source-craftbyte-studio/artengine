@@ -13,13 +13,13 @@ val inputManager = InputManager()
 
 @Suppress("unused")
 class InputManager : MouseListener, KeyListener, MouseMotionListener, MouseWheelListener {
-    private val pressedKeys = mutableSetOf<Int>()
-    private val justPressedKeys = mutableSetOf<Int>()
-    private val justReleasedKeys = mutableSetOf<Int>()
+    val pressedKeys = mutableSetOf<Int>()
+    val justPressedKeys = mutableSetOf<Int>()
+    val justReleasedKeys = mutableSetOf<Int>()
 
-    private val pressedMouseButtons = mutableSetOf<Int>()
-    private val justPressedMouseButtons = mutableSetOf<Int>()
-    private val justReleasedMouseButtons = mutableSetOf<Int>()
+    val pressedMouseButtons = mutableSetOf<Int>()
+    val justPressedMouseButtons = mutableSetOf<Int>()
+    val justReleasedMouseButtons = mutableSetOf<Int>()
 
     var mouseX: Int = 0
         private set

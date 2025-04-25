@@ -2,7 +2,7 @@ package main.kotlin.com.dev.radziu.i18n
 
 val pl = Pl()
 
-class Pl: Lang() {
+class Pl : Lang() {
     init {
         translations["ui"] = mapOf(
             "exit" to "Wyjście",
@@ -74,7 +74,10 @@ class Pl: Lang() {
             "esc_to_close" to "( naciśnij ESC by zamknąć )",
             "hungry" to "Jestem zbyt głodny by się uczyć",
             "sleep_brokiee" to "Nie stać mnie na dzisiejsze śniadanie",
-            "finish_exam" to "Muszę ukończyć egzamin najpierw"
+            "finish_exam" to "Muszę ukończyć egzamin najpierw",
+            "hobo_dev" to "Rozwinąłeś umiejętność",
+            "hobo_request" to "Dej na piwo, no weź... tylko",
+            "hobo_response" to "Mam tylko kartę, sorry ziomek"
         )
 
         translations["days"] = mapOf(
@@ -186,17 +189,41 @@ class Pl: Lang() {
                     "Na uniwersytecie powinien czekać na ciebie już rektor.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
                     "Powodzenia!",
             "dormitory_note" to "Witaj w dormitorium.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
-                    "Znajdziesz tu łóżko, które pozwala odpocząć i przespać się do następnego dnia.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
-                    "Przy biurku możesz uczyć się materiału potrzebnego na zajęcia.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
+                    "Znajdziesz tu łóżko, które pozwala odpocząć i przespać się do następnego dnia.${
+                        " ".repeat(100) + "\n" + " ".repeat(
+                            100
+                        )
+                    }" +
+                    "Przy biurku możesz uczyć się materiału potrzebnego na zajęcia.${
+                        " ".repeat(100) + "\n" + " ".repeat(
+                            100
+                        )
+                    }" +
                     "Zadbaj o energię i wiedzę – będą ci potrzebne.",
             "shop_note" to "To lokalna Żabka.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
-                    "Możesz tu popracować na kasie – wciśnij **P** przy sprzedawcy.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
-                    "Aby kupić Monstera, naciśnij **F** również przy sprzedawcy.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
+                    "Możesz tu popracować na kasie – wciśnij **P** przy sprzedawcy.${
+                        " ".repeat(100) + "\n" + " ".repeat(
+                            100
+                        )
+                    }" +
+                    "Aby kupić Monstera, naciśnij **F** również przy sprzedawcy.${
+                        " ".repeat(100) + "\n" + " ".repeat(
+                            100
+                        )
+                    }" +
                     "Wypicie napoju klawiszem **I** odnowi twoją energię.",
             "school_note" to "To budynek uczelni.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
                     "Większość twoich działań daje ci doświadczenie.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
-                    "Po zdobyciu odpowiedniej ilości EXP awansujesz na wyższy poziom.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
-                    "Każdy poziom daje punkt, który możesz wydać w drzewku rozwoju.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
+                    "Po zdobyciu odpowiedniej ilości EXP awansujesz na wyższy poziom.${
+                        " ".repeat(100) + "\n" + " ".repeat(
+                            100
+                        )
+                    }" +
+                    "Każdy poziom daje punkt, który możesz wydać w drzewku rozwoju.${
+                        " ".repeat(100) + "\n" + " ".repeat(
+                            100
+                        )
+                    }" +
                     "Drzewko rozwoju otworzysz klawiszem O.",
         )
 

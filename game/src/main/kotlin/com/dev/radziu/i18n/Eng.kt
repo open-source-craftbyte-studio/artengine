@@ -2,7 +2,7 @@ package main.kotlin.com.dev.radziu.i18n
 
 val eng = Eng()
 
-class Eng: Lang() {
+class Eng : Lang() {
     init {
         translations["ui"] = mapOf(
             "exit" to "Exit",
@@ -78,7 +78,10 @@ class Eng: Lang() {
             "esc_to_close" to "( press ESC to close )",
             "hungry" to "I'm too hungry to study",
             "sleep_brokiee" to "I can't afford breakfast today",
-            "finish_exam" to "I have to complete the exam first"
+            "finish_exam" to "I have to complete the exam first",
+            "hobo_dev" to "You have developed skill",
+            "hobo_request" to "C’mon, spare me for a beer... just",
+            "hobo_response" to "I only got a card, sorry dude"
         )
 
         translations["days"] = mapOf(
@@ -94,7 +97,7 @@ class Eng: Lang() {
         translations["mission"] = mapOf(
             "new" to "New mission added to journal.",
             "done" to "Mission accomplished.",
-            "0" to  mapOf(
+            "0" to mapOf(
                 "title" to "Go to the roll call of the beginning of the year.",
                 "desc" to "Go to school....",
             ),
@@ -134,7 +137,7 @@ class Eng: Lang() {
                 "title" to "Help Alex 3.",
                 "desc" to "Alex has to complete the Game Design Overview but needs help. Reach level 13 in game design and support him.",
             ),
-            "10" to  mapOf(
+            "10" to mapOf(
                 "title" to "Buy and drink one monster in Żabka.",
                 "desc" to "To the bottom.",
             ),
@@ -190,7 +193,11 @@ class Eng: Lang() {
                     "The rector should be waiting for you at the university.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
                     "Good luck!",
             "dormitory_note" to "Welcome to the dormitory.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
-                    "Here you'll find a bed that lets you rest and sleep until the next day.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
+                    "Here you'll find a bed that lets you rest and sleep until the next day.${
+                        " ".repeat(100) + "\n" + " ".repeat(
+                            100
+                        )
+                    }" +
                     "At the desk, you can study material needed for classes.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
                     "Manage your energy and knowledge – you'll need both.",
             "shop_note" to "This is the local Żabka.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
@@ -202,15 +209,15 @@ class Eng: Lang() {
                     "Gain enough EXP to level up.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
                     "Each level gives you a point to spend in the skill tree.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
                     "Open the skill tree with O.",
-            )
+        )
 
         translations["dialog"] = mapOf(
-            "0" to  mapOf(
+            "0" to mapOf(
                 "0" to "You know that we had a supply of Monsters.",
                 "1" to "Drinking such a Monster makes you renew some of your energy.",
                 "2" to "I have to try.",
             ),
-            "anastazja_1" to  mapOf(
+            "anastazja_1" to mapOf(
                 "0" to "Oh! Hey, wait! Who are you? I don’t think we’ve met!",
                 "1" to "Uh, I’m Nikodem. I'm new student.",
                 "2" to "No way! New one? Finally!",
@@ -231,7 +238,7 @@ class Eng: Lang() {
                 "17" to "Or... uh... could be in my backpack? Ugh, this is bad. Can you help me find it?",
                 "18" to "Alright, I’ll take a look.",
             ),
-            "anastazja_2" to  mapOf(
+            "anastazja_2" to mapOf(
                 "0" to "Found it. It was under a pile of papers on your desk.",
                 "1" to "WHAT?!",
                 "2" to "Oh, wow. Okay, that makes sense... kinda.",
@@ -247,7 +254,7 @@ class Eng: Lang() {
                 "12" to "Once you reach level 7 at graphic design, could you help me out?",
                 "13" to "Sure, I’ll let you know when I’m ready.",
             ),
-            "anastazja_3" to  mapOf(
+            "anastazja_3" to mapOf(
                 "0" to "Okay, I think I got it.",
                 "1" to "The weights were all messed up, but I fixed them.",
                 "2" to "Oh my god, YES!",
@@ -258,7 +265,7 @@ class Eng: Lang() {
                 "7" to "If you hit level 13 at graphic design, please, PLEASE help me before I completely lose it!",
                 "8" to "Alright, I’ll see what I can do when I get there.",
             ),
-            "anastazja_4" to  mapOf(
+            "anastazja_4" to mapOf(
                 "0" to "Alright, here’s the shader. It should work with your scene now.",
                 "1" to "No way—this is PERFECT!",
                 "2" to "The lighting looks amazing! How do you even do this stuff?!",

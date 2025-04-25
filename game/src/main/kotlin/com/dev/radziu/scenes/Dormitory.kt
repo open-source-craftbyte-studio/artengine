@@ -66,10 +66,10 @@ class Dormitory : GameScene(DORMITORY_SCENE) {
     }
 
     fun save(fileName: String) {
-        saveManager.saveData(fileName, "${isFirstTime}.scenes.${name}.isFirstTime", isFirstTime.toString())
+        saveManager.saveData(fileName, "scenes.${name}.isFirstTime", isFirstTime.toString())
     }
 
     fun load(fileName: String) {
-        isFirstTime = saveManager.loadData(fileName, "${isFirstTime}.scenes.${name}.isFirstTime") == "true"
+        isFirstTime = saveManager.loadData(fileName, "scenes.${name}.isFirstTime") == "true"
     }
 }

@@ -95,13 +95,16 @@ class City : GameScene(CITY_SCENE) {
             targetCenter[1],
             200.0,
         )
+
+        if (targetCenter == workPosition) hobo.startShift()
+        else hobo.stopShift()
     }
 
     fun save(fileName: String) {
-        saveManager.saveData(fileName, "${isFirstTime}.scenes.${name}.isFirstTime", isFirstTime.toString())
+        saveManager.saveData(fileName, "scenes.${name}.isFirstTime", isFirstTime.toString())
     }
 
     fun load(fileName: String) {
-        isFirstTime = saveManager.loadData(fileName, "${isFirstTime}.scenes.${name}.isFirstTime") == "true"
+        isFirstTime = saveManager.loadData(fileName, "scenes.${name}.isFirstTime") == "true"
     }
 }

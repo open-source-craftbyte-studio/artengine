@@ -46,7 +46,7 @@ class Bed(name: String, scene: GameScene) : GameObject(name, scene) {
                     playerEquipment.spendCash(config.breakfastPrice)
                 } else {
                     playerStats.isHungry = true
-                    player!!.spawnSpeechBubble(i18n.t("unique.sleep_brokiee"))
+                    player?.spawnSpeechBubble(i18n.t("unique.sleep_brokiee"))
                 }
 
                 timeManager.advanceDate()

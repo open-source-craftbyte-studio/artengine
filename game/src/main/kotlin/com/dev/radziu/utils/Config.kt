@@ -38,6 +38,8 @@ data class Config(
 
     val minMaxExamThresholds: List<Pair<Int, Int>>,
     val energyToLearn: Float,
+
+    val hoboPrice: Float,
 )
 
 val config = Config(
@@ -81,6 +83,7 @@ val config = Config(
         50 to 80,
         80 to 100,
     ),
-    energyToLearn = 35f
+    energyToLearn = 35f,
+    hoboPrice = 10f
 )
 
