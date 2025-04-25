@@ -9,6 +9,7 @@ import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.input
 import main.kotlin.com.dev.radziu.services.learningManager
 import main.kotlin.com.dev.radziu.services.missionManager
+import main.kotlin.com.dev.radziu.services.soundMixer
 import main.kotlin.com.dev.radziu.utils.config
 import main.kotlin.com.dev.radziu.utils.utils
 
@@ -64,6 +65,7 @@ open class Teacher(name: String, scene: GameScene): GameObject(name, scene) {
                 speakModule.stopSpeak()
                 learningManager.passExam(examType, min, max)
                 missionManager.setMissionAsDone(currentMission.id)
+                soundMixer.playExamSound()
                 if (nextMission != null) {
                     missionManager.addMission(nextMission)
                 }

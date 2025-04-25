@@ -19,6 +19,7 @@ import main.kotlin.com.dev.radziu.services.mission18
 import main.kotlin.com.dev.radziu.services.mission19
 import main.kotlin.com.dev.radziu.services.missionManager
 import main.kotlin.com.dev.radziu.services.playerStats
+import main.kotlin.com.dev.radziu.services.soundMixer
 import main.kotlin.com.dev.radziu.services.timeManager
 import main.kotlin.com.dev.radziu.ui.MainMenuButton
 import main.kotlin.com.dev.radziu.utils.config
@@ -34,26 +35,20 @@ class Learn(name: String, scene: GameScene) : GameObject(name, scene) {
     init {
         learnGraphic.disable()
         learnGraphic.setData("Graphic", buttonHeight, buttonWidth) {
-            if (inputManager.onMousePress(input.mouseAction)) {
-                handleLearning(1)
-                disable()
-            }
+            handleLearning(1)
+            disable()
         }
 
         learnProgramming.disable()
         learnProgramming.setData("Programming", buttonHeight, buttonWidth) {
-            if (inputManager.onMousePress(input.mouseAction)) {
-                handleLearning(2)
-                disable()
-            }
+            handleLearning(2)
+            disable()
         }
 
         learnDesign.disable()
         learnDesign.setData("Design", buttonHeight, buttonWidth) {
-            if (inputManager.onMousePress(input.mouseAction)) {
-                handleLearning(3)
-                disable()
-            }
+            handleLearning(3)
+            disable()
         }
     }
 
@@ -137,6 +132,7 @@ class Learn(name: String, scene: GameScene) : GameObject(name, scene) {
             else -> throw IllegalArgumentException("Unsupported learning type: $type")
         }
 
+        soundMixer.playLearnSound()
         (assignedGameScene.getGameObject(HUD_NAME) as HUD).startTransition(i18n.t("unique.learning")) {
             when (type) {
                 1 -> learningManager.learGraphic()

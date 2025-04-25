@@ -45,6 +45,7 @@ class PlayerStats {
             currentExp -= neededExp
             neededExp += neededExp / config.incrementExpToLevelUpDivider
 
+            soundMixer.playLvlUpSound()
             level += 1
             skillTree.skillPoints += 1
             eventManager.emit(PlayerGainedLevel(level))

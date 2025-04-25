@@ -1,11 +1,14 @@
 package main.kotlin.com.dev.radziu.ui
 
 import com.dev.radziu.graphics.gameCanvas
+import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import com.dev.radziu.types.`object`.GameObjectType
 import main.kotlin.com.dev.radziu.custom.Button
 import main.kotlin.com.dev.radziu.services.i18n
+import main.kotlin.com.dev.radziu.services.input
+import main.kotlin.com.dev.radziu.services.soundMixer
 import java.awt.Color
 import java.awt.Cursor
 import kotlin.concurrent.thread
@@ -35,13 +38,19 @@ class MainMenuButton(name: String, scene: GameScene) : GameObject(name, scene) {
 
     override fun onMouseOver() {
         gameCanvas.setNewCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR))
-        method()
+        if (inputManager.onMousePress(input.mouseAction)) {
+            try {
+                method()
+                soundMixer.playButtonClickSound()
+            } catch (_: Exception) {}
+        }
     }
 
     override fun onMouseEnter() {
         val button = text as Button
 
         isHovering = true
+        soundMixer.playButtonHoverSound()
         thread(start = true) {
             for (i in 0..transitionSteps) {
                 if (!isHovering) break
@@ -58,7 +67,7 @@ class MainMenuButton(name: String, scene: GameScene) : GameObject(name, scene) {
     override fun onMouseLeave() {
         gameCanvas.setNewCursor(Cursor.getDefaultCursor())
         val button = text as Button
-
+        soundMixer.playButtonHoverSound()
         isHovering = false
         thread(start = true) {
             for (i in 0..transitionSteps) {

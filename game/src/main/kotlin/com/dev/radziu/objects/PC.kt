@@ -11,6 +11,7 @@ import main.kotlin.com.dev.radziu.services.input
 import main.kotlin.com.dev.radziu.services.missionManager
 import main.kotlin.com.dev.radziu.services.playerStats
 import main.kotlin.com.dev.radziu.services.saveManager
+import main.kotlin.com.dev.radziu.services.soundMixer
 import main.kotlin.com.dev.radziu.utils.config
 import main.kotlin.com.dev.radziu.utils.utils
 
@@ -69,6 +70,7 @@ class PC(name: String, scene: GameScene) : GameObject(name, scene) {
 
         if (inputManager.onPress(input.action) && distance < 200 && !condition2) {
             condition2 = true
+            soundMixer.playPcSound()
             speakModule.stopSpeak()
         }
 
@@ -87,6 +89,7 @@ class PC(name: String, scene: GameScene) : GameObject(name, scene) {
 
         if (inputManager.onPress(input.action) && distance < 200 && !condition1) {
             condition1 = true
+            soundMixer.playPcSound()
             speakModule.stopSpeak()
         }
 

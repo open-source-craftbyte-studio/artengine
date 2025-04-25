@@ -10,6 +10,7 @@ import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.input
 import main.kotlin.com.dev.radziu.services.playerEquipment
 import main.kotlin.com.dev.radziu.services.saveManager
+import main.kotlin.com.dev.radziu.services.soundMixer
 import main.kotlin.com.dev.radziu.utils.utils
 import kotlin.math.sin
 
@@ -43,6 +44,7 @@ class Book(name: String, scene: GameScene) : GameObject(name, scene) {
             speakModule.stopSpeak()
             playerEquipment.isBookPicked = true
             picked = true
+            soundMixer.playPickSound()
             disable()
             return
         }

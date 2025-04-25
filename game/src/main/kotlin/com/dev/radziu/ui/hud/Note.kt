@@ -8,6 +8,7 @@ import com.dev.radziu.types.`object`.TextOverflowStyle
 import main.kotlin.com.dev.radziu.custom.OpenNote
 import main.kotlin.com.dev.radziu.objects.peoples.Player
 import main.kotlin.com.dev.radziu.services.i18n
+import main.kotlin.com.dev.radziu.services.soundMixer
 
 class Note(name: String, scene: GameScene) : GameObject(name, scene) {
     var player: Player? = null
@@ -40,6 +41,7 @@ class Note(name: String, scene: GameScene) : GameObject(name, scene) {
         if (noteMessageHandler == null) {
             noteMessageHandler = { event: OpenNote ->
                 if (assignedGameScene.enabled) {
+                    soundMixer.playNoteSound()
                     main.enable()
                     noteText.enable()
                     exitText.enable()

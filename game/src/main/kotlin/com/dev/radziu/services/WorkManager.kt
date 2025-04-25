@@ -13,6 +13,7 @@ class WorkManager {
     fun startWork(assignedGameScene: GameScene) {
         try {
             playerStats.useEnergy(config.workEnergy)
+            soundMixer.playWorkSound()
             (assignedGameScene.getGameObject(HUD_NAME) as HUD).startTransition(i18n.t("unique.working")) {
                 playerEquipment.addCash(playerStats.skillTree.workCash)
                 timeManager.skipTime(playerStats.skillTree.workTimeHours, playerStats.skillTree.workTimeMinutes)

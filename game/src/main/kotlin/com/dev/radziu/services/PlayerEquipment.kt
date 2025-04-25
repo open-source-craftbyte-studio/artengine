@@ -18,6 +18,7 @@ class PlayerEquipment {
 
     fun spendCash(amount: Float) {
         if (amount <= cash) {
+            soundMixer.playPaySound()
             cash -= amount
         } else {
             throw error("Not enough cash to spend")
@@ -28,6 +29,7 @@ class PlayerEquipment {
         if (monsters > 0) {
             monsters--
             playerStats.refillEnergy(monsterPower)
+            soundMixer.playDrinkSound()
         } else {
             throw error("Not enough monsters to drink")
         }

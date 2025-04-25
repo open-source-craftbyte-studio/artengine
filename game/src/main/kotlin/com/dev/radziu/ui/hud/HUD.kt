@@ -11,6 +11,7 @@ import main.kotlin.com.dev.radziu.scenes.MAIN_MENU_SCENE
 import main.kotlin.com.dev.radziu.services.controlManager
 import main.kotlin.com.dev.radziu.services.input
 import main.kotlin.com.dev.radziu.services.saveManager
+import main.kotlin.com.dev.radziu.services.soundMixer
 import main.kotlin.com.dev.radziu.services.timeManager
 import main.kotlin.com.dev.radziu.ui.MainMenuButton
 
@@ -41,31 +42,23 @@ class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
     init {
         saveButton1.disable()
         saveButton1.setData("Save 1", buttonHeight, buttonWidth) {
-            if (inputManager.onMousePress(input.mouseAction)) {
-                saveManager.saveGame("save1")
-                changeMenuDisplay()
-            }
+            saveManager.saveGame("save1")
+            changeMenuDisplay()
         }
         saveButton2.disable()
         saveButton2.setData("Save 2", buttonHeight, buttonWidth) {
-            if (inputManager.onMousePress(input.mouseAction)) {
-                saveManager.saveGame("save2")
-                changeMenuDisplay()
-            }
+            saveManager.saveGame("save2")
+            changeMenuDisplay()
         }
         saveButton3.disable()
         saveButton3.setData("Save 3", buttonHeight, buttonWidth) {
-            if (inputManager.onMousePress(input.mouseAction)) {
-                saveManager.saveGame("save3")
-                changeMenuDisplay()
-            }
+            saveManager.saveGame("save3")
+            changeMenuDisplay()
         }
         exitButton.disable()
         exitButton.setData("Exit", buttonHeight, buttonWidth) {
-            if (inputManager.onMousePress(input.mouseAction)) {
-                changeMenuDisplay()
-                exit()
-            }
+            changeMenuDisplay()
+            exit()
         }
     }
 
@@ -149,6 +142,7 @@ class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     fun endGame() {
+        soundMixer.playNoteSound()
         closeAll{end.enable()}
     }
 

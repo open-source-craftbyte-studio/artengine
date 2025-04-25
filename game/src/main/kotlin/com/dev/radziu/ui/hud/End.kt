@@ -1,13 +1,11 @@
 package main.kotlin.com.dev.radziu.ui.hud
 
-import com.dev.radziu.managers.inputManager
 import com.dev.radziu.managers.sceneManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import com.dev.radziu.types.`object`.HorizontalAlignment
 import main.kotlin.com.dev.radziu.scenes.MAIN_MENU_SCENE
 import main.kotlin.com.dev.radziu.services.i18n
-import main.kotlin.com.dev.radziu.services.input
 import main.kotlin.com.dev.radziu.services.learningManager
 import main.kotlin.com.dev.radziu.ui.MainMenuButton
 import java.awt.Color
@@ -46,13 +44,11 @@ class End(name: String, scene: GameScene) : GameObject(name, scene) {
 
         endButton.disable()
         endButton.setData("Exit", buttonHeight, buttonWidth) {
-            if (inputManager.onMousePress(input.mouseAction)) {
-                val sceneMainMenu = sceneManager.getSceneByName(MAIN_MENU_SCENE)
-                sceneMainMenu?.enable()
-                sceneMainMenu?.mainCamera?.enable()
+            val sceneMainMenu = sceneManager.getSceneByName(MAIN_MENU_SCENE)
+            sceneMainMenu?.enable()
+            sceneMainMenu?.mainCamera?.enable()
 
-                assignedGameScene.disable()
-            }
+            assignedGameScene.disable()
         }
     }
 

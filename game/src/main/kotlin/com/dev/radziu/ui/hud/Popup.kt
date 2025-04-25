@@ -6,6 +6,7 @@ import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import com.dev.radziu.types.`object`.HorizontalAlignment
 import main.kotlin.com.dev.radziu.custom.PopupMessage
+import main.kotlin.com.dev.radziu.services.soundMixer
 import java.util.concurrent.ConcurrentLinkedQueue
 
 class Popup(name: String, scene: GameScene) : GameObject(name, scene) {
@@ -75,6 +76,7 @@ class Popup(name: String, scene: GameScene) : GameObject(name, scene) {
 
             handleSlide(currentTime)
         } else if (messageQueue.isNotEmpty()) {
+            soundMixer.playMessageSound()
             currentMessage = messageQueue.poll()
             popupText.textUpdate(currentMessage!!)
             isVisible = true

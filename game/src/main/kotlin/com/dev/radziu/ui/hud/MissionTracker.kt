@@ -14,6 +14,7 @@ import java.awt.font.TextAttribute
 import kotlinx.serialization.json.Json
 import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.input
+import main.kotlin.com.dev.radziu.services.soundMixer
 import java.awt.Cursor
 
 class MissionTracker(name: String, scene: GameScene) : GameObject(name, scene) {
@@ -174,6 +175,7 @@ class MissionTracker(name: String, scene: GameScene) : GameObject(name, scene) {
                 gameCanvas.setNewCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR))
                 if (inputManager.onMousePress(input.mouseAction)) {
                     try {
+                        soundMixer.playButtonClickSound()
                         side.enable()
                         val line = " ".repeat(100)
                         missionDescription.set(i18n.t(missionEntity.text) + "\n$line\n$line\n"  + i18n.t(missionEntity.description), HorizontalAlignment.LEFT, 250, 24)
@@ -185,6 +187,10 @@ class MissionTracker(name: String, scene: GameScene) : GameObject(name, scene) {
                         e.printStackTrace()
                     }
                 }
+            }
+
+            override fun onMouseEnter() {
+                soundMixer.playButtonHoverSound()
             }
 
             override fun onMouseLeave() {

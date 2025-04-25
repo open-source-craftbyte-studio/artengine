@@ -12,9 +12,26 @@ class SoundMixer {
     var isGameMusicPlaying = false
     var isMainMenuMusicPlaying = false
 
-    var door1 = soundManager.createSound("door_1","/scenes/sounds/door-1.wav")
-    var door2 = soundManager.createSound("door_2","/scenes/sounds/door-2.wav")
+    val door1 = soundManager.createSound("door_1","/scenes/sounds/door-1.wav")
+    val door2 = soundManager.createSound("door_2","/scenes/sounds/door-2.wav")
     var doorSound = false
+
+    val workSound = soundManager.createSound("workSound","/scenes/sounds/bep.wav")
+    val paySound = soundManager.createSound("paySound","/scenes/sounds/cash.wav")
+    val sleepSound = soundManager.createSound("sleepSound","/scenes/sounds/snore.wav")
+    val learnSound = soundManager.createSound("learnSound","/scenes/sounds/page.wav")
+    val examSound = soundManager.createSound("examSound","/scenes/sounds/write.wav")
+    val lvlUpSound = soundManager.createSound("lvlUpSound","/scenes/sounds/lvl.wav")
+    val messageSound = soundManager.createSound("messageSound","/scenes/sounds/message.wav")
+
+    val drinkSound = soundManager.createSound("messageSound","/scenes/sounds/soda.wav")
+    val newMissionSound = soundManager.createSound("messageSound","/scenes/sounds/start.wav")
+    val doneMissionSound = soundManager.createSound("messageSound","/scenes/sounds/done.wav")
+    val pcSound = soundManager.createSound("messageSound","/scenes/sounds/type.wav")
+    val pickSound = soundManager.createSound("messageSound","/scenes/sounds/pickup.wav")
+    val buttonHoverSound = soundManager.createSound("messageSound","/scenes/sounds/button_s.wav")
+    val buttonClickSound = soundManager.createSound("messageSound","/scenes/sounds/button_c.wav")
+
 
     fun playMainMenuMusic() {
         Thread {
@@ -25,7 +42,7 @@ class SoundMixer {
 
     fun playGameMusic() {
         Thread {
-            gameAmbient.fadeIn(4000, 0.1f, 0.7f) { volume -> gameAmbient.loop(volume) }
+            gameAmbient.fadeIn(2000, 0.1f, 0.6f) { volume -> gameAmbient.loop(volume) }
         }.start()
         isGameMusicPlaying = true
     }
@@ -54,4 +71,95 @@ class SoundMixer {
         }.start()
     }
 
+    fun playWorkSound() {
+        Thread {
+            workSound.playOneShot(0.5f)
+            Thread.sleep(1000)
+            workSound.playOneShot(0.5f)
+            Thread.sleep(1000)
+            workSound.playOneShot(0.5f)
+        }.start()
+    }
+
+    fun playPaySound() {
+        Thread {
+            paySound.playOneShot(0.5f)
+        }.start()
+    }
+
+    fun playSleepSound() {
+        Thread {
+            sleepSound.playOneShot(0.5f)
+            Thread.sleep(1500)
+            sleepSound.playOneShot(0.5f)
+        }.start()
+    }
+
+    fun playLearnSound() {
+        Thread {
+            learnSound.playOneShot(0.7f)
+            Thread.sleep(2000)
+            learnSound.playOneShot(0.7f)
+        }.start()
+    }
+
+    fun playExamSound() {
+        Thread {
+            examSound.playOneShot(0.5f)
+        }.start()
+    }
+
+    fun playLvlUpSound() {
+        Thread {
+            lvlUpSound.playOneShot(0.5f)
+        }.start()
+    }
+
+    fun playMessageSound() {
+        Thread {
+            messageSound.playOneShot(0.5f)
+        }.start()
+    }
+
+    fun playDrinkSound() {
+        Thread {
+            drinkSound.playOneShot(0.8f)
+        }.start()
+    }
+
+    fun playDoneMissionSound() {
+        Thread {
+            doneMissionSound.playOneShot(0.5f)
+        }.start()
+    }
+
+    fun playPcSound() {
+        Thread {
+            pcSound.playOneShot(0.5f)
+        }.start()
+    }
+
+    fun playPickSound() {
+        Thread {
+            pickSound.playOneShot(0.5f)
+        }.start()
+    }
+
+    fun playButtonHoverSound() {
+        Thread {
+            buttonHoverSound.playOneShot(0.5f)
+        }.start()
+    }
+
+    fun playButtonClickSound() {
+        Thread {
+            buttonClickSound.playOneShot(0.5f)
+        }.start()
+    }
+
+    fun playNoteSound() {
+        Thread {
+            learnSound.playOneShot(0.6f)
+        }.start()
+    }
 }
