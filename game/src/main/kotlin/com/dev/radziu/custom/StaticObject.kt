@@ -8,12 +8,14 @@ import main.kotlin.com.dev.radziu.objects.peoples.Player
 import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.input
 import main.kotlin.com.dev.radziu.services.playerEquipment
+import main.kotlin.com.dev.radziu.services.playerStats
 import main.kotlin.com.dev.radziu.utils.config
 import main.kotlin.com.dev.radziu.utils.utils
 
 class StaticObject(name: String, scene: GameScene) : GameObject(name, scene) {
     private val speakModule = SpeakModule(this)
     var isVendingMachine = false
+    var isFridge = false
 
     override fun onInit() {
         physics.enabled = true
@@ -41,6 +43,20 @@ class StaticObject(name: String, scene: GameScene) : GameObject(name, scene) {
                 if (playerEquipment.cash >= (config.monsterPrice * 1.3f)) {
                     playerEquipment.spendCash(config.monsterPrice * 1.3f)
                     playerEquipment.addMonster(1)
+                } else {
+                    val player = assignedGameScene.getGameObject(PLAYER_OBJECT) as Player
+                    player.spawnSpeechBubble(i18n.t("unique.brokiee"))
+                }
+            }
+        }
+
+        if (isFridge && playerStats.isHungry) {
+            speakModule.displayDefault(i18n.t("unique.buy_food"))
+            if (utils.isInDistance(this, PLAYER_OBJECT, 200.0) && inputManager.onPress(input.action)) {
+                if (config.breakfastPrice <= playerEquipment.cash) {
+                    playerEquipment.spendCash(config.breakfastPrice)
+                    playerStats.isHungry = false
+                    speakModule.stopSpeak()
                 } else {
                     val player = assignedGameScene.getGameObject(PLAYER_OBJECT) as Player
                     player.spawnSpeechBubble(i18n.t("unique.brokiee"))

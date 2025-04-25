@@ -17,7 +17,7 @@ class PlayerStats {
     var maxEnergy = config.initEnergy
     var energy: Float = config.initEnergy
 
-    var isHungry = false
+    var isHungry = true
 
     fun useEnergy(amount: Float) {
         if (amount <= energy) {

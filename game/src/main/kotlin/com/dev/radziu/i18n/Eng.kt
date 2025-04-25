@@ -83,6 +83,7 @@ class Eng : Lang() {
             "hobo_request" to "C’mon, spare me for a beer... just",
             "hobo_response" to "I only got a card, sorry dude",
             "buy_monster" to "Press F to buy a Monster",
+            "buy_food" to "Press F to buy a food",
         )
 
         translations["days"] = mapOf(

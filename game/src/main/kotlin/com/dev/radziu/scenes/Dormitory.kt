@@ -47,7 +47,6 @@ class Dormitory : GameScene(DORMITORY_SCENE) {
             Triple("shelf", utils.scaleToHeight(0.5f, 431, 398), Pair(-750.0, -200.0)),
             Triple("wardrobe", utils.scaleToHeight(1.3f, 218, 306), Pair(-700.0, -300.0)),
             Triple("wardrobe", utils.scaleToHeight(1.3f, 218, 306), Pair(-550.0, -300.0)),
-            Triple("fridge", utils.scaleToHeight(0.6f, 308, 303), Pair(-700.0, -140.0)),
         )
 
         staticObjects.forEach { (name, size, offset) ->
@@ -55,6 +54,13 @@ class Dormitory : GameScene(DORMITORY_SCENE) {
                 loadSprite("/static/$name.png", size.first, size.second)
                 setAtCenterOfPoint(center.first + offset.first, center.second + offset.second)
             }
+        }
+
+        val size = utils.scaleToHeight(0.6f, 308, 303)
+        createObject("fridge", StaticObject::class).apply {
+            loadSprite("/static/fridge.png", size.first, size.second)
+            setAtCenterOfPoint(center.first, center.second -300.0)
+            isFridge = true
         }
     }
 
