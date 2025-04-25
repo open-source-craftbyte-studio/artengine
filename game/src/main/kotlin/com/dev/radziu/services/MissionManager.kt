@@ -41,7 +41,6 @@ class MissionManager {
     }
 
     fun addMission(mission: Mission) {
-        if (gameManager.currentScene != MAIN_MENU_SCENE) soundMixer.playNewMissionSound()
         missions.add(0, mission)
         eventManager.emit(PopupMessage(i18n.t("mission.new")))
     }
