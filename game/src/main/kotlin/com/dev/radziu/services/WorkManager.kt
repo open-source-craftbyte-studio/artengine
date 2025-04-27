@@ -11,6 +11,10 @@ val workManager = WorkManager()
 
 class WorkManager {
     fun startWork(assignedGameScene: GameScene) {
+        if (playerStats.work) {
+            (assignedGameScene.getGameObject(PLAYER_OBJECT) as Player).spawnSpeechBubble(i18n.t("unique.work_again"))
+            return
+        }
         try {
             playerStats.useEnergy(config.workEnergy)
             soundMixer.playWorkSound()
@@ -18,6 +22,7 @@ class WorkManager {
                 playerEquipment.addCash(playerStats.skillTree.workCash)
                 timeManager.skipTime(playerStats.skillTree.workTimeHours, playerStats.skillTree.workTimeMinutes)
                 playerStats.addExp(playerStats.skillTree.workExp)
+                playerStats.work = true
             }
         } catch (_: Exception) {
             (assignedGameScene.getGameObject(PLAYER_OBJECT) as Player).spawnSpeechBubble(i18n.t("unique.tired"))

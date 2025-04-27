@@ -1,12 +1,10 @@
 package main.kotlin.com.dev.radziu.ui.hud
 
-import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.objects.peoples.PLAYER_OBJECT
 import main.kotlin.com.dev.radziu.objects.peoples.Player
 import main.kotlin.com.dev.radziu.services.i18n
-import main.kotlin.com.dev.radziu.services.input
 import main.kotlin.com.dev.radziu.services.learningManager
 import main.kotlin.com.dev.radziu.services.mission11
 import main.kotlin.com.dev.radziu.services.mission12
@@ -19,8 +17,6 @@ import main.kotlin.com.dev.radziu.services.mission18
 import main.kotlin.com.dev.radziu.services.mission19
 import main.kotlin.com.dev.radziu.services.missionManager
 import main.kotlin.com.dev.radziu.services.playerStats
-import main.kotlin.com.dev.radziu.services.soundMixer
-import main.kotlin.com.dev.radziu.services.timeManager
 import main.kotlin.com.dev.radziu.ui.MainMenuButton
 import main.kotlin.com.dev.radziu.utils.config
 
@@ -79,6 +75,11 @@ class Learn(name: String, scene: GameScene) : GameObject(name, scene) {
     fun handleLearning(type: Int) {
         val player = (assignedGameScene.getGameObject(PLAYER_OBJECT) as Player)
 
+        if (playerStats.selfStudy) {
+            player.spawnSpeechBubble(i18n.t("unique.already_studied"))
+            return
+        }
+
         if (playerStats.isHungry) {
             player.spawnSpeechBubble(i18n.t("unique.hungry"))
             return
@@ -132,22 +133,8 @@ class Learn(name: String, scene: GameScene) : GameObject(name, scene) {
             else -> throw IllegalArgumentException("Unsupported learning type: $type")
         }
 
-        soundMixer.playLearnSound()
-        (assignedGameScene.getGameObject(HUD_NAME) as HUD).startTransition(i18n.t("unique.learning")) {
-            when (type) {
-                1 -> learningManager.learGraphic()
-                2 -> learningManager.learProgramming()
-                3 -> learningManager.learDesign()
-            }
-
-            playerStats.useEnergy(config.energyToLearn)
-            val totalMinutes = (2 * 60 + 30) - playerStats.skillTree.learningLvl
-            val newHours = totalMinutes / 60
-            val newMinutes = totalMinutes % 60
-
-            playerStats.addExp(config.learnExp)
-            timeManager.skipTime(newHours, newMinutes)
-        }
+        playerStats.selfStudy = true
+        learningManager.startLearning(assignedGameScene, type)
     }
 
     private fun calculateCap(missions: List<Boolean?>): Int {

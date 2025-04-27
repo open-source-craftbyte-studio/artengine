@@ -28,6 +28,7 @@ class SchoolProgrammingLab : GameScene(SCHOOL_PROGRAMMING_LAB) {
     override fun onInit() {
         utils.spawnClasRoom(
             this,
+            2,
             Triple("/static/server.png", utils.scaleToHeight(1.2f, 365, 455), Pair(-500.0, -300.0)),
         )
 

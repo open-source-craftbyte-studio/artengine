@@ -24,6 +24,7 @@ class SchoolDesignLab : GameScene(SCHOOL_DESIGN_LAB) {
     override fun onInit() {
         utils.spawnClasRoom(
             this,
+            3,
             Triple("/static/skeleton.png", utils.scaleToHeight(1.2f, 145, 464), Pair(-500.0, -300.0)),
         )
 

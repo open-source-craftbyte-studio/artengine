@@ -31,7 +31,7 @@ class Alex(name: String, scene: GameScene) : GameObject(name, scene) {
 
         sprite.set(
             "/objects/Alex/sprites/sprite.png",
-            60,
+            47,
             109,
             4,
         )

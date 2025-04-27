@@ -59,7 +59,7 @@ class Utils {
         return ((hash % 1000) / 500.0) - 1.0
     }
 
-    fun spawnClasRoom(scene: GameScene, triple: Triple<String, Pair<Int, Int>, Pair<Double, Double>>) {
+    fun spawnClasRoom(scene: GameScene, type: Int, triple: Triple<String, Pair<Int, Int>, Pair<Double, Double>>) {
         scene.backgroundImage = "/scenes/backgrounds/schoolBG.png"
         val center = scene.mainCamera.getCenterPoint()
 
@@ -96,12 +96,16 @@ class Utils {
 
         listOf(
             Triple("/static/bdesk.png", utils.scaleToHeight(0.7f, 429, 323), Pair(650.0, -200.0)),
-            Triple("/static/board.png", utils.scaleToHeight(1.3f, 425, 382), Pair(500.0, -300.0)),
+            Triple("/static/board.png", utils.scaleToHeight(1.3f, 425, 382), Pair(100.0, -300.0)),
             triple,
         ).forEach { (sprite, size, offset) ->
             scene.createObject(sprite, StaticObject::class).apply {
                 loadSprite(sprite,  size.first, size.second)
                 setAtCenterOfPoint(center.first + offset.first, center.second + offset.second)
+                if (sprite == "/static/board.png") {
+                    isWhiteBoard = true
+                    whiteBoardType = type
+                }
             }
         }
     }

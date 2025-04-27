@@ -88,6 +88,12 @@ class Eng : Lang() {
             "finish" to "( Press Esc to end the game )",
             "days_first" to "You managed to finish the game in",
             "days_second" to "days",
+            "already_studied" to "Today I have already studied",
+            "lecture" to "Press F to listen to the lecture",
+            "already_lecture" to "Today I already listened to one lecture",
+            "tired_lecture" to "I'm too tired to listen to the lecture",
+            "hungry_lecture" to "I'm too hungry to listen to the lecture",
+            "work_again" to "I'm not going to work a second time today",
         )
 
         translations["days"] = mapOf(

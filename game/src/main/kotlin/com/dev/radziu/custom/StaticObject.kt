@@ -7,6 +7,7 @@ import main.kotlin.com.dev.radziu.objects.peoples.PLAYER_OBJECT
 import main.kotlin.com.dev.radziu.objects.peoples.Player
 import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.input
+import main.kotlin.com.dev.radziu.services.learningManager
 import main.kotlin.com.dev.radziu.services.playerEquipment
 import main.kotlin.com.dev.radziu.services.playerStats
 import main.kotlin.com.dev.radziu.utils.config
@@ -16,6 +17,8 @@ class StaticObject(name: String, scene: GameScene) : GameObject(name, scene) {
     private val speakModule = SpeakModule(this)
     var isVendingMachine = false
     var isFridge = false
+    var isWhiteBoard = false
+    var whiteBoardType = 1
 
     override fun onInit() {
         physics.enabled = true
@@ -61,6 +64,35 @@ class StaticObject(name: String, scene: GameScene) : GameObject(name, scene) {
                     val player = assignedGameScene.getGameObject(PLAYER_OBJECT) as Player
                     player.spawnSpeechBubble(i18n.t("unique.brokiee"))
                 }
+            }
+        }
+
+        if (isWhiteBoard) {
+            speakModule.displayDefault(i18n.t("unique.lecture"))
+            if (utils.isInDistance(this, PLAYER_OBJECT, 200.0) && inputManager.onPress(input.action)) {
+                val player = assignedGameScene.getGameObject(PLAYER_OBJECT) as Player
+                if (playerStats.schoolStudy) {
+                    player.spawnSpeechBubble(i18n.t("unique.already_lecture"))
+                    return
+                }
+                if (playerStats.energy < config.energyToLearn) {
+                    player.spawnSpeechBubble(i18n.t("unique.tired_lecture"))
+                    return
+                }
+                if (playerStats.isHungry) {
+                    player.spawnSpeechBubble(i18n.t("unique.hungry_lecture"))
+                    return
+                }
+
+                when (whiteBoardType) {
+                    1 -> playerStats.skillTree.graphicsLvl++
+                    2 -> playerStats.skillTree.programmingLvl++
+                    3 -> playerStats.skillTree.gameDesignLvl++
+
+                }
+
+                playerStats.schoolStudy = true
+                learningManager.startLearning(assignedGameScene, whiteBoardType)
             }
         }
     }

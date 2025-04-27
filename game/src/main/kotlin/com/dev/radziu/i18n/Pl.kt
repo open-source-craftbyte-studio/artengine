@@ -84,6 +84,12 @@ class Pl : Lang() {
             "finish" to "( Naciśnij Esc by zakończyć grę )",
             "days_first" to "Udało Ci się skończyć grę w",
             "days_second" to "dni",
+            "already_studied" to "Dzisiaj już się uczyłem",
+            "lecture" to "Naciśnij F aby posłuchać wykładu",
+            "already_lecture" to "Dzisiaj już słuchałem jednego wykładu",
+            "tired_lecture" to "Jestem zbyt zmęczony aby wysłuchać wykładu",
+            "hungry_lecture" to "Jestem zbyt głodny aby wysłuchać wykładu",
+            "work_again" to "Nie mam zamiaru dzisiaj pracować drugi raz",
         )
 
         translations["days"] = mapOf(

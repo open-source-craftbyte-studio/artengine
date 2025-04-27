@@ -1,7 +1,10 @@
 package main.kotlin.com.dev.radziu.services
 
 import com.dev.radziu.managers.eventManager
+import com.dev.radziu.types.GameScene
 import main.kotlin.com.dev.radziu.custom.PlayerLearned
+import main.kotlin.com.dev.radziu.ui.hud.HUD
+import main.kotlin.com.dev.radziu.ui.hud.HUD_NAME
 import main.kotlin.com.dev.radziu.utils.config
 
 var learningManager = LearningManager()
@@ -83,6 +86,25 @@ class LearningManager {
         "design2" -> isExamDesignTwoDone to examDesignTwoMark
         "design3" -> isExamDesignThreeDone to examDesignThreeMark
         else -> false to 0
+    }
+
+    fun startLearning(scene: GameScene, type: Int) {
+        soundMixer.playLearnSound()
+        (scene.getGameObject(HUD_NAME) as HUD).startTransition(i18n.t("unique.learning")) {
+            when (type) {
+                1 -> learningManager.learGraphic()
+                2 -> learningManager.learProgramming()
+                3 -> learningManager.learDesign()
+            }
+
+            playerStats.useEnergy(config.energyToLearn)
+            val totalMinutes = (2 * 60 + 30) - playerStats.skillTree.learningLvl
+            val newHours = totalMinutes / 60
+            val newMinutes = totalMinutes % 60
+
+            playerStats.addExp(config.learnExp)
+            timeManager.skipTime(newHours, newMinutes)
+        }
     }
 
     fun learGraphic() {

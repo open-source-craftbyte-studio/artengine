@@ -18,6 +18,9 @@ class PlayerStats {
     var energy: Float = config.initEnergy
 
     var isHungry = true
+    var selfStudy = false
+    var schoolStudy = false
+    var work = false
 
     fun useEnergy(amount: Float) {
         if (amount <= energy) {
@@ -53,6 +56,11 @@ class PlayerStats {
     }
 
     fun save(fileName: String) {
+        saveManager.saveData(fileName, "playerStats.isHungry", isHungry.toString())
+        saveManager.saveData(fileName, "playerStats.selfStudy", selfStudy.toString())
+        saveManager.saveData(fileName, "playerStats.schoolStudy", schoolStudy.toString())
+        saveManager.saveData(fileName, "playerStats.work", work.toString())
+
         saveManager.saveData(fileName, "playerStats.level", level.toString())
         saveManager.saveData(fileName, "playerStats.neededExp", neededExp.toString())
         saveManager.saveData(fileName, "playerStats.currentExp", currentExp.toString())
@@ -73,6 +81,11 @@ class PlayerStats {
     }
 
     fun load(fileName: String) {
+        isHungry = saveManager.loadData(fileName, "playerStats.isHungry") == "true"
+        selfStudy = saveManager.loadData(fileName, "playerStats.selfStudy") == "true"
+        schoolStudy = saveManager.loadData(fileName, "playerStats.schoolStudy") == "true"
+        work = saveManager.loadData(fileName, "playerStats.work") == "true"
+
         level = saveManager.loadData(fileName, "playerStats.level")?.toInt() ?: 1
         neededExp = saveManager.loadData(fileName, "playerStats.neededExp")?.toInt() ?: 200
         currentExp = saveManager.loadData(fileName, "playerStats.currentExp")?.toInt() ?: 0

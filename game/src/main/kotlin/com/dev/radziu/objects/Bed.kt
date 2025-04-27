@@ -46,6 +46,10 @@ class Bed(name: String, scene: GameScene) : GameObject(name, scene) {
             soundMixer.playSleepSound()
             (assignedGameScene.getGameObject(HUD_NAME) as HUD).startTransition(i18n.t("unique.sleeping")) {
                 playerStats.isHungry = true
+                playerStats.selfStudy = false
+                playerStats.schoolStudy = false
+                playerStats.work = false
+
                 timeManager.advanceDate()
                 playerStats.fullRefillEnergy()
                 timeManager.hour = config.sleepTillHour
