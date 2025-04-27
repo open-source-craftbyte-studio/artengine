@@ -204,6 +204,7 @@ class DialogManager {
         )
 
         missionManager.setMissionAsDone("1")
+        playerStats.skillTree.graphicsLvl++
         missionManager.addMission(mission2)
     }
 
@@ -223,6 +224,7 @@ class DialogManager {
         )
 
         missionManager.setMissionAsDone("2")
+        playerStats.skillTree.graphicsLvl++
         missionManager.addMission(mission3)
     }
 
@@ -235,7 +237,7 @@ class DialogManager {
                 anastazja to "dialog.anastazja_3.3",
             )
         )
-
+        playerStats.skillTree.graphicsLvl++
         missionManager.setMissionAsDone("3")
     }
 
@@ -273,6 +275,7 @@ class DialogManager {
         )
 
         missionManager.setMissionAsDone("4")
+        playerStats.skillTree.programmingLvl++
         missionManager.addMission(mission5)
     }
 
@@ -298,6 +301,7 @@ class DialogManager {
         )
 
         missionManager.setMissionAsDone("5")
+        playerStats.skillTree.programmingLvl++
         missionManager.addMission(mission6)
     }
 
@@ -316,6 +320,7 @@ class DialogManager {
             )
         )
 
+        playerStats.skillTree.programmingLvl++
         missionManager.setMissionAsDone("6")
     }
 
@@ -357,6 +362,7 @@ class DialogManager {
         )
 
         missionManager.setMissionAsDone("7")
+        playerStats.skillTree.gameDesignLvl++
         missionManager.addMission(mission8)
     }
 
@@ -378,6 +384,7 @@ class DialogManager {
         )
 
         missionManager.setMissionAsDone("8")
+        playerStats.skillTree.gameDesignLvl++
         missionManager.addMission(mission9)
     }
 
@@ -396,6 +403,7 @@ class DialogManager {
             )
         )
 
+        playerStats.skillTree.gameDesignLvl++
         missionManager.setMissionAsDone("9")
     }
 

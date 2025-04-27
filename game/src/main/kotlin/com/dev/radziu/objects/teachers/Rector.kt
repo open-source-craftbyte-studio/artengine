@@ -64,6 +64,7 @@ class Rector(name: String, scene: GameScene) : GameObject(name, scene) {
             if (getDistanceTo(player!!) <= 200 && !speakModule.isSpeechBubbleActive) {
                 speakModule.speak(i18n.t("unique.rectorText"))
             }
+            if (getDistanceTo(player!!) > 200 && speakModule.isSpeechBubbleActive )    speakModule.stopSpeak()
 
             if (getDistanceTo(player!!) <= 200 && inputManager.onPress(input.action)) {
                 speakModule.stopSpeak()

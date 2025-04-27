@@ -135,7 +135,7 @@ class SoundMixer {
 
     fun playPcSound() {
         Thread {
-            pcSound.playOneShot(0.5f)
+            pcSound.playOneShot(0.8f)
         }.start()
     }
 

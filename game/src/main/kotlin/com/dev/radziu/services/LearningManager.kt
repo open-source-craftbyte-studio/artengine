@@ -43,7 +43,7 @@ class LearningManager {
         ).filter { it > 0 }
 
         val avg = if (marks.isNotEmpty()) marks.average() else 2.0
-        return avg.coerceIn(2.0, 5.5)
+        return String.format("%.2f", avg.coerceIn(2.0, 5.5)).toDouble()
     }
 
     fun passExam(type: String, minMaterialCap: Int, maxMaterialCap: Int) {

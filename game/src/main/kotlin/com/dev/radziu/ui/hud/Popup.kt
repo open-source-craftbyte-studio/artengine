@@ -40,6 +40,7 @@ class Popup(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     override fun onDisable() {
+        messageQueue.clear()
         popupText.disable()
         popupMessageHandler?.let {
             eventManager.unsubscribe(PopupMessage::class.java, it)
@@ -48,6 +49,7 @@ class Popup(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     override fun onEnable() {
+        messageQueue.clear()
         popupText.enable()
         if (popupMessageHandler == null) {
             popupMessageHandler = { event: PopupMessage ->

@@ -48,7 +48,7 @@ val config = Config(
     initSkillPoints = 0,
 
     expToLevelUp = 200,
-    incrementExpToLevelUpDivider = 3,
+    incrementExpToLevelUpDivider = 6,
 
     initEnergy = 100f,
     incrementEnergyMultiplayer = 20,

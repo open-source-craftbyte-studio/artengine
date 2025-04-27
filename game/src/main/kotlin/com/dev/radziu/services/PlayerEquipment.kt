@@ -29,6 +29,7 @@ class PlayerEquipment {
         if (monsters > 0) {
             monsters--
             playerStats.refillEnergy(monsterPower)
+            playerStats.addExp(200)
             soundMixer.playDrinkSound()
         } else {
             throw error("Not enough monsters to drink")
