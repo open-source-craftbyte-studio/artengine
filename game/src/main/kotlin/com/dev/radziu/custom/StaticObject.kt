@@ -5,11 +5,13 @@ import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.objects.peoples.PLAYER_OBJECT
 import main.kotlin.com.dev.radziu.objects.peoples.Player
+import main.kotlin.com.dev.radziu.services.controlManager
 import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.input
 import main.kotlin.com.dev.radziu.services.learningManager
 import main.kotlin.com.dev.radziu.services.playerEquipment
 import main.kotlin.com.dev.radziu.services.playerStats
+import main.kotlin.com.dev.radziu.services.timeManager
 import main.kotlin.com.dev.radziu.utils.config
 import main.kotlin.com.dev.radziu.utils.utils
 
@@ -67,7 +69,8 @@ class StaticObject(name: String, scene: GameScene) : GameObject(name, scene) {
             }
         }
 
-        if (isWhiteBoard) {
+
+        if (isWhiteBoard && timeManager.getDayOfWeekInt() < 5 && timeManager.hour in 8..16 && !controlManager.isBusy(assignedGameScene)) {
             speakModule.displayDefault(i18n.t("unique.lecture"))
             if (utils.isInDistance(this, PLAYER_OBJECT, 200.0) && inputManager.onPress(input.action)) {
                 val player = assignedGameScene.getGameObject(PLAYER_OBJECT) as Player
@@ -88,7 +91,6 @@ class StaticObject(name: String, scene: GameScene) : GameObject(name, scene) {
                     1 -> playerStats.skillTree.graphicsLvl++
                     2 -> playerStats.skillTree.programmingLvl++
                     3 -> playerStats.skillTree.gameDesignLvl++
-
                 }
 
                 playerStats.schoolStudy = true
