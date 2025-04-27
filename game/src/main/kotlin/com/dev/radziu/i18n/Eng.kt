@@ -84,6 +84,10 @@ class Eng : Lang() {
             "hobo_response" to "I only got a card, sorry dude",
             "buy_monster" to "Press F to buy a Monster",
             "buy_food" to "Press F to buy a food",
+            "congratulation" to "Congratulation!",
+            "finish" to "( Press Esc to end the game )",
+            "days_first" to "You managed to finish the game in",
+            "days_second" to "days",
         )
 
         translations["days"] = mapOf(

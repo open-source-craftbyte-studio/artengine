@@ -1,13 +1,16 @@
 package main.kotlin.com.dev.radziu.ui.hud
 
+import com.dev.radziu.managers.inputManager
 import com.dev.radziu.managers.sceneManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import com.dev.radziu.types.`object`.HorizontalAlignment
 import main.kotlin.com.dev.radziu.scenes.MAIN_MENU_SCENE
 import main.kotlin.com.dev.radziu.services.i18n
+import main.kotlin.com.dev.radziu.services.input
 import main.kotlin.com.dev.radziu.services.learningManager
-import main.kotlin.com.dev.radziu.ui.MainMenuButton
+import main.kotlin.com.dev.radziu.services.timeManager
+import main.kotlin.com.dev.radziu.utils.config
 import java.awt.Color
 
 class End(name: String, scene: GameScene) : GameObject(name, scene) {
@@ -21,10 +24,10 @@ class End(name: String, scene: GameScene) : GameObject(name, scene) {
     val endText7 = assignedGameScene.createObject("endText7", TextHUD::class)
     val endText8 = assignedGameScene.createObject("endText7", TextHUD::class)
     val endText9 = assignedGameScene.createObject("endText7", TextHUD::class)
-    val endButton = assignedGameScene.createObject("exit", MainMenuButton::class)
 
-    private val buttonHeight = 60
-    private val buttonWidth = 300
+    private val entryText = assignedGameScene.createObject("entryText", TextHUD::class)
+    private val dayText = assignedGameScene.createObject("dayText", TextHUD::class)
+    private val exitText = assignedGameScene.createObject("exitText", TextHUD::class)
 
     init {
         sprite.set(
@@ -34,26 +37,27 @@ class End(name: String, scene: GameScene) : GameObject(name, scene) {
             400,
         )
 
-        val allTexts = listOf(endText, endText1, endText2, endText3, endText4, endText5, endText6, endText7, endText8, endText9)
+        val allTexts =
+            listOf(endText, endText1, endText2, endText3, endText4, endText5, endText6, endText7, endText8, endText9)
 
         allTexts.forEach {
             it.set("", HorizontalAlignment.CENTER, 450, 24)
-            it.text.color = Color.BLACK
+            it.text.color = Color.WHITE
             it.disable()
         }
 
-        endButton.disable()
-        endButton.setData("Exit", buttonHeight, buttonWidth) {
-            val sceneMainMenu = sceneManager.getSceneByName(MAIN_MENU_SCENE)
-            sceneMainMenu?.enable()
-            sceneMainMenu?.mainCamera?.enable()
+        entryText.set(i18n.t("unique.congratulation"), HorizontalAlignment.CENTER, 500, 34)
+        entryText.enable()
 
-            assignedGameScene.disable()
-        }
+        dayText.set("", HorizontalAlignment.CENTER, 500, 25)
+        dayText.disable()
+
+        exitText.set(i18n.t("unique.finish"), HorizontalAlignment.CENTER, 500, 25)
+        exitText.disable()
     }
 
     override fun onEnable() {
-        endButton.enable()
+        exitText.enable()
         endText.enable()
         endText1.enable()
         endText2.enable()
@@ -64,10 +68,12 @@ class End(name: String, scene: GameScene) : GameObject(name, scene) {
         endText7.enable()
         endText8.enable()
         endText9.enable()
+        entryText.enable()
+        dayText.enable()
     }
 
     override fun onDisable() {
-        endButton.disable()
+        exitText.disable()
         endText.disable()
         endText1.disable()
         endText2.disable()
@@ -78,6 +84,8 @@ class End(name: String, scene: GameScene) : GameObject(name, scene) {
         endText7.disable()
         endText8.disable()
         endText9.disable()
+        entryText.disable()
+        dayText.disable()
     }
 
     override fun update() {
@@ -91,27 +99,49 @@ class End(name: String, scene: GameScene) : GameObject(name, scene) {
         endText8.textUpdate("${i18n.t("unique.design_grades")} 2: " + learningManager.getExamResult("design2").second)
         endText9.textUpdate("${i18n.t("unique.design_grades")} 3: " + learningManager.getExamResult("design3").second)
         endText.textUpdate("${i18n.t("unique.score_grade")}: " + learningManager.getAverageMark())
-    }
 
-     fun updatePos() {
-         val center = assignedGameScene.mainCamera.getCenterPoint()
-         setAtCenterOfPoint(
-             center.first,
-             center.second,
-         )
-
-         endButton.setAtCenterOfPoint(
-            center.first,
-            center.second + 160,
+        dayText.textUpdate(
+            "${i18n.t("unique.days_first")} ${
+                timeManager.calculateDaysSince(
+                    config.initYear,
+                    config.initMonth,
+                    config.initDay,
+                    timeManager.year,
+                    timeManager.month,
+                    timeManager.day,
+                )
+            } ${i18n.t("unique.days_second")}"
         )
 
-         val space = 30
-         val startY = center.second - 180.0
-         val texts = listOf(endText1, endText2, endText3, endText4, endText5, endText6, endText7, endText8, endText9, endText)
+        if (inputManager.onPress(input.escape)) {
+            val sceneMainMenu = sceneManager.getSceneByName(MAIN_MENU_SCENE)
+            sceneMainMenu?.enable()
+            sceneMainMenu?.mainCamera?.enable()
 
-         texts.withIndex().forEach { (i, text) ->
-             val y = startY + i * space
-             text.setAtCenterOfPoint(center.first, y)
-         }
-     }
+            assignedGameScene.disable()
+        }
+    }
+
+    fun updatePos() {
+        val center = assignedGameScene.mainCamera.getCenterPoint()
+        setAtCenterOfPoint(center.first, center.second)
+
+        val space = 30
+        val startY = center.second - 170.0
+
+        entryText.setAtCenterOfPoint(center.first, startY - 20)
+        dayText.setAtCenterOfPoint(center.first, startY + 40 - space)
+
+        val texts =
+            listOf(endText1, endText2, endText3, endText4, endText5, endText6, endText7, endText8, endText9, endText)
+        texts.withIndex().forEach { (i, text) ->
+            val y = startY + 40 + i * space
+            text.setAtCenterOfPoint(center.first, y)
+        }
+
+        exitText.setAtCenterOfPoint(
+            center.first,
+            center.second + 200,
+        )
+    }
 }
