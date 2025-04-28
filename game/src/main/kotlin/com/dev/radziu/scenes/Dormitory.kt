@@ -69,6 +69,12 @@ class Dormitory : GameScene(DORMITORY_SCENE) {
             eventManager.emit(OpenNote(i18n.t("note.dormitory_note")))
             isFirstTime = true
         }
+
+        hud.enable()
+    }
+
+    override fun onDisable() {
+        hud.disable()
     }
 
     fun save(fileName: String) {

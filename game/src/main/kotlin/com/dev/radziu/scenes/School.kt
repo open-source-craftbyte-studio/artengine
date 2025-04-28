@@ -95,6 +95,11 @@ class School : GameScene(SCHOOL_SCENE) {
 
         val targetCenter = if (timeManager.getDayOfWeekInt() >= 5 || timeManager.hour !in 8..16) pausePosition else workPosition
         rector.setAtCenterOfPoint(targetCenter[0], targetCenter[1])
+        hud.enable()
+    }
+
+    override fun onDisable() {
+        hud.disable()
     }
 
     override fun update() {

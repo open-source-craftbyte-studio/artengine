@@ -45,6 +45,11 @@ class SchoolDesignLab : GameScene(SCHOOL_DESIGN_LAB) {
 
         teacher.setAtCenterOfPoint(targetTeacherCenter[0], targetTeacherCenter[1])
         student.setAtCenterOfPoint(targetStudentCenter[0], targetStudentCenter[1])
+        hud.enable()
+    }
+
+    override fun onDisable() {
+        hud.disable()
     }
 
     override fun update() {

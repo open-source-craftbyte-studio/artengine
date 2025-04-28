@@ -69,6 +69,14 @@ class SchoolLibrary : GameScene(SCHOOL_LIBRARY) {
         book.baseY = book.y
     }
 
+    override fun onEnable() {
+        hud.enable()
+    }
+
+    override fun onDisable() {
+        hud.disable()
+    }
+
     override fun update() {
         val mission7 = missionManager.getMission("7")
         if (mission7 != null && !mission7.done && !board.isEnabled()) {

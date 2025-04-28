@@ -86,6 +86,11 @@ class Zabka : GameScene(ZABKA_SCENE) {
 
         val targetCenter = if (timeManager.hour in 6..22) workPosition else pausePosition
         employee.setAtCenterOfPoint(targetCenter[0], targetCenter[1])
+        hud.enable()
+    }
+
+    override fun onDisable() {
+        hud.disable()
     }
 
     override fun update() {

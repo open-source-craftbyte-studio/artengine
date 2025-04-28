@@ -74,6 +74,11 @@ class City : GameScene(CITY_SCENE) {
 
         val targetCenter = if (timeManager.hour in 17..23 || timeManager.hour in 0..4) workPosition else pausePosition
         hobo.setAtCenterOfPoint(targetCenter[0], targetCenter[1])
+        hud.enable()
+    }
+
+    override fun onDisable() {
+        hud.disable()
     }
 
     override fun earlyUpdate() {
