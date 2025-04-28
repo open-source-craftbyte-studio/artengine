@@ -42,6 +42,7 @@ class StaticObject(name: String, scene: GameScene) : GameObject(name, scene) {
 
     override fun update() {
         speakModule.speechBubble.setAtTopOfPoint(x + 20, y)
+
         if (isVendingMachine) {
             speakModule.displayDefault(i18n.t("unique.buy_monster"), 80)
             if (utils.isInDistance(this, PLAYER_OBJECT, 80.0) && inputManager.onPress(input.action)) {

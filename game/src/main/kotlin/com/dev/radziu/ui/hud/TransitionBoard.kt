@@ -15,6 +15,7 @@ const val TRANSITION_BOARD_OBJECT = "transition_board_object"
 class TransitionBoard(name: String, scene: GameScene) : GameObject(name, scene) {
     val textObject = assignedGameScene.createObject("transitionBoardText", GameObject::class)
     var mainText = ""
+    var fadeTracker = false
 
     init {
         sprite.set(
@@ -53,7 +54,6 @@ class TransitionBoard(name: String, scene: GameScene) : GameObject(name, scene) 
         )
     }
 
-    var fadeTracker = false
     fun fadeInTransition(displayedText: String,  onComplete: () -> Unit) {
         textObject.enable()
         mainText = displayedText
@@ -70,7 +70,6 @@ class TransitionBoard(name: String, scene: GameScene) : GameObject(name, scene) 
                 Thread.sleep(1000)
             }
         }.start()
-
 
         Thread {
             val steps = 60
