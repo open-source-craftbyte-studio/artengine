@@ -15,8 +15,9 @@ import main.kotlin.com.dev.radziu.services.soundMixer
 import main.kotlin.com.dev.radziu.services.timeManager
 import main.kotlin.com.dev.radziu.ui.MainMenuButton
 
-var HUD_NAME = "HUD"
+const val HUD_NAME = "HUD"
 class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
+    private val help = assignedGameScene.createObject("help", Help::class)
     private val transitionBoard = assignedGameScene.createObject(TRANSITION_BOARD_OBJECT, TransitionBoard::class, 0.0, 0.0, false)
     private val clock = assignedGameScene.createObject("clockHUD", Clock::class)
     private val resource = assignedGameScene.createObject("resourceHUD", Resource::class)
@@ -77,6 +78,7 @@ class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
         skillTree.disable()
         missionTracker.disable()
         end.disable()
+        help.disable()
         learn.disable()
         popup.enable()
         note.enable()
@@ -96,6 +98,7 @@ class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
         timeManager.stopTimeLoop()
         popup.disable()
         note.disable()
+        help.disable()
     }
 
     override fun earlyUpdate() {
@@ -106,6 +109,7 @@ class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
         end.updatePos()
         learn.updatePos()
         note.updatePos()
+        help.updatePos()
 
         val center = assignedGameScene.mainCamera.getCenterPoint()
         saveButton1.setAtCenterOfPoint(center.first, center.second - 220)
@@ -121,6 +125,7 @@ class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
             if (inputManager.onPress(input.escape)) closeAll()
             if (inputManager.onPress(input.openSkillTree)) skillTree.disable()
             if (inputManager.onPress(input.openJournal)) missionTracker.disable()
+            if (inputManager.onPress(input.openHelp)) help.disable()
         } else {
             if (inputManager.onPress(input.escape)) changeMenuDisplay()
             if (inputManager.onPress(input.openSkillTree)) {
@@ -130,6 +135,10 @@ class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
             if (inputManager.onPress(input.openJournal)) {
                 soundMixer.playNoteSound()
                 closeAll{missionTracker.enable()}
+            }
+            if (inputManager.onPress(input.openHelp)) {
+                soundMixer.playNoteSound()
+                closeAll{help.enable()}
             }
         }
     }
@@ -159,6 +168,7 @@ class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
                 || end.isEnabled()
                 || learn.isEnabled()
                 || note.main.isEnabled()
+                || help.isEnabled()
     }
 
     fun closeAll(callback: (() -> Unit)? = null) {
@@ -168,6 +178,7 @@ class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
         learn.disable()
         end.disable()
         note.disable()
+        help.disable()
         callback?.invoke()
     }
 

@@ -16,6 +16,7 @@ data class InputConfig(
     val startWork: Int,
     val openSkillTree: Int,
     val openJournal: Int,
+    val openHelp: Int,
     val drinkMonster: Int,
 
     val moveForward: Int,
@@ -34,6 +35,7 @@ val input = InputConfig(
     startWork = KEY._P,
     openSkillTree = KEY._O,
     openJournal = KEY._J,
+    openHelp = KEY._H,
     drinkMonster = KEY._I,
 
     moveForward = KEY._W,

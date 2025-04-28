@@ -191,52 +191,38 @@ class Pl : Lang() {
             ),
         )
 
+        translations["help"] = mapOf(
+            "text" to "Pomoc $fill_and_space" +
+                    "Menu pomocy: H $fill_and_space" +
+                    "Interakcja: F $fill_and_space" +
+                    "Ruch: WASD $fill_and_space" +
+                    "Sprint: Shift $fill_and_space" +
+                    "Zadania: J $fill_and_space" +
+                    "Drzewko umiejętności: O $fill_and_space" +
+                    "Kup Monstera: F przy kasie/automacie $fill_and_space" +
+                    "Wypij Monstera: I $fill_and_space" +
+                    "Zjedz jedzenie: F przy lodówce $fill_and_space" +
+                    "Praca: P przy kasie $fill_and_space",
+        )
+
         translations["note"] = mapOf(
-            "welcome" to "Witaj, Nikodemie.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
-                    "Rozpoczynasz nowy rok akademicki na CDV.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
-                    "Podstawy sterowania: ${" ".repeat(100)}" +
-                    "Poruszanie: WASD${" ".repeat(100)}" +
-                    "Sprint: Shift${" ".repeat(100)}" +
-                    "Panel zadań: J${" ".repeat(100) + "\n" + " ".repeat(100)}" +
-                    "Na uniwersytecie powinien czekać na ciebie już rektor.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
+            "welcome" to "Witaj w mieście, Nikodem. $fill_and_space" +
+                    "Nowy rok akademicki na CDV właśnie się zaczyna. $fill_and_space" +
+                    "Otwórz menu pomocy klawiszem H, aby poznać sterowanie. $fill_and_space" +
+                    "Plotka głosi, że nocami przy Żabce kręci się żul, który za drobną opłatą pomaga studentom CDV. $fill_and_space" +
                     "Powodzenia!",
-            "dormitory_note" to "Witaj w dormitorium.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
-                    "Znajdziesz tu łóżko, które pozwala odpocząć i przespać się do następnego dnia.${
-                        " ".repeat(100) + "\n" + " ".repeat(
-                            100
-                        )
-                    }" +
-                    "Przy biurku możesz uczyć się materiału potrzebnego na zajęcia.${
-                        " ".repeat(100) + "\n" + " ".repeat(
-                            100
-                        )
-                    }" +
-                    "Zadbaj o energię i wiedzę – będą ci potrzebne.",
-            "shop_note" to "To lokalna Żabka.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
-                    "Możesz tu popracować na kasie – wciśnij **P** przy sprzedawcy.${
-                        " ".repeat(100) + "\n" + " ".repeat(
-                            100
-                        )
-                    }" +
-                    "Aby kupić Monstera, naciśnij **F** również przy sprzedawcy.${
-                        " ".repeat(100) + "\n" + " ".repeat(
-                            100
-                        )
-                    }" +
-                    "Wypicie napoju klawiszem **I** odnowi twoją energię.",
-            "school_note" to "To budynek uczelni.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
-                    "Większość twoich działań daje ci doświadczenie.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
-                    "Po zdobyciu odpowiedniej ilości EXP awansujesz na wyższy poziom.${
-                        " ".repeat(100) + "\n" + " ".repeat(
-                            100
-                        )
-                    }" +
-                    "Każdy poziom daje punkt, który możesz wydać w drzewku rozwoju.${
-                        " ".repeat(100) + "\n" + " ".repeat(
-                            100
-                        )
-                    }" +
-                    "Drzewko rozwoju otworzysz klawiszem O.",
+            "dormitory_note" to "Jesteś w akademiku. $fill_and_space" +
+                    "Możesz tu odpocząć, przespać się i zregenerować siły. $fill_and_space" +
+                    "W lodówce znajdziesz jedzenie, a przy biurku możesz się uczyć. $fill_and_space" +
+                    "Dbaj o energię i wiedzę – przydadzą się na zajęciach.",
+            "school_note" to "Witaj w szkole. $fill_and_space" +
+                    "Tutaj możesz uczestniczyć w wykładach, poznawać innych studentów i zdawać egzaminy u wykładowców. $fill_and_space" +
+                    "W automatach znajdziesz Monterki. $fill_and_space" +
+                    "Szkoła otwarta jest od poniedziałku do piątku w godzinach 8:00–16:00.",
+            "shop_note" to "To lokalna Żabka. $fill_and_space" +
+                    "Możesz tu pracować i kupować Monterki. $fill_and_space" +
+                    "Żabka czynna jest codziennie od 6:00 do 22:00. $fill_and_space" +
+                    "Po zmroku wokół sklepu pojawia się żul – może zaoferować Ci pomoc za niewielką opłatą."
         )
 
         translations["dialog"] = mapOf(

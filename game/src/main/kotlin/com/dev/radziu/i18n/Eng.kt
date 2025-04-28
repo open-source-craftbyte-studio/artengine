@@ -195,32 +195,38 @@ class Eng : Lang() {
             ),
         )
 
+        translations["help"] = mapOf(
+            "text" to "Help $fill_and_space" +
+                "Help Menu: H $fill_and_space" +
+                "Interact: F $fill_and_space" +
+                "Move: WASD $fill_and_space" +
+                "Sprint: Shift $fill_and_space" +
+                "Quests: J $fill_and_space" +
+                "Skill Tree: O $fill_and_space" +
+                "Buy a Monster: F near cashier/vending machine $fill_and_space" +
+                "Drink Monster: I $fill_and_space" +
+                "Eat the food : F near fridge $fill_and_space" +
+                "Work: P near cashier $fill_and_space",
+        )
+
         translations["note"] = mapOf(
-            "welcome" to "Welcome, Nikodem.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
-                    "A new academic year at CDV begins.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
-                    "Basic controls: ${" ".repeat(100)}" +
-                    "Movement: WASD${" ".repeat(100)}" +
-                    "Sprint: Shift${" ".repeat(100)}" +
-                    "Quest panel: J${" ".repeat(100) + "\n" + " ".repeat(100)}" +
-                    "The rector should be waiting for you at the university.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
+            "welcome" to "Welcome to the city, Nikodem. $fill_and_space" +
+                    "A new academic year at CDV is starting. $fill_and_space" +
+                    "Press H to open the help menu and learn the controls. $fill_and_space" +
+                    "Rumor has it, at night near the Żabka, a hobo shows up offering help to CDV students for a small fee. $fill_and_space" +
                     "Good luck!",
-            "dormitory_note" to "Welcome to the dormitory.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
-                    "Here you'll find a bed that lets you rest and sleep until the next day.${
-                        " ".repeat(100) + "\n" + " ".repeat(
-                            100
-                        )
-                    }" +
-                    "At the desk, you can study material needed for classes.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
-                    "Manage your energy and knowledge – you'll need both.",
-            "shop_note" to "This is the local Żabka.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
-                    "You can work the register – press P near the cashier.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
-                    "To buy a Monster, press F near the cashier.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
-                    "Drink it with I to restore your energy.",
-            "school_note" to "This is the university building.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
-                    "Most of your actions grant you experience.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
-                    "Gain enough EXP to level up.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
-                    "Each level gives you a point to spend in the skill tree.${" ".repeat(100) + "\n" + " ".repeat(100)}" +
-                    "Open the skill tree with O.",
+            "dormitory_note" to "You are in the dormitory. $fill_and_space" +
+                    "Here you can rest, sleep, and recover your energy. $fill_and_space" +
+                    "You can grab food from the fridge and study at the desk. $fill_and_space" +
+                    "Manage your energy and knowledge – you'll need both for school.",
+            "school_note" to "Welcome to the university. $fill_and_space" +
+                    "Here you can attend lectures, meet other students, and pass exams with professors. $fill_and_space" +
+                    "You'll find Monsters in the vending machines. $fill_and_space" +
+                    "The university is open Monday to Friday from 8:00 to 16:00.",
+            "shop_note" to "This is the local Żabka. $fill_and_space" +
+                    "You can work here and buy Monsters. $fill_and_space" +
+                    "Żabka is open daily from 6:00 to 22:00. $fill_and_space" +
+                    "At night, a hobo appears nearby – he might help you for a small fee."
         )
 
         translations["dialog"] = mapOf(
