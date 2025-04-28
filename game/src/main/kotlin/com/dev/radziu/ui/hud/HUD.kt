@@ -9,6 +9,7 @@ import main.kotlin.com.dev.radziu.custom.CloseHUD
 import main.kotlin.com.dev.radziu.custom.EndGame
 import main.kotlin.com.dev.radziu.scenes.MAIN_MENU_SCENE
 import main.kotlin.com.dev.radziu.services.controlManager
+import main.kotlin.com.dev.radziu.services.gameManager
 import main.kotlin.com.dev.radziu.services.input
 import main.kotlin.com.dev.radziu.services.saveManager
 import main.kotlin.com.dev.radziu.services.soundMixer
@@ -183,11 +184,15 @@ class HUD(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     fun exit() {
-        val sceneMainMenu = sceneManager.getSceneByName(MAIN_MENU_SCENE)
-        sceneMainMenu?.enable()
-        sceneMainMenu?.mainCamera?.enable()
-
         assignedGameScene.disable()
+        assignedGameScene.mainCamera.disable()
+
+        Thread {
+            val sceneMainMenu = sceneManager.getSceneByName(MAIN_MENU_SCENE)
+            sceneMainMenu?.enable()
+            sceneMainMenu?.mainCamera?.enable()
+            gameManager.currentScene = MAIN_MENU_SCENE
+        }.start()
     }
 
     fun changeMenuDisplay() {

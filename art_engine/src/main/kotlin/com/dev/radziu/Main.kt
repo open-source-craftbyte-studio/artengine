@@ -39,6 +39,7 @@ class Engine {
             sceneManager.gameScenes.forEach { scene -> if (scene.enabled) scene.earlyUpdate() }
             sceneManager.gameScenes.forEach { scene -> if (scene.enabled) scene.earlyUpdateScene() }
 
+            gameCanvas.repaint()
             sceneManager.gameScenes.forEach { scene -> if (scene.enabled) scene.update() }
             sceneManager.gameScenes.forEach { scene -> if (scene.enabled) scene.updateScene() }
 
@@ -46,7 +47,6 @@ class Engine {
             sceneManager.gameScenes.forEach { scene -> if (scene.enabled) scene.lateUpdateScene() }
 
             inputManager.clearShortEvents()
-            gameCanvas.repaint()
 
             val elapsedTime = System.nanoTime() - currentTime
             if (elapsedTime < targetTime) {

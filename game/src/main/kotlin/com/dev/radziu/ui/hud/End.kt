@@ -6,6 +6,7 @@ import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import com.dev.radziu.types.`object`.HorizontalAlignment
 import main.kotlin.com.dev.radziu.scenes.MAIN_MENU_SCENE
+import main.kotlin.com.dev.radziu.services.gameManager
 import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.input
 import main.kotlin.com.dev.radziu.services.learningManager
@@ -114,11 +115,15 @@ class End(name: String, scene: GameScene) : GameObject(name, scene) {
         )
 
         if (inputManager.onPress(input.escape)) {
-            val sceneMainMenu = sceneManager.getSceneByName(MAIN_MENU_SCENE)
-            sceneMainMenu?.enable()
-            sceneMainMenu?.mainCamera?.enable()
-
             assignedGameScene.disable()
+            assignedGameScene.mainCamera.disable()
+
+            Thread {
+                val sceneMainMenu = sceneManager.getSceneByName(MAIN_MENU_SCENE)
+                sceneMainMenu?.enable()
+                sceneMainMenu?.mainCamera?.enable()
+                gameManager.currentScene = MAIN_MENU_SCENE
+            }.start()
         }
     }
 

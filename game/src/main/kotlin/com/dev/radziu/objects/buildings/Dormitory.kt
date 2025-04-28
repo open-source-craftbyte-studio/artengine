@@ -42,11 +42,15 @@ class Dormitory(name: String, scene: GameScene) : GameObject(name, scene) {
 
         if (inputManager.onPress(input.action) && getDistanceTo(player!!) <= 250) {
             soundMixer.playDoorSound()
-            val sceneBursa = sceneManager.getSceneByName(DORMITORY_SCENE)
-            sceneBursa?.enable()
-            sceneBursa?.mainCamera?.enable()
-            gameManager.currentScene = DORMITORY_SCENE
             assignedGameScene.disable()
+            assignedGameScene.mainCamera.disable()
+
+            Thread {
+                val sceneBursa = sceneManager.getSceneByName(DORMITORY_SCENE)
+                sceneBursa?.enable()
+                sceneBursa?.mainCamera?.enable()
+                gameManager.currentScene = DORMITORY_SCENE
+            }.start()
         }
     }
 }

@@ -42,11 +42,15 @@ class Shop(name: String, scene: GameScene) : GameObject(name, scene) {
 
         if (inputManager.onPress(input.action) && getDistanceTo(player!!) <= 250) {
             soundMixer.playDoorSound()
-            val scene = sceneManager.getSceneByName(ZABKA_SCENE)
-            scene?.enable()
-            scene?.mainCamera?.enable()
-            gameManager.currentScene = ZABKA_SCENE
             assignedGameScene.disable()
+            assignedGameScene.mainCamera.disable()
+
+            Thread {
+                val scene = sceneManager.getSceneByName(ZABKA_SCENE)
+                scene?.enable()
+                scene?.mainCamera?.enable()
+                gameManager.currentScene = ZABKA_SCENE
+            }.start()
         }
     }
 }

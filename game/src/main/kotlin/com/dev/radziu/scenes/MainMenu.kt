@@ -186,7 +186,50 @@ class MainMenu : GameScene(MAIN_MENU_SCENE) {
     }
 
     fun readSave(saveName: String) {
-        try {
+        gameCanvas.setNewCursor(Cursor.getDefaultCursor())
+        mainCamera.disable()
+        disable()
+        Thread {
+            try {
+                val scenes = sceneManager.gameScenes.toList()
+                scenes.forEach { scene ->
+                    if (name != scene.name) {
+                        scene.disable()
+                        scene.gameObjects.forEach { gameObject ->
+                            gameObject.disable()
+                        }
+                        sceneManager.reloadScene(scene.id)
+                    }
+                }
+
+                gameManager = GameManager()
+                dialogManager = DialogManager()
+                missionManager = MissionManager()
+                playerEquipment = PlayerEquipment()
+                playerStats = PlayerStats()
+                saveManager = SaveManager()
+                timeManager = TimeManager()
+                learningManager = LearningManager()
+                timeManager.startTimeLoop()
+
+                saveManager.loadGame(saveName)
+                val scene = sceneManager.getSceneByName(gameManager.currentScene) ?: return@Thread
+                scene.enable()
+                scene.mainCamera.enable()
+                changeSaveContextStatus()
+            } catch (err: Exception) {
+                startNewGame()
+                changeSaveContextStatus()
+            }
+        }.start()
+    }
+
+    fun startNewGame() {
+        gameCanvas.setNewCursor(Cursor.getDefaultCursor())
+        mainCamera.disable()
+        disable()
+
+        Thread {
             val scenes = sceneManager.gameScenes.toList()
             scenes.forEach { scene ->
                 if (name != scene.name) {
@@ -206,57 +249,17 @@ class MainMenu : GameScene(MAIN_MENU_SCENE) {
             saveManager = SaveManager()
             timeManager = TimeManager()
             learningManager = LearningManager()
+
+            timeManager.hour = config.initHour
+            timeManager.minute = config.initMinute
+            timeManager.day = config.initDay
+            timeManager.month = config.initMonth
+            timeManager.year = config.initYear
             timeManager.startTimeLoop()
 
-            saveManager.loadGame(saveName)
-            val scene = sceneManager.getSceneByName(gameManager.currentScene) ?: return
+            val scene = sceneManager.getSceneByName(gameManager.currentScene) ?: return@Thread
             scene.enable()
             scene.mainCamera.enable()
-
-            mainCamera.disable()
-            disable()
-            changeSaveContextStatus()
-            gameCanvas.setNewCursor(Cursor.getDefaultCursor())
-        } catch (err: Exception) {
-            startNewGame()
-            changeSaveContextStatus()
-        }
-    }
-
-    fun startNewGame() {
-        val scenes = sceneManager.gameScenes.toList()
-        scenes.forEach { scene ->
-            if (name != scene.name) {
-                scene.disable()
-                scene.gameObjects.forEach { gameObject ->
-                    gameObject.disable()
-                }
-                sceneManager.reloadScene(scene.id)
-            }
-        }
-
-        gameManager = GameManager()
-        dialogManager = DialogManager()
-        missionManager = MissionManager()
-        playerEquipment = PlayerEquipment()
-        playerStats = PlayerStats()
-        saveManager = SaveManager()
-        timeManager = TimeManager()
-        learningManager = LearningManager()
-
-        timeManager.hour = config.initHour
-        timeManager.minute = config.initMinute
-        timeManager.day = config.initDay
-        timeManager.month = config.initMonth
-        timeManager.year = config.initYear
-        timeManager.startTimeLoop()
-
-        val scene = sceneManager.getSceneByName(gameManager.currentScene) ?: return
-        scene.enable()
-        scene.mainCamera.enable()
-
-        mainCamera.disable()
-        disable()
-        gameCanvas.setNewCursor(Cursor.getDefaultCursor())
+        }.start()
     }
 }

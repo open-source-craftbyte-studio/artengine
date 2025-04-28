@@ -42,11 +42,15 @@ class School(name: String, scene: GameScene) : GameObject(name, scene) {
 
         if (inputManager.onPress(input.action) && getDistanceTo(player!!) <= 250) {
             soundMixer.playDoorSound()
-            val sceneSchool = sceneManager.getSceneByName(SCHOOL_SCENE)
-            sceneSchool?.enable()
-            sceneSchool?.mainCamera?.enable()
-            gameManager.currentScene = SCHOOL_SCENE
             assignedGameScene.disable()
+            assignedGameScene.mainCamera.disable()
+
+            Thread {
+                val sceneSchool = sceneManager.getSceneByName(SCHOOL_SCENE)
+                sceneSchool?.enable()
+                sceneSchool?.mainCamera?.enable()
+                gameManager.currentScene = SCHOOL_SCENE
+            }.start()
         }
     }
 }

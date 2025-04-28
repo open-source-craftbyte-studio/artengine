@@ -16,6 +16,20 @@ class GameCanvas : JPanel() {
         super.paintComponent(graphics)
         graphics as Graphics2D
 
+        graphics.color = Color.BLACK
+        graphics.fillRect(0, 0, width, height)
+
+        if (cameraManager.gameCameras.isEmpty() || cameraManager.gameCameras.all { !it.enabled || !it.gameScene.enabled }) {
+            graphics.color = Color.WHITE
+            graphics.font = Font("Arial", Font.BOLD, 32)
+            val loadingText = "Loading..."
+            val metrics = graphics.getFontMetrics(graphics.font)
+            val x = (width - metrics.stringWidth(loadingText)) / 2
+            val y = (height - metrics.height) / 2 + metrics.ascent
+            graphics.drawString(loadingText, x, y)
+            return
+        }
+
         cameraManager.gameCameras.forEach { camera ->
             camera.gameScene.takeIf { camera.enabled && it.enabled }?.let { scene ->
                 graphics.color = scene.backgroundColor

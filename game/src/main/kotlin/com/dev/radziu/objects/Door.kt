@@ -44,11 +44,14 @@ class Door(name: String, scene: GameScene) : GameObject(name, scene) {
             && inputManager.onPress(input.action)
         ) {
             soundMixer.playDoorSound()
-            val scene = sceneManager.getSceneByName(directionScene)
-            scene?.enable()
-            scene?.mainCamera?.enable()
-            gameManager.currentScene = directionScene
             assignedGameScene.disable()
+            assignedGameScene.mainCamera.disable()
+            Thread {
+                val scene = sceneManager.getSceneByName(directionScene)
+                scene?.enable()
+                scene?.mainCamera?.enable()
+                gameManager.currentScene = directionScene
+            }.start()
         }
     }
 }
