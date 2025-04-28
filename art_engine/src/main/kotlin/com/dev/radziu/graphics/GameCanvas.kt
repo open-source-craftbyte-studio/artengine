@@ -4,7 +4,6 @@ import com.dev.radziu.game
 import com.dev.radziu.managers.cameraManager
 import com.dev.radziu.types.`object`.GameObjectType
 import java.awt.*
-import javax.imageio.ImageIO
 import javax.swing.*
 import kotlin.collections.forEach
 
@@ -22,13 +21,7 @@ class GameCanvas : JPanel() {
                 graphics.color = scene.backgroundColor
                 graphics.fillRect(0, 0, width, height)
 
-                scene.backgroundImage?.let { backgroundImageFile ->
-                    var backgroundImage = try {
-                        ImageIO.read(javaClass.getResource(backgroundImageFile))
-                    } catch (e : Exception) {
-                        throw error("When trying to load background image: \"$backgroundImageFile\" error has occurred: ${e.message}")
-                    }
-
+                scene.backgroundImage?.let { backgroundImage ->
                     val imgWidth = backgroundImage.width
                     val imgHeight = backgroundImage.height
 
@@ -48,27 +41,29 @@ class GameCanvas : JPanel() {
                     )
                 }
 
-                scene.gameObjects
-                    .sortedBy { gameObject ->
-                        if (gameObject.type == GameObjectType.OBJECT) gameObject.sprite.zIndex else gameObject.text.zIndex
-                    }
-                    .forEach { gameObject ->
-                        if (gameObject.enabled) {
-                            graphics.translate(-camera.x, -camera.y)
-                            val originalComposite = graphics.composite
+                if (scene.needSort) {
+                    scene.sortedGameObjects = scene.gameObjects
+                        .sortedBy { gameObject ->
+                            if (gameObject.type == GameObjectType.OBJECT) gameObject.sprite.zIndex else gameObject.text.zIndex
+                        }
+                    scene.needSort = false
+                }
 
-                            if (gameObject.type == GameObjectType.OBJECT) {
-                                graphics.composite = AlphaComposite.getInstance(AlphaComposite.SRC_OVER, gameObject.sprite.opacity)
-                                gameObject.sprite.draw(graphics)
-                            } else {
-                                graphics.composite = AlphaComposite.getInstance(AlphaComposite.SRC_OVER, gameObject.text.opacity)
-                                gameObject.text.draw(graphics)
-                            }
+                graphics.translate(-camera.x, -camera.y)
+                scene.sortedGameObjects.forEach { gameObject ->
+                        if (gameObject.enabled) {
+                            val originalComposite = graphics.composite
+                            graphics.composite = AlphaComposite.getInstance(AlphaComposite.SRC_OVER,
+                                if (gameObject.type == GameObjectType.OBJECT) gameObject.sprite.opacity else gameObject.text.opacity
+                            )
+
+                            if (gameObject.type == GameObjectType.OBJECT) gameObject.sprite.draw(graphics)
+                            else gameObject.text.draw(graphics)
 
                             graphics.composite = originalComposite
-                            graphics.translate(camera.x, camera.y)
                         }
                     }
+                graphics.translate(camera.x, camera.y)
             }
         }
 

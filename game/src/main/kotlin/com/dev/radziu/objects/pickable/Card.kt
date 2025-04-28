@@ -6,6 +6,7 @@ import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.custom.SpeakModule
 import main.kotlin.com.dev.radziu.objects.peoples.PLAYER_OBJECT
+import main.kotlin.com.dev.radziu.objects.peoples.Player
 import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.input
 import main.kotlin.com.dev.radziu.services.playerEquipment
@@ -16,6 +17,7 @@ import kotlin.math.sin
 
 class Card(name: String, scene: GameScene) : GameObject(name, scene) {
     private val speakModule = SpeakModule(this)
+    private var player: Player? = null
     private var picked = false
 
     private var waveTime = 0.0
@@ -38,9 +40,13 @@ class Card(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     override fun update() {
+        if (player == null) {
+            player = assignedGameScene.getGameObject(PLAYER_OBJECT) as Player
+            return
+        }
         speakModule.speechBubble.setAtTopOfPoint(x + 20, y)
 
-        if (inputManager.onPress(input.action) && utils.isInDistance(this, PLAYER_OBJECT, 200.0)) {
+        if (inputManager.onPress(input.action) && getDistanceTo(player!!) <= 200) {
             playerEquipment.isCardPicked = true
             picked = true
             soundMixer.playPickSound()

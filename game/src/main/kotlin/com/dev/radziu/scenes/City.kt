@@ -29,8 +29,12 @@ class City : GameScene(CITY_SCENE) {
     private var workPosition = listOf(0.0, 0.0)
     private var pausePosition = listOf(0.0, 0.0)
 
+    private val night = loadBackground("/scenes/backgrounds/bg-night.png")
+    private val late = loadBackground("/scenes/backgrounds/bg-mid.png")
+    private val day = loadBackground("/scenes/backgrounds/bg.png")
+
     override fun onInit() {
-        backgroundImage = "/scenes/backgrounds/bg.png"
+        backgroundImage = day
         val center = mainCamera.getCenterPoint()
 
         val grass = createObject("grass", StaticObject::class, -4000.0, center.second + 150)
@@ -86,11 +90,11 @@ class City : GameScene(CITY_SCENE) {
         mainCamera.y = player.y.toInt().minus((game.window.windowHeight / 1.4f).toInt())
 
         backgroundImage = when (timeManager.hour) {
-            in 21..23, in 0..6 -> "/scenes/backgrounds/bg-night.png"
-            in 18..20 -> "/scenes/backgrounds/bg-mid.png"
-            in 11..17 -> "/scenes/backgrounds/bg.png"
-            in 7..10 -> "/scenes/backgrounds/bg-mid.png"
-            else -> backgroundImage
+            in 21..23, in 0..6 -> night
+            in 18..20 -> late
+            in 11..17 -> day
+            in 7..10 -> late
+            else -> night
         }
 
         val targetCenter = if (timeManager.hour in 17..23 || timeManager.hour in 0..4) workPosition else pausePosition

@@ -5,6 +5,7 @@ import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.custom.SpeakModule
 import main.kotlin.com.dev.radziu.objects.peoples.PLAYER_OBJECT
+import main.kotlin.com.dev.radziu.objects.peoples.Player
 import main.kotlin.com.dev.radziu.services.controlManager
 import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.input
@@ -13,12 +14,12 @@ import main.kotlin.com.dev.radziu.services.playerStats
 import main.kotlin.com.dev.radziu.services.saveManager
 import main.kotlin.com.dev.radziu.services.soundMixer
 import main.kotlin.com.dev.radziu.utils.config
-import main.kotlin.com.dev.radziu.utils.utils
 
 const val PC_STRING = "PC"
 
 class PC(name: String, scene: GameScene) : GameObject(name, scene) {
     private val speakModule = SpeakModule(this)
+    private var player: Player? = null
 
     var condition1 = false
     var condition2 = false
@@ -46,10 +47,15 @@ class PC(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     override fun update() {
+        if (player == null) {
+            player = assignedGameScene.getGameObject(PLAYER_OBJECT) as Player
+            return
+        }
+
         if (controlManager.isBusy(assignedGameScene)) return
 
-        val distance = utils.getDistance(this, PLAYER_OBJECT)
-        val isInRange = utils.isInDistance(this, PLAYER_OBJECT, 200.0)
+        val distance = getDistanceTo(player!!)
+        val isInRange = distance <= 200
 
         val skillCap = when (i18nPrefix) {
             "pcd" -> playerStats.skillTree.gameDesignLvl
@@ -119,7 +125,7 @@ class PC(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     private fun stopIfSpeakingAndOutOfRange() {
-        if (speakModule.isSpeechBubbleActive && !utils.isInDistance(this, PLAYER_OBJECT, 200.0)) {
+        if (speakModule.isSpeechBubbleActive && getDistanceTo(player!!) <= 200) {
             speakModule.stopSpeak()
         }
     }

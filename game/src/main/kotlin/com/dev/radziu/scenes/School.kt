@@ -34,7 +34,7 @@ class School : GameScene(SCHOOL_SCENE) {
     private var pausePosition = listOf(0.0, 0.0)
 
     override fun onInit() {
-        backgroundImage = "/scenes/backgrounds/schoolBG.png"
+        backgroundImage = loadBackground("/scenes/backgrounds/schoolBG.png")
         val center = mainCamera.getCenterPoint()
 
         player.setAtCenterOfPoint(center.first + 700, center.second + 380)

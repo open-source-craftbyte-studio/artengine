@@ -57,7 +57,7 @@ class MainMenu : GameScene(MAIN_MENU_SCENE) {
 
     override fun onInit() {
         backgroundColor = Color.BLACK
-        backgroundImage = "/scenes/backgrounds/mainMenu.png"
+        backgroundImage = loadBackground("/scenes/backgrounds/mainMenu.png")
         mainCamera.enable()
         enable()
 

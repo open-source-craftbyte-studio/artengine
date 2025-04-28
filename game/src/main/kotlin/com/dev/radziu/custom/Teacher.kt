@@ -4,6 +4,7 @@ import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.objects.peoples.PLAYER_OBJECT
+import main.kotlin.com.dev.radziu.objects.peoples.Player
 import main.kotlin.com.dev.radziu.services.Mission
 import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.input
@@ -11,12 +12,12 @@ import main.kotlin.com.dev.radziu.services.learningManager
 import main.kotlin.com.dev.radziu.services.missionManager
 import main.kotlin.com.dev.radziu.services.soundMixer
 import main.kotlin.com.dev.radziu.utils.config
-import main.kotlin.com.dev.radziu.utils.utils
 
 open class Teacher(name: String, scene: GameScene): GameObject(name, scene) {
     internal val speakModule = SpeakModule(this)
-    val minMaxPairs = config.minMaxExamThresholds
+    private var player: Player? = null
 
+    val minMaxPairs = config.minMaxExamThresholds
     var examText = ""
 
     override fun onInit() {
@@ -27,6 +28,11 @@ open class Teacher(name: String, scene: GameScene): GameObject(name, scene) {
     }
 
     override fun update() {
+        if (player == null) {
+            player = assignedGameScene.getGameObject(PLAYER_OBJECT) as Player
+            return
+        }
+
         speakModule.speechBubble.setAtTopOfPoint(x + 20, y)
     }
 
@@ -45,7 +51,7 @@ open class Teacher(name: String, scene: GameScene): GameObject(name, scene) {
 
     fun canOpenDialogForMission(mission: Mission?): Boolean {
         if (mission == null || mission.done) return false
-        return utils.isInDistance(this, PLAYER_OBJECT, 200.0)
+        return getDistanceTo(player!!) <= 200
     }
 
     fun checkExam(examType: String, current: Int, min: Int, max: Int, currentMission: Mission, nextMission: Mission?) {

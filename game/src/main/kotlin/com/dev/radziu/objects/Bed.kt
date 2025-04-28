@@ -18,6 +18,7 @@ import main.kotlin.com.dev.radziu.utils.utils
 
 class Bed(name: String, scene: GameScene) : GameObject(name, scene) {
     private var player: Player? = null
+    private var hud: HUD? = null
 
     override fun onInit() {
         physics.enabled = true
@@ -40,11 +41,16 @@ class Bed(name: String, scene: GameScene) : GameObject(name, scene) {
             return
         }
 
+        if (hud == null) {
+            hud = assignedGameScene.getGameObject(HUD_NAME) as HUD
+            return
+        }
+
         if (controlManager.isBusy(assignedGameScene)) return
 
-        if (inputManager.onPress(input.action) && utils.isInDistance(this, PLAYER_OBJECT, 200.0)) {
+        if (inputManager.onPress(input.action) && getDistanceTo(player!!) <= 200) {
             soundMixer.playSleepSound()
-            (assignedGameScene.getGameObject(HUD_NAME) as HUD).startTransition(i18n.t("unique.sleeping")) {
+            hud!!.startTransition(i18n.t("unique.sleeping")) {
                 playerStats.isHungry = true
                 playerStats.selfStudy = false
                 playerStats.schoolStudy = false

@@ -8,7 +8,6 @@ import main.kotlin.com.dev.radziu.custom.PopupMessage
 import main.kotlin.com.dev.radziu.custom.SpeakModule
 import main.kotlin.com.dev.radziu.services.*
 import main.kotlin.com.dev.radziu.utils.config
-import main.kotlin.com.dev.radziu.utils.utils
 
 class Hobo(name: String, scene: GameScene) : GameObject(name, scene) {
     private var player: Player? = null
@@ -44,7 +43,7 @@ class Hobo(name: String, scene: GameScene) : GameObject(name, scene) {
         if (shift && !received) {
             updateBuffer()
             if (!paid) {
-                if (utils.isInDistance(this, PLAYER_OBJECT, 200.0)) {
+                if (getDistanceTo(player!!) <= 200.0) {
                     speakModule.speak(i18n.t("${i18n.t("unique.hobo_request")} $${config.hoboPrice}"))
 
                     if (inputManager.onPress(input.action)) {

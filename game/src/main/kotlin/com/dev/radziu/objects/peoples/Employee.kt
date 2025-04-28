@@ -8,6 +8,7 @@ import main.kotlin.com.dev.radziu.services.*
 
 class Employee(name: String, scene: GameScene) : GameObject(name, scene) {
     private val speakModule = SpeakModule(this)
+    private var player: Player? = null
 
     override fun onInit() {
         physics.enabled = true
@@ -24,19 +25,23 @@ class Employee(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     override fun update() {
+        if (player == null) {
+            player = assignedGameScene.getGameObject(PLAYER_OBJECT) as Player
+            return
+        }
+
         speakModule.speechBubble.setAtTopOfPoint(x + 20, y)
 
         if (controlManager.isBusy(assignedGameScene)) return
 
-        val player = assignedGameScene.getGameObject(PLAYER_OBJECT) as Player
         if (!dialogManager.usedDialogs.contains(MONSTER_MISSION)) {
-            if (getDistanceTo(player) <= 200 && !speakModule.isSpeechBubbleActive) {
+            if (getDistanceTo(player!!) <= 200 && !speakModule.isSpeechBubbleActive) {
                 dialogManager.startDialog(MONSTER_MISSION, arrayOf(this, player))
             }
             return
         }
 
-        if (getDistanceTo(player) <= 200) {
+        if (getDistanceTo(player!!) <= 200) {
             if (inputManager.onPress(input.startWork)) workManager.startWork(assignedGameScene)
             if (inputManager.onPress(input.action)) shopManger.buyMonster(assignedGameScene)
         }

@@ -4,15 +4,17 @@ import com.dev.radziu.managers.SoundManager
 import com.dev.radziu.managers.cameraManager
 import com.dev.radziu.types.`object`.GameObject
 import java.awt.Color
+import java.awt.image.BufferedImage
 import java.util.UUID
 import java.util.concurrent.ConcurrentLinkedQueue
+import javax.imageio.ImageIO
 import kotlin.reflect.KClass
 import kotlin.reflect.full.primaryConstructor
 
 @Suppress("LeakingThis", "unused")
 open class GameScene(val name: String) {
     val id: UUID = UUID.randomUUID()
-
+    var needSort = true
     var initialized = false
     var enabled: Boolean = false
         private set
@@ -20,9 +22,10 @@ open class GameScene(val name: String) {
     val mainCamera: GameCamera = GameCamera(this)
 
     var backgroundColor: Color = Color.WHITE
-    var backgroundImage: String? = null
+    var backgroundImage: BufferedImage? = null
 
-    val gameObjects: ConcurrentLinkedQueue<GameObject> = ConcurrentLinkedQueue()
+    var gameObjects: ConcurrentLinkedQueue<GameObject> = ConcurrentLinkedQueue()
+    var sortedGameObjects: List<GameObject> = emptyList()
     val soundManager = SoundManager()
 
     init {
@@ -64,6 +67,7 @@ open class GameScene(val name: String) {
         y: Double = 0.0,
         enable: Boolean = true
     ): T {
+        needSort = true
         val constructor = clazz.primaryConstructor
         if (constructor != null) {
             val gameObject = constructor.call(name, this)
@@ -84,6 +88,7 @@ open class GameScene(val name: String) {
     }
 
     fun removeObject(gameObject: GameObject) {
+        needSort = true
         gameObjects.remove(gameObject)
     }
 
@@ -112,5 +117,9 @@ open class GameScene(val name: String) {
                 gameObject.lateUpdate()
             }
         }
+    }
+
+    fun loadBackground(backgroundImageFile: String): BufferedImage {
+        return ImageIO.read(javaClass.getResource(backgroundImageFile))
     }
 }

@@ -60,10 +60,12 @@ class Sprite(private val parent: GameObject) {
             val visibleY2 = min(clipY2, spriteY2)
 
             if (visibleX1 < visibleX2 && visibleY1 < visibleY2) {
-                val sourceX1 = ((visibleX1 - spriteX1) * sprite!!.getWidth(null).toDouble() / parent.width).toInt()
-                val sourceY1 = ((visibleY1 - spriteY1) * sprite!!.getHeight(null).toDouble() / parent.height).toInt()
-                val sourceX2 = ((visibleX2 - spriteX1) * sprite!!.getWidth(null).toDouble() / parent.width).toInt()
-                val sourceY2 = ((visibleY2 - spriteY1) * sprite!!.getHeight(null).toDouble() / parent.height).toInt()
+                val spriteWidth = sprite!!.getWidth(null)
+                val spriteHeight = sprite!!.getHeight(null)
+                val sourceX1 = ((visibleX1 - spriteX1) * spriteWidth.toDouble() / parent.width).toInt()
+                val sourceY1 = ((visibleY1 - spriteY1) * spriteHeight.toDouble() / parent.height).toInt()
+                val sourceX2 = ((visibleX2 - spriteX1) * spriteWidth.toDouble() / parent.width).toInt()
+                val sourceY2 = ((visibleY2 - spriteY1) * spriteHeight.toDouble() / parent.height).toInt()
 
                 graphic.drawImage(
                     sprite,

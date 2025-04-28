@@ -17,7 +17,6 @@ import main.kotlin.com.dev.radziu.services.i18n
 import main.kotlin.com.dev.radziu.services.playerEquipment
 import main.kotlin.com.dev.radziu.ui.hud.HUD
 import main.kotlin.com.dev.radziu.ui.hud.HUD_NAME
-import main.kotlin.com.dev.radziu.utils.utils
 
 class Alex(name: String, scene: GameScene) : GameObject(name, scene) {
     private val speakModule = SpeakModule(this)
@@ -46,7 +45,7 @@ class Alex(name: String, scene: GameScene) : GameObject(name, scene) {
         }
 
         if (controlManager.isBusy(assignedGameScene)) return
-        if (utils.isInDistance(this, PLAYER_OBJECT, 200.0) && !speakModule.isSpeechBubbleActive) {
+        if (getDistanceTo(player!!) <= 200 && !speakModule.isSpeechBubbleActive) {
             listOf(
                 ALEX_DIALOG_1 to { true },
                 ALEX_DIALOG_2 to {

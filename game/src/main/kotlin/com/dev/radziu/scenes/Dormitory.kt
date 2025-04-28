@@ -24,7 +24,7 @@ class Dormitory : GameScene(DORMITORY_SCENE) {
     private var isFirstTime = false
 
     override fun onInit() {
-        backgroundImage = "/scenes/backgrounds/dormitoryBG.png"
+        backgroundImage = loadBackground("/scenes/backgrounds/dormitoryBG.png")
 
         val center = mainCamera.getCenterPoint()
         player.setAtCenterOfPoint(center.first + 700, center.second + 380)

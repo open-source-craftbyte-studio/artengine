@@ -13,9 +13,9 @@ import main.kotlin.com.dev.radziu.services.playerEquipment
 import main.kotlin.com.dev.radziu.services.playerStats
 import main.kotlin.com.dev.radziu.services.timeManager
 import main.kotlin.com.dev.radziu.utils.config
-import main.kotlin.com.dev.radziu.utils.utils
 
 class StaticObject(name: String, scene: GameScene) : GameObject(name, scene) {
+    private var player: Player? = null
     private val speakModule = SpeakModule(this)
     var isVendingMachine = false
     var isFridge = false
@@ -41,31 +41,35 @@ class StaticObject(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     override fun update() {
+        if (!isVendingMachine || !isFridge || !isWhiteBoard) return
         speakModule.speechBubble.setAtTopOfPoint(x + 20, y)
+
+        if (player == null) {
+            player = assignedGameScene.getGameObject(PLAYER_OBJECT) as Player
+            return
+        }
 
         if (isVendingMachine) {
             speakModule.displayDefault(i18n.t("unique.buy_monster"), 80)
-            if (utils.isInDistance(this, PLAYER_OBJECT, 80.0) && inputManager.onPress(input.action)) {
+            if (getDistanceTo(player!!) <= 80 && inputManager.onPress(input.action)) {
                 if (playerEquipment.cash >= (config.monsterPrice * 1.3f)) {
                     playerEquipment.spendCash(config.monsterPrice * 1.3f)
                     playerEquipment.addMonster(1)
                 } else {
-                    val player = assignedGameScene.getGameObject(PLAYER_OBJECT) as Player
-                    player.spawnSpeechBubble(i18n.t("unique.brokiee"))
+                    player!!.spawnSpeechBubble(i18n.t("unique.brokiee"))
                 }
             }
         }
 
         if (isFridge && playerStats.isHungry) {
             speakModule.displayDefault(i18n.t("unique.buy_food"))
-            if (utils.isInDistance(this, PLAYER_OBJECT, 200.0) && inputManager.onPress(input.action)) {
+            if (getDistanceTo(player!!) <= 200 && inputManager.onPress(input.action)) {
                 if (config.breakfastPrice <= playerEquipment.cash) {
                     playerEquipment.spendCash(config.breakfastPrice)
                     playerStats.isHungry = false
                     speakModule.stopSpeak()
                 } else {
-                    val player = assignedGameScene.getGameObject(PLAYER_OBJECT) as Player
-                    player.spawnSpeechBubble(i18n.t("unique.brokiee"))
+                    player!!.spawnSpeechBubble(i18n.t("unique.brokiee"))
                 }
             }
         }
@@ -73,18 +77,17 @@ class StaticObject(name: String, scene: GameScene) : GameObject(name, scene) {
 
         if (isWhiteBoard && timeManager.getDayOfWeekInt() < 5 && timeManager.hour in 8..16 && !controlManager.isBusy(assignedGameScene)) {
             speakModule.displayDefault(i18n.t("unique.lecture"))
-            if (utils.isInDistance(this, PLAYER_OBJECT, 200.0) && inputManager.onPress(input.action)) {
-                val player = assignedGameScene.getGameObject(PLAYER_OBJECT) as Player
+            if (getDistanceTo(player!!) <= 200 && inputManager.onPress(input.action)) {
                 if (playerStats.schoolStudy) {
-                    player.spawnSpeechBubble(i18n.t("unique.already_lecture"))
+                    player!!.spawnSpeechBubble(i18n.t("unique.already_lecture"))
                     return
                 }
                 if (playerStats.energy < config.energyToLearn) {
-                    player.spawnSpeechBubble(i18n.t("unique.tired_lecture"))
+                    player!!.spawnSpeechBubble(i18n.t("unique.tired_lecture"))
                     return
                 }
                 if (playerStats.isHungry) {
-                    player.spawnSpeechBubble(i18n.t("unique.hungry_lecture"))
+                    player!!.spawnSpeechBubble(i18n.t("unique.hungry_lecture"))
                     return
                 }
 

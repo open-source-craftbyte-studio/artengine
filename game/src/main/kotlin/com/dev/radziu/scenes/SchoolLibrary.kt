@@ -24,7 +24,7 @@ class SchoolLibrary : GameScene(SCHOOL_LIBRARY) {
     private val book = createObject("book", Book::class)
 
     override fun onInit() {
-        backgroundImage = "/scenes/backgrounds/schoolBG.png"
+        backgroundImage = loadBackground("/scenes/backgrounds/schoolBG.png")
 
         val center = mainCamera.getCenterPoint()
         player.setAtCenterOfPoint(center.first + 700, center.second + 380)

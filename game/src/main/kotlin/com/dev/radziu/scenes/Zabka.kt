@@ -28,7 +28,7 @@ class Zabka : GameScene(ZABKA_SCENE) {
     private var pausePosition = listOf(0.0, 0.0)
 
     override fun onInit() {
-        backgroundImage = "/scenes/backgrounds/frogBG.png"
+        backgroundImage = loadBackground("/scenes/backgrounds/frogBG.png")
         val center = mainCamera.getCenterPoint()
 
         player.setAtCenterOfPoint(center.first + 700, center.second + 380)

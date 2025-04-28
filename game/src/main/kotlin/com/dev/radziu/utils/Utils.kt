@@ -60,7 +60,7 @@ class Utils {
     }
 
     fun spawnClasRoom(scene: GameScene, type: Int, triple: Triple<String, Pair<Int, Int>, Pair<Double, Double>>) {
-        scene.backgroundImage = "/scenes/backgrounds/schoolBG.png"
+        scene.backgroundImage = scene.loadBackground("/scenes/backgrounds/schoolBG.png")
         val center = scene.mainCamera.getCenterPoint()
 
         val player = scene.createObject(PLAYER_OBJECT, Player::class)
@@ -129,17 +129,5 @@ class Utils {
             entity.x += dx * t
             entity.y += dy * t
         }
-    }
-
-    fun isInDistance(parent: GameObject, label: String, distance: Double, offsetX: Double = 0.0, offsetY: Double = 0.0): Boolean {
-        val objectA = parent.assignedGameScene.getGameObject(label)
-        if (objectA == null) return false
-        return parent.getDistanceTo(objectA, offsetX, offsetY) <= distance
-    }
-
-    fun getDistance(parent: GameObject, label: String, offsetX: Double = 0.0, offsetY: Double = 0.0): Double {
-        val objectA = parent.assignedGameScene.getGameObject(label)
-        if (objectA == null) return 10000000.0
-        return parent.getDistanceTo(objectA, offsetX, offsetY)
     }
 }
