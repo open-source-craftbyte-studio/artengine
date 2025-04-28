@@ -21,7 +21,7 @@ open class GameScene(val name: String) {
 
     val mainCamera: GameCamera = GameCamera(this)
 
-    var backgroundColor: Color = Color.WHITE
+    var backgroundColor: Color = Color.BLACK
     var backgroundImage: BufferedImage? = null
 
     var gameObjects: ConcurrentLinkedQueue<GameObject> = ConcurrentLinkedQueue()

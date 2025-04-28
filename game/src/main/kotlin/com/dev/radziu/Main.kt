@@ -8,8 +8,7 @@ fun main() {
     sceneManager.domain = "main.kotlin.com.dev.radziu"
     game.window.title = "CDV Legacy"
 
-    gameCanvas.fpsCounter = true
-    game.refreshRate = 500
+    game.refreshRate = 1000
     game.window.fullScreen = true
 
 //  game.window.windowWidth = 1920
