@@ -8,7 +8,8 @@ import kotlin.math.pow
 class Physics(private val parent: GameObject) {
     var grounded: Boolean = false
     private val collideStartTimes: MutableMap<GameObject, Long> = mutableMapOf()
-    private val previousCollisions = mutableSetOf<GameObject>()
+    private val reusableCollisionList = mutableListOf<GameObject>()
+    private val previousCollisionsList = mutableListOf<GameObject>()
 
     var enabled: Boolean = false
     var static: Boolean = false
@@ -46,39 +47,84 @@ class Physics(private val parent: GameObject) {
     }
 
     fun updateCollisions(gameObjects: ConcurrentLinkedQueue<GameObject>) {
-        val currentCollisions = mutableSetOf<GameObject>()
+        val currentCollisions = reusableCollisionList
+        currentCollisions.clear()
+
         var foundGroundCollision = false
 
-        for (other in gameObjects) {
-            if (other != parent && isColliding(other)) {
+        val iterator = gameObjects.iterator()
+        while (iterator.hasNext()) {
+            val other = iterator.next()
+            if (other !== parent && isColliding(other)) {
                 if (parent.y + parent.height <= other.y + 0.5f) {
                     foundGroundCollision = true
                 }
 
-                if (!previousCollisions.contains(other)) {
+                var wasAlreadyColliding = false
+                val prevSize = previousCollisionsList.size
+                for (j in 0 until prevSize) {
+                    if (previousCollisionsList[j] === other) {
+                        wasAlreadyColliding = true
+                        break
+                    }
+                }
+
+                if (!wasAlreadyColliding) {
                     parent.onEnterCollision(other)
                     collideStartTimes[other] = System.currentTimeMillis()
                 }
 
-                if (enabled  && !static && other.physics.enabled) resolveCollision(other)
+                if (enabled && !static && other.physics.enabled) resolveCollision(other)
                 parent.onCollision(other)
-                currentCollisions.add(other)
+
+                var alreadyInCurrent = false
+                val currSize = currentCollisions.size
+                for (j in 0 until currSize) {
+                    if (currentCollisions[j] === other) {
+                        alreadyInCurrent = true
+                        break
+                    }
+                }
+                if (!alreadyInCurrent) currentCollisions.add(other)
             }
         }
 
         grounded = foundGroundCollision
 
-        for (previous in previousCollisions) {
-            if (!currentCollisions.contains(previous)) {
+        val prevSize = previousCollisionsList.size
+        val currSize = currentCollisions.size
+
+        for (i in 0 until prevSize) {
+            val previous = previousCollisionsList[i]
+
+            var stillPresent = false
+            for (j in 0 until currSize) {
+                if (currentCollisions[j] === previous) {
+                    stillPresent = true
+                    break
+                }
+            }
+
+            if (!stillPresent) {
                 parent.onLeaveCollision(previous)
                 collideStartTimes.remove(previous)
             }
         }
 
-        previousCollisions.clear()
-        previousCollisions.addAll(currentCollisions)
+        if (previousCollisionsList.size >= currSize) {
+            for (i in 0 until currSize) {
+                previousCollisionsList[i] = currentCollisions[i]
+            }
+            previousCollisionsList.subList(currSize, previousCollisionsList.size).clear()
+        } else {
+            for (i in previousCollisionsList.indices) {
+                previousCollisionsList[i] = currentCollisions[i]
+            }
+            for (i in previousCollisionsList.size until currSize) {
+                previousCollisionsList.add(currentCollisions[i])
+            }
+        }
     }
-
 
     fun collisionDurationWith(other: GameObject): Double {
         return collideStartTimes[other]?.let {

@@ -1,6 +1,6 @@
 package com.dev.radziu.types.`object`
 
-import java.util.concurrent.ConcurrentLinkedQueue
+import java.awt.image.BufferedImage
 import javax.imageio.ImageIO
 
 @Suppress("unused")
@@ -9,39 +9,29 @@ class Animation(
     private val parent: GameObject,
     var fpsRate: Int,
 ) {
-    private var framePaths = ConcurrentLinkedQueue<String>()
+    private val frames = mutableListOf<BufferedImage>()
     var frame = 0
-    private var lastFrame = 0
     private var lastUpdateTime = System.nanoTime()
 
     val initialFpsRate = fpsRate
-
-    private fun frameInterval(): Int {
-        return 1_000_000_000 / fpsRate
-    }
+    private fun frameInterval(): Long = 1_000_000_000L / fpsRate
 
     fun updateFrame() {
         val currentTime = System.nanoTime()
-        val elapsed = currentTime - lastUpdateTime
-
-        if (elapsed >= frameInterval()) {
-            val source = javaClass.getResource(framePaths.elementAt(frame))
-                ?: error("Frame ${framePaths.elementAt(frame)} does not exist")
-            parent.sprite.sprite = ImageIO.read(source)
-            frame += 1
-            if (frame >= framePaths.size) {
-                frame = 0
-            }
+        if (currentTime - lastUpdateTime >= frameInterval()) {
+            parent.sprite.sprite = frames[frame]
+            frame = (frame + 1) % frames.size
             lastUpdateTime = currentTime
         }
     }
 
     fun setFramesPaths(mainPath: String, extension: String, lastFrame: Int) {
-        this.lastFrame = lastFrame
-        for (frameNumber in 0..<lastFrame + 1) {
-            val padded = String.format("%04d", frameNumber)
-            framePaths.add("$mainPath$padded$extension")
+        frames.clear()
+        for (i in 0..lastFrame) {
+            val padded = "%04d".format(i)
+            val resource = javaClass.getResource("$mainPath$padded$extension")
+                ?: error("Missing frame: $mainPath$padded$extension")
+            frames.add(ImageIO.read(resource))
         }
     }
 }
-

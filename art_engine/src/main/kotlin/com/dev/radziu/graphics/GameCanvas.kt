@@ -92,7 +92,7 @@ class GameCanvas : JPanel() {
     }
 
     override fun getPreferredSize(): Dimension {
-        return Dimension(800, 600)
+        return Dimension(game.window.windowWidth, game.window.windowHeight)
     }
 
     fun setNewCursor(newCursor:  Cursor) {
