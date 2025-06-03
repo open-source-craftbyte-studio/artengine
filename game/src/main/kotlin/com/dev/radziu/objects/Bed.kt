@@ -3,6 +3,7 @@ package main.kotlin.com.dev.radziu.objects
 import com.dev.radziu.managers.inputManager
 import com.dev.radziu.types.GameScene
 import com.dev.radziu.types.`object`.GameObject
+import main.kotlin.com.dev.radziu.custom.SpeakModule
 import main.kotlin.com.dev.radziu.objects.peoples.PLAYER_OBJECT
 import main.kotlin.com.dev.radziu.objects.peoples.Player
 import main.kotlin.com.dev.radziu.services.controlManager
@@ -18,6 +19,7 @@ import main.kotlin.com.dev.radziu.utils.utils
 
 class Bed(name: String, scene: GameScene) : GameObject(name, scene) {
     private var player: Player? = null
+    private var speakModule = SpeakModule(this)
     private var hud: HUD? = null
 
     override fun onInit() {
@@ -40,6 +42,9 @@ class Bed(name: String, scene: GameScene) : GameObject(name, scene) {
             player = assignedGameScene.getGameObject(PLAYER_OBJECT) as Player
             return
         }
+
+        speakModule.speechBubble.setAtTopOfPoint(x + 20, y)
+        speakModule.displayDefault(i18n.t("unique.sleep"))
 
         if (hud == null) {
             hud = assignedGameScene.getGameObject(HUD_NAME) as HUD

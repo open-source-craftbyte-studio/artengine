@@ -26,23 +26,30 @@ class Pl : Lang() {
             "energy" to "Energia:",
             "money" to "Hajs:",
             "monster" to "Monsterki:",
+            "hunger" to "Głodny:",
+            "yes" to "I to jak",
+            "no" to "Niee",
         )
 
         translations["unique"] = mapOf(
             "anastazjaText" to "Cześć!",
             "alexText" to "Cześć!",
             "dorianText" to "Cześć!",
-            "frogText" to "Co za potwór, szalony?",
+            "frogText" to "Jaki monsterek, wariacie?",
             "working" to "Pracuję",
             "tired" to "Jestem zmęczony, szefie!",
             "brokiee" to "Nie mam wystarczająco kasy!",
             "sleeping" to "Śpię",
             "pressFToReturn" to "Naciśnij F, aby wrócić do miasta",
             "pressFToEnter" to "Naciśnij F, aby wejść",
+            "Door1" to "Naciśnij F, aby wejść do biblioteki",
+            "Door2" to "Naciśnij F, aby wejść do pracowni graficznej",
+            "Door3" to "Naciśnij F, aby wejść do pracowni programistycznej",
+            "Door4" to "Naciśnij F, aby wejść do pracowni projektowej",
             "enterBursa" to "Naciśnij F, aby wejść do bursy",
             "enterSchool" to "Naciśnij F, aby wejść do szkoły",
             "enterShop" to "Naciśnij F, aby wejść do sklepu",
-            "noMonsters" to "Nie mam już Potworów, stary!",
+            "noMonsters" to "Nie mam już Monsterków, stary!",
             "lvlGain" to "Awansowałeś na poziom ",
             "cardText" to "Naciśnij F, aby podnieść",
             "bookText" to "Naciśnij F, aby podnieść",
@@ -51,9 +58,9 @@ class Pl : Lang() {
             "pcp_secund" to "Naciśnij F, aby opracować AI",
             "pcd_secund" to "Naciśnij F, aby stworzyć GDO",
             "pcp_first" to "Naciśnij F, aby debugować kod",
-            "pc_first" to "Naciśnij F, aby stworzyć riggi",
+            "pc_first" to "Naciśnij F, aby stworzyć rigging",
             "pcd_first" to "Naciśnij F, aby stworzyć dialogi",
-            "pc_req_lvl_7" to "Wymagany poziom 7, aby stworzyć riggi",
+            "pc_req_lvl_7" to "Wymagany poziom 7, aby stworzyć rigging",
             "pcp_req_lvl_7" to "Wymagany poziom 7, aby debugować kod",
             "pcd_req_lvl_7" to "Wymagany poziom 7, aby stworzyć dialogi",
             "pc_req_lvl_13" to "Wymagany poziom 13, aby stworzyć shadery",
@@ -65,8 +72,8 @@ class Pl : Lang() {
             "belferDesignText" to "Cześć!",
             "rectorText" to "Naciśnij F, aby ukończyć grę",
             "learning" to "uczy się",
-            "deskText" to "Naciśnij F to aby zacząć nauke",
-            "teacher_start_exam" to "Naciśnij F to aby przystąpić do egzaminu:",
+            "deskText" to "Naciśnij F aby zacząć nauke",
+            "teacher_start_exam" to "Naciśnij F aby przystąpić do egzaminu:",
             "teacher_no_exam" to "Nie posiadasz wystarczająco wiedzy:",
             "graphic_design_material" to "Poznane materiały graficzne: ",
             "programming_material" to "Poznane materiały programistyczne: ",
@@ -90,6 +97,7 @@ class Pl : Lang() {
             "tired_lecture" to "Jestem zbyt zmęczony aby wysłuchać wykładu",
             "hungry_lecture" to "Jestem zbyt głodny aby wysłuchać wykładu",
             "work_again" to "Nie mam zamiaru dzisiaj pracować drugi raz",
+            "sleep" to "Naciśnij F, aby spać"
         )
 
         translations["days"] = mapOf(
@@ -221,6 +229,7 @@ class Pl : Lang() {
                     "Szkoła otwarta jest od poniedziałku do piątku w godzinach 8:00–16:00.",
             "shop_note" to "To lokalna Żabka. $fill_and_space" +
                     "Możesz tu pracować i kupować Monterki. $fill_and_space" +
+                    "Hot-doga też zamówisz. $fill_and_space" +
                     "Żabka czynna jest codziennie od 6:00 do 22:00. $fill_and_space" +
                     "Po zmroku wokół sklepu pojawia się żul – może zaoferować Ci pomoc za niewielką opłatą."
         )

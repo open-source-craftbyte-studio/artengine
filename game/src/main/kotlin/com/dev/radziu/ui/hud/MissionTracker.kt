@@ -72,6 +72,11 @@ class MissionTracker(name: String, scene: GameScene) : GameObject(name, scene) {
             402,
         )
 
+        missionDescription.set("", HorizontalAlignment.LEFT, 250, 24)
+        missionDescription.text.overflowStyle = TextOverflowStyle.WRAP
+        missionDescription.text.color = Color.BLACK
+        missionDescription.height = 440
+
         scroll.disable()
         scrollButton.disable()
         top.disable()
@@ -97,6 +102,7 @@ class MissionTracker(name: String, scene: GameScene) : GameObject(name, scene) {
         scroll.disable()
         scrollButton.disable()
         missionDescription.disable()
+        resetAllMissionBGOpacity()
     }
 
     override fun earlyUpdate() {
@@ -168,6 +174,17 @@ class MissionTracker(name: String, scene: GameScene) : GameObject(name, scene) {
         missionManager.missions.forEach { mission -> createMission(mission) }
     }
 
+
+    fun resetAllMissionBGOpacity() {
+        for (id in 0..20) {
+            val obj = assignedGameScene.getGameObject("mission_bg_$id")
+            if (obj != null) {
+                obj.sprite.opacity = 1.0f
+            }
+        }
+    }
+
+
     private fun createMission(missionEntity: Mission) {
         val missionBG = object : GameObject("mission_bg_${missionEntity.id}", assignedGameScene) {
             override fun onMouseOver() {
@@ -175,13 +192,12 @@ class MissionTracker(name: String, scene: GameScene) : GameObject(name, scene) {
                 gameCanvas.setNewCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR))
                 if (inputManager.onMousePress(input.mouseAction)) {
                     try {
+                        resetAllMissionBGOpacity()
+                        this.sprite.opacity = 0.6f
                         soundMixer.playButtonClickSound()
                         side.enable()
                         val line = " ".repeat(100)
-                        missionDescription.set(i18n.t(missionEntity.text) + "\n$line\n$line\n"  + i18n.t(missionEntity.description), HorizontalAlignment.LEFT, 250, 24)
-                        missionDescription.text.overflowStyle = TextOverflowStyle.WRAP
-                        missionDescription.text.color = Color.BLACK
-                        missionDescription.height = 440
+                        missionDescription.textUpdate(i18n.t(missionEntity.text) + "\n$line\n$line\n"  + i18n.t(missionEntity.description))
                         missionDescription.enable()
                     } catch (e: Exception) {
                         e.printStackTrace()

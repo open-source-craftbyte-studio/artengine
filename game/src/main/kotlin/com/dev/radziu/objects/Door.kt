@@ -16,6 +16,7 @@ import main.kotlin.com.dev.radziu.services.soundMixer
 class Door(name: String, scene: GameScene) : GameObject(name, scene) {
     private val speakModule = SpeakModule(this)
     private var player: Player? = null
+    var displayText = i18n.t("unique.pressFToEnter");
     var directionScene: String = CITY_SCENE
 
     init {
@@ -37,7 +38,7 @@ class Door(name: String, scene: GameScene) : GameObject(name, scene) {
         }
 
         speakModule.speechBubble.setAtTopOfPoint(x + 20, y)
-        speakModule.displayDefault(i18n.t("unique.pressFToEnter"), 30, 0.0, 50.0)
+        speakModule.displayDefault(displayText, 30, 0.0, 50.0)
 
         if (
             getDistanceTo(player!!, 0.0, 50.0) <= 30

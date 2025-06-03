@@ -74,8 +74,9 @@ class Hobo(name: String, scene: GameScene) : GameObject(name, scene) {
     fun startShift() {
         if (shift) return
 
+        val excludedKeys = setOf('H', 'F', 'W', 'A', 'S', 'D', 'J', 'O', 'I', 'P')
         cheatCode = (1..10)
-            .map { ('A'..'Z').random() }
+            .map { ('A'..'Z').filterNot { it in excludedKeys }.random() }
             .joinToString("")
 
         received = false

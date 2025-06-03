@@ -41,7 +41,7 @@ class StaticObject(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     override fun update() {
-        if (!isVendingMachine || !isFridge || !isWhiteBoard) return
+        if (!isVendingMachine && !isFridge && !isWhiteBoard) return
         speakModule.speechBubble.setAtTopOfPoint(x + 20, y)
 
         if (player == null) {

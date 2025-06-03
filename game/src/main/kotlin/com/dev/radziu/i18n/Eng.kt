@@ -1,5 +1,10 @@
 package main.kotlin.com.dev.radziu.i18n
 
+import main.kotlin.com.dev.radziu.scenes.SCHOOL_DESIGN_LAB
+import main.kotlin.com.dev.radziu.scenes.SCHOOL_GRAPHIC_LAB
+import main.kotlin.com.dev.radziu.scenes.SCHOOL_LIBRARY
+import main.kotlin.com.dev.radziu.scenes.SCHOOL_PROGRAMMING_LAB
+
 val eng = Eng()
 
 class Eng : Lang() {
@@ -26,6 +31,9 @@ class Eng : Lang() {
             "energy" to "Energy:",
             "money" to "Money:",
             "monster" to "Monster:",
+            "hunger" to "Starving:",
+            "yes" to "Yup",
+            "no" to "Nah",
         )
 
         translations["unique"] = mapOf(
@@ -39,6 +47,10 @@ class Eng : Lang() {
             "sleeping" to "Sleeping",
             "pressFToReturn" to "Press F to return to the city",
             "pressFToEnter" to "Press F to enter",
+            "Door1" to "Press F to enter the library",
+            "Door2" to "Press F to enter the graphic lab",
+            "Door3" to "Press F to enter the programming lab",
+            "Door4" to "Press F to enter the design lab",
             "enterBursa" to "Press F to enter bursa",
             "enterSchool" to "Press F to enter school",
             "enterShop" to "Press F to enter shop",
@@ -94,6 +106,7 @@ class Eng : Lang() {
             "tired_lecture" to "I'm too tired to listen to the lecture",
             "hungry_lecture" to "I'm too hungry to listen to the lecture",
             "work_again" to "I'm not going to work a second time today",
+            "sleep" to "Press F to go to sleep"
         )
 
         translations["days"] = mapOf(
@@ -225,6 +238,7 @@ class Eng : Lang() {
                     "The university is open Monday to Friday from 8:00 to 16:00.",
             "shop_note" to "This is the local Żabka. $fill_and_space" +
                     "You can work here and buy Monsters. $fill_and_space" +
+                    "You can also order a hot dog here. $fill_and_space" +
                     "Żabka is open daily from 6:00 to 22:00. $fill_and_space" +
                     "At night, a hobo appears nearby – he might help you for a small fee."
         )

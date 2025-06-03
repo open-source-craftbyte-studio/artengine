@@ -67,8 +67,14 @@ class Zabka : GameScene(ZABKA_SCENE) {
             Triple("/static/chips.png", utils.scaleToHeight(1.7f, 380, 491), Pair(0.0, 0.0)),
             Triple("/static/chips.png", utils.scaleToHeight(1.7f, 380, 491), Pair(400.0, 0.0)),
             Triple("/static/express.png", utils.scaleToHeight(1.3f, 409, 444), Pair(-500.0, -200.0)),
-            Triple("/static/hotdog.png", utils.scaleToHeight(1.3f, 429, 500), Pair(-500.0, 200.0)),
         )
+
+        val size = utils.scaleToHeight(1.3f, 429, 500)
+        createObject("hotdog", StaticObject::class).apply {
+            loadSprite("/static/hotdog.png", size.first, size.second)
+            setAtCenterOfPoint(center.first - 500.0, center.second + 200.0)
+            isFridge = true
+        }
 
         staticObjects.forEach { (sprite, size, offset) ->
             createObject("${sprite}_${size.first}_${size.second}", StaticObject::class).apply {

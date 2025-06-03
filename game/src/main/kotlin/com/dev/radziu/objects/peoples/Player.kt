@@ -25,7 +25,7 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
     private var levelUpHandler: ((PlayerGainedLevel) -> Unit)? = null
     private var learnedHandler: ((PlayerLearned) -> Unit)? = null
 
-    private val force = 60000.0
+    private val force = 90000.0
     private val velocityCap = 30f
     private val speedMultiple = 2
 
@@ -160,9 +160,7 @@ class Player(name: String, scene: GameScene) : GameObject(name, scene) {
         speedAnimation()
         speechBubble.setAtTopOfPoint(x + 20, y - 80)
         spriteObject?.setAtTopOfPoint(x + width / 2, y)
-    }
 
-    override fun update() {
         if (controlManager.isBusy(assignedGameScene)) return
 
         val calcForce = if (inputManager.isPressed(input.sprint)) force * speedMultiple else force
