@@ -65,16 +65,16 @@ class PC(name: String, scene: GameScene) : GameObject(name, scene) {
         }
 
         when {
-            skillCap >= config.pcMission2RequiredLvl -> mission2(distance, isInRange)
-            skillCap >= config.pcMission1RequiredLvl -> mission1(distance, isInRange)
+            skillCap >= config.pcMission2RequiredLvl -> mission2(isInRange)
+            skillCap >= config.pcMission1RequiredLvl -> mission1(isInRange)
             else -> beforeFirstMission(isInRange)
         }
     }
 
-    private fun mission2(distance: Double, isInRange: Boolean) {
+    private fun mission2(isInRange: Boolean) {
         val second = missionManager.getMission(secondMissionId)
 
-        if (inputManager.onPress(input.action) && distance < 200 && !condition2) {
+        if (inputManager.onPress(input.action) && isInRange && !condition2) {
             condition2 = true
             soundMixer.playPcSound()
             speakModule.stopSpeak()
@@ -89,11 +89,11 @@ class PC(name: String, scene: GameScene) : GameObject(name, scene) {
         }
     }
 
-    private fun mission1(distance: Double, isInRange: Boolean) {
+    private fun mission1(isInRange: Boolean) {
         val first = missionManager.getMission(firstMissionId)
         val second = missionManager.getMission(secondMissionId)
 
-        if (inputManager.onPress(input.action) && distance < 200 && !condition1) {
+        if (inputManager.onPress(input.action) && isInRange && !condition1) {
             condition1 = true
             soundMixer.playPcSound()
             speakModule.stopSpeak()
@@ -125,7 +125,7 @@ class PC(name: String, scene: GameScene) : GameObject(name, scene) {
     }
 
     private fun stopIfSpeakingAndOutOfRange() {
-        if (speakModule.isSpeechBubbleActive && getDistanceTo(player!!) <= 200) {
+        if (speakModule.isSpeechBubbleActive && getDistanceTo(player!!) > 200) {
             speakModule.stopSpeak()
         }
     }

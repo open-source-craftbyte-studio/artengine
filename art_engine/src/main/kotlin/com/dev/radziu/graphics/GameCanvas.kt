@@ -7,7 +7,7 @@ import java.awt.*
 import javax.swing.*
 import kotlin.collections.forEach
 
-var gameCanvas: GameCanvas = GameCanvas()
+val gameCanvas: GameCanvas = GameCanvas()
 
 class GameCanvas : JPanel() {
     var fpsCounter = false
@@ -86,7 +86,7 @@ class GameCanvas : JPanel() {
             counterDisplay.color = Color.RED
             counterDisplay.stroke = BasicStroke(2f)
             counterDisplay.font = Font("Arial", Font.BOLD, 16)
-            var fps = (1.0f / game.deltaTime).toInt()
+            val fps = (1.0f / game.deltaTime).toInt()
             counterDisplay.drawString("FPS: $fps", 10, 20)
         }
     }

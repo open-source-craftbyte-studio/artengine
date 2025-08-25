@@ -33,7 +33,6 @@ const val MAIN_MENU_SCENE = "main_menu_scene"
 
 @Suppress("unused")
 class MainMenu : GameScene(MAIN_MENU_SCENE) {
-
     private var isSaveMenuOn = false
     private var isSettingsMenuOn = false
 
@@ -58,8 +57,6 @@ class MainMenu : GameScene(MAIN_MENU_SCENE) {
     override fun onInit() {
         backgroundColor = Color.BLACK
         backgroundImage = loadBackground("/scenes/backgrounds/mainMenu.png")
-        mainCamera.enable()
-        enable()
 
         yOffset -= height + space
         exit.setAtTopRightCorner(xOffset, yOffset)

@@ -39,11 +39,10 @@ class SceneManager {
         if (scene != null) {
             scene.disable()
 
-            scene.gameObjects.forEach { gameObject ->{
+            scene.gameObjects.forEach { gameObject ->
                 gameObject.disable()
                 gameObject.destroy()
-            } }
-
+            }
             gameScenes.removeIf { it.id == uuid }
         }
     }
