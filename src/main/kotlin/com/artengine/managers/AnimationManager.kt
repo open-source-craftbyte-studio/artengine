@@ -1,7 +1,7 @@
 package com.artengine.managers
 
-import com.artengine.types.`object`.Animation
-import com.artengine.types.`object`.GameObject
+import com.artengine.types.entity.Animation
+import com.artengine.types.entity.GameObject
 import java.util.concurrent.ConcurrentLinkedQueue
 
 @Suppress("unused")

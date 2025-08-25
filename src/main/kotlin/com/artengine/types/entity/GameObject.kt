@@ -1,4 +1,4 @@
-package com.artengine.types.`object`
+package com.artengine.types.entity
 
 import com.artengine.managers.AnimationManager
 import com.artengine.managers.inputManager

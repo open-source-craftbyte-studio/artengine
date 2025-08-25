@@ -21,7 +21,8 @@ class Engine {
 
     fun run(sceneName: String) {
         sceneManager.domain = Throwable().stackTrace[1].className.substringBeforeLast('.')
-        window.prepare()
+        window.init()
+        intro.init()
 
         val initLatch = CountDownLatch(1)
         thread {
@@ -29,9 +30,8 @@ class Engine {
             initLatch.countDown()
         }
 
-        intro.init()
-        window.init()
 
+        window.run()
         intro.run {
             initLatch.await()
             val initScene = sceneManager.getSceneByName(sceneName)

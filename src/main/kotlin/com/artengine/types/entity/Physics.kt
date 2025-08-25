@@ -1,4 +1,4 @@
-package com.artengine.types.`object`
+package com.artengine.types.entity
 
 import com.artengine.game
 import java.util.concurrent.ConcurrentLinkedQueue

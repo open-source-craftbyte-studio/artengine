@@ -7,7 +7,7 @@ import com.artengine.managers.sceneManager
 class Intro {
     val scene = IntroScene()
     val soundManager = SoundManager()
-    val introSound = soundManager.createSound("intro", "/intro.wav")
+    val introSound = soundManager.createSound("intro", "/sounds/intro.wav")
 
     fun init() {
         scene.onInit()

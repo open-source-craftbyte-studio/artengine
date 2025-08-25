@@ -1,4 +1,4 @@
-package com.artengine.types.`object`
+package com.artengine.types.entity
 
 import java.awt.image.BufferedImage
 import javax.imageio.ImageIO

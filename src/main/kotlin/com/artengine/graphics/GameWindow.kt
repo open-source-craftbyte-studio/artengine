@@ -5,6 +5,7 @@ import java.awt.GraphicsDevice
 import java.awt.GraphicsEnvironment
 import java.awt.event.WindowAdapter
 import java.awt.event.WindowEvent
+import java.awt.image.BufferedImage
 import javax.imageio.ImageIO
 import javax.swing.JFrame
 
@@ -12,10 +13,15 @@ class GameWindow: JFrame() {
     var fullScreen = false
     var windowWidth: Int = 800
     var windowHeight: Int = 600
-    var icon = ImageIO.read(javaClass.getResource("/icon.png"))
+    var icon: BufferedImage? = ImageIO.read(javaClass.getResource("/images/icon.png"))
 
-    fun prepare() {
-        this.iconImage = icon
+    fun init() {
+        if (icon != null) {
+            this.iconImage = icon
+        } else {
+            println("The icon has not been set.")
+        }
+
         contentPane.add(gameCanvas)
         inputManager.attachToComponent(gameCanvas)
         addWindowListener(object : WindowAdapter() {
@@ -39,10 +45,9 @@ class GameWindow: JFrame() {
         }
 
         setSize(windowWidth, windowHeight)
-
     }
 
-    fun init() {
+    fun run() {
         if (fullScreen) {
             val graphicsEnvironment = GraphicsEnvironment.getLocalGraphicsEnvironment()
             val device: GraphicsDevice = graphicsEnvironment.defaultScreenDevice

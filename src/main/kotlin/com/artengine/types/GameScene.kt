@@ -2,7 +2,7 @@ package com.artengine.types
 
 import com.artengine.managers.SoundManager
 import com.artengine.managers.cameraManager
-import com.artengine.types.`object`.GameObject
+import com.artengine.types.entity.GameObject
 import java.awt.Color
 import java.awt.image.BufferedImage
 import java.util.UUID

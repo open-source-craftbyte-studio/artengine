@@ -2,11 +2,11 @@ package com.artengine.misc
 
 import com.artengine.game
 import com.artengine.types.GameScene
-import com.artengine.types.`object`.GameObject
-import com.artengine.types.`object`.GameObjectType
-import com.artengine.types.`object`.HorizontalAlignment
-import com.artengine.types.`object`.TextOverflowStyle
-import com.artengine.types.`object`.VerticalAlignment
+import com.artengine.types.entity.GameObject
+import com.artengine.types.entity.GameObjectType
+import com.artengine.types.entity.HorizontalAlignment
+import com.artengine.types.entity.TextOverflowStyle
+import com.artengine.types.entity.VerticalAlignment
 import java.awt.BasicStroke
 import java.awt.Color
 import java.awt.Font
@@ -24,7 +24,7 @@ class IntroScene : GameScene("IntroScene") {
         val logoSize = game.window.windowHeight / 3
         val textSize = logoSize / 5
 
-        logo.sprite.set("/chan.png",logoSize,logoSize,1)
+        logo.sprite.set("/images/chan.png",logoSize,logoSize,1)
         logo.setAtCenterOfPoint(center.first, center.second - (game.window.windowHeight / 20))
         logo.enable()
 

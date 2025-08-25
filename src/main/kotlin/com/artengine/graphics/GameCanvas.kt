@@ -2,7 +2,7 @@ package com.artengine.graphics
 
 import com.artengine.game
 import com.artengine.managers.cameraManager
-import com.artengine.types.`object`.GameObjectType
+import com.artengine.types.entity.GameObjectType
 import java.awt.*
 import javax.swing.*
 import kotlin.collections.forEach
