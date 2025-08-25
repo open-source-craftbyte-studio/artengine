@@ -1,6 +1,6 @@
-package com.dev.radziu.graphics
+package com.artengine.graphics
 
-import com.dev.radziu.managers.inputManager
+import com.artengine.managers.inputManager
 import java.awt.GraphicsDevice
 import java.awt.GraphicsEnvironment
 import java.awt.event.WindowAdapter

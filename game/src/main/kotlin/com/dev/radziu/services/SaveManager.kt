@@ -1,5 +1,5 @@
 package main.kotlin.com.dev.radziu.services
-import com.dev.radziu.managers.sceneManager
+import com.artengine.managers.sceneManager
 import kotlinx.serialization.*
 import kotlinx.serialization.json.*
 import java.io.File

@@ -1,7 +1,7 @@
 package main.kotlin.com.dev.radziu
 
 import main.kotlin.com.dev.radziu.scenes.MAIN_MENU_SCENE
-import com.dev.radziu.game
+import com.artengine.game
 
 fun main() {
     game.window.title = "CDV Legacy"

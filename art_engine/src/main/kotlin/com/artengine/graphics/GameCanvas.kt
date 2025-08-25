@@ -1,8 +1,8 @@
-package com.dev.radziu.graphics
+package com.artengine.graphics
 
-import com.dev.radziu.game
-import com.dev.radziu.managers.cameraManager
-import com.dev.radziu.types.`object`.GameObjectType
+import com.artengine.game
+import com.artengine.managers.cameraManager
+import com.artengine.types.`object`.GameObjectType
 import java.awt.*
 import javax.swing.*
 import kotlin.collections.forEach

@@ -1,6 +1,6 @@
 package main.kotlin.com.dev.radziu.services
 
-import com.dev.radziu.managers.SoundManager
+import com.artengine.managers.SoundManager
 
 val soundMixer = SoundMixer()
 

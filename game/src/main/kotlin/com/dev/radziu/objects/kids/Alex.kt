@@ -1,7 +1,7 @@
 package main.kotlin.com.dev.radziu.objects.kids
 
-import com.dev.radziu.types.GameScene
-import com.dev.radziu.types.`object`.GameObject
+import com.artengine.types.GameScene
+import com.artengine.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.custom.SpeakModule
 import main.kotlin.com.dev.radziu.objects.PC
 import main.kotlin.com.dev.radziu.objects.PC_STRING

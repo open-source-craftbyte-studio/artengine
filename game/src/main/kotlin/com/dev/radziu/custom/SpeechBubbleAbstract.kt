@@ -1,7 +1,7 @@
 package main.kotlin.com.dev.radziu.custom
 
-import com.dev.radziu.types.`object`.GameObject
-import com.dev.radziu.types.`object`.Text
+import com.artengine.types.`object`.GameObject
+import com.artengine.types.`object`.Text
 import java.awt.BasicStroke
 import java.awt.Color
 import java.awt.Font

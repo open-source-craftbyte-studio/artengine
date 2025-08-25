@@ -1,8 +1,8 @@
-package com.dev.radziu.types
+package com.artengine.types
 
-import com.dev.radziu.managers.SoundManager
-import com.dev.radziu.managers.cameraManager
-import com.dev.radziu.types.`object`.GameObject
+import com.artengine.managers.SoundManager
+import com.artengine.managers.cameraManager
+import com.artengine.types.`object`.GameObject
 import java.awt.Color
 import java.awt.image.BufferedImage
 import java.util.UUID

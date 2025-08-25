@@ -29,7 +29,7 @@
         </dependency>
 
         <dependency>
-            <groupId>com.dev.radziu</groupId>
+            <groupId>com.artengine</groupId>
             <artifactId>engine</artifactId>
             <version>1.0</version>
         </dependency>

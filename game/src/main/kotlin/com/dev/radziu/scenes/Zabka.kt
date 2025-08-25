@@ -1,9 +1,9 @@
 package main.kotlin.com.dev.radziu.scenes
 
-import com.dev.radziu.managers.eventManager
+import com.artengine.managers.eventManager
 import main.kotlin.com.dev.radziu.objects.peoples.Player
-import com.dev.radziu.types.GameScene
-import com.dev.radziu.types.`object`.GameObject
+import com.artengine.types.GameScene
+import com.artengine.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.custom.OpenNote
 import main.kotlin.com.dev.radziu.objects.Door
 import main.kotlin.com.dev.radziu.objects.peoples.PLAYER_OBJECT

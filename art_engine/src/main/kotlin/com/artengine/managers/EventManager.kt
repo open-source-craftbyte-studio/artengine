@@ -1,7 +1,7 @@
-package com.dev.radziu.managers
+package com.artengine.managers
 
-import com.dev.radziu.types.EventEmitter
-import com.dev.radziu.types.EventListener
+import com.artengine.types.EventEmitter
+import com.artengine.types.EventListener
 
 val eventManager = EventManager()
 

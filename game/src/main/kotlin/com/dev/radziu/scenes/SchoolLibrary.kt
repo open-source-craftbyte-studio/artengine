@@ -1,6 +1,6 @@
 package main.kotlin.com.dev.radziu.scenes
 
-import com.dev.radziu.types.GameScene
+import com.artengine.types.GameScene
 import main.kotlin.com.dev.radziu.custom.StaticObject
 import main.kotlin.com.dev.radziu.objects.*
 import main.kotlin.com.dev.radziu.objects.peoples.PLAYER_OBJECT

@@ -1,6 +1,6 @@
-package com.dev.radziu.managers
+package com.artengine.managers
 
-import com.dev.radziu.types.GameCamera
+import com.artengine.types.GameCamera
 import java.util.*
 import java.util.concurrent.ConcurrentLinkedQueue
 

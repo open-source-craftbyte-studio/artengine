@@ -1,6 +1,6 @@
 package main.kotlin.com.dev.radziu.custom
 
-import com.dev.radziu.types.`object`.GameObject
+import com.artengine.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.objects.peoples.PLAYER_OBJECT
 import main.kotlin.com.dev.radziu.objects.peoples.Player
 

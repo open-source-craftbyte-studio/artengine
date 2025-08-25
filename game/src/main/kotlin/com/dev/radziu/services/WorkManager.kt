@@ -1,6 +1,6 @@
 package main.kotlin.com.dev.radziu.services
 
-import com.dev.radziu.types.GameScene
+import com.artengine.types.GameScene
 import main.kotlin.com.dev.radziu.objects.peoples.PLAYER_OBJECT
 import main.kotlin.com.dev.radziu.objects.peoples.Player
 import main.kotlin.com.dev.radziu.ui.hud.HUD

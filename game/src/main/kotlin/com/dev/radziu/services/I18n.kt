@@ -1,6 +1,6 @@
 package main.kotlin.com.dev.radziu.services
 
-import com.dev.radziu.managers.sceneManager
+import com.artengine.managers.sceneManager
 import main.kotlin.com.dev.radziu.i18n.Lang
 import main.kotlin.com.dev.radziu.i18n.eng
 

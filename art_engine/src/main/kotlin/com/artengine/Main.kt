@@ -1,10 +1,10 @@
-package com.dev.radziu
+package com.artengine
 
-import com.dev.radziu.graphics.GameWindow
-import com.dev.radziu.graphics.gameCanvas
-import com.dev.radziu.managers.inputManager
-import com.dev.radziu.managers.sceneManager
-import com.dev.radziu.misc.Intro
+import com.artengine.graphics.GameWindow
+import com.artengine.graphics.gameCanvas
+import com.artengine.managers.inputManager
+import com.artengine.managers.sceneManager
+import com.artengine.misc.Intro
 import java.util.concurrent.CountDownLatch
 import kotlin.concurrent.thread
 import kotlin.system.exitProcess

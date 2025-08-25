@@ -1,4 +1,4 @@
-package com.dev.radziu.types.`object`
+package com.artengine.types.`object`
 
 import java.awt.BasicStroke
 import java.awt.Color

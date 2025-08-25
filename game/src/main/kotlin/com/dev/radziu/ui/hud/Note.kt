@@ -1,10 +1,10 @@
 package main.kotlin.com.dev.radziu.ui.hud
 
-import com.dev.radziu.managers.eventManager
-import com.dev.radziu.types.GameScene
-import com.dev.radziu.types.`object`.GameObject
-import com.dev.radziu.types.`object`.HorizontalAlignment
-import com.dev.radziu.types.`object`.TextOverflowStyle
+import com.artengine.managers.eventManager
+import com.artengine.types.GameScene
+import com.artengine.types.`object`.GameObject
+import com.artengine.types.`object`.HorizontalAlignment
+import com.artengine.types.`object`.TextOverflowStyle
 import main.kotlin.com.dev.radziu.custom.OpenNote
 import main.kotlin.com.dev.radziu.objects.peoples.Player
 import main.kotlin.com.dev.radziu.services.i18n

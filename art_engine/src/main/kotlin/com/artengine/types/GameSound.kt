@@ -1,6 +1,6 @@
-package com.dev.radziu.types
+package com.artengine.types
 
-import com.dev.radziu.managers.SoundManager
+import com.artengine.managers.SoundManager
 import javax.sound.sampled.AudioSystem
 import javax.sound.sampled.Clip
 import java.util.*

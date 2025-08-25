@@ -1,6 +1,6 @@
 package main.kotlin.com.dev.radziu.services
 
-import com.dev.radziu.managers.eventManager
+import com.artengine.managers.eventManager
 import main.kotlin.com.dev.radziu.custom.PlayerGainedLevel
 import main.kotlin.com.dev.radziu.custom.SkillTree
 import main.kotlin.com.dev.radziu.utils.config

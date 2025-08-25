@@ -1,9 +1,9 @@
 package main.kotlin.com.dev.radziu.ui.hud
 
-import com.dev.radziu.types.GameScene
-import com.dev.radziu.types.`object`.GameObject
-import com.dev.radziu.types.`object`.HorizontalAlignment
-import com.dev.radziu.types.`object`.TextOverflowStyle
+import com.artengine.types.GameScene
+import com.artengine.types.`object`.GameObject
+import com.artengine.types.`object`.HorizontalAlignment
+import com.artengine.types.`object`.TextOverflowStyle
 import main.kotlin.com.dev.radziu.services.i18n
 
 class Help(name: String, scene: GameScene) : GameObject(name, scene) {

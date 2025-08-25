@@ -1,10 +1,10 @@
 package main.kotlin.com.dev.radziu.ui.hud
 
-import com.dev.radziu.managers.eventManager
-import com.dev.radziu.managers.inputManager
-import com.dev.radziu.managers.sceneManager
-import com.dev.radziu.types.GameScene
-import com.dev.radziu.types.`object`.GameObject
+import com.artengine.managers.eventManager
+import com.artengine.managers.inputManager
+import com.artengine.managers.sceneManager
+import com.artengine.types.GameScene
+import com.artengine.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.custom.CloseHUD
 import main.kotlin.com.dev.radziu.custom.EndGame
 import main.kotlin.com.dev.radziu.scenes.MAIN_MENU_SCENE

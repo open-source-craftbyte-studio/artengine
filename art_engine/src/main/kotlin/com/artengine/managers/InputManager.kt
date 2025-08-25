@@ -1,4 +1,4 @@
-package com.dev.radziu.managers
+package com.artengine.managers
 
 import java.awt.event.KeyEvent
 import java.awt.event.KeyListener

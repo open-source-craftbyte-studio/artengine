@@ -1,6 +1,6 @@
-package com.dev.radziu.managers
+package com.artengine.managers
 
-import com.dev.radziu.types.GameSound
+import com.artengine.types.GameSound
 import java.util.UUID
 
 @Suppress("unused")

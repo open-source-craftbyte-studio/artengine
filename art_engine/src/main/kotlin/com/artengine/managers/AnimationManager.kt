@@ -1,7 +1,7 @@
-package com.dev.radziu.managers
+package com.artengine.managers
 
-import com.dev.radziu.types.`object`.Animation
-import com.dev.radziu.types.`object`.GameObject
+import com.artengine.types.`object`.Animation
+import com.artengine.types.`object`.GameObject
 import java.util.concurrent.ConcurrentLinkedQueue
 
 @Suppress("unused")

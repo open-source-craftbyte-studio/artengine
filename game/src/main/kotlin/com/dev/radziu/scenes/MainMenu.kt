@@ -1,9 +1,9 @@
 package main.kotlin.com.dev.radziu.scenes
 
-import com.dev.radziu.game
-import com.dev.radziu.graphics.gameCanvas
-import com.dev.radziu.managers.sceneManager
-import com.dev.radziu.types.GameScene
+import com.artengine.game
+import com.artengine.graphics.gameCanvas
+import com.artengine.managers.sceneManager
+import com.artengine.types.GameScene
 import main.kotlin.com.dev.radziu.i18n.eng
 import main.kotlin.com.dev.radziu.i18n.pl as pl
 import main.kotlin.com.dev.radziu.services.i18n

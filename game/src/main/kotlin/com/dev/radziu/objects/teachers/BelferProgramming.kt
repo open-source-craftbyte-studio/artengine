@@ -1,6 +1,6 @@
 package main.kotlin.com.dev.radziu.objects.teachers
 
-import com.dev.radziu.types.GameScene
+import com.artengine.types.GameScene
 import main.kotlin.com.dev.radziu.custom.Teacher
 import main.kotlin.com.dev.radziu.services.*
 

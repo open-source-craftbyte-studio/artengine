@@ -1,6 +1,6 @@
-package com.dev.radziu.managers
+package com.artengine.managers
 
-import com.dev.radziu.types.GameScene
+import com.artengine.types.GameScene
 import java.util.UUID
 import java.util.concurrent.ConcurrentLinkedQueue
 

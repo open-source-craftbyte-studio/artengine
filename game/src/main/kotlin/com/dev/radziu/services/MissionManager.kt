@@ -1,5 +1,5 @@
 package main.kotlin.com.dev.radziu.services
-import com.dev.radziu.managers.eventManager
+import com.artengine.managers.eventManager
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import main.kotlin.com.dev.radziu.custom.PopupMessage

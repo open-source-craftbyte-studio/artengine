@@ -1,8 +1,8 @@
-package com.dev.radziu.types.`object`
+package com.artengine.types.`object`
 
-import com.dev.radziu.managers.AnimationManager
-import com.dev.radziu.managers.inputManager
-import com.dev.radziu.types.GameScene
+import com.artengine.managers.AnimationManager
+import com.artengine.managers.inputManager
+import com.artengine.types.GameScene
 import java.awt.Font
 import java.io.InputStream
 import java.util.*

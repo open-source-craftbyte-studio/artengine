@@ -1,8 +1,8 @@
 package main.kotlin.com.dev.radziu.scenes
 
-import com.dev.radziu.managers.eventManager
+import com.artengine.managers.eventManager
+import com.artengine.types.GameScene
 import main.kotlin.com.dev.radziu.objects.peoples.Player
-import com.dev.radziu.types.GameScene
 import main.kotlin.com.dev.radziu.custom.OpenNote
 import main.kotlin.com.dev.radziu.objects.Bed
 import main.kotlin.com.dev.radziu.objects.Desk

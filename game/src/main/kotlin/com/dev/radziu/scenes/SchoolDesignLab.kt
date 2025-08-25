@@ -1,6 +1,6 @@
 package main.kotlin.com.dev.radziu.scenes
 
-import com.dev.radziu.types.GameScene
+import com.artengine.types.GameScene
 import main.kotlin.com.dev.radziu.objects.PC
 import main.kotlin.com.dev.radziu.objects.PC_STRING
 import main.kotlin.com.dev.radziu.objects.kids.Alex

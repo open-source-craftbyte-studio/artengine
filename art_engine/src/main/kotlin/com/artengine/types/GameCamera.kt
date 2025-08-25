@@ -1,6 +1,6 @@
-package com.dev.radziu.types
+package com.artengine.types
 
-import com.dev.radziu.game
+import com.artengine.game
 import java.util.*
 
 @Suppress("unused")

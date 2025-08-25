@@ -1,8 +1,8 @@
-package com.dev.radziu.misc
+package com.artengine.misc
 
-import com.dev.radziu.graphics.gameCanvas
-import com.dev.radziu.managers.SoundManager
-import com.dev.radziu.managers.sceneManager
+import com.artengine.graphics.gameCanvas
+import com.artengine.managers.SoundManager
+import com.artengine.managers.sceneManager
 
 class Intro {
     val scene = IntroScene()

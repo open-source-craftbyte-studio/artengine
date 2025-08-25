@@ -1,6 +1,6 @@
-package com.dev.radziu.types.`object`
+package com.artengine.types.`object`
 
-import com.dev.radziu.game
+import com.artengine.game
 import java.util.concurrent.ConcurrentLinkedQueue
 import kotlin.math.pow
 

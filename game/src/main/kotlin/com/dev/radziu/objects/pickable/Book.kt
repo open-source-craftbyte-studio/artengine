@@ -1,9 +1,9 @@
 package main.kotlin.com.dev.radziu.objects.pickable
 
-import com.dev.radziu.game
-import com.dev.radziu.managers.inputManager
-import com.dev.radziu.types.GameScene
-import com.dev.radziu.types.`object`.GameObject
+import com.artengine.game
+import com.artengine.managers.inputManager
+import com.artengine.types.GameScene
+import com.artengine.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.custom.SpeakModule
 import main.kotlin.com.dev.radziu.objects.peoples.PLAYER_OBJECT
 import main.kotlin.com.dev.radziu.objects.peoples.Player

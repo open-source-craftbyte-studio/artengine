@@ -1,9 +1,9 @@
 package main.kotlin.com.dev.radziu.objects.peoples
 
-import com.dev.radziu.managers.eventManager
-import com.dev.radziu.managers.inputManager
-import com.dev.radziu.types.GameScene
-import com.dev.radziu.types.`object`.GameObject
+import com.artengine.managers.eventManager
+import com.artengine.managers.inputManager
+import com.artengine.types.GameScene
+import com.artengine.types.`object`.GameObject
 import main.kotlin.com.dev.radziu.custom.PlayerGainedLevel
 import main.kotlin.com.dev.radziu.custom.PlayerLearned
 import main.kotlin.com.dev.radziu.custom.PopupMessage

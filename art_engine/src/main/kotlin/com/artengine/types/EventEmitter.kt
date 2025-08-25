@@ -1,4 +1,4 @@
-package com.dev.radziu.types
+package com.artengine.types
 
 typealias EventListener<T> = (T) -> Unit
 

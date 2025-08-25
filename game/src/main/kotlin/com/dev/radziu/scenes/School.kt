@@ -1,7 +1,7 @@
 package main.kotlin.com.dev.radziu.scenes
 
-import com.dev.radziu.managers.eventManager
-import com.dev.radziu.types.GameScene
+import com.artengine.managers.eventManager
+import com.artengine.types.GameScene
 import main.kotlin.com.dev.radziu.custom.OpenNote
 import main.kotlin.com.dev.radziu.custom.StaticObject
 import main.kotlin.com.dev.radziu.objects.*

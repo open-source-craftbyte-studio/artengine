@@ -1,7 +1,7 @@
 package main.kotlin.com.dev.radziu.services
 
-import com.dev.radziu.managers.eventManager
-import com.dev.radziu.types.GameScene
+import com.artengine.managers.eventManager
+import com.artengine.types.GameScene
 import main.kotlin.com.dev.radziu.custom.PlayerLearned
 import main.kotlin.com.dev.radziu.ui.hud.HUD
 import main.kotlin.com.dev.radziu.ui.hud.HUD_NAME
