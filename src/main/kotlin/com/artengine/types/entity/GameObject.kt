@@ -2,10 +2,8 @@ package com.artengine.types.entity
 
 import com.artengine.managers.AnimationManager
 import com.artengine.managers.inputManager
-import com.artengine.misc.utils
 import com.artengine.types.GameScene
-import java.awt.Font
-import java.util.*
+import java.util.UUID
 
 enum class GameObjectType {
     OBJECT,
@@ -155,9 +153,5 @@ open class GameObject(
         val dx = playerCenterX - thisCenterX
         val dy = playerCenterY - thisCenterY
         return kotlin.math.sqrt(dx * dx + dy * dy)
-    }
-
-    fun loadFont(fontPath: String, style: Int, size: Int): Font {
-        return utils.loadFont(fontPath, style, size)
     }
 }

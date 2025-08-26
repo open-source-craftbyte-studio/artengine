@@ -1,16 +1,13 @@
 package com.artengine.graphics
 
-import com.artengine.game
+import com.artengine.*
 import com.artengine.managers.cameraManager
-import com.artengine.misc.utils
 import com.artengine.types.entity.GameObjectType
 import java.awt.*
 import javax.swing.*
 import kotlin.collections.forEach
 
-val gameCanvas: GameCanvas = GameCanvas()
-
-class GameCanvas : JPanel() {
+class GameCanvas(val gameWindow: GameWindow) : JPanel() {
     override fun paintComponent(graphics: Graphics) {
         super.paintComponent(graphics)
         graphics as Graphics2D
@@ -80,7 +77,7 @@ class GameCanvas : JPanel() {
             }
         }
 
-        if (game.window.fpsCounter) {
+        if (gameWindow.fpsCounter) {
             val counterDisplay = graphics
             counterDisplay.color = Color.WHITE
             counterDisplay.stroke = BasicStroke(2f)
@@ -90,6 +87,6 @@ class GameCanvas : JPanel() {
     }
 
     override fun getPreferredSize(): Dimension {
-        return Dimension(game.window.windowWidth, game.window.windowHeight)
+        return Dimension(gameWindow.windowWidth, gameWindow.windowHeight)
     }
 }

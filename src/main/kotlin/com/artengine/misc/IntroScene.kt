@@ -7,6 +7,7 @@ import com.artengine.types.entity.GameObjectType
 import com.artengine.types.entity.HorizontalAlignment
 import com.artengine.types.entity.TextOverflowStyle
 import com.artengine.types.entity.VerticalAlignment
+import com.artengine.utils
 import java.awt.BasicStroke
 import java.awt.Color
 import java.awt.Font
@@ -35,7 +36,7 @@ class IntroScene : GameScene("IntroScene") {
             textSize,
             Color.WHITE,
             BasicStroke(12f),
-            text.loadFont("/fonts/PS2P.ttf", Font.PLAIN, textSize/2),
+            utils.loadFont("/fonts/PS2P.ttf", Font.PLAIN, textSize/2),
             TextOverflowStyle.TRUNCATE,
             HorizontalAlignment.CENTER,
             VerticalAlignment.MIDDLE,

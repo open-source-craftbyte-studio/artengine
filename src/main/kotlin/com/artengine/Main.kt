@@ -8,6 +8,17 @@ import kotlin.concurrent.thread
 import kotlin.system.exitProcess
 
 /**
+ * Singleton instance of utility functions.
+ *
+ * This [Utils] instance provides a collection of helpful tools
+ * and reusable functions throughout the application.
+ *
+ * Typically, only one instance is needed, so this variable
+ * acts as a convenient singleton.
+ */
+val utils = Utils()
+
+/**
  * Singleton instance of the game engine.
  *
  * This variable holds the primary [Engine] instance used to run the game.
@@ -63,7 +74,6 @@ class Engine {
             initLatch.countDown()
         }
 
-        window.run()
         intro.run {
             initLatch.await()
             val initScene = sceneManager.getSceneByName(sceneName)

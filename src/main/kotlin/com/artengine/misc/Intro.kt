@@ -1,6 +1,6 @@
 package com.artengine.misc
 
-import com.artengine.graphics.gameCanvas
+import com.artengine.game
 import com.artengine.managers.SoundManager
 import com.artengine.managers.sceneManager
 
@@ -18,7 +18,7 @@ class Intro {
     fun run (onComplete: () -> Unit) {
         introSound.playOneShot(1f)
         while (6000 >= scene.current) {
-            gameCanvas.repaint()
+            game.window.canvas.repaint()
             sceneManager.gameScenes.forEach { scene -> if (scene.enabled) scene.update() }
             sceneManager.gameScenes.forEach { scene -> if (scene.enabled) scene.updateScene() }
             Thread.sleep(1)
