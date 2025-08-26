@@ -2,6 +2,7 @@ package com.artengine.graphics
 
 import com.artengine.game
 import com.artengine.managers.cameraManager
+import com.artengine.misc.utils
 import com.artengine.types.entity.GameObjectType
 import java.awt.*
 import javax.swing.*
@@ -10,8 +11,6 @@ import kotlin.collections.forEach
 val gameCanvas: GameCanvas = GameCanvas()
 
 class GameCanvas : JPanel() {
-    var fpsCounter = false
-
     override fun paintComponent(graphics: Graphics) {
         super.paintComponent(graphics)
         graphics as Graphics2D
@@ -21,7 +20,7 @@ class GameCanvas : JPanel() {
 
         if (cameraManager.gameCameras.isEmpty() || cameraManager.gameCameras.all { !it.enabled || !it.gameScene.enabled }) {
             graphics.color = Color.WHITE
-            graphics.font = Font("Arial", Font.BOLD, 32)
+            graphics.font = utils.loadFont("/fonts/PS2P.ttf", 0, 32)
             val loadingText = "Loading..."
             val metrics = graphics.getFontMetrics(graphics.font)
             val x = (width - metrics.stringWidth(loadingText)) / 2
@@ -81,26 +80,16 @@ class GameCanvas : JPanel() {
             }
         }
 
-        if (fpsCounter) {
+        if (game.window.fpsCounter) {
             val counterDisplay = graphics
-            counterDisplay.color = Color.RED
+            counterDisplay.color = Color.WHITE
             counterDisplay.stroke = BasicStroke(2f)
-            counterDisplay.font = Font("Arial", Font.BOLD, 16)
-            val fps = (1.0f / game.deltaTime).toInt()
-            counterDisplay.drawString("FPS: $fps", 10, 20)
+            counterDisplay.font = utils.loadFont("/fonts/PS2P.ttf", 0, 16)
+            counterDisplay.drawString("${game.getCurrentFPS()} FPS", 30, 40)
         }
     }
 
     override fun getPreferredSize(): Dimension {
         return Dimension(game.window.windowWidth, game.window.windowHeight)
-    }
-
-    fun setNewCursor(newCursor:  Cursor) {
-        try {
-            cursor = newCursor
-        } catch (e: Exception) {
-            e.printStackTrace()
-            println("Error occurred while setting cursor: ${e.message}.")
-        }
     }
 }

@@ -1,6 +1,7 @@
 package com.artengine.graphics
 
 import com.artengine.managers.inputManager
+import java.awt.Cursor
 import java.awt.GraphicsDevice
 import java.awt.GraphicsEnvironment
 import java.awt.event.WindowAdapter
@@ -14,6 +15,7 @@ class GameWindow: JFrame() {
     var windowWidth: Int = 800
     var windowHeight: Int = 600
     var icon: BufferedImage? = ImageIO.read(javaClass.getResource("/images/icon.png"))
+    var fpsCounter = false
 
     fun init() {
         if (icon != null) {
@@ -56,5 +58,14 @@ class GameWindow: JFrame() {
             pack()
         }
         this.isVisible = true
+    }
+
+    fun setNewCursor(newCursor:  Cursor) {
+        try {
+            gameCanvas.cursor = newCursor
+        } catch (e: Exception) {
+            e.printStackTrace()
+            println("Error occurred while setting cursor: ${e.message}.")
+        }
     }
 }

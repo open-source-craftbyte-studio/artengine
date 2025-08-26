@@ -9,9 +9,8 @@ val sceneManager: SceneManager = SceneManager()
 @Suppress("unused")
 class SceneManager {
     val gameScenes: ConcurrentLinkedQueue<GameScene> = ConcurrentLinkedQueue()
-    var domain = ""
 
-    fun init() {
+    fun init(domain: String) {
         val reflections = org.reflections.Reflections(domain)
         val sceneClasses = reflections.getSubTypesOf(GameScene::class.java)
 

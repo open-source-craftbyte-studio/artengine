@@ -24,19 +24,19 @@ class Physics(private val parent: GameObject) {
     fun updatePhysics() {
         if (!enabled || static) return
 
-        velocityY += gravity * mass * game.deltaTime
+        velocityY += gravity * mass * game.getDeltaTime()
 
-        val effectiveFriction = friction.pow(game.deltaTime)
+        val effectiveFriction = friction.pow(game.getDeltaTime())
         velocityX *= effectiveFriction
         velocityY *= effectiveFriction
 
-        parent.x += velocityX * game.deltaTime
-        parent.y += velocityY * game.deltaTime
+        parent.x += velocityX * game.getDeltaTime()
+        parent.y += velocityY * game.getDeltaTime()
     }
 
     fun addForce(forceX: Double, forceY: Double) {
-        velocityX += (forceX / mass) * game.deltaTime
-        velocityY += (forceY / mass) * game.deltaTime
+        velocityX += (forceX / mass) * game.getDeltaTime()
+        velocityY += (forceY / mass) * game.getDeltaTime()
     }
 
     private fun isColliding(other: GameObject): Boolean {

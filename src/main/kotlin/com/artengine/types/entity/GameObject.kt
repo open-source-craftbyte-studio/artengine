@@ -2,9 +2,9 @@ package com.artengine.types.entity
 
 import com.artengine.managers.AnimationManager
 import com.artengine.managers.inputManager
+import com.artengine.misc.utils
 import com.artengine.types.GameScene
 import java.awt.Font
-import java.io.InputStream
 import java.util.*
 
 enum class GameObjectType {
@@ -158,8 +158,6 @@ open class GameObject(
     }
 
     fun loadFont(fontPath: String, style: Int, size: Int): Font {
-        val inputStream: InputStream = this::class.java.getResourceAsStream(fontPath)
-            ?: throw IllegalArgumentException("Font file not found at: $fontPath")
-        return Font.createFont(Font.TRUETYPE_FONT, inputStream).deriveFont(style, size.toFloat())
+        return utils.loadFont(fontPath, style, size)
     }
 }
