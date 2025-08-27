@@ -4,6 +4,9 @@ import com.artengine.types.GameScene
 import java.util.UUID
 import java.util.concurrent.ConcurrentLinkedQueue
 
+/**
+ * Singleton instance of collection of all scenes.
+ */
 val sceneManager: SceneManager = SceneManager()
 
 @Suppress("unused")
