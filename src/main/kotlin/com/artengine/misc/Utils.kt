@@ -5,14 +5,34 @@ import java.awt.Cursor
 import java.awt.Font
 import java.io.InputStream
 
+/**
+ * Core utility class for general game engine operations.
+ * Contains reusable helper methods for common tasks like resource loading, input handling,
+ * and other cross-cutting concerns.
+ */
 @Suppress("unused")
 class Utils {
+    /**
+     * Loads a TrueType font from resources and derives it with specified style and size.
+     *
+     * @param fontPath Path to the font file in resources (e.g., "/fonts/retro.ttf")
+     * @param style Font style constant from [java.awt.Font] (e.g., [Font.BOLD])
+     * @param size Desired font size in points
+     * @return New [Font] object with applied style and size
+     * @throws IllegalArgumentException If the font file is not found
+     */
      fun loadFont(fontPath: String, style: Int, size: Int): Font {
         val inputStream: InputStream = this::class.java.getResourceAsStream(fontPath)
             ?: throw IllegalArgumentException("Font file not found at: $fontPath")
         return Font.createFont(Font.TRUETYPE_FONT, inputStream).deriveFont(style, size.toFloat())
     }
 
+    /**
+     * Attempts to change the cursor of the game window.
+     * Fails silently with stack trace if the operation is unsupported.
+     *
+     * @param newCursor Predefined cursor from [java.awt.Cursor] (e.g., [Cursor.HAND_CURSOR])
+     */
     fun setNewCursor(newCursor: Cursor) {
         try {
             game.window.canvas.cursor = newCursor
