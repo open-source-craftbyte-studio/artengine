@@ -3,6 +3,7 @@ package com.artengine
 import com.artengine.graphics.GameWindow
 import com.artengine.managers.sceneManager
 import com.artengine.misc.*
+import com.artengine.types.camera.impl.CameraManager
 import java.util.concurrent.CountDownLatch
 import kotlin.concurrent.thread
 import kotlin.system.exitProcess
@@ -54,6 +55,8 @@ class Engine {
      * for the game’s visual output.
      */
     val window: GameWindow = GameWindow()
+
+    val cameraManager = CameraManager()
 
     /**
      * Starts the game loop and loads the initial scene.

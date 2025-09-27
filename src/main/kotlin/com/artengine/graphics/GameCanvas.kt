@@ -1,7 +1,6 @@
 package com.artengine.graphics
 
 import com.artengine.*
-import com.artengine.managers.cameraManager
 import com.artengine.types.entity.GameObjectType
 import java.awt.*
 import javax.swing.*
@@ -42,7 +41,7 @@ class GameCanvas(val gameWindow: GameWindow) : JPanel() {
      *
      * @param graphics The Graphics context to render onto
      * @see Graphics2D
-     * @see CameraManager
+     * @see com.artengine.types.camera.ICamera
      */
     override fun paintComponent(graphics: Graphics) {
         super.paintComponent(graphics)
@@ -51,7 +50,9 @@ class GameCanvas(val gameWindow: GameWindow) : JPanel() {
         graphics.color = Color.BLACK
         graphics.fillRect(0, 0, width, height)
 
-        if (cameraManager.gameCameras.isEmpty() || cameraManager.gameCameras.all { !it.enabled || !it.gameScene.enabled }) {
+        val cameras = game.cameraManager.getCamerasSnapshot()
+
+        if (cameras.isEmpty() || cameras.all { !it.isEnabled() || !it.getAssignedScene().enabled }) {
             graphics.color = Color.WHITE
             graphics.font = utils.loadFont("/fonts/PS2P.ttf", 0, 32)
             val loadingText = "Loading..."
@@ -62,8 +63,8 @@ class GameCanvas(val gameWindow: GameWindow) : JPanel() {
             return
         }
 
-        cameraManager.gameCameras.forEach { camera ->
-            camera.gameScene.takeIf { camera.enabled && it.enabled }?.let { scene ->
+        cameras.forEach { camera ->
+            camera.getAssignedScene().takeIf { camera.isEnabled() && it.enabled }?.let { scene ->
                 graphics.color = scene.backgroundColor
                 graphics.fillRect(0, 0, width, height)
 
@@ -95,7 +96,9 @@ class GameCanvas(val gameWindow: GameWindow) : JPanel() {
                     scene.needSort = false
                 }
 
-                graphics.translate(-camera.x, -camera.y)
+
+                var cameraCords = camera.getCoordinates()
+                graphics.translate(-cameraCords.first, -cameraCords.second)
                 scene.sortedGameObjects.forEach { gameObject ->
                         if (gameObject.enabled) {
                             val originalComposite = graphics.composite
@@ -109,7 +112,8 @@ class GameCanvas(val gameWindow: GameWindow) : JPanel() {
                             graphics.composite = originalComposite
                         }
                     }
-                graphics.translate(camera.x, camera.y)
+                cameraCords = camera.getCoordinates()
+                graphics.translate(cameraCords.first, cameraCords.second)
             }
         }
 

@@ -1,7 +1,8 @@
 package com.artengine.types
 
+import com.artengine.game
 import com.artengine.managers.SoundManager
-import com.artengine.managers.cameraManager
+import com.artengine.types.camera.impl.Camera
 import com.artengine.types.entity.GameObject
 import java.awt.Color
 import java.awt.image.BufferedImage
@@ -19,7 +20,7 @@ open class GameScene(val name: String) {
     var enabled: Boolean = false
         private set
 
-    val mainCamera: GameCamera = GameCamera(this)
+    val mainCamera: Camera = Camera(this)
 
     var backgroundColor: Color = Color.BLACK
     var backgroundImage: BufferedImage? = null
@@ -29,7 +30,7 @@ open class GameScene(val name: String) {
     val soundManager = SoundManager()
 
     init {
-        cameraManager.addGameCamera(mainCamera)
+        game.cameraManager.addGameCamera(mainCamera)
     }
 
     fun flagInitializationDone() {
