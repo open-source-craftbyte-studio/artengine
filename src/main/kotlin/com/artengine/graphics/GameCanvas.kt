@@ -1,7 +1,7 @@
 package com.artengine.graphics
 
 import com.artengine.*
-import com.artengine.types.entity.GameObjectType
+import com.artengine.types.entity.EntityType
 import java.awt.*
 import javax.swing.*
 import kotlin.collections.forEach
@@ -52,7 +52,7 @@ class GameCanvas(val gameWindow: GameWindow) : JPanel() {
 
         val cameras = game.cameraManager.getCamerasSnapshot()
 
-        if (cameras.isEmpty() || cameras.all { !it.isEnabled() || !it.getAssignedScene().enabled }) {
+        if (cameras.isEmpty() || cameras.all { !it.isEnabled() || !it.getAssignedScene().isEnabled() }) {
             graphics.color = Color.WHITE
             graphics.font = utils.loadFont("/fonts/PS2P.ttf", 0, 32)
             val loadingText = "Loading..."
@@ -64,11 +64,11 @@ class GameCanvas(val gameWindow: GameWindow) : JPanel() {
         }
 
         cameras.forEach { camera ->
-            camera.getAssignedScene().takeIf { camera.isEnabled() && it.enabled }?.let { scene ->
-                graphics.color = scene.backgroundColor
+            camera.getAssignedScene().takeIf { camera.isEnabled() && it.isEnabled() }?.let { scene ->
+                graphics.color = scene.getBackgroundColor()
                 graphics.fillRect(0, 0, width, height)
 
-                scene.backgroundImage?.let { backgroundImage ->
+                scene.getBackgroundImage()?.let { backgroundImage ->
                     val imgWidth = backgroundImage.width
                     val imgHeight = backgroundImage.height
 
@@ -88,26 +88,18 @@ class GameCanvas(val gameWindow: GameWindow) : JPanel() {
                     )
                 }
 
-                if (scene.needSort) {
-                    scene.sortedGameObjects = scene.gameObjects
-                        .sortedBy { gameObject ->
-                            if (gameObject.type == GameObjectType.OBJECT) gameObject.sprite.zIndex else gameObject.text.zIndex
-                        }
-                    scene.needSort = false
-                }
-
 
                 var cameraCords = camera.getCoordinates()
                 graphics.translate(-cameraCords.first, -cameraCords.second)
-                scene.sortedGameObjects.forEach { gameObject ->
-                        if (gameObject.enabled) {
+                scene.getEntitiesSnapshot().forEach { entity ->
+                        if (entity.enabled) {
                             val originalComposite = graphics.composite
                             graphics.composite = AlphaComposite.getInstance(AlphaComposite.SRC_OVER,
-                                if (gameObject.type == GameObjectType.OBJECT) gameObject.sprite.opacity else gameObject.text.opacity
+                                if (entity.type == EntityType.OBJECT) entity.sprite.opacity else entity.text.opacity
                             )
 
-                            if (gameObject.type == GameObjectType.OBJECT) gameObject.sprite.draw(graphics)
-                            else gameObject.text.draw(graphics)
+                            if (entity.type == EntityType.OBJECT) entity.sprite.draw(graphics)
+                            else entity.text.draw(graphics)
 
                             graphics.composite = originalComposite
                         }

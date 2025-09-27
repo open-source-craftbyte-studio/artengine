@@ -1,6 +1,6 @@
 package com.artengine.types.camera
 
-import com.artengine.types.GameScene
+import com.artengine.types.scene.impl.Scene
 import java.util.UUID
 
 /**
@@ -27,20 +27,20 @@ interface ICamera {
     fun getId(): UUID
 
     /**
-     * Returns the [GameScene] instance currently assigned to this camera.
+     * Returns the [Scene] instance currently assigned to this camera.
      *
      * The assigned scene determines which elements will be visible when
      * the camera is active.
      *
-     * @return The [GameScene] this camera is linked to
+     * @return The [Scene] this camera is linked to
      */
-    fun getAssignedScene(): GameScene
+    fun getAssignedScene(): Scene
 
     /**
      * Activates the camera, allowing it to render its associated scene.
      *
      * When enabled, the camera will participate in rendering during the next
-     * paint cycle if its associated [GameScene] is also enabled.
+     * paint cycle if its associated [Scene] is also enabled.
      *
      * @see disable
      */
@@ -50,7 +50,7 @@ interface ICamera {
      * Deactivates the camera, preventing it from rendering its associated scene.
      *
      * When disabled, the camera will be skipped during rendering even if its
-     * associated [GameScene] is enabled.
+     * associated [Scene] is enabled.
      *
      * @see enable
      */
@@ -60,7 +60,7 @@ interface ICamera {
      * Checks whether the camera is currently enabled for rendering.
      *
      * When enabled, the camera will participate in the next render pass
-     * if its assigned [GameScene] is also enabled.
+     * if its assigned [Scene] is also enabled.
      *
      * @return `true` if the camera is active, `false` otherwise
      *

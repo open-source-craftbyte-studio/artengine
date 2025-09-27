@@ -1,11 +1,11 @@
 package com.artengine.managers
 
 import com.artengine.types.entity.Animation
-import com.artengine.types.entity.GameObject
+import com.artengine.types.entity.Entity
 import java.util.concurrent.ConcurrentLinkedQueue
 
 @Suppress("unused")
-open class AnimationManager(private val parent: GameObject) {
+open class AnimationManager(private val parent: Entity) {
     private val animations = ConcurrentLinkedQueue<Animation>()
     var currentPlayedAnimation: Animation? = null
         private set

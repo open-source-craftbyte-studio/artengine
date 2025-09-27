@@ -2,21 +2,21 @@ package com.artengine.types.entity
 
 import com.artengine.managers.AnimationManager
 import com.artengine.managers.inputManager
-import com.artengine.types.GameScene
+import com.artengine.types.scene.impl.Scene
 import java.util.UUID
 
-enum class GameObjectType {
+enum class EntityType {
     OBJECT,
     TEXT,
 }
 
 @Suppress("LeakingThis", "unused")
-open class GameObject(
+open class Entity(
     val name: String,
-    val assignedGameScene: GameScene,
+    val assignedGameScene: Scene,
 ) {
     val id: UUID = UUID.randomUUID()
-    var type: GameObjectType = GameObjectType.OBJECT
+    var type: EntityType = EntityType.OBJECT
 
     var enabled: Boolean = false
         private set
@@ -47,17 +47,18 @@ open class GameObject(
     open fun update() {}
     open fun lateUpdate() {}
 
-    open fun onEnterCollision(other: GameObject) {}
-    open fun onCollision(other: GameObject) {}
-    open fun onLeaveCollision(other: GameObject) {}
+    open fun onEnterCollision(other: Entity) {}
+    open fun onCollision(other: Entity) {}
+    open fun onLeaveCollision(other: Entity) {}
 
     open fun onMouseOver() {}
     open fun onMouseEnter() {}
     open fun onMouseLeave() {}
 
     fun updateMouse() {
-        val adjustedMouseX = inputManager.mouseX + assignedGameScene.mainCamera.x
-        val adjustedMouseY = inputManager.mouseY + assignedGameScene.mainCamera.y
+        val cameraCords = assignedGameScene.getMainCamera().getCoordinates()
+        val adjustedMouseX = inputManager.mouseX + cameraCords.first
+        val adjustedMouseY = inputManager.mouseY + cameraCords.second
 
         val mouseIsInside =
             adjustedMouseX >= x && adjustedMouseX <= x + width
@@ -96,7 +97,7 @@ open class GameObject(
         isMouseOver = false
         enabled = false
         onDestroy()
-        assignedGameScene.removeObject(this)
+        assignedGameScene.entities.removeEntity(this)
     }
 
     fun setAtCenterOfPoint(xAxis: Double, yAxis: Double) {
@@ -144,11 +145,11 @@ open class GameObject(
         y = yAxis
     }
 
-    fun getDistanceTo(gameObject: GameObject, offsetX: Double = 0.0, offsetY: Double = 0.0): Double {
+    fun getDistanceTo(entity: Entity, offsetX: Double = 0.0, offsetY: Double = 0.0): Double {
         val thisCenterX = this.x + offsetX + this.width / 2
         val thisCenterY = this.y + offsetY + this.height / 2
-        val playerCenterX = gameObject.x + gameObject.width / 2
-        val playerCenterY = gameObject.y + gameObject.height / 2
+        val playerCenterX = entity.x + entity.width / 2
+        val playerCenterY = entity.y + entity.height / 2
 
         val dx = playerCenterX - thisCenterX
         val dy = playerCenterY - thisCenterY

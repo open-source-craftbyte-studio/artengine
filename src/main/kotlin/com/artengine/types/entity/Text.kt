@@ -24,7 +24,7 @@ enum class VerticalAlignment {
 }
 
 @Suppress("unused")
-open class Text(val parent: GameObject) {
+open class Text(val parent: Entity) {
     var text = ""
     var zIndex: Int = 0
     var opacity: Float = 1.0f
@@ -95,7 +95,7 @@ open class Text(val parent: GameObject) {
         }
 
         if (clipOverflow) {
-            val center = parent.assignedGameScene.mainCamera.getCenterPoint()
+            val center = parent.assignedGameScene.getMainCamera().getCenterPoint()
             val centerX = center.first
             val centerY = center.second
 

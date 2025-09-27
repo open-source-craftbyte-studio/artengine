@@ -6,7 +6,7 @@ import javax.imageio.ImageIO
 @Suppress("unused")
 class Animation(
     val name: String,
-    private val parent: GameObject,
+    private val parent: Entity,
     var fpsRate: Int,
 ) {
     private val frames = mutableListOf<BufferedImage>()

@@ -8,9 +8,9 @@ import java.util.concurrent.ConcurrentLinkedQueue
 class CameraManager: ICameraManager {
     private val cameras = ConcurrentLinkedQueue<Camera>()
 
-    override fun getCamerasSnapshot(): List<Camera> {
-        return cameras.toList()
-    }
+    override fun getCamerasSnapshot(): List<Camera> = cameras.toList()
+
+    override fun getGameCameraByUUID(cameraUUID: UUID): Camera? = cameras.find { camera -> camera.getId() == cameraUUID }
 
     override fun addGameCamera(camera: Camera) {
         cameras.add(camera)
@@ -20,9 +20,5 @@ class CameraManager: ICameraManager {
         getGameCameraByUUID(cameraUUID)?.let {
             cameras.remove(it)
         }
-    }
-
-    override fun getGameCameraByUUID(cameraUUID: UUID): Camera? {
-        return cameras.find { camera -> camera.getId() == cameraUUID }
     }
 }

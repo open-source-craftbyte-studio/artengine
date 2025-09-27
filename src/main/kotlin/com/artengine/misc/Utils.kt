@@ -3,7 +3,9 @@ package com.artengine.misc
 import com.artengine.game
 import java.awt.Cursor
 import java.awt.Font
+import java.awt.image.BufferedImage
 import java.io.InputStream
+import javax.imageio.ImageIO
 
 /**
  * Core utility class for general game engine operations.
@@ -25,6 +27,10 @@ class Utils {
         val inputStream: InputStream = this::class.java.getResourceAsStream(fontPath)
             ?: throw IllegalArgumentException("Font file not found at: $fontPath")
         return Font.createFont(Font.TRUETYPE_FONT, inputStream).deriveFont(style, size.toFloat())
+    }
+
+    fun loadImage(imageFile: String): BufferedImage {
+        return ImageIO.read(javaClass.getResource(imageFile))
     }
 
     /**

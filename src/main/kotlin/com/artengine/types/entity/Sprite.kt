@@ -8,7 +8,7 @@ import kotlin.math.max
 import kotlin.math.min
 
 @Suppress("unused")
-class Sprite(private val parent: GameObject) {
+class Sprite(private val parent: Entity) {
     var sprite: BufferedImage? = null
     var defaultSprite: BufferedImage? = null
     var zIndex: Int = 0
@@ -35,7 +35,7 @@ class Sprite(private val parent: GameObject) {
     fun draw(graphic: Graphics) {
         if (sprite == null) return
         if (clipOverflow) {
-            val center = parent.assignedGameScene.mainCamera.getCenterPoint()
+            val center = parent.assignedGameScene.getMainCamera().getCenterPoint()
             val centerX = center.first
             val centerY = center.second
 

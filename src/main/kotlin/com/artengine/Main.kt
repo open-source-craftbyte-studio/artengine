@@ -1,7 +1,8 @@
 package com.artengine
 
 import com.artengine.graphics.GameWindow
-import com.artengine.managers.sceneManager
+import com.artengine.types.scene.impl.SceneManager
+import com.artengine.managers.SoundManager
 import com.artengine.misc.*
 import com.artengine.types.camera.impl.CameraManager
 import java.util.concurrent.CountDownLatch
@@ -57,6 +58,8 @@ class Engine {
     val window: GameWindow = GameWindow()
 
     val cameraManager = CameraManager()
+    val sceneManager: SceneManager = SceneManager()
+    val soundManager: SoundManager = SoundManager()
 
     /**
      * Starts the game loop and loads the initial scene.
@@ -80,7 +83,7 @@ class Engine {
         intro.run {
             initLatch.await()
             val initScene = sceneManager.getSceneByName(sceneName)
-            initScene?.mainCamera?.enable()
+            initScene?.getMainCamera()?.enable()
             initScene?.enable()
         }
 

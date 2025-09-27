@@ -2,7 +2,6 @@ package com.artengine.misc
 
 import com.artengine.game
 import com.artengine.managers.SoundManager
-import com.artengine.managers.sceneManager
 
 class Intro {
     val scene = IntroScene()
@@ -11,24 +10,23 @@ class Intro {
 
     fun init() {
         scene.onInit()
-        scene.flagInitializationDone()
-        sceneManager.gameScenes.add(scene)
+        scene.setIsInitialized(true)
+        game.sceneManager.addScene(scene)
     }
 
     fun run (onComplete: () -> Unit) {
         introSound.playOneShot(1f)
         while (6000 >= scene.current) {
             game.window.canvas.repaint()
-            sceneManager.gameScenes.forEach { scene -> if (scene.enabled) scene.update() }
-            sceneManager.gameScenes.forEach { scene -> if (scene.enabled) scene.updateScene() }
+            game.sceneManager.update()
             Thread.sleep(1)
             scene.current++
         }
 
         onComplete.invoke()
 
-        scene.mainCamera.disable()
+        scene.getMainCamera().disable()
         scene.disable()
-        sceneManager.removeSceneByUUID(scene.id)
+        game.sceneManager.removeSceneById(scene.getId())
     }
 }

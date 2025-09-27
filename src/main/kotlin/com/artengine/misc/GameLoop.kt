@@ -2,7 +2,6 @@ package com.artengine.misc
 
 import com.artengine.game
 import com.artengine.managers.inputManager
-import com.artengine.managers.sceneManager
 import java.util.concurrent.locks.LockSupport
 
 class GameLoop {
@@ -41,16 +40,10 @@ class GameLoop {
     }
 
     private fun updateGame() {
-        sceneManager.gameScenes.forEach { scene -> if (scene.enabled) scene.earlyUpdate() }
-        sceneManager.gameScenes.forEach { scene -> if (scene.enabled) scene.earlyUpdateScene() }
-
+        game.sceneManager.earlyUpdate()
         game.window.canvas.repaint()
-        sceneManager.gameScenes.forEach { scene -> if (scene.enabled) scene.update() }
-        sceneManager.gameScenes.forEach { scene -> if (scene.enabled) scene.updateScene() }
-
-        sceneManager.gameScenes.forEach { scene -> if (scene.enabled) scene.lateUpdate() }
-        sceneManager.gameScenes.forEach { scene -> if (scene.enabled) scene.lateUpdateScene() }
-
+        game.sceneManager.update()
+        game.sceneManager.lateUpdate()
         inputManager.clearShortEvents()
     }
 }

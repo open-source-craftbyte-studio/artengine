@@ -1,27 +1,27 @@
 package com.artengine.misc
 
 import com.artengine.game
-import com.artengine.types.GameScene
-import com.artengine.types.entity.GameObject
-import com.artengine.types.entity.GameObjectType
+import com.artengine.types.entity.Entity
+import com.artengine.types.entity.EntityType
 import com.artengine.types.entity.HorizontalAlignment
 import com.artengine.types.entity.TextOverflowStyle
 import com.artengine.types.entity.VerticalAlignment
+import com.artengine.types.scene.impl.Scene
 import com.artengine.utils
 import java.awt.BasicStroke
 import java.awt.Color
 import java.awt.Font
 
 @Suppress("unused")
-class IntroScene : GameScene("IntroScene") {
-    private val logo = createObject("logo", GameObject::class)
-    private val text = createObject("text", GameObject::class)
+class IntroScene : Scene("IntroScene") {
+    private val logo = entities.createEntity("logo", Entity::class, 0.0, 0.0)
+    private val text = entities.createEntity("text", Entity::class, 0.0, 0.0)
     var current = 0
 
     override fun onInit() {
-        backgroundColor = Color.BLACK
+        setBackgroundColor(Color.BLACK)
 
-        val center = mainCamera.getCenterPoint()
+        val center = getMainCamera().getCenterPoint()
         val logoSize = game.window.windowHeight / 3
         val textSize = logoSize / 5
 
@@ -29,7 +29,7 @@ class IntroScene : GameScene("IntroScene") {
         logo.setAtCenterOfPoint(center.first, center.second - (game.window.windowHeight / 20))
         logo.enable()
 
-        text.type = GameObjectType.TEXT
+        text.type = EntityType.TEXT
         text.text.set(
             " ArtEngine",
             1500,
@@ -45,7 +45,7 @@ class IntroScene : GameScene("IntroScene") {
         text.setAtCenterOfPoint(center.first, logo.y + logo.height + (game.window.windowHeight / 20))
         text.enable()
 
-        mainCamera.enable()
+        getMainCamera().enable()
         enable()
     }
 

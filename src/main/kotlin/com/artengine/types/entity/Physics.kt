@@ -5,11 +5,11 @@ import java.util.concurrent.ConcurrentLinkedQueue
 import kotlin.math.pow
 
 @Suppress("unused")
-class Physics(private val parent: GameObject) {
+class Physics(private val parent: Entity) {
     var grounded: Boolean = false
-    private val collideStartTimes: MutableMap<GameObject, Long> = mutableMapOf()
-    private val reusableCollisionList = mutableListOf<GameObject>()
-    private val previousCollisionsList = mutableListOf<GameObject>()
+    private val collideStartTimes: MutableMap<Entity, Long> = mutableMapOf()
+    private val reusableCollisionList = mutableListOf<Entity>()
+    private val previousCollisionsList = mutableListOf<Entity>()
 
     var enabled: Boolean = false
     var static: Boolean = false
@@ -39,20 +39,20 @@ class Physics(private val parent: GameObject) {
         velocityY += (forceY / mass) * game.getDeltaTime()
     }
 
-    private fun isColliding(other: GameObject): Boolean {
+    private fun isColliding(other: Entity): Boolean {
         return parent.x < other.x + other.width &&
                 parent.x + parent.width > other.x &&
                 parent.y < other.y + other.height &&
                 parent.y + parent.height > other.y
     }
 
-    fun updateCollisions(gameObjects: ConcurrentLinkedQueue<GameObject>) {
+    fun updateCollisions(entities: ConcurrentLinkedQueue<Entity>) {
         val currentCollisions = reusableCollisionList
         currentCollisions.clear()
 
         var foundGroundCollision = false
 
-        val iterator = gameObjects.iterator()
+        val iterator = entities.iterator()
         while (iterator.hasNext()) {
             val other = iterator.next()
             if (other !== parent && isColliding(other)) {
@@ -126,13 +126,13 @@ class Physics(private val parent: GameObject) {
         }
     }
 
-    fun collisionDurationWith(other: GameObject): Double {
+    fun collisionDurationWith(other: Entity): Double {
         return collideStartTimes[other]?.let {
             (System.currentTimeMillis() - it) / 1000.0
         } ?: 0.0
     }
 
-    private fun resolveCollision(other: GameObject) {
+    private fun resolveCollision(other: Entity) {
         val overlapRight = (parent.x + parent.width) - other.x
         val overlapLeft = other.x + other.width - parent.x
         val overlapBottom = (parent.y + parent.height) - other.y
