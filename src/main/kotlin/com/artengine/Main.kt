@@ -2,7 +2,7 @@ package com.artengine
 
 import com.artengine.graphics.GameWindow
 import com.artengine.types.scene.impl.SceneManager
-import com.artengine.managers.SoundManager
+import com.artengine.types.sound.impl.SoundManager
 import com.artengine.misc.*
 import com.artengine.types.camera.impl.CameraManager
 import java.util.concurrent.CountDownLatch

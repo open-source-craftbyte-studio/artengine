@@ -1,20 +1,19 @@
-package com.artengine.types
+package com.artengine.types.sound.impl
 
-import com.artengine.managers.SoundManager
+import com.artengine.types.sound.ISound
+import java.util.UUID
 import javax.sound.sampled.AudioSystem
 import javax.sound.sampled.Clip
-import java.util.*
 import javax.sound.sampled.FloatControl
 import javax.sound.sampled.LineEvent
 import javax.sound.sampled.LineListener
 
 @Suppress("unused")
-class GameSound(val name: String, filePath: String, val parent: SoundManager) {
-    val id: UUID = UUID.randomUUID()
+class Sound(private val name: String, private val filePath: String, val parent: SoundManager): ISound {
+    private val id: UUID = UUID.randomUUID()
     private var clip: Clip? = null
     private var volumeControl: FloatControl? = null
-    var volumeLevel: Float = 0f
-        private set
+    private var volumeLevel: Float = 0f
 
     init {
         try {
@@ -27,7 +26,13 @@ class GameSound(val name: String, filePath: String, val parent: SoundManager) {
         }
     }
 
-    fun playOneShot(volume: Float = 0.5f) {
+    override fun getID(): UUID = id
+
+    override fun getName(): String = name
+
+    override fun getParent(): SoundManager = parent
+
+    override fun playOneShot(volume: Float) {
         setVolume(volume)
         clip?.apply {
             if (isRunning) stop()
@@ -47,7 +52,7 @@ class GameSound(val name: String, filePath: String, val parent: SoundManager) {
         }
     }
 
-    fun play(volume: Float = 0.5f) {
+    override fun play(volume: Float) {
         setVolume(volume)
         clip?.apply {
             if (isRunning) stop()
@@ -56,7 +61,7 @@ class GameSound(val name: String, filePath: String, val parent: SoundManager) {
         }
     }
 
-    fun loop(volume: Float = 0.5f) {
+    override fun playInLoop(volume: Float) {
         setVolume(volume)
 
         clip?.apply {
@@ -66,33 +71,29 @@ class GameSound(val name: String, filePath: String, val parent: SoundManager) {
         }
     }
 
-    fun stop() {
+    override fun stop() {
         clip?.stop()
     }
 
-    fun isPlaying(): Boolean {
+    override fun isPlaying(): Boolean {
         return clip?.isRunning ?: false
     }
 
-    fun setVolume(level: Float) {
-        volumeControl?.apply {
-            val min = minimum
-            val max = maximum
-            val volume = min + (max - min) * level.coerceIn(0f, 1f)
-            value = volume
-        }
-
+    override fun setVolume(level: Float) {
+        volumeControl?.apply { value = minimum + (maximum - minimum) * level.coerceIn(0f, 1f) }
         volumeLevel = level
     }
 
-    fun fadeIn(duration: Long = 2000, startVolume: Float = 0f, targetVolume: Float = 1f, method: (Float) -> Unit) {
+    override fun getVolume(): Float = volumeLevel
+
+    override fun fadeIn(duration: Long, startVolume: Float, targetVolume: Float, playMethod: (Float) -> Unit) {
         volumeControl?.apply {
             val steps = (duration / 100).toInt()
             val volumeStep = (targetVolume - startVolume) / steps
             var currentVolume = startVolume
 
             setVolume(startVolume + (targetVolume - startVolume) * currentVolume)
-            if (!clip?.isRunning!!) method(currentVolume)
+            if (!clip?.isRunning!!) playMethod(currentVolume)
 
             Thread {
                 repeat(steps) {
@@ -106,7 +107,7 @@ class GameSound(val name: String, filePath: String, val parent: SoundManager) {
         }
     }
 
-    fun fadeOut(duration: Long = 2000, targetVolume: Float = 0f, stopAfter: Boolean = true) {
+    override fun fadeOut(duration: Long, targetVolume: Float, stopAfter: Boolean) {
         volumeControl?.apply {
             val startVolume = volumeLevel
             val steps = (duration / 100).toInt()

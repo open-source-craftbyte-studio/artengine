@@ -1,7 +1,7 @@
 package com.artengine.misc
 
 import com.artengine.game
-import com.artengine.managers.SoundManager
+import com.artengine.types.sound.impl.SoundManager
 
 class Intro {
     val scene = IntroScene()
