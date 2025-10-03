@@ -5,6 +5,7 @@ import com.artengine.types.scene.impl.SceneManager
 import com.artengine.types.sound.impl.SoundManager
 import com.artengine.misc.*
 import com.artengine.types.camera.impl.CameraManager
+import com.artengine.types.event.impl.EventManager
 import java.util.concurrent.CountDownLatch
 import kotlin.concurrent.thread
 import kotlin.system.exitProcess
@@ -55,11 +56,12 @@ class Engine {
      * It represents the primary rendering surface and the container
      * for the game’s visual output.
      */
-    val window: GameWindow = GameWindow()
+    val window = GameWindow()
 
     val cameraManager = CameraManager()
-    val sceneManager: SceneManager = SceneManager()
-    val soundManager: SoundManager = SoundManager()
+    val sceneManager = SceneManager()
+    val soundManager = SoundManager()
+    val eventManager = EventManager()
 
     /**
      * Starts the game loop and loads the initial scene.

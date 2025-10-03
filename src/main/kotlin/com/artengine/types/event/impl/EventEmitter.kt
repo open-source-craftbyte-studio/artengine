@@ -1,4 +1,6 @@
-package com.artengine.types
+package com.artengine.types.event.impl
+
+import com.artengine.types.event.IEventEmitter
 
 /**
  * Type alias for event listener functions.
@@ -29,7 +31,7 @@ typealias EventListener<T> = (T) -> Unit
  * @see emit
  */
 @Suppress("unused")
-class EventEmitter<T> {
+class EventEmitter<T>: IEventEmitter {
     /**
      * Internal collection of all subscribed event listeners.
      *

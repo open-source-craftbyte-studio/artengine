@@ -1,12 +1,9 @@
-package com.artengine.managers
+package com.artengine.types.event.impl
 
-import com.artengine.types.EventEmitter
-import com.artengine.types.EventListener
-
-val eventManager = EventManager()
+import com.artengine.types.event.IEventManager
 
 @Suppress("unused")
-class EventManager {
+class EventManager: IEventManager {
     private val emitters: MutableMap<Class<*>, EventEmitter<*>> = mutableMapOf()
 
     @Suppress("UNCHECKED_CAST")
