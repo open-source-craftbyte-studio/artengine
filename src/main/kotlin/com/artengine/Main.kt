@@ -62,7 +62,7 @@ class Engine: IEngine {
     }
 
     override fun stop() {
-        window.isVisible = false
+        window.dispose()
         engineState = EngineState.STOPPED
     }
 
