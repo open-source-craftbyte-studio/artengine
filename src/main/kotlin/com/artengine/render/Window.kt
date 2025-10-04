@@ -1,6 +1,6 @@
-package com.artengine.graphics
+package com.artengine.render
 
-import com.artengine.managers.inputManager
+import com.artengine.types.input.inputManager
 import java.awt.GraphicsDevice
 import java.awt.GraphicsEnvironment
 import java.awt.event.WindowAdapter
@@ -12,28 +12,28 @@ import javax.swing.JFrame
 /**
  * The main application window for the game.
  *
- * [GameWindow] extends [JFrame] and serves as the primary window
+ * [Window] extends [JFrame] and serves as the primary window
  * where all game scenes and UI elements are rendered.
  *
  * It handles window configuration such as size, title, icon and fps counter visibility.
  *
- * Typically, a single instance of [GameWindow] is created and used
+ * Typically, a single instance of [Window] is created and used
  * throughout the lifetime of the game.
  */
 @Suppress("unused")
-class GameWindow: JFrame() {
+class Window: JFrame() {
     private var icon: BufferedImage? = ImageIO.read(javaClass.getResource("/images/icon.png"))
     private var fullScreen = true
 
     /**
      * The main drawing surface for the game.
      *
-     * [canvas] is an instance of [GameCanvas] attached to the [GameWindow].
+     * [canvas] is an instance of [Canvas] attached to the [Window].
      * It is responsible for rendering all game scenes, sprites, and UI elements.
      *
      * Typically, only one canvas is used per game window to manage rendering.
      */
-    val canvas: GameCanvas = GameCanvas(this)
+    val canvas: Canvas = Canvas(this)
 
     /**
      * The width of the game window in pixels.

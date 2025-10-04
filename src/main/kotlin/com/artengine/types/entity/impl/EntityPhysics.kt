@@ -1,11 +1,12 @@
-package com.artengine.types.entity
+package com.artengine.types.entity.impl
 
 import com.artengine.game
+import com.artengine.types.entity.IEntityPhysics
 import java.util.concurrent.ConcurrentLinkedQueue
 import kotlin.math.pow
 
 @Suppress("unused")
-class Physics(private val parent: Entity) {
+class EntityPhysics(private val parent: Entity): IEntityPhysics {
     var grounded: Boolean = false
     private val collideStartTimes: MutableMap<Entity, Long> = mutableMapOf()
     private val reusableCollisionList = mutableListOf<Entity>()
@@ -74,7 +75,7 @@ class Physics(private val parent: Entity) {
                     collideStartTimes[other] = System.currentTimeMillis()
                 }
 
-                if (enabled && !static && other.physics.enabled) resolveCollision(other)
+                if (enabled && !static && other.entityPhysics.enabled) resolveCollision(other)
                 parent.onCollision(other)
 
                 var alreadyInCurrent = false
@@ -153,14 +154,14 @@ class Physics(private val parent: Entity) {
                     return
                 }
 
-                if (other.physics.static) {
-                    velocityX = -velocityX * other.physics.bounciness
+                if (other.entityPhysics.static) {
+                    velocityX = -velocityX * other.entityPhysics.bounciness
                 } else {
-                    val newVelocityX1 =  (velocityX * (mass - other.physics.mass) + 2 * other.physics.mass * other.physics.velocityX) / (mass + other.physics.mass)
-                    val newVelocityX2 =  (other.physics.velocityX * (other.physics.mass - mass) + 2 * mass * velocityX) / (mass + other.physics.mass)
+                    val newVelocityX1 =  (velocityX * (mass - other.entityPhysics.mass) + 2 * other.entityPhysics.mass * other.entityPhysics.velocityX) / (mass + other.entityPhysics.mass)
+                    val newVelocityX2 =  (other.entityPhysics.velocityX * (other.entityPhysics.mass - mass) + 2 * mass * velocityX) / (mass + other.entityPhysics.mass)
 
                     velocityX = newVelocityX1
-                    other.physics.velocityX = newVelocityX2
+                    other.entityPhysics.velocityX = newVelocityX2
                 }
             }
         } else {
@@ -176,14 +177,14 @@ class Physics(private val parent: Entity) {
                     return
                 }
 
-                if (other.physics.static) {
-                    velocityY = -velocityY * other.physics.bounciness
+                if (other.entityPhysics.static) {
+                    velocityY = -velocityY * other.entityPhysics.bounciness
                 } else {
-                    val newVelocityY1 = (velocityY * (mass - other.physics.mass) + 2 * other.physics.mass * other.physics.velocityY) / (mass + other.physics.mass)
-                    val newVelocityY2 = (other.physics.velocityY * (other.physics.mass - mass) + 2 * mass * velocityY) / (mass + other.physics.mass)
+                    val newVelocityY1 = (velocityY * (mass - other.entityPhysics.mass) + 2 * other.entityPhysics.mass * other.entityPhysics.velocityY) / (mass + other.entityPhysics.mass)
+                    val newVelocityY2 = (other.entityPhysics.velocityY * (other.entityPhysics.mass - mass) + 2 * mass * velocityY) / (mass + other.entityPhysics.mass)
 
                     velocityY = -newVelocityY1
-                    other.physics.velocityY = newVelocityY2
+                    other.entityPhysics.velocityY = newVelocityY2
                 }
             }
         }

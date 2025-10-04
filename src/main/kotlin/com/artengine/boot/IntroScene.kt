@@ -1,13 +1,11 @@
-package com.artengine.misc
+package com.artengine.boot
 
-import com.artengine.game
-import com.artengine.types.entity.Entity
-import com.artengine.types.entity.EntityType
-import com.artengine.types.entity.HorizontalAlignment
-import com.artengine.types.entity.TextOverflowStyle
-import com.artengine.types.entity.VerticalAlignment
+import com.artengine.types.entity.impl.Entity
+import com.artengine.types.entity.impl.EntityType
+import com.artengine.types.entity.impl.HorizontalAlignment
+import com.artengine.types.entity.impl.TextOverflowStyle
+import com.artengine.types.entity.impl.VerticalAlignment
 import com.artengine.types.scene.impl.Scene
-import com.artengine.utils
 import java.awt.BasicStroke
 import java.awt.Color
 import java.awt.Font

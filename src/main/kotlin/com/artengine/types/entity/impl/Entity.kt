@@ -1,31 +1,30 @@
-package com.artengine.types.entity
+package com.artengine.types.entity.impl
 
-import com.artengine.managers.AnimationManager
-import com.artengine.managers.inputManager
+import com.artengine.game
+import com.artengine.types.entity.EntityType
+import com.artengine.types.entity.IEntity
 import com.artengine.types.scene.impl.Scene
 import java.util.UUID
+import kotlin.math.sqrt
 
-enum class EntityType {
-    OBJECT,
-    TEXT,
-}
+
 
 @Suppress("LeakingThis", "unused")
 open class Entity(
     val name: String,
     val assignedGameScene: Scene,
-) {
+): IEntity {
     val id: UUID = UUID.randomUUID()
     var type: EntityType = EntityType.OBJECT
 
     var enabled: Boolean = false
         private set
 
-    val physics = Physics(this)
-    val sprite = Sprite(this)
+    val entityPhysics = EntityPhysics(this)
+    val sprite = EntitySprite(this)
     var text = Text(this)
 
-    var animation: AnimationManager = AnimationManager(this)
+    var animation: EntityAnimationManager = EntityAnimationManager(this)
 
     var isMouseOver: Boolean = false
     var x: Double = 0.0
@@ -57,8 +56,8 @@ open class Entity(
 
     fun updateMouse() {
         val cameraCords = assignedGameScene.getMainCamera().getCoordinates()
-        val adjustedMouseX = inputManager.mouseX + cameraCords.first
-        val adjustedMouseY = inputManager.mouseY + cameraCords.second
+        val adjustedMouseX = game.inputManager.mouseX + cameraCords.first
+        val adjustedMouseY = game.inputManager.mouseY + cameraCords.second
 
         val mouseIsInside =
             adjustedMouseX >= x && adjustedMouseX <= x + width
@@ -153,6 +152,6 @@ open class Entity(
 
         val dx = playerCenterX - thisCenterX
         val dy = playerCenterY - thisCenterY
-        return kotlin.math.sqrt(dx * dx + dy * dy)
+        return sqrt(dx * dx + dy * dy)
     }
 }

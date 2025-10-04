@@ -1,10 +1,10 @@
-package com.artengine.misc
+package com.artengine.boot
 
 import com.artengine.game
-import com.artengine.managers.inputManager
+import com.artengine.types.input.inputManager
 import java.util.concurrent.locks.LockSupport
 
-class GameLoop {
+class MainLoop {
     private var previousFrameTime = System.nanoTime()
     private var lastFpsUpdate = 0L
     private var frameCount = 0

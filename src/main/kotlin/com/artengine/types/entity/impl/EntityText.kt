@@ -1,5 +1,9 @@
-package com.artengine.types.entity
+package com.artengine.types.entity.impl
 
+import com.artengine.types.entity.IEntityText
+import com.artengine.types.misc.HorizontalAlignment
+import com.artengine.types.misc.TextOverflowStyle
+import com.artengine.types.misc.VerticalAlignment
 import java.awt.BasicStroke
 import java.awt.Color
 import java.awt.Font
@@ -8,23 +12,8 @@ import java.awt.Graphics2D
 import kotlin.math.max
 import kotlin.math.min
 
-enum class TextOverflowStyle {
-    CLIP,
-    TRUNCATE,
-    RESIZE,
-    WRAP
-}
-
-enum class HorizontalAlignment {
-    LEFT, CENTER, RIGHT
-}
-
-enum class VerticalAlignment {
-    TOP, MIDDLE, BOTTOM
-}
-
 @Suppress("unused")
-open class Text(val parent: Entity) {
+open class Text(val parent: Entity): IEntityText {
     var text = ""
     var zIndex: Int = 0
     var opacity: Float = 1.0f
@@ -36,12 +25,12 @@ open class Text(val parent: Entity) {
     var horizontalAlignment: HorizontalAlignment = HorizontalAlignment.LEFT
     var verticalAlignment: VerticalAlignment = VerticalAlignment.TOP
 
-    var clipOverflow: Boolean = false // *
-    var clipLog: Boolean = false //
-    var clipLeft: Int = 0 // *
-    var clipRight: Int = 0 // *
-    var clipTop: Int = 0 // *
-    var clipBottom: Int = 0 // *
+    var clipOverflow: Boolean = false
+    var clipLog: Boolean = false
+    var clipLeft: Int = 0
+    var clipRight: Int = 0
+    var clipTop: Int = 0
+    var clipBottom: Int = 0
 
     fun set(
         text: String,

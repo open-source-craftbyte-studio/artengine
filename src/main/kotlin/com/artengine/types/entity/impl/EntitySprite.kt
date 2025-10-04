@@ -1,5 +1,6 @@
-package com.artengine.types.entity
+package com.artengine.types.entity.impl
 
+import com.artengine.types.entity.IEntitySprite
 import java.awt.Color
 import java.awt.Graphics
 import java.awt.image.BufferedImage
@@ -8,7 +9,7 @@ import kotlin.math.max
 import kotlin.math.min
 
 @Suppress("unused")
-class Sprite(private val parent: Entity) {
+class EntitySprite(private val parent: Entity): IEntitySprite {
     var sprite: BufferedImage? = null
     var defaultSprite: BufferedImage? = null
     var zIndex: Int = 0

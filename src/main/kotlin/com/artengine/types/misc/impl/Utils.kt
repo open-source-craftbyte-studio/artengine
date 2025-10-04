@@ -1,6 +1,7 @@
-package com.artengine.misc
+package com.artengine.types.misc.impl
 
 import com.artengine.game
+import com.artengine.types.misc.IUtils
 import java.awt.Cursor
 import java.awt.Font
 import java.awt.image.BufferedImage
@@ -13,14 +14,14 @@ import javax.imageio.ImageIO
  * and other cross-cutting concerns.
  */
 @Suppress("unused")
-class Utils {
+class Utils: IUtils {
     /**
      * Loads a TrueType font from resources and derives it with specified style and size.
      *
      * @param fontPath Path to the font file in resources (e.g., "/fonts/retro.ttf")
-     * @param style Font style constant from [java.awt.Font] (e.g., [Font.BOLD])
+     * @param style Font style constant from [java.awt.Font] (e.g., [java.awt.Font.BOLD])
      * @param size Desired font size in points
-     * @return New [Font] object with applied style and size
+     * @return New [java.awt.Font] object with applied style and size
      * @throws IllegalArgumentException If the font file is not found
      */
      fun loadFont(fontPath: String, style: Int, size: Int): Font {
@@ -37,7 +38,7 @@ class Utils {
      * Attempts to change the cursor of the game window.
      * Fails silently with stack trace if the operation is unsupported.
      *
-     * @param newCursor Predefined cursor from [java.awt.Cursor] (e.g., [Cursor.HAND_CURSOR])
+     * @param newCursor Predefined cursor from [java.awt.Cursor] (e.g., [java.awt.Cursor.HAND_CURSOR])
      */
     fun setNewCursor(newCursor: Cursor) {
         try {

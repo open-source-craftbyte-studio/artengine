@@ -1,7 +1,5 @@
 package com.artengine.types.entity.impl
 
-import com.artengine.types.entity.Entity
-import com.artengine.types.entity.EntityType
 import com.artengine.types.entity.IEntityManager
 import java.util.UUID
 import java.util.concurrent.ConcurrentLinkedQueue
@@ -49,8 +47,8 @@ class EntityManager: IEntityManager {
 
     override fun earlyUpdate() {
         entities.forEach { entity -> if (entity.enabled) entity.earlyUpdate() }
-        entities.forEach { if (it.enabled) it.physics.updateCollisions(entities) }
-        entities.forEach { if (it.enabled) it.physics.updatePhysics() }
+        entities.forEach { if (it.enabled) it.entityPhysics.updateCollisions(entities) }
+        entities.forEach { if (it.enabled) it.entityPhysics.updatePhysics() }
         entities.forEach { if (it.enabled) it.animation.updateAnimation() }
         entities.forEach { if (it.enabled) it.updateMouse() }
     }

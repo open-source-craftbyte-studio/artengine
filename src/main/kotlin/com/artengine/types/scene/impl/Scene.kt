@@ -2,7 +2,7 @@ package com.artengine.types.scene.impl
 
 import com.artengine.game
 import com.artengine.types.camera.impl.Camera
-import com.artengine.types.entity.Entity
+import com.artengine.types.entity.impl.Entity
 import com.artengine.types.entity.impl.EntityManager
 import com.artengine.types.scene.IScene
 import java.awt.Color

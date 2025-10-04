@@ -1,14 +1,15 @@
-package com.artengine.types.entity
+package com.artengine.types.entity.impl
 
+import com.artengine.types.entity.IEntityAnimation
 import java.awt.image.BufferedImage
 import javax.imageio.ImageIO
 
 @Suppress("unused")
-class Animation(
+class EntityAnimation(
     val name: String,
     private val parent: Entity,
     var fpsRate: Int,
-) {
+): IEntityAnimation {
     private val frames = mutableListOf<BufferedImage>()
     var frame = 0
     private var lastUpdateTime = System.nanoTime()

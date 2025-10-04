@@ -1,7 +1,7 @@
 package com.artengine.types.scene
 
 import com.artengine.types.camera.impl.Camera
-import com.artengine.types.entity.Entity
+import com.artengine.types.entity.impl.Entity
 import java.awt.Color
 import java.awt.image.BufferedImage
 import java.util.UUID

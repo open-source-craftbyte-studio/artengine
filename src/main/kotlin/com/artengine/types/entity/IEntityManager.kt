@@ -1,5 +1,6 @@
 package com.artengine.types.entity
 
+import com.artengine.types.entity.impl.Entity
 import java.util.UUID
 import kotlin.reflect.KClass
 

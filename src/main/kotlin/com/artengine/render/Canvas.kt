@@ -1,7 +1,7 @@
-package com.artengine.graphics
+package com.artengine.render
 
 import com.artengine.*
-import com.artengine.types.entity.EntityType
+import com.artengine.types.entity.impl.EntityType
 import java.awt.*
 import javax.swing.*
 import kotlin.collections.forEach
@@ -20,7 +20,7 @@ import kotlin.collections.forEach
  * @property gameWindow The parent game window that contains this canvas
  * @see JPanel
  */
-class GameCanvas(val gameWindow: GameWindow) : JPanel() {
+class Canvas(val gameWindow: Window) : JPanel() {
     /**
      * Main rendering method that paints the entire game scene.
      *
