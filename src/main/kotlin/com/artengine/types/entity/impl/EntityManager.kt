@@ -1,5 +1,6 @@
 package com.artengine.types.entity.impl
 
+import com.artengine.types.entity.EntityType
 import com.artengine.types.entity.IEntityManager
 import java.util.UUID
 import java.util.concurrent.ConcurrentLinkedQueue

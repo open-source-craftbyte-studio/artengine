@@ -1,7 +1,7 @@
 package com.artengine.render
 
 import com.artengine.*
-import com.artengine.types.entity.impl.EntityType
+import com.artengine.types.entity.EntityType
 import java.awt.*
 import javax.swing.*
 import kotlin.collections.forEach
@@ -54,7 +54,7 @@ class Canvas(val gameWindow: Window) : JPanel() {
 
         if (cameras.isEmpty() || cameras.all { !it.isEnabled() || !it.getAssignedScene().isEnabled() }) {
             graphics.color = Color.WHITE
-            graphics.font = utils.loadFont("/fonts/PS2P.ttf", 0, 32)
+            graphics.font = game.utils.loadFont("/fonts/PS2P.ttf", 0, 32)
             val loadingText = "Loading..."
             val metrics = graphics.getFontMetrics(graphics.font)
             val x = (width - metrics.stringWidth(loadingText)) / 2
@@ -113,7 +113,7 @@ class Canvas(val gameWindow: Window) : JPanel() {
             val counterDisplay = graphics
             counterDisplay.color = Color.WHITE
             counterDisplay.stroke = BasicStroke(2f)
-            counterDisplay.font = utils.loadFont("/fonts/PS2P.ttf", 0, 16)
+            counterDisplay.font = game.utils.loadFont("/fonts/PS2P.ttf", 0, 16)
             counterDisplay.drawString("${game.getCurrentFPS()} FPS", 30, 40)
         }
     }

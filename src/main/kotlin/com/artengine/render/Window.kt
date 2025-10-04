@@ -1,6 +1,6 @@
 package com.artengine.render
 
-import com.artengine.types.input.inputManager
+import com.artengine.game
 import java.awt.GraphicsDevice
 import java.awt.GraphicsEnvironment
 import java.awt.event.WindowAdapter
@@ -118,10 +118,10 @@ class Window: JFrame() {
         }
 
         contentPane.add(canvas)
-        inputManager.attachToComponent(canvas)
+        game.inputManager.attachToComponent(canvas)
         addWindowListener(object : WindowAdapter() {
             override fun windowClosing(e: WindowEvent?) {
-                inputManager.detachFromComponent(canvas)
+                game.inputManager.detachFromComponent(canvas)
             }
         })
 

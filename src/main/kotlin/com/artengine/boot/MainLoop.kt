@@ -1,7 +1,6 @@
 package com.artengine.boot
 
 import com.artengine.game
-import com.artengine.types.input.inputManager
 import java.util.concurrent.locks.LockSupport
 
 class MainLoop {
@@ -44,6 +43,6 @@ class MainLoop {
         game.window.canvas.repaint()
         game.sceneManager.update()
         game.sceneManager.lateUpdate()
-        inputManager.clearShortEvents()
+        game.inputManager.clearShortEvents()
     }
 }

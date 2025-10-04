@@ -31,7 +31,7 @@ interface IEngine {
      * which indicates a normal termination.
      * Use this to cleanly stop the game when quitting is required.
      */
-    fun stop()
+    fun stop(): Unit
 
     /**
      * Sets the target frames per second (FPS) for the game loop.
@@ -42,7 +42,7 @@ interface IEngine {
      *
      * @param fps The desired target frames per second.
      */
-    fun setTargetFPS(fps: Long)
+    fun setTargetFPS(fps: Long): Unit
 
     /**
      * Returns the current frames per second (FPS) measured by the game loop.

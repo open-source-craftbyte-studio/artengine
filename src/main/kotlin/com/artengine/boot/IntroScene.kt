@@ -1,10 +1,11 @@
 package com.artengine.boot
 
+import com.artengine.game
+import com.artengine.types.entity.EntityType
 import com.artengine.types.entity.impl.Entity
-import com.artengine.types.entity.impl.EntityType
-import com.artengine.types.entity.impl.HorizontalAlignment
-import com.artengine.types.entity.impl.TextOverflowStyle
-import com.artengine.types.entity.impl.VerticalAlignment
+import com.artengine.types.misc.HorizontalAlignment
+import com.artengine.types.misc.TextOverflowStyle
+import com.artengine.types.misc.VerticalAlignment
 import com.artengine.types.scene.impl.Scene
 import java.awt.BasicStroke
 import java.awt.Color
@@ -34,7 +35,7 @@ class IntroScene : Scene("IntroScene") {
             textSize,
             Color.WHITE,
             BasicStroke(12f),
-            utils.loadFont("/fonts/PS2P.ttf", Font.PLAIN, textSize/2),
+            game.utils.loadFont("/fonts/PS2P.ttf", Font.PLAIN, textSize/2),
             TextOverflowStyle.TRUNCATE,
             HorizontalAlignment.CENTER,
             VerticalAlignment.MIDDLE,
