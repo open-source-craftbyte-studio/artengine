@@ -1,6 +1,6 @@
 package com.artengine.boot
 
-import com.artengine.game
+import com.artengine.Engine
 import com.artengine.types.entity.EntityType
 import com.artengine.types.entity.impl.Entity
 import com.artengine.types.misc.HorizontalAlignment
@@ -12,7 +12,7 @@ import java.awt.Color
 import java.awt.Font
 
 @Suppress("unused")
-class IntroScene : Scene("IntroScene") {
+class IntroScene(val game: Engine) : Scene("IntroScene", game) {
     private val logo = entities.createEntity("logo", Entity::class, 0.0, 0.0)
     private val text = entities.createEntity("text", Entity::class, 0.0, 0.0)
     var current = 0

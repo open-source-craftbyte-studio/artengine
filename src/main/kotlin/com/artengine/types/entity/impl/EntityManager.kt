@@ -2,13 +2,14 @@ package com.artengine.types.entity.impl
 
 import com.artengine.types.entity.EntityType
 import com.artengine.types.entity.IEntityManager
+import com.artengine.types.scene.impl.Scene
 import java.util.UUID
 import java.util.concurrent.ConcurrentLinkedQueue
 import kotlin.reflect.KClass
 import kotlin.reflect.full.primaryConstructor
 
 @Suppress("unused")
-class EntityManager: IEntityManager {
+class EntityManager(val assignedScene: Scene): IEntityManager {
     private var entities: ConcurrentLinkedQueue<Entity> = ConcurrentLinkedQueue()
     private var sortedEntities: List<Entity> = emptyList()
 
@@ -27,7 +28,7 @@ class EntityManager: IEntityManager {
     override fun <T : Entity> createEntity(name: String, clazz: KClass<T>, x: Double, y: Double, enable: Boolean): T {
         val constructor = clazz.primaryConstructor
         if (constructor != null) {
-            val entity = constructor.call(name, this)
+            val entity = constructor.call(name, assignedScene)
             entity.x = x
             entity.y = y
 

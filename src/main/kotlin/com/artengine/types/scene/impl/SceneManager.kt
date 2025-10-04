@@ -1,12 +1,13 @@
 package com.artengine.types.scene.impl
 
+import com.artengine.Engine
 import com.artengine.types.scene.ISceneManager
 import org.reflections.Reflections
 import java.util.UUID
 import java.util.concurrent.ConcurrentLinkedQueue
 
 @Suppress("unused")
-class SceneManager: ISceneManager {
+class SceneManager(val game: Engine): ISceneManager {
     private val scenes: ConcurrentLinkedQueue<Scene> = ConcurrentLinkedQueue()
 
     override fun init(domain: String) {

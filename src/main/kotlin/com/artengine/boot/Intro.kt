@@ -1,9 +1,10 @@
 package com.artengine.boot
 
-import com.artengine.game
+import com.artengine.Engine
+import com.artengine.types.scene.impl.Scene
 
-class Intro {
-    val scene = IntroScene()
+class Intro(val game: Engine) : Scene("IntroScene", game) {
+    val scene = IntroScene(game)
     val introSound = game.soundManager.createSound("intro", "/sounds/intro.wav")
 
     fun init() {

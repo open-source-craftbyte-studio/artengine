@@ -21,13 +21,13 @@ class Engine: IEngine {
     val utils = Utils()
 
     val cameraManager = CameraManager()
-    val sceneManager = SceneManager()
+    val sceneManager = SceneManager(this)
     val soundManager = SoundManager()
     val eventManager = EventManager()
     val inputManager = InputManager()
 
     private val mainLoop = MainLoop()
-    private val intro = Intro()
+    private val intro = Intro(this)
 
     override fun run(sceneName: String) {
         val domain = Throwable().stackTrace[1].className.substringBeforeLast('.')

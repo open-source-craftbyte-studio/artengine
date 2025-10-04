@@ -1,6 +1,6 @@
 package com.artengine.types.scene.impl
 
-import com.artengine.game
+import com.artengine.Engine
 import com.artengine.types.camera.impl.Camera
 import com.artengine.types.entity.impl.Entity
 import com.artengine.types.entity.impl.EntityManager
@@ -10,7 +10,7 @@ import java.awt.image.BufferedImage
 import java.util.UUID
 
 @Suppress("unused")
-open class Scene(private val name: String): IScene {
+open class Scene(private val name: String, private val game: Engine): IScene {
     private val id: UUID = UUID.randomUUID()
     private var initialized = false
     private var enabled = false
@@ -20,7 +20,7 @@ open class Scene(private val name: String): IScene {
     private var backgroundColor: Color = Color.BLACK
     private var backgroundImage: BufferedImage? = null
 
-    var entities: EntityManager = EntityManager()
+    var entities: EntityManager = EntityManager(this)
         private set
 
     init {
