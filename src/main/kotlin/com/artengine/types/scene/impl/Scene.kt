@@ -10,21 +10,24 @@ import java.awt.image.BufferedImage
 import java.util.UUID
 
 @Suppress("unused")
-open class Scene(private val name: String, private val game: Engine): IScene {
+open class Scene(
+    private val engine: Engine,
+    private val name: String
+): IScene {
     private val id: UUID = UUID.randomUUID()
     private var initialized = false
     private var enabled = false
 
-    private val mainCamera: Camera = Camera(this)
+    private val mainCamera: Camera = Camera(this@Scene.engine, this)
 
     private var backgroundColor: Color = Color.BLACK
     private var backgroundImage: BufferedImage? = null
 
-    var entities: EntityManager = EntityManager(this)
+    var entities: EntityManager = EntityManager(this@Scene.engine, this)
         private set
 
     init {
-        game.cameraManager.addGameCamera(mainCamera)
+        this@Scene.engine.cameraManager.addGameCamera(mainCamera)
     }
 
     override fun getId(): UUID = id

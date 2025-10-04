@@ -13,12 +13,12 @@ import java.util.concurrent.CountDownLatch
 import kotlin.concurrent.thread
 import kotlin.system.exitProcess
 
-val game = Engine()
+val artEngine = Engine()
 
 @Suppress("unused")
 class Engine: IEngine {
-    val window = Window()
-    val utils = Utils()
+    val window = Window(this)
+    val utils = Utils(this)
 
     val cameraManager = CameraManager()
     val sceneManager = SceneManager(this)
@@ -26,7 +26,7 @@ class Engine: IEngine {
     val eventManager = EventManager()
     val inputManager = InputManager()
 
-    private val mainLoop = MainLoop()
+    private val mainLoop = MainLoop(this)
     private val intro = Intro(this)
 
     override fun run(sceneName: String) {

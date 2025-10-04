@@ -1,6 +1,6 @@
 package com.artengine.types.misc.impl
 
-import com.artengine.game
+import com.artengine.Engine
 import com.artengine.types.misc.IUtils
 import java.awt.Cursor
 import java.awt.Font
@@ -14,7 +14,7 @@ import javax.imageio.ImageIO
  * and other cross-cutting concerns.
  */
 @Suppress("unused")
-class Utils: IUtils {
+class Utils(private val engine: Engine): IUtils {
     /**
      * Loads a TrueType font from resources and derives it with specified style and size.
      *
@@ -42,7 +42,7 @@ class Utils: IUtils {
      */
     fun setNewCursor(newCursor: Cursor) {
         try {
-            game.window.canvas.cursor = newCursor
+            engine.window.canvas.cursor = newCursor
         } catch (e: Exception) {
             e.printStackTrace()
             println("Error occurred while setting cursor: ${e.message}.")

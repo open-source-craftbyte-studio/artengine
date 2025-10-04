@@ -1,16 +1,15 @@
 package com.artengine.types.entity.impl
 
-import com.artengine.game
+import com.artengine.Engine
 import com.artengine.types.entity.EntityType
 import com.artengine.types.entity.IEntity
 import com.artengine.types.scene.impl.Scene
 import java.util.UUID
 import kotlin.math.sqrt
 
-
-
 @Suppress("LeakingThis", "unused")
 open class Entity(
+    val engine: Engine,
     val name: String,
     val assignedGameScene: Scene,
 ): IEntity {
@@ -20,7 +19,7 @@ open class Entity(
     var enabled: Boolean = false
         private set
 
-    val entityPhysics = EntityPhysics(this)
+    val entityPhysics = EntityPhysics(engine, this)
     val sprite = EntitySprite(this)
     var text = Text(this)
 
@@ -56,8 +55,8 @@ open class Entity(
 
     fun updateMouse() {
         val cameraCords = assignedGameScene.getMainCamera().getCoordinates()
-        val adjustedMouseX = game.inputManager.mouseX + cameraCords.first
-        val adjustedMouseY = game.inputManager.mouseY + cameraCords.second
+        val adjustedMouseX = engine.inputManager.mouseX + cameraCords.first
+        val adjustedMouseY = engine.inputManager.mouseY + cameraCords.second
 
         val mouseIsInside =
             adjustedMouseX >= x && adjustedMouseX <= x + width

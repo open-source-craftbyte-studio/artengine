@@ -1,12 +1,15 @@
 package com.artengine.types.entity.impl
 
-import com.artengine.game
+import com.artengine.Engine
 import com.artengine.types.entity.IEntityPhysics
 import java.util.concurrent.ConcurrentLinkedQueue
 import kotlin.math.pow
 
 @Suppress("unused")
-class EntityPhysics(private val parent: Entity): IEntityPhysics {
+class EntityPhysics(
+    private val engine: Engine,
+    private val parent: Entity
+): IEntityPhysics {
     var grounded: Boolean = false
     private val collideStartTimes: MutableMap<Entity, Long> = mutableMapOf()
     private val reusableCollisionList = mutableListOf<Entity>()
@@ -25,19 +28,19 @@ class EntityPhysics(private val parent: Entity): IEntityPhysics {
     fun updatePhysics() {
         if (!enabled || static) return
 
-        velocityY += gravity * mass * game.getDeltaTime()
+        velocityY += gravity * mass * engine.getDeltaTime()
 
-        val effectiveFriction = friction.pow(game.getDeltaTime())
+        val effectiveFriction = friction.pow(engine.getDeltaTime())
         velocityX *= effectiveFriction
         velocityY *= effectiveFriction
 
-        parent.x += velocityX * game.getDeltaTime()
-        parent.y += velocityY * game.getDeltaTime()
+        parent.x += velocityX * engine.getDeltaTime()
+        parent.y += velocityY * engine.getDeltaTime()
     }
 
     fun addForce(forceX: Double, forceY: Double) {
-        velocityX += (forceX / mass) * game.getDeltaTime()
-        velocityY += (forceY / mass) * game.getDeltaTime()
+        velocityX += (forceX / mass) * engine.getDeltaTime()
+        velocityY += (forceY / mass) * engine.getDeltaTime()
     }
 
     private fun isColliding(other: Entity): Boolean {

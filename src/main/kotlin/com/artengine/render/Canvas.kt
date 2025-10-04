@@ -20,7 +20,10 @@ import kotlin.collections.forEach
  * @property gameWindow The parent game window that contains this canvas
  * @see JPanel
  */
-class Canvas(val gameWindow: Window) : JPanel() {
+class Canvas(
+    val engine: Engine,
+    val gameWindow: Window
+) : JPanel() {
     /**
      * Main rendering method that paints the entire game scene.
      *
@@ -50,11 +53,11 @@ class Canvas(val gameWindow: Window) : JPanel() {
         graphics.color = Color.BLACK
         graphics.fillRect(0, 0, width, height)
 
-        val cameras = game.cameraManager.getCamerasSnapshot()
+        val cameras = engine.cameraManager.getCamerasSnapshot()
 
         if (cameras.isEmpty() || cameras.all { !it.isEnabled() || !it.getAssignedScene().isEnabled() }) {
             graphics.color = Color.WHITE
-            graphics.font = game.utils.loadFont("/fonts/PS2P.ttf", 0, 32)
+            graphics.font = engine.utils.loadFont("/fonts/PS2P.ttf", 0, 32)
             val loadingText = "Loading..."
             val metrics = graphics.getFontMetrics(graphics.font)
             val x = (width - metrics.stringWidth(loadingText)) / 2
@@ -113,8 +116,8 @@ class Canvas(val gameWindow: Window) : JPanel() {
             val counterDisplay = graphics
             counterDisplay.color = Color.WHITE
             counterDisplay.stroke = BasicStroke(2f)
-            counterDisplay.font = game.utils.loadFont("/fonts/PS2P.ttf", 0, 16)
-            counterDisplay.drawString("${game.getCurrentFPS()} FPS", 30, 40)
+            counterDisplay.font = engine.utils.loadFont("/fonts/PS2P.ttf", 0, 16)
+            counterDisplay.drawString("${engine.getCurrentFPS()} FPS", 30, 40)
         }
     }
 

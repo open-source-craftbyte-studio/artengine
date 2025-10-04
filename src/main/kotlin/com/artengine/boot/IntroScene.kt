@@ -12,7 +12,7 @@ import java.awt.Color
 import java.awt.Font
 
 @Suppress("unused")
-class IntroScene(val game: Engine) : Scene("IntroScene", game) {
+class IntroScene(val engine: Engine) : Scene(engine, "IntroScene") {
     private val logo = entities.createEntity("logo", Entity::class, 0.0, 0.0)
     private val text = entities.createEntity("text", Entity::class, 0.0, 0.0)
     var current = 0
@@ -21,11 +21,11 @@ class IntroScene(val game: Engine) : Scene("IntroScene", game) {
         setBackgroundColor(Color.BLACK)
 
         val center = getMainCamera().getCenterPoint()
-        val logoSize = game.window.windowHeight / 3
+        val logoSize = engine.window.windowHeight / 3
         val textSize = logoSize / 5
 
         logo.sprite.set("/images/chan.png",logoSize,logoSize,1)
-        logo.setAtCenterOfPoint(center.first, center.second - (game.window.windowHeight / 20))
+        logo.setAtCenterOfPoint(center.first, center.second - (engine.window.windowHeight / 20))
         logo.enable()
 
         text.type = EntityType.TEXT
@@ -35,13 +35,13 @@ class IntroScene(val game: Engine) : Scene("IntroScene", game) {
             textSize,
             Color.WHITE,
             BasicStroke(12f),
-            game.utils.loadFont("/fonts/PS2P.ttf", Font.PLAIN, textSize/2),
+            engine.utils.loadFont("/fonts/PS2P.ttf", Font.PLAIN, textSize/2),
             TextOverflowStyle.TRUNCATE,
             HorizontalAlignment.CENTER,
             VerticalAlignment.MIDDLE,
             1,
         )
-        text.setAtCenterOfPoint(center.first, logo.y + logo.height + (game.window.windowHeight / 20))
+        text.setAtCenterOfPoint(center.first, logo.y + logo.height + (engine.window.windowHeight / 20))
         text.enable()
 
         getMainCamera().enable()

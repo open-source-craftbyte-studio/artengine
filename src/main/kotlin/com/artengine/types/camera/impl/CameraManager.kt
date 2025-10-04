@@ -1,8 +1,8 @@
 package com.artengine.types.camera.impl
 
-import com.artengine.types.camera.ICameraManager
 import java.util.*
 import java.util.concurrent.ConcurrentLinkedQueue
+import com.artengine.types.camera.ICameraManager
 
 @Suppress("unused")
 class CameraManager: ICameraManager {

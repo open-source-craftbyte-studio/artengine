@@ -6,10 +6,9 @@ import org.junit.jupiter.api.BeforeEach
 class EngineTest {
     private lateinit var engine: Engine
 
-
     @BeforeEach
     fun setUp() {
-        engine = game
+        engine = artEngine
     }
 
     @Test

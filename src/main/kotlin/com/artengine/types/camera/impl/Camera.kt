@@ -1,12 +1,15 @@
 package com.artengine.types.camera.impl
 
-import com.artengine.game
+import com.artengine.Engine
 import com.artengine.types.camera.ICamera
 import com.artengine.types.scene.impl.Scene
 import java.util.UUID
 
 @Suppress("unused")
-open class Camera(private val gameScene: Scene): ICamera {
+open class Camera(
+    private val engine: Engine,
+    private val gameScene: Scene
+): ICamera {
     private val id: UUID = UUID.randomUUID()
     private var enabled: Boolean = false
     private var x: Double = 0.0
@@ -41,9 +44,15 @@ open class Camera(private val gameScene: Scene): ICamera {
     }
 
     override fun getCoordinates(): Pair<Double, Double> = Pair(x,y)
-    override fun getCenterPoint(): Pair<Double, Double> = Pair(x + game.window.windowWidth / 2, y + game.window.windowHeight / 2)
+
+    override fun getCenterPoint(): Pair<Double, Double>
+        = Pair(x + engine.window.windowWidth / 2, y + engine.window.windowHeight / 2)
+
     override fun getLeftPosition(): Double = x
-    override fun getRightPosition(): Double = x + game.window.windowWidth
+
+    override fun getRightPosition(): Double = x + engine.window.windowWidth
+
     override fun getTopPosition(): Double = y
-    override fun getBottomPosition(): Double = y + game.window.windowHeight
+
+    override fun getBottomPosition(): Double = y + engine.window.windowHeight
 }

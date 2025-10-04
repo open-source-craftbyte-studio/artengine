@@ -1,6 +1,6 @@
 package com.artengine.render
 
-import com.artengine.game
+import com.artengine.Engine
 import java.awt.GraphicsDevice
 import java.awt.GraphicsEnvironment
 import java.awt.event.WindowAdapter
@@ -21,7 +21,7 @@ import javax.swing.JFrame
  * throughout the lifetime of the game.
  */
 @Suppress("unused")
-class Window: JFrame() {
+class Window(private val engine: Engine): JFrame() {
     private var icon: BufferedImage? = ImageIO.read(javaClass.getResource("/images/icon.png"))
     private var fullScreen = true
 
@@ -33,7 +33,7 @@ class Window: JFrame() {
      *
      * Typically, only one canvas is used per game window to manage rendering.
      */
-    val canvas: Canvas = Canvas(this)
+    val canvas: Canvas = Canvas(engine, this)
 
     /**
      * The width of the game window in pixels.
@@ -118,10 +118,10 @@ class Window: JFrame() {
         }
 
         contentPane.add(canvas)
-        game.inputManager.attachToComponent(canvas)
+        engine.inputManager.attachToComponent(canvas)
         addWindowListener(object : WindowAdapter() {
             override fun windowClosing(e: WindowEvent?) {
-                game.inputManager.detachFromComponent(canvas)
+                engine.inputManager.detachFromComponent(canvas)
             }
         })
 

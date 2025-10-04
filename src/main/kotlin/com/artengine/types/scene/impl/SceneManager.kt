@@ -7,7 +7,9 @@ import java.util.UUID
 import java.util.concurrent.ConcurrentLinkedQueue
 
 @Suppress("unused")
-class SceneManager(val game: Engine): ISceneManager {
+class SceneManager(
+    val engine: Engine
+): ISceneManager {
     private val scenes: ConcurrentLinkedQueue<Scene> = ConcurrentLinkedQueue()
 
     override fun init(domain: String) {

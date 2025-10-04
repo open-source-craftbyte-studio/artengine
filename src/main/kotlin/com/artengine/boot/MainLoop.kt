@@ -1,9 +1,9 @@
 package com.artengine.boot
 
-import com.artengine.game
+import com.artengine.Engine
 import java.util.concurrent.locks.LockSupport
 
-class MainLoop {
+class MainLoop(val engine: Engine) {
     private var previousFrameTime = System.nanoTime()
     private var lastFpsUpdate = 0L
     private var frameCount = 0
@@ -39,10 +39,10 @@ class MainLoop {
     }
 
     private fun updateGame() {
-        game.sceneManager.earlyUpdate()
-        game.window.canvas.repaint()
-        game.sceneManager.update()
-        game.sceneManager.lateUpdate()
-        game.inputManager.clearShortEvents()
+        engine.sceneManager.earlyUpdate()
+        engine.window.canvas.repaint()
+        engine.sceneManager.update()
+        engine.sceneManager.lateUpdate()
+        engine.inputManager.clearShortEvents()
     }
 }
