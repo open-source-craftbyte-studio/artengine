@@ -1,6 +1,7 @@
 package com.artengine.boot
 
 import com.artengine.Engine
+import com.artengine.EngineState
 import java.util.concurrent.locks.LockSupport
 
 class MainLoop(val engine: Engine) {
@@ -15,9 +16,8 @@ class MainLoop(val engine: Engine) {
     var realDeltaTime: Double = 0.0
         private set
 
-
     fun run() {
-        while (true) {
+        while (engine.getState() == EngineState.RUNNING) {
             val frameStart = System.nanoTime()
             realDeltaTime = (frameStart - previousFrameTime) / 1_000_000_000.0
             previousFrameTime = frameStart

@@ -3,8 +3,8 @@ package com.artengine.types.scene.impl
 import com.artengine.Engine
 import com.artengine.types.scene.ISceneManager
 import org.reflections.Reflections
-import java.util.UUID
 import java.util.concurrent.ConcurrentLinkedQueue
+import java.util.UUID
 
 @Suppress("unused")
 class SceneManager(
@@ -17,8 +17,13 @@ class SceneManager(
         val sceneClasses = reflections.getSubTypesOf(Scene::class.java)
 
         sceneClasses.forEach { sceneClass ->
-            val scene = sceneClass.getDeclaredConstructor().newInstance()
-            scenes.add(scene)
+            if (
+                sceneClass.getCanonicalName() != "com.artengine.boot.IntroScene" &&
+                sceneClass.getCanonicalName() != "com.artengine.boot.Intro"
+            ) {
+                val scene = sceneClass.getDeclaredConstructor().newInstance()
+                scenes.add(scene)
+            }
         }
 
         scenes.forEach { scene ->

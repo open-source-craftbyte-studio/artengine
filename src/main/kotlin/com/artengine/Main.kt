@@ -11,12 +11,19 @@ import com.artengine.types.input.InputManager
 import com.artengine.types.misc.impl.Utils
 import java.util.concurrent.CountDownLatch
 import kotlin.concurrent.thread
-import kotlin.system.exitProcess
 
 val artEngine = Engine()
 
+enum class EngineState {
+    STOPPED,
+    BOOTING,
+    RUNNING,
+}
+
 @Suppress("unused")
 class Engine: IEngine {
+    private var engineState = EngineState.STOPPED
+
     val window = Window(this)
     val utils = Utils(this)
 
@@ -29,8 +36,11 @@ class Engine: IEngine {
     private val mainLoop = MainLoop(this)
     private val intro = Intro(this)
 
+    override fun getState(): EngineState = engineState
+
     override fun run(sceneName: String) {
         val domain = Throwable().stackTrace[1].className.substringBeforeLast('.')
+        engineState = EngineState.BOOTING
         window.init()
         intro.init()
 
@@ -47,11 +57,13 @@ class Engine: IEngine {
             initScene?.enable()
         }
 
+        engineState = EngineState.RUNNING
         mainLoop.run()
     }
 
     override fun stop() {
-        exitProcess(0)
+        window.isVisible = false
+        engineState = EngineState.STOPPED
     }
 
     override fun setTargetFPS(fps: Long) {

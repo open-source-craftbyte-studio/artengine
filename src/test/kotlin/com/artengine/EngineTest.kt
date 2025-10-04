@@ -1,5 +1,6 @@
 package com.artengine
 
+import com.artengine.types.scene.impl.Scene
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.BeforeEach
 
@@ -12,8 +13,22 @@ class EngineTest {
     }
 
     @Test
-    fun testEngineCreation() {}
+    fun testEngineBoot() {
+        assert(engine.getState() == EngineState.STOPPED)
 
-    @Test
-    fun testSetTargetFPS() {}
+        engine.sceneManager.addScene(Scene(engine, "test"))
+
+        Thread {
+            engine.run("test")
+        }.start()
+
+        Thread.sleep(1000)
+        assert(engine.getState() == EngineState.BOOTING)
+
+        Thread.sleep(6000)
+        assert(engine.getState() == EngineState.RUNNING)
+
+        engine.stop()
+        assert(engine.getState() == EngineState.STOPPED)
+    }
 }

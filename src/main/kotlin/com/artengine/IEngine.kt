@@ -15,6 +15,11 @@ package com.artengine
  */
 interface IEngine {
     /**
+     * TODO
+     */
+    fun getState(): EngineState
+
+    /**
      * Starts the game loop and loads the initial scene.
      *
      * This method initializes the engine, begins execution of the main game loop,
