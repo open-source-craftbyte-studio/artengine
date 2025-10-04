@@ -17,9 +17,6 @@ val game = Engine()
 
 @Suppress("unused")
 class Engine: IEngine {
-    private val mainLoop = MainLoop()
-    private val intro = Intro()
-
     val window = Window()
     val utils = Utils()
 
@@ -28,6 +25,9 @@ class Engine: IEngine {
     val soundManager = SoundManager()
     val eventManager = EventManager()
     val inputManager = InputManager()
+
+    private val mainLoop = MainLoop()
+    private val intro = Intro()
 
     override fun run(sceneName: String) {
         val domain = Throwable().stackTrace[1].className.substringBeforeLast('.')

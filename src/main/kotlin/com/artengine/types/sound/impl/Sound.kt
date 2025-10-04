@@ -9,7 +9,7 @@ import javax.sound.sampled.LineEvent
 import javax.sound.sampled.LineListener
 
 @Suppress("unused")
-class Sound(private val name: String, private val filePath: String, val parent: SoundManager): ISound {
+class Sound(private val name: String, filePath: String, val soundManager: SoundManager): ISound {
     private val id: UUID = UUID.randomUUID()
     private var clip: Clip? = null
     private var volumeControl: FloatControl? = null
@@ -30,7 +30,7 @@ class Sound(private val name: String, private val filePath: String, val parent: 
 
     override fun getName(): String = name
 
-    override fun getParent(): SoundManager = parent
+    override fun getParent(): SoundManager = soundManager
 
     override fun playOneShot(volume: Float) {
         setVolume(volume)
@@ -42,7 +42,7 @@ class Sound(private val name: String, private val filePath: String, val parent: 
             val listener = object : LineListener {
                 override fun update(event: LineEvent) {
                     if (event.type == LineEvent.Type.STOP) {
-                        parent.removeSoundById(id)
+                        soundManager.removeSoundById(id)
                         removeLineListener(this)
                     }
                 }
