@@ -24,7 +24,7 @@ class Utils(private val engine: Engine): IUtils {
      * @return New [java.awt.Font] object with applied style and size
      * @throws IllegalArgumentException If the font file is not found
      */
-     fun loadFont(fontPath: String, style: Int, size: Int): Font {
+     fun loadFont(fontPath: String, style: Int, size: Double): Font {
         val inputStream: InputStream = this::class.java.getResourceAsStream(fontPath)
             ?: throw IllegalArgumentException("Font file not found at: $fontPath")
         return Font.createFont(Font.TRUETYPE_FONT, inputStream).deriveFont(style, size.toFloat())

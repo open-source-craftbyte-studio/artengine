@@ -20,7 +20,7 @@ class EntityAnimation(
     fun updateFrame() {
         val currentTime = System.nanoTime()
         if (currentTime - lastUpdateTime >= frameInterval()) {
-            parent.sprite.sprite = frames[frame]
+            parent.getSprite().sprite = frames[frame]
             frame = (frame + 1) % frames.size
             lastUpdateTime = currentTime
         }

@@ -57,7 +57,7 @@ class Canvas(
 
         if (cameras.isEmpty() || cameras.all { !it.isEnabled() || !it.getAssignedScene().isEnabled() }) {
             graphics.color = Color.WHITE
-            graphics.font = engine.utils.loadFont("/fonts/PS2P.ttf", 0, 32)
+            graphics.font = engine.utils.loadFont("/fonts/PS2P.ttf", 0, 32.0)
             val loadingText = "Loading..."
             val metrics = graphics.getFontMetrics(graphics.font)
             val x = (width - metrics.stringWidth(loadingText)) / 2
@@ -95,14 +95,14 @@ class Canvas(
                 var cameraCords = camera.getCoordinates()
                 graphics.translate(-cameraCords.first, -cameraCords.second)
                 scene.getEntitiesSnapshot().forEach { entity ->
-                        if (entity.enabled) {
+                        if (entity.isEnabled()) {
                             val originalComposite = graphics.composite
                             graphics.composite = AlphaComposite.getInstance(AlphaComposite.SRC_OVER,
-                                if (entity.type == EntityType.OBJECT) entity.sprite.opacity else entity.text.opacity
+                                if (entity.getType() == EntityType.OBJECT) entity.getSprite().opacity else entity.getText().opacity
                             )
 
-                            if (entity.type == EntityType.OBJECT) entity.sprite.draw(graphics)
-                            else entity.text.draw(graphics)
+                            if (entity.getType() == EntityType.OBJECT) entity.getSprite().draw(graphics)
+                            else entity.getText().draw(graphics)
 
                             graphics.composite = originalComposite
                         }
@@ -116,7 +116,7 @@ class Canvas(
             val counterDisplay = graphics
             counterDisplay.color = Color.WHITE
             counterDisplay.stroke = BasicStroke(2f)
-            counterDisplay.font = engine.utils.loadFont("/fonts/PS2P.ttf", 0, 16)
+            counterDisplay.font = engine.utils.loadFont("/fonts/PS2P.ttf", 0, 16.0)
             counterDisplay.drawString("${engine.getCurrentFPS()} FPS", 30, 40)
         }
     }

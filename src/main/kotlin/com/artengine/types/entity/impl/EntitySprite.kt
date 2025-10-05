@@ -21,12 +21,11 @@ class EntitySprite(private val parent: Entity): IEntitySprite {
     var clipTop: Int = 0
     var clipBottom: Int = 0
 
-    fun set(path: String, width: Int, height: Int, zIndex: Int = 0) {
+    fun set(path: String, width: Double, height: Double, zIndex: Int = 0) {
         try {
             sprite = ImageIO.read(javaClass.getResource(path))
             defaultSprite = ImageIO.read(javaClass.getResource(path))
-            parent.width = width
-            parent.height = height
+            parent.setDimensions(width, height)
             this.zIndex = zIndex
         } catch (e: Exception) {
             e.printStackTrace()
@@ -36,7 +35,7 @@ class EntitySprite(private val parent: Entity): IEntitySprite {
     fun draw(graphic: Graphics) {
         if (sprite == null) return
         if (clipOverflow) {
-            val center = parent.assignedGameScene.getMainCamera().getCenterPoint()
+            val center = parent.getScene().getMainCamera().getCenterPoint()
             val centerX = center.first
             val centerY = center.second
 
@@ -50,23 +49,23 @@ class EntitySprite(private val parent: Entity): IEntitySprite {
                 graphic.drawRect(clipX1, clipY1, clipX2 - clipX1, clipY2 - clipY1)
             }
 
-            val spriteX1 = parent.x.toInt()
-            val spriteY1 = parent.y.toInt()
-            val spriteX2 = parent.x.toInt() + parent.width
-            val spriteY2 = parent.y.toInt() + parent.height
+            val spriteX1 = parent.getPosition().first.toInt()
+            val spriteY1 = parent.getPosition().second.toInt()
+            val spriteX2 = parent.getPosition().first.toInt() + parent.getDimensions().first
+            val spriteY2 = parent.getPosition().second.toInt() + parent.getDimensions().second
 
             val visibleX1 = max(clipX1, spriteX1)
             val visibleY1 = max(clipY1, spriteY1)
-            val visibleX2 = min(clipX2, spriteX2)
-            val visibleY2 = min(clipY2, spriteY2)
+            val visibleX2 = min(clipX2, spriteX2.toInt())
+            val visibleY2 = min(clipY2, spriteY2.toInt())
 
             if (visibleX1 < visibleX2 && visibleY1 < visibleY2) {
                 val spriteWidth = sprite!!.getWidth(null)
                 val spriteHeight = sprite!!.getHeight(null)
-                val sourceX1 = ((visibleX1 - spriteX1) * spriteWidth.toDouble() / parent.width).toInt()
-                val sourceY1 = ((visibleY1 - spriteY1) * spriteHeight.toDouble() / parent.height).toInt()
-                val sourceX2 = ((visibleX2 - spriteX1) * spriteWidth.toDouble() / parent.width).toInt()
-                val sourceY2 = ((visibleY2 - spriteY1) * spriteHeight.toDouble() / parent.height).toInt()
+                val sourceX1 = ((visibleX1 - spriteX1) * spriteWidth.toDouble() / parent.getDimensions().first).toInt()
+                val sourceY1 = ((visibleY1 - spriteY1) * spriteHeight.toDouble() / parent.getDimensions().second).toInt()
+                val sourceX2 = ((visibleX2 - spriteX1) * spriteWidth.toDouble() / parent.getDimensions().first).toInt()
+                val sourceY2 = ((visibleY2 - spriteY1) * spriteHeight.toDouble() / parent.getDimensions().second).toInt()
 
                 graphic.drawImage(
                     sprite,
@@ -78,10 +77,10 @@ class EntitySprite(private val parent: Entity): IEntitySprite {
         } else {
             graphic.drawImage(
                 sprite,
-                parent.x.toInt(),
-                parent.y.toInt(),
-                parent.width,
-                parent.height,
+                parent.getPosition().first.toInt(),
+                parent.getPosition().second.toInt(),
+                parent.getDimensions().first.toInt(),
+                parent.getDimensions().second.toInt(),
                 null
             )
         }

@@ -19,22 +19,21 @@ class EntityManager(
 
     private fun sortEntities() {
         sortedEntities = entities.sortedBy { gameObject ->
-            if (gameObject.type == EntityType.OBJECT) gameObject.sprite.zIndex else gameObject.text.zIndex
+            if (gameObject.getType() == EntityType.OBJECT) gameObject.getSprite().zIndex else gameObject.getText().zIndex
         }
     }
 
     override fun getEntities(): List<Entity> = sortedEntities
 
-    override fun getEntityById(id: UUID): Entity? = entities.find { it.id == id }
+    override fun getEntityById(id: UUID): Entity? = entities.find { it.getID() == id }
 
-    override fun getEntityByName(name: String): Entity? = entities.find { it.name == name }
+    override fun getEntityByName(name: String): Entity? = entities.find { it.getName() == name }
 
     override fun <T : Entity> createEntity(name: String, clazz: KClass<T>, x: Double, y: Double, enable: Boolean): T {
         val constructor = clazz.primaryConstructor
         if (constructor != null) {
             val entity = constructor.call(engine, name, assignedScene)
-            entity.x = x
-            entity.y = y
+            entity.setPosition(x,y)
 
             if (enable) entity.enable()
 
@@ -52,18 +51,18 @@ class EntityManager(
     }
 
     override fun earlyUpdate() {
-        entities.forEach { entity -> if (entity.enabled) entity.earlyUpdate() }
-        entities.forEach { if (it.enabled) it.entityPhysics.updateCollisions(entities) }
-        entities.forEach { if (it.enabled) it.entityPhysics.updatePhysics() }
-        entities.forEach { if (it.enabled) it.animation.updateAnimation() }
-        entities.forEach { if (it.enabled) it.updateMouse() }
+        entities.forEach { entity -> if (entity.isEnabled()) entity.earlyUpdate() }
+        entities.forEach { if (it.isEnabled()) it.getPhysics().updateCollisions(entities) }
+        entities.forEach { if (it.isEnabled()) it.getPhysics().updatePhysics() }
+        entities.forEach { if (it.isEnabled()) it.getAnimationManager().updateAnimation() }
+        entities.forEach { if (it.isEnabled()) it.updateMouse() }
     }
 
     override fun update() {
-        entities.forEach { entity -> if (entity.enabled) entity.update() }
+        entities.forEach { entity -> if (entity.isEnabled()) entity.update() }
     }
 
     override fun lateUpdate() {
-        entities.forEach { gameObject -> if (gameObject.enabled) gameObject.lateUpdate() }
+        entities.forEach { gameObject -> if (gameObject.isEnabled()) gameObject.lateUpdate() }
     }
 }

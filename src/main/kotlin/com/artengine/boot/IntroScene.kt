@@ -21,17 +21,17 @@ class IntroScene(val engine: Engine) : Scene(engine, "IntroScene") {
         setBackgroundColor(Color.BLACK)
 
         val center = getMainCamera().getCenterPoint()
-        val logoSize = engine.window.windowHeight / 3
-        val textSize = logoSize / 5
+        val logoSize = engine.window.windowHeight / 3.0
+        val textSize = logoSize / 5.0
 
-        logo.sprite.set("/images/chan.png",logoSize,logoSize,1)
+        logo.getSprite().set("/images/chan.png",logoSize,logoSize,1)
         logo.setAtCenterOfPoint(center.first, center.second - (engine.window.windowHeight / 20))
         logo.enable()
 
-        text.type = EntityType.TEXT
-        text.text.set(
+        text.setType(EntityType.TEXT)
+        text.getText().set(
             " ArtEngine",
-            1500,
+            1500.0,
             textSize,
             Color.WHITE,
             BasicStroke(12f),
@@ -41,7 +41,10 @@ class IntroScene(val engine: Engine) : Scene(engine, "IntroScene") {
             VerticalAlignment.MIDDLE,
             1,
         )
-        text.setAtCenterOfPoint(center.first, logo.y + logo.height + (engine.window.windowHeight / 20))
+        text.setAtCenterOfPoint(
+            center.first,
+            logo.getPosition().second + logo.getDimensions().second + (engine.window.windowHeight / 20)
+        )
         text.enable()
 
         getMainCamera().enable()
@@ -55,7 +58,7 @@ class IntroScene(val engine: Engine) : Scene(engine, "IntroScene") {
             else -> 1f - ((current - 4000) / 2000f)
         }.coerceIn(0f, 1f)
 
-        text.text.opacity = opacity
-        logo.sprite.opacity = opacity
+        text.getText().opacity = opacity
+        logo.getSprite().opacity = opacity
     }
 }

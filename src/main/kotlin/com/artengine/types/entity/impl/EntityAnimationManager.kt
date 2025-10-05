@@ -27,7 +27,7 @@ open class EntityAnimationManager(private val parent: Entity): IEntityAnimationM
 
     fun clearAnimation() {
         currentPlayedEntityAnimation = null
-        parent.sprite.sprite = parent.sprite.defaultSprite
+        parent.getSprite().sprite = parent.getSprite().defaultSprite
     }
 
     fun updateAnimation() {
