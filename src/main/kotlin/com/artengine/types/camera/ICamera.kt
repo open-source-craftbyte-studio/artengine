@@ -1,12 +1,9 @@
 package com.artengine.types.camera
 
-import com.artengine.types.scene.impl.Scene
-import java.util.UUID
-
 /**
  * Represents a camera in a 2D game engine responsible for defining the visible area of a scene.
  *
- * A camera determines which portion of the associated [GameScene] is rendered at any given time.
+ * A camera determines which portion of the associated [com.artengine.types.scene.impl.Scene] is rendered at any given time.
  * It can be moved, enabled, or disabled to control the player's or developer's view within the game world.
  *
  * Different cameras can be used to render various perspectives of the same scene, for example:
@@ -15,60 +12,6 @@ import java.util.UUID
  * - A cinematic camera used for cutscenes
  */
 interface ICamera {
-    /**
-     * Returns the unique identifier of this camera.
-     *
-     * Each camera in the game engine has a distinct [UUID] that can be used
-     * to reference it internally, manage camera collections, or serialize
-     * camera data.
-     *
-     * @return A [UUID] representing this camera's unique identifier
-     */
-    fun getId(): UUID
-
-    /**
-     * Returns the [Scene] instance currently assigned to this camera.
-     *
-     * The assigned scene determines which elements will be visible when
-     * the camera is active.
-     *
-     * @return The [Scene] this camera is linked to
-     */
-    fun getAssignedScene(): Scene
-
-    /**
-     * Activates the camera, allowing it to render its associated scene.
-     *
-     * When enabled, the camera will participate in rendering during the next
-     * paint cycle if its associated [Scene] is also enabled.
-     *
-     * @see disable
-     */
-    fun enable()
-
-    /**
-     * Deactivates the camera, preventing it from rendering its associated scene.
-     *
-     * When disabled, the camera will be skipped during rendering even if its
-     * associated [Scene] is enabled.
-     *
-     * @see enable
-     */
-    fun disable()
-
-    /**
-     * Checks whether the camera is currently enabled for rendering.
-     *
-     * When enabled, the camera will participate in the next render pass
-     * if its assigned [Scene] is also enabled.
-     *
-     * @return `true` if the camera is active, `false` otherwise
-     *
-     * @see enable
-     * @see disable
-     */
-    fun isEnabled(): Boolean
-
     /**
      * Updates the camera's position by shifting its coordinates relative to the current location.
      *

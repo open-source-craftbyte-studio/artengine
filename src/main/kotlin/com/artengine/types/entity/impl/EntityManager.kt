@@ -1,68 +1,47 @@
 package com.artengine.types.entity.impl
 
 import com.artengine.Engine
-import com.artengine.types.entity.EntityType
+import com.artengine.shared.ItemConfig
+import com.artengine.shared.Manager
 import com.artengine.types.entity.IEntityManager
 import com.artengine.types.scene.impl.Scene
-import java.util.UUID
 import java.util.concurrent.ConcurrentLinkedQueue
-import kotlin.reflect.KClass
 import kotlin.reflect.full.primaryConstructor
 
 @Suppress("unused")
 class EntityManager(
     val engine: Engine,
     val assignedScene: Scene
-): IEntityManager {
-    private var entities: ConcurrentLinkedQueue<Entity> = ConcurrentLinkedQueue()
-    private var sortedEntities: List<Entity> = emptyList()
+): Manager<Entity>, IEntityManager {
+    override var items: ConcurrentLinkedQueue<Entity> = ConcurrentLinkedQueue()
+    override var sortedItems: List<Entity> = emptyList()
 
-    private fun sortEntities() {
-        sortedEntities = entities.sortedBy { gameObject ->
-            if (gameObject.getType() == EntityType.OBJECT) gameObject.getSprite().zIndex else gameObject.getText().zIndex
-        }
-    }
+    override fun <T> createItem(config: ItemConfig): T {
+        if (config !is ItemConfig.EntityConfig) throw IllegalArgumentException("Unsupported config type")
 
-    override fun getEntities(): List<Entity> = sortedEntities
+        val constructor = config.clazz.primaryConstructor ?: throw IllegalArgumentException("Can't create object: ${config.name}")
 
-    override fun getEntityById(id: UUID): Entity? = entities.find { it.getID() == id }
+        val item = constructor.call(config.name, engine, assignedScene)
+        item.setPosition(config.x, config.y)
+        if (config.enable) item.enable()
 
-    override fun getEntityByName(name: String): Entity? = entities.find { it.getName() == name }
-
-    override fun <T : Entity> createEntity(name: String, clazz: KClass<T>, x: Double, y: Double, enable: Boolean): T {
-        val constructor = clazz.primaryConstructor
-        if (constructor != null) {
-            val entity = constructor.call(engine, name, assignedScene)
-            entity.setPosition(x,y)
-
-            if (enable) entity.enable()
-
-            entities.add(entity)
-            sortEntities()
-            return entity
-        } else {
-            error("can't create object: $name")
-        }
-    }
-
-    override fun removeEntity(entity: Entity) {
-        entities.remove(entity)
-        sortEntities()
+        addItem(item)
+        return item as T
     }
 
     override fun earlyUpdate() {
-        entities.forEach { entity -> if (entity.isEnabled()) entity.earlyUpdate() }
-        entities.forEach { if (it.isEnabled()) it.getPhysics().updateCollisions(entities) }
-        entities.forEach { if (it.isEnabled()) it.getPhysics().updatePhysics() }
-        entities.forEach { if (it.isEnabled()) it.getAnimationManager().updateAnimation() }
-        entities.forEach { if (it.isEnabled()) it.updateMouse() }
+        items.forEach { entity -> if (entity.isEnabled()) entity.earlyUpdate() }
+        items.forEach { if (it.isEnabled()) it.getPhysics().updateCollisions(items) }
+        items.forEach { if (it.isEnabled()) it.getPhysics().updatePhysics() }
+        items.forEach { if (it.isEnabled()) it.getAnimationManager().updateAnimation() }
+        items.forEach { if (it.isEnabled()) it.updateMouse() }
     }
 
     override fun update() {
-        entities.forEach { entity -> if (entity.isEnabled()) entity.update() }
+        items.forEach { entity -> if (entity.isEnabled()) entity.update() }
     }
 
     override fun lateUpdate() {
-        entities.forEach { gameObject -> if (gameObject.isEnabled()) gameObject.lateUpdate() }
+        items.forEach { gameObject -> if (gameObject.isEnabled()) gameObject.lateUpdate() }
     }
 }

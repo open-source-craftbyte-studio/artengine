@@ -1,13 +1,8 @@
 package com.artengine.types.sound
 
 import com.artengine.types.sound.impl.SoundManager
-import java.util.UUID
 
 interface ISound {
-    fun getID(): UUID
-
-    fun getName(): String
-
     fun getParent(): SoundManager
 
     fun playOneShot(volume: Float): Unit

@@ -53,9 +53,8 @@ class Canvas(
         graphics.color = Color.BLACK
         graphics.fillRect(0, 0, width, height)
 
-        val cameras = engine.cameraManager.getCamerasSnapshot()
-
-        if (cameras.isEmpty() || cameras.all { !it.isEnabled() || !it.getAssignedScene().isEnabled() }) {
+        val cameras = engine.cameraManager.getSnapshotOfItems()
+        if (cameras.isEmpty() || cameras.all { !it.isEnabled() || !it.getScene().isEnabled() }) {
             graphics.color = Color.WHITE
             graphics.font = engine.utils.loadFont("/fonts/PS2P.ttf", 0, 32.0)
             val loadingText = "Loading..."
@@ -67,7 +66,7 @@ class Canvas(
         }
 
         cameras.forEach { camera ->
-            camera.getAssignedScene().takeIf { camera.isEnabled() && it.isEnabled() }?.let { scene ->
+            camera.getScene().takeIf { camera.isEnabled() && it.isEnabled() }?.let { scene ->
                 graphics.color = scene.getBackgroundColor()
                 graphics.fillRect(0, 0, width, height)
 

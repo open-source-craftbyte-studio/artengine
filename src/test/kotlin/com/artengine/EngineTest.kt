@@ -16,7 +16,7 @@ class EngineTest {
     fun testEngineBoot() {
         assert(engine.getState() == EngineState.STOPPED)
 
-        engine.sceneManager.addScene(Scene(engine, "test"))
+        engine.sceneManager.addItem(Scene("test", engine))
 
         Thread {
             engine.run("test")

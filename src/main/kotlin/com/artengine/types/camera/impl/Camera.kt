@@ -1,23 +1,30 @@
 package com.artengine.types.camera.impl
 
 import com.artengine.Engine
+import com.artengine.shared.Object
 import com.artengine.types.camera.ICamera
 import com.artengine.types.scene.impl.Scene
 import java.util.UUID
 
 @Suppress("unused")
 open class Camera(
+    private val name: String,
     private val engine: Engine,
     private val gameScene: Scene
-): ICamera {
+): Object, ICamera {
     private val id: UUID = UUID.randomUUID()
     private var enabled: Boolean = false
     private var x: Double = 0.0
     private var y: Double = 0.0
+    private var zIndex: Int = 0
 
-    override fun getId(): UUID = id
+    override fun getID(): UUID = id
 
-    override fun getAssignedScene(): Scene = gameScene
+    override fun getName(): String = name
+
+    override fun getIndexPriority(): Int = zIndex
+
+    override fun getScene(): Scene = gameScene
 
     override fun isEnabled(): Boolean = enabled
 

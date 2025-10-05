@@ -1,6 +1,6 @@
 package com.artengine
 
-import com.artengine.boot.Intro
+import com.artengine.boot.BootUpSequence
 import com.artengine.boot.MainLoop
 import com.artengine.render.Window
 import com.artengine.types.scene.impl.SceneManager
@@ -27,14 +27,14 @@ class Engine: IEngine {
     val window = Window(this)
     val utils = Utils(this)
 
-    val cameraManager = CameraManager()
+    val cameraManager = CameraManager(this)
     val sceneManager = SceneManager(this)
     val soundManager = SoundManager()
     val eventManager = EventManager()
     val inputManager = InputManager()
 
     private val mainLoop = MainLoop(this)
-    private val intro = Intro(this)
+    private val bootUpSequence = BootUpSequence(this)
 
     override fun getState(): EngineState = engineState
 
@@ -42,7 +42,7 @@ class Engine: IEngine {
         val domain = Throwable().stackTrace[1].className.substringBeforeLast('.')
         engineState = EngineState.BOOTING
         window.init()
-        intro.init()
+        bootUpSequence.init()
 
         val initLatch = CountDownLatch(1)
         thread {
@@ -50,9 +50,9 @@ class Engine: IEngine {
             initLatch.countDown()
         }
 
-        intro.run {
+        bootUpSequence.run {
             initLatch.await()
-            val initScene = sceneManager.getSceneByName(sceneName)
+            val initScene = sceneManager.getItemByName(sceneName)
             initScene?.getMainCamera()?.enable()
             initScene?.enable()
         }

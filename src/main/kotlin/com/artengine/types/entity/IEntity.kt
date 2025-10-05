@@ -5,22 +5,14 @@ import com.artengine.types.entity.impl.EntityAnimationManager
 import com.artengine.types.entity.impl.EntityPhysics
 import com.artengine.types.entity.impl.EntitySprite
 import com.artengine.types.entity.impl.Text
-import com.artengine.types.scene.impl.Scene
-import java.util.UUID
 
 interface IEntity {
-    fun getID(): UUID
-    fun getName(): String
     fun getType(): EntityType
     fun setType(type: EntityType): Unit
-    fun getScene(): Scene
     fun getSprite(): EntitySprite
     fun getText(): Text
     fun getAnimationManager(): EntityAnimationManager
     fun getPhysics(): EntityPhysics
-    fun isEnabled(): Boolean
-    fun enable(): Unit
-    fun disable(): Unit
     fun destroy(): Unit
     fun updateMouse(): Unit
     fun getDimensions(): Pair<Double, Double>

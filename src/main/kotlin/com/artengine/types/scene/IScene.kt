@@ -4,7 +4,6 @@ import com.artengine.types.camera.impl.Camera
 import com.artengine.types.entity.impl.Entity
 import java.awt.Color
 import java.awt.image.BufferedImage
-import java.util.UUID
 
 /**
  * Represents a game scene containing entities, cameras, and visual settings.
@@ -16,20 +15,6 @@ import java.util.UUID
  * and running update cycles (`earlyUpdate`, `update`, `lateUpdate`).
  */
 interface IScene {
-    /**
-     * Retrieves the unique identifier of this scene.
-     *
-     * @return The `UUID` representing this scene's identity.
-     */
-    fun getId(): UUID
-
-    /**
-     * Retrieves the name assigned to this scene.
-     *
-     * @return A human-readable name for the scene.
-     */
-    fun getName(): String
-
     /**
      * Checks whether the scene has completed initialization.
      *
@@ -43,23 +28,6 @@ interface IScene {
      * @param value `true` if initialization is complete, `false` otherwise.
      */
     fun setIsInitialized(value: Boolean)
-
-    /**
-     * Enables the scene, allowing it to be updated and rendered.
-     */
-    fun enable()
-
-    /**
-     * Disables the scene, preventing updates and rendering.
-     */
-    fun disable()
-
-    /**
-     * Checks whether the scene is currently enabled.
-     *
-     * @return `true` if the scene is enabled, `false` otherwise.
-     */
-    fun isEnabled(): Boolean
 
     /**
      * Retrieves the primary camera used for rendering this scene.

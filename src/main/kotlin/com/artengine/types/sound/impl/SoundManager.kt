@@ -1,33 +1,25 @@
 package com.artengine.types.sound.impl
 
+import com.artengine.shared.ItemConfig
+import com.artengine.shared.Manager
 import com.artengine.types.sound.ISoundManager
-import java.util.UUID
+import java.util.concurrent.ConcurrentLinkedQueue
 
 @Suppress("unused")
-class SoundManager: ISoundManager {
-    private val sounds = mutableListOf<Sound>()
+class SoundManager: Manager<Sound>, ISoundManager {
+    override val items = ConcurrentLinkedQueue<Sound>()
+    override var sortedItems: List<Sound> = emptyList()
 
-    override fun createSound(name: String, filePath: String): Sound {
-        val sound = Sound(name, filePath, this)
-        sounds.add(sound)
+    override fun <T> createItem(config: ItemConfig): T {
+        if (config !is ItemConfig.SoundConfig) throw IllegalArgumentException("Unsupported config type")
 
-        return sound
+        val item = Sound(config.name, config.filePath, this)
+        addItem(item)
+        return item as T
     }
 
-    override fun getSoundByName(name: String): Sound? {
-        return sounds.find { it.getName() == name }
-    }
-
-    override fun removeSoundByName(name: String) {
-        sounds.removeIf { it.getName() == name }
-    }
-
-    override fun removeSoundById(id: UUID) {
-        sounds.removeIf { it.getID() == id }
-    }
-
-    override fun stopAllSounds() {
-        sounds.forEach { it.stop() }
-        sounds.clear()
+    override fun stopAll() {
+        items.forEach { it.stop() }
+        items.clear()
     }
 }

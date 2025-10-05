@@ -1,5 +1,7 @@
 package com.artengine.types.sound.impl
 
+import com.artengine.shared.Object
+import com.artengine.types.scene.impl.Scene
 import com.artengine.types.sound.ISound
 import java.util.UUID
 import javax.sound.sampled.AudioSystem
@@ -9,11 +11,17 @@ import javax.sound.sampled.LineEvent
 import javax.sound.sampled.LineListener
 
 @Suppress("unused")
-class Sound(private val name: String, filePath: String, val soundManager: SoundManager): ISound {
+class Sound(
+    private val name: String,
+    filePath: String,
+    val soundManager: SoundManager
+): Object, ISound {
     private val id: UUID = UUID.randomUUID()
     private var clip: Clip? = null
     private var volumeControl: FloatControl? = null
     private var volumeLevel: Float = 0f
+    private var isEnabled: Boolean = true
+    private var zIndex: Int = 0
 
     init {
         try {
@@ -30,9 +38,27 @@ class Sound(private val name: String, filePath: String, val soundManager: SoundM
 
     override fun getName(): String = name
 
+    override fun getIndexPriority(): Int = zIndex
+
     override fun getParent(): SoundManager = soundManager
 
+    override fun disable() {
+        stop()
+        isEnabled = false
+    }
+
+    override fun enable() {
+        isEnabled = true
+    }
+
+    override fun isEnabled(): Boolean = isEnabled
+
+    override fun getScene(): Scene? {
+        return null
+    }
+
     override fun playOneShot(volume: Float) {
+        if (!isEnabled) return
         setVolume(volume)
         clip?.apply {
             if (isRunning) stop()
@@ -42,7 +68,7 @@ class Sound(private val name: String, filePath: String, val soundManager: SoundM
             val listener = object : LineListener {
                 override fun update(event: LineEvent) {
                     if (event.type == LineEvent.Type.STOP) {
-                        soundManager.removeSoundById(id)
+                        soundManager.getItemByID(id)?.let { item -> soundManager.removeItem(item) }
                         removeLineListener(this)
                     }
                 }
@@ -53,6 +79,7 @@ class Sound(private val name: String, filePath: String, val soundManager: SoundM
     }
 
     override fun play(volume: Float) {
+        if (!isEnabled) return
         setVolume(volume)
         clip?.apply {
             if (isRunning) stop()
@@ -62,6 +89,7 @@ class Sound(private val name: String, filePath: String, val soundManager: SoundM
     }
 
     override fun playInLoop(volume: Float) {
+        if (!isEnabled) return
         setVolume(volume)
 
         clip?.apply {
@@ -80,6 +108,7 @@ class Sound(private val name: String, filePath: String, val soundManager: SoundM
     }
 
     override fun setVolume(level: Float) {
+        if (!isEnabled) return
         volumeControl?.apply { value = minimum + (maximum - minimum) * level.coerceIn(0f, 1f) }
         volumeLevel = level
     }
@@ -87,6 +116,7 @@ class Sound(private val name: String, filePath: String, val soundManager: SoundM
     override fun getVolume(): Float = volumeLevel
 
     override fun fadeIn(duration: Long, startVolume: Float, targetVolume: Float, playMethod: (Float) -> Unit) {
+        if (!isEnabled) return
         volumeControl?.apply {
             val steps = (duration / 100).toInt()
             val volumeStep = (targetVolume - startVolume) / steps
@@ -108,6 +138,7 @@ class Sound(private val name: String, filePath: String, val soundManager: SoundM
     }
 
     override fun fadeOut(duration: Long, targetVolume: Float, stopAfter: Boolean) {
+        if (!isEnabled) return
         volumeControl?.apply {
             val startVolume = volumeLevel
             val steps = (duration / 100).toInt()

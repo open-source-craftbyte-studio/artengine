@@ -1,6 +1,7 @@
 package com.artengine.types.scene.impl
 
 import com.artengine.Engine
+import com.artengine.shared.Object
 import com.artengine.types.camera.impl.Camera
 import com.artengine.types.entity.impl.Entity
 import com.artengine.types.entity.impl.EntityManager
@@ -11,14 +12,15 @@ import java.util.UUID
 
 @Suppress("unused")
 open class Scene(
-    private val engine: Engine,
-    private val name: String
-): IScene {
+    private val name: String,
+    private val engine: Engine
+): Object, IScene {
     private val id: UUID = UUID.randomUUID()
     private var initialized = false
     private var enabled = false
+    private var zIndex = 0
 
-    private val mainCamera: Camera = Camera(this@Scene.engine, this)
+    private val mainCamera: Camera = Camera("$name MainCamera", this@Scene.engine, this)
 
     private var backgroundColor: Color = Color.BLACK
     private var backgroundImage: BufferedImage? = null
@@ -27,12 +29,16 @@ open class Scene(
         private set
 
     init {
-        this@Scene.engine.cameraManager.addGameCamera(mainCamera)
+        this@Scene.engine.cameraManager.addItem(mainCamera)
     }
 
-    override fun getId(): UUID = id
+    override fun getID(): UUID = id
 
     override fun getName(): String = name
+
+    override fun getIndexPriority(): Int = zIndex
+
+    override fun getScene(): Scene = this
 
     override fun isInitialized(): Boolean = initialized
 
@@ -70,7 +76,7 @@ open class Scene(
     override fun getBackgroundImage(): BufferedImage? = backgroundImage
 
     override fun getEntitiesSnapshot(): List<Entity> {
-        return entities.getEntities()
+        return entities.getSnapshotOfItems()
     }
 
     open fun onInit() {}

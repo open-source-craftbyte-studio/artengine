@@ -1,21 +1,27 @@
 package com.artengine.boot
 
 import com.artengine.Engine
+import com.artengine.shared.ItemConfig
 import com.artengine.types.entity.EntityType
 import com.artengine.types.entity.impl.Entity
 import com.artengine.types.misc.HorizontalAlignment
 import com.artengine.types.misc.TextOverflowStyle
 import com.artengine.types.misc.VerticalAlignment
 import com.artengine.types.scene.impl.Scene
+import com.artengine.types.sound.impl.Sound
 import java.awt.BasicStroke
 import java.awt.Color
 import java.awt.Font
 
 @Suppress("unused")
-class IntroScene(val engine: Engine) : Scene(engine, "IntroScene") {
-    private val logo = entities.createEntity("logo", Entity::class, 0.0, 0.0)
-    private val text = entities.createEntity("text", Entity::class, 0.0, 0.0)
+class SplashScreenScene(val engine: Engine) : Scene("SplashScreenScene", engine) {
+    private val logo = entities.createItem<Entity>(ItemConfig.EntityConfig("logo", Entity::class, 0.0, 0.0))
+    private val text = entities.createItem<Entity>(ItemConfig.EntityConfig("text", Entity::class, 0.0, 0.0))
+    val introSound = engine.soundManager.createItem<Sound>(ItemConfig.SoundConfig("Intro","/sounds/intro.wav"))
+
     var current = 0
+
+    override fun getIndexPriority(): Int = 0
 
     override fun onInit() {
         setBackgroundColor(Color.BLACK)
@@ -60,5 +66,9 @@ class IntroScene(val engine: Engine) : Scene(engine, "IntroScene") {
 
         text.getText().opacity = opacity
         logo.getSprite().opacity = opacity
+    }
+
+    fun playMusic() {
+        introSound.playOneShot(1f)
     }
 }

@@ -1,6 +1,7 @@
 package com.artengine.types.entity.impl
 
 import com.artengine.Engine
+import com.artengine.shared.Object
 import com.artengine.types.entity.EntityType
 import com.artengine.types.entity.IEntity
 import com.artengine.types.scene.impl.Scene
@@ -9,10 +10,10 @@ import kotlin.math.sqrt
 
 @Suppress("unused")
 open class Entity(
-    private val engine: Engine,
     private val name: String,
+    private val engine: Engine,
     private val assignedGameScene: Scene,
-): IEntity {
+): Object, IEntity {
     private val id: UUID = UUID.randomUUID()
     private var type: EntityType = EntityType.OBJECT
 
@@ -36,6 +37,9 @@ open class Entity(
 
     override fun getID(): UUID = id
     override fun getName(): String = name
+    override fun getIndexPriority(): Int = if (getType() == EntityType.OBJECT) getSprite().zIndex
+        else getText().zIndex
+
     override fun getType(): EntityType = type
     override fun setType(type: EntityType) {
         this.type = type
@@ -116,7 +120,7 @@ open class Entity(
         isMouseOver = false
         enabled = false
         onDestroy()
-        assignedGameScene.entities.removeEntity(this)
+        assignedGameScene.entities.removeItem(this)
     }
 
     override fun setAtCenterOfPoint(xAxis: Double, yAxis: Double) {
