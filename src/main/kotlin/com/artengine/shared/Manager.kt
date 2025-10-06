@@ -1,23 +1,21 @@
 package com.artengine.shared
 
-import com.artengine.types.entity.impl.Entity
-import com.artengine.types.scene.impl.Scene
 import java.util.UUID
 import java.util.concurrent.ConcurrentLinkedQueue
 import kotlin.reflect.KClass
 
-sealed class ItemConfig {
-    data class EntityConfig(
+sealed class CreateItemConfig {
+    data class Entity(
         val name: String,
-        val clazz: KClass<out Entity>,
+        val clazz: KClass<out com.artengine.types.entity.impl.Entity>,
         val x: Double = 0.0,
         val y: Double = 0.0,
         val enable: Boolean = true
-    ) : ItemConfig()
+    ) : CreateItemConfig()
 
-    data class SoundConfig(val name: String, val filePath: String) : ItemConfig()
-    data class CameraConfig(val name: String, val scene: Scene) : ItemConfig()
-    data class SceneConfig(val name: String) : ItemConfig()
+    data class Sound(val name: String, val filePath: String) : CreateItemConfig()
+    data class Camera(val name: String, val scene: com.artengine.types.scene.impl.Scene) : CreateItemConfig()
+    data class Scene(val name: String) : CreateItemConfig()
 }
 
 interface Manager<T> {
@@ -30,7 +28,7 @@ interface Manager<T> {
 
     fun getItemByName(name: String): T? = items.find { item -> (item as Object).getName() == name }
 
-    fun <T> createItem(config: ItemConfig): T
+    fun <T> createItem(config: CreateItemConfig): T
 
     fun addItem(item: T): Unit {
         items.add(item)

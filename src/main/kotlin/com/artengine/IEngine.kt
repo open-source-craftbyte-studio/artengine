@@ -1,5 +1,7 @@
 package com.artengine
 
+import com.artengine.types.misc.EngineState
+
 /**
  * The core entry point of the game engine.
  *

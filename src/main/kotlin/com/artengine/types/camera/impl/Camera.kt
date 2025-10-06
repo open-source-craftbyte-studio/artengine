@@ -53,13 +53,13 @@ open class Camera(
     override fun getCoordinates(): Pair<Double, Double> = Pair(x,y)
 
     override fun getCenterPoint(): Pair<Double, Double>
-        = Pair(x + engine.window.windowWidth / 2, y + engine.window.windowHeight / 2)
+        = Pair(x + engine.window.getDimensions().first / 2, y + engine.window.getDimensions().second / 2)
 
     override fun getLeftPosition(): Double = x
 
-    override fun getRightPosition(): Double = x + engine.window.windowWidth
+    override fun getRightPosition(): Double = x + engine.window.getDimensions().first
 
     override fun getTopPosition(): Double = y
 
-    override fun getBottomPosition(): Double = y + engine.window.windowHeight
+    override fun getBottomPosition(): Double = y + engine.window.getDimensions().second
 }

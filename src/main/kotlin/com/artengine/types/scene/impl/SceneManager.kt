@@ -1,7 +1,7 @@
 package com.artengine.types.scene.impl
 
 import com.artengine.Engine
-import com.artengine.shared.ItemConfig
+import com.artengine.shared.CreateItemConfig
 import com.artengine.shared.Manager
 import com.artengine.types.scene.ISceneManager
 import org.reflections.Reflections
@@ -46,8 +46,8 @@ class SceneManager(
         }
     }
 
-    override fun <T> createItem(config: ItemConfig): T {
-        if (config !is ItemConfig.SceneConfig) throw IllegalArgumentException("${config::class.simpleName} must be a SceneConfig")
+    override fun <T> createItem(config: CreateItemConfig): T {
+        if (config !is CreateItemConfig.Scene) throw IllegalArgumentException("${config::class.simpleName} must be a SceneConfig")
         val item = Scene(config.name, engine)
         addItem(item)
         return item as T

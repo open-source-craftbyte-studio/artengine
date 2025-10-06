@@ -1,6 +1,7 @@
 package com.artengine.boot
 
 import com.artengine.Engine
+import com.artengine.config.config
 
 class BootUpSequence(val engine: Engine) {
     val splashScreenScene = SplashScreenScene(engine)
@@ -13,11 +14,11 @@ class BootUpSequence(val engine: Engine) {
 
     fun run (onComplete: () -> Unit) {
         splashScreenScene.playMusic()
-        while (6000 >= splashScreenScene.current) {
-            engine.window.canvas.repaint()
+        while (config.boot.introLength >= splashScreenScene.currentFrame) {
+            engine.window.repaintCanvas()
             engine.sceneManager.update()
             Thread.sleep(1)
-            splashScreenScene.current++
+            splashScreenScene.currentFrame++
         }
 
         onComplete.invoke()

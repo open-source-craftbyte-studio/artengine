@@ -2,23 +2,16 @@ package com.artengine
 
 import com.artengine.boot.BootUpSequence
 import com.artengine.boot.MainLoop
-import com.artengine.render.Window
+import com.artengine.render.impl.Window
 import com.artengine.types.scene.impl.SceneManager
 import com.artengine.types.sound.impl.SoundManager
 import com.artengine.types.camera.impl.CameraManager
 import com.artengine.types.event.impl.EventManager
 import com.artengine.types.input.InputManager
+import com.artengine.types.misc.EngineState
 import com.artengine.types.misc.impl.Utils
 import java.util.concurrent.CountDownLatch
 import kotlin.concurrent.thread
-
-val artEngine = Engine()
-
-enum class EngineState {
-    STOPPED,
-    BOOTING,
-    RUNNING,
-}
 
 @Suppress("unused")
 class Engine: IEngine {

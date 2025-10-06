@@ -1,7 +1,7 @@
 package com.artengine.types.entity.impl
 
 import com.artengine.Engine
-import com.artengine.shared.ItemConfig
+import com.artengine.shared.CreateItemConfig
 import com.artengine.shared.Manager
 import com.artengine.types.entity.IEntityManager
 import com.artengine.types.scene.impl.Scene
@@ -16,8 +16,8 @@ class EntityManager(
     override var items: ConcurrentLinkedQueue<Entity> = ConcurrentLinkedQueue()
     override var sortedItems: List<Entity> = emptyList()
 
-    override fun <T> createItem(config: ItemConfig): T {
-        if (config !is ItemConfig.EntityConfig) throw IllegalArgumentException("Unsupported config type")
+    override fun <T> createItem(config: CreateItemConfig): T {
+        if (config !is CreateItemConfig.Entity) throw IllegalArgumentException("Unsupported config type")
 
         val constructor = config.clazz.primaryConstructor ?: throw IllegalArgumentException("Can't create object: ${config.name}")
 

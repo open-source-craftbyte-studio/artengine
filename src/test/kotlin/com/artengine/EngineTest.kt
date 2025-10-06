@@ -1,5 +1,6 @@
 package com.artengine
 
+import com.artengine.types.misc.EngineState
 import com.artengine.types.scene.impl.Scene
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.BeforeEach
@@ -9,7 +10,7 @@ class EngineTest {
 
     @BeforeEach
     fun setUp() {
-        engine = artEngine
+        engine = Engine()
     }
 
     @Test

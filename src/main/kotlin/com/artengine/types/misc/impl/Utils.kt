@@ -42,7 +42,7 @@ class Utils(private val engine: Engine): IUtils {
      */
     fun setNewCursor(newCursor: Cursor) {
         try {
-            engine.window.canvas.cursor = newCursor
+            engine.window.setCursor(newCursor)
         } catch (e: Exception) {
             e.printStackTrace()
             println("Error occurred while setting cursor: ${e.message}.")

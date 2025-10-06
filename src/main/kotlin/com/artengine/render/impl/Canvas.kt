@@ -1,51 +1,19 @@
-package com.artengine.render
+package com.artengine.render.impl
 
-import com.artengine.*
+import com.artengine.Engine
 import com.artengine.types.entity.EntityType
-import java.awt.*
-import javax.swing.*
-import kotlin.collections.forEach
+import java.awt.AlphaComposite
+import java.awt.BasicStroke
+import java.awt.Color
+import java.awt.Dimension
+import java.awt.Graphics
+import java.awt.Graphics2D
+import javax.swing.JPanel
 
-/**
- * Main rendering surface for the game that extends JPanel.
- *
- * This class handles all visual rendering for the game, including:
- * - Loading screen display when no cameras are available
- * - Background rendering with color and/or image
- * - Game object rendering with proper z-index ordering
- * - Camera-based view transformations
- * - Transparency/opacity handling for sprites and text
- * - FPS counter display
- *
- * @property gameWindow The parent game window that contains this canvas
- * @see JPanel
- */
 class Canvas(
     val engine: Engine,
     val gameWindow: Window
 ) : JPanel() {
-    /**
-     * Main rendering method that paints the entire game scene.
-     *
-     * This method is automatically called by Swing's repaint system and handles:
-     * 1. Black background clearing
-     * 2. Loading screen display when no enabled cameras/scenes exist
-     * 3. Background rendering (color and optional image)
-     * 4. Game object rendering with z-index sorting
-     * 5. Camera transformation application
-     * 6. FPS counter display
-     *
-     * The rendering pipeline:
-     * - Renders all enabled cameras and their scenes
-     * - Applies camera translation for viewport movement
-     * - Renders game objects in z-index order (background to foreground)
-     * - Handles transparency through alpha compositing
-     * - Restores graphics state after each camera
-     *
-     * @param graphics The Graphics context to render onto
-     * @see Graphics2D
-     * @see com.artengine.types.camera.ICamera
-     */
     override fun paintComponent(graphics: Graphics) {
         super.paintComponent(graphics)
         graphics as Graphics2D
@@ -96,7 +64,8 @@ class Canvas(
                 scene.getEntitiesSnapshot().forEach { entity ->
                         if (entity.isEnabled()) {
                             val originalComposite = graphics.composite
-                            graphics.composite = AlphaComposite.getInstance(AlphaComposite.SRC_OVER,
+                            graphics.composite = AlphaComposite.getInstance(
+                                AlphaComposite.SRC_OVER,
                                 if (entity.getType() == EntityType.OBJECT) entity.getSprite().opacity else entity.getText().opacity
                             )
 
@@ -111,7 +80,7 @@ class Canvas(
             }
         }
 
-        if (gameWindow.fpsCounter) {
+        if (gameWindow.isFpsCounterEnabled()) {
             val counterDisplay = graphics
             counterDisplay.color = Color.WHITE
             counterDisplay.stroke = BasicStroke(2f)
@@ -120,17 +89,7 @@ class Canvas(
         }
     }
 
-    /**
-     * Returns the preferred size of this canvas based on the parent window dimensions.
-     *
-     * This method is used by layout managers to determine the optimal size
-     * for this component during container layout.
-     *
-     * @return Dimension representing the preferred width and height of the canvas
-     * @see Dimension
-     * @see JPanel.getPreferredSize
-     */
     override fun getPreferredSize(): Dimension {
-        return Dimension(gameWindow.windowWidth, gameWindow.windowHeight)
+        return Dimension(gameWindow.getDimensions().first.toInt(), gameWindow.getDimensions().second.toInt())
     }
 }

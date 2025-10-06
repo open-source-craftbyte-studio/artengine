@@ -1,7 +1,7 @@
 package com.artengine.boot
 
 import com.artengine.Engine
-import com.artengine.EngineState
+import com.artengine.types.misc.EngineState
 import java.util.concurrent.locks.LockSupport
 
 class MainLoop(val engine: Engine) {
@@ -40,7 +40,7 @@ class MainLoop(val engine: Engine) {
 
     private fun updateGame() {
         engine.sceneManager.earlyUpdate()
-        engine.window.canvas.repaint()
+        engine.window.repaintCanvas()
         engine.sceneManager.update()
         engine.sceneManager.lateUpdate()
         engine.inputManager.clearShortEvents()
