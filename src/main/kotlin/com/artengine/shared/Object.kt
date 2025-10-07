@@ -9,7 +9,7 @@ interface Object {
     fun getIndexPriority(): Int = 0
     fun getScene(): Scene?
 
-    fun enable(): Unit
-    fun disable(): Unit
+    fun enable()
+    fun disable()
     fun isEnabled(): Boolean
 }

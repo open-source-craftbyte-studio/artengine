@@ -29,7 +29,7 @@ interface IEngine {
      *
      * @param sceneName The name of the first scene to load and run.
      */
-    fun run(sceneName: String): Unit
+    fun run(sceneName: String)
 
     /**
      * Stops the game loop and terminates the application.
@@ -38,7 +38,7 @@ interface IEngine {
      * which indicates a normal termination.
      * Use this to cleanly stop the game when quitting is required.
      */
-    fun stop(): Unit
+    fun stop()
 
     /**
      * Sets the target frames per second (FPS) for the game loop.
@@ -49,7 +49,7 @@ interface IEngine {
      *
      * @param fps The desired target frames per second.
      */
-    fun setTargetFPS(fps: Int): Unit
+    fun setTargetFPS(fps: Int)
 
     /**
      * Returns the current frames per second (FPS) measured by the game loop.

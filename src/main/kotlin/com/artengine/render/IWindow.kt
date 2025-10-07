@@ -24,7 +24,7 @@ interface IWindow {
      * @param width The desired window width in pixels.
      * @param height The desired window height in pixels.
      */
-    fun setDimensions(width: Double, height: Double): Unit
+    fun setDimensions(width: Double, height: Double)
 
     /**
      * TODO
@@ -36,7 +36,7 @@ interface IWindow {
      *
      * @param value `true` to show FPS counter, `false` to hide.
      */
-    fun toggleFpsCounter(value: Boolean): Unit
+    fun toggleFpsCounter(value: Boolean)
 
     /**
      * TODO
@@ -47,7 +47,7 @@ interface IWindow {
      *
      * @param image The [BufferedImage] to use as the window icon.
      */
-    fun setWindowIcon(image: BufferedImage): Unit
+    fun setWindowIcon(image: BufferedImage)
 
     /**
      * Sets the title of the game window.
@@ -74,5 +74,5 @@ interface IWindow {
     /**
      * TODO
      */
-    fun setCursor(cursor: Cursor): Unit
+    fun setCursor(cursor: Cursor)
 }
