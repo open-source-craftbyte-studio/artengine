@@ -5,6 +5,7 @@ import com.artengine.shared.CreateItemConfig
 import com.artengine.shared.Manager
 import java.util.concurrent.ConcurrentLinkedQueue
 
+@Suppress("UNCHECKED_CAST")
 class CameraManager(val engine: Engine): Manager<Camera> {
     override val items = ConcurrentLinkedQueue<Camera>()
     override var sortedItems: List<Camera> = emptyList()

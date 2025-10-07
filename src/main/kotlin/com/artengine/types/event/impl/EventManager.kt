@@ -2,11 +2,10 @@ package com.artengine.types.event.impl
 
 import com.artengine.types.event.IEventManager
 
-@Suppress("unused")
+@Suppress("UNUSED", "UNCHECKED_CAST")
 class EventManager: IEventManager {
     private val emitters: MutableMap<Class<*>, EventEmitter<*>> = mutableMapOf()
 
-    @Suppress("UNCHECKED_CAST")
     fun <T : Any> getEmitter(eventType: Class<T>): EventEmitter<T> {
         return emitters.computeIfAbsent(eventType) { EventEmitter<T>() } as EventEmitter<T>
     }

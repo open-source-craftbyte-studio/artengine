@@ -1,14 +1,14 @@
 package com.artengine.boot.impl
 
-import com.artengine.Engine
+import java.util.concurrent.locks.LockSupport
+import com.artengine.types.misc.EngineState
 import com.artengine.boot.IMainLoop
 import com.artengine.config.config
-import com.artengine.types.misc.EngineState
-import java.util.concurrent.locks.LockSupport
+import com.artengine.Engine
 
 class MainLoop(val engine: Engine): IMainLoop {
     private var frameTimeNs: Long = 1_000_000_000 / config.defaultFps
-    private var realDeltaTime: Float = 0f
+    private var realDeltaTime: Float = 0F
     private var currentFPS = 0
 
     override fun run() {
@@ -18,7 +18,7 @@ class MainLoop(val engine: Engine): IMainLoop {
 
         while (engine.getState() == EngineState.RUNNING) {
             val frameStart = System.nanoTime()
-            realDeltaTime = (frameStart - previousFrameTime) / 1_000_000_000f
+            realDeltaTime = (frameStart - previousFrameTime) / 1_000_000_000F
             previousFrameTime = frameStart
 
             updateGame()

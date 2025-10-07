@@ -46,6 +46,7 @@ class SceneManager(
         }
     }
 
+    @Suppress("UNCHECKED_CAST")
     override fun <T> createItem(config: CreateItemConfig): T {
         if (config !is CreateItemConfig.Scene) throw IllegalArgumentException("${config::class.simpleName} must be a SceneConfig")
         val item = Scene(config.name, engine)

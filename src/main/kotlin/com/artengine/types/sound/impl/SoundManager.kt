@@ -10,6 +10,7 @@ class SoundManager: Manager<Sound>, ISoundManager {
     override val items = ConcurrentLinkedQueue<Sound>()
     override var sortedItems: List<Sound> = emptyList()
 
+    @Suppress("UNCHECKED_CAST")
     override fun <T> createItem(config: CreateItemConfig): T {
         if (config !is CreateItemConfig.Sound) throw IllegalArgumentException("Unsupported config type")
 
