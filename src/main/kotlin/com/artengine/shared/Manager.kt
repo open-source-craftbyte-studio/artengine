@@ -8,8 +8,8 @@ sealed class CreateItemConfig {
     data class Entity(
         val name: String,
         val clazz: KClass<out com.artengine.types.entity.impl.Entity>,
-        val x: Double = 0.0,
-        val y: Double = 0.0,
+        val x: Int = 0,
+        val y: Int = 0,
         val enable: Boolean = true
     ) : CreateItemConfig()
 
@@ -30,12 +30,12 @@ interface Manager<T> {
 
     fun <T> createItem(config: CreateItemConfig): T
 
-    fun addItem(item: T): Unit {
+    fun addItem(item: T) {
         items.add(item)
         sortItems()
     }
 
-    fun removeItem(item: T): Unit {
+    fun removeItem(item: T) {
         items.remove(item)
         sortItems()
     }

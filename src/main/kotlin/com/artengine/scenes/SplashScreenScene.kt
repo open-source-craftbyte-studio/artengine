@@ -15,8 +15,8 @@ import java.awt.Color
 
 @Suppress("unused")
 class SplashScreenScene(val engine: Engine) : Scene(config.boot.sceneName, engine) {
-    private val logo = entities.createItem<Entity>(CreateItemConfig.Entity("logo", Entity::class, 0.0, 0.0))
-    private val text = entities.createItem<Entity>(CreateItemConfig.Entity("text", Entity::class, 0.0, 0.0))
+    private val logo = entities.createItem<Entity>(CreateItemConfig.Entity("logo", Entity::class, 0, 0))
+    private val text = entities.createItem<Entity>(CreateItemConfig.Entity("text", Entity::class, 0, 0))
     private val introSound = engine.soundManager.createItem<Sound>(CreateItemConfig.Sound("intro", config.boot.introSoundPath))
 
     private var currentFrame = 0

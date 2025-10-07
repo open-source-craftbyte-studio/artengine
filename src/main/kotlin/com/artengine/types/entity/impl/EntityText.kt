@@ -34,8 +34,8 @@ open class Text(val parent: Entity): IEntityText {
 
     fun set(
         text: String,
-        width: Double,
-        height: Double,
+        width: Int,
+        height: Int,
         color: Color,
         stoke: BasicStroke,
         font: Font,
@@ -71,15 +71,15 @@ open class Text(val parent: Entity): IEntityText {
         val textWidth = fontMetrics.stringWidth(text)
 
         val startX = when (horizontalAlignment) {
-            HorizontalAlignment.LEFT -> parent.getPosition().first.toInt()
-            HorizontalAlignment.CENTER -> parent.getPosition().first.toInt() + (parent.getDimensions().first - textWidth) / 2
-            HorizontalAlignment.RIGHT -> parent.getPosition().first.toInt() + parent.getDimensions().first - textWidth
+            HorizontalAlignment.LEFT -> parent.getPosition().first
+            HorizontalAlignment.CENTER -> parent.getPosition().first + (parent.getDimensions().first - textWidth) / 2
+            HorizontalAlignment.RIGHT -> parent.getPosition().first + parent.getDimensions().first - textWidth
         }
 
         val startY = when (verticalAlignment) {
-            VerticalAlignment.TOP -> parent.getPosition().second.toInt() + fontMetrics.ascent
-            VerticalAlignment.MIDDLE -> parent.getPosition().second.toInt() + (parent.getDimensions().second + textHeight) / 2 - fontMetrics.descent
-            VerticalAlignment.BOTTOM -> parent.getPosition().second.toInt() + parent.getDimensions().second - fontMetrics.descent
+            VerticalAlignment.TOP -> parent.getPosition().second + fontMetrics.ascent
+            VerticalAlignment.MIDDLE -> parent.getPosition().second + (parent.getDimensions().second + textHeight) / 2 - fontMetrics.descent
+            VerticalAlignment.BOTTOM -> parent.getPosition().second + parent.getDimensions().second - fontMetrics.descent
         }
 
         if (clipOverflow) {
@@ -87,34 +87,30 @@ open class Text(val parent: Entity): IEntityText {
             val centerX = center.first
             val centerY = center.second
 
-            val clipX1 = (centerX - clipLeft).toInt()
-            val clipY1 = (centerY - clipTop).toInt()
-            val clipX2 = (centerX + clipRight).toInt()
-            val clipY2 = (centerY + clipBottom).toInt()
+            val clipX1 = (centerX - clipLeft)
+            val clipY1 = (centerY - clipTop)
+            val clipX2 = (centerX + clipRight)
+            val clipY2 = (centerY + clipBottom)
 
             if (clipLog) {
                 textRender.color = Color.RED
                 textRender.drawRect(clipX1, clipY1, clipX2 - clipX1, clipY2 - clipY1)
             }
 
-            val textX1 = startX.toInt()
-            val textY1 = startY.toInt() - textHeight
-            val textX2 = startX.toInt() + textWidth
-            val textY2 = startY.toInt()
+            val textY1 = startY - textHeight
+            val textX2 = startX + textWidth
 
-            val visibleX1 = max(clipX1, textX1)
+            val visibleX1 = max(clipX1, startX)
             val visibleY1 = max(clipY1, textY1)
             val visibleX2 = min(clipX2, textX2)
-            val visibleY2 = min(clipY2, textY2)
+            val visibleY2 = min(clipY2, startY)
 
             if (visibleX1 < visibleX2 && visibleY1 < visibleY2) {
                 val originalClip = textRender.clip
                 textRender.clipRect(visibleX1, visibleY1, visibleX2 - visibleX1, visibleY2 - visibleY1)
 
                 when (overflowStyle) {
-                    TextOverflowStyle.CLIP -> {
-                        textRender.drawString(text, startX.toInt(), startY.toInt())
-                    }
+                    TextOverflowStyle.CLIP -> textRender.drawString(text, startX, startY)
 
                     TextOverflowStyle.TRUNCATE -> {
                         var truncatedText = text
@@ -126,7 +122,7 @@ open class Text(val parent: Entity): IEntityText {
                         }
 
                         truncatedText += if (truncatedText.length < text.length) "..." else ""
-                        textRender.drawString(truncatedText, startX.toInt(), startY.toInt())
+                        textRender.drawString(truncatedText, startX, startY)
                     }
 
                     TextOverflowStyle.RESIZE -> {
@@ -137,14 +133,14 @@ open class Text(val parent: Entity): IEntityText {
                         }
 
                         textRender.font = currentFont
-                        textRender.drawString(text, startX.toInt(), startY.toInt())
+                        textRender.drawString(text, startX, startY)
                     }
 
                     TextOverflowStyle.WRAP -> {
                         val words = text.split(" ")
                         val lineHeight = fontMetrics.height
                         var currentLine = ""
-                        var yPosition = startY.toInt()
+                        var yPosition = startY
 
                         for (word in words) {
                             val testLine = if (currentLine.isEmpty()) word else "$currentLine $word"
@@ -153,7 +149,7 @@ open class Text(val parent: Entity): IEntityText {
                             if (lineWidth <= (visibleX2 - visibleX1)) {
                                 currentLine = testLine
                             } else {
-                                textRender.drawString(currentLine, startX.toInt(), yPosition)
+                                textRender.drawString(currentLine, startX, yPosition)
                                 currentLine = word
                                 yPosition += lineHeight
 
@@ -162,7 +158,7 @@ open class Text(val parent: Entity): IEntityText {
                         }
 
                         if (yPosition <= visibleY2) {
-                            textRender.drawString(currentLine, startX.toInt(), yPosition)
+                            textRender.drawString(currentLine, startX, yPosition)
                         }
                     }
                 }
@@ -173,7 +169,7 @@ open class Text(val parent: Entity): IEntityText {
 
             when (overflowStyle) {
                 TextOverflowStyle.CLIP -> {
-                    textRender.drawString(text, startX.toInt(), startY.toInt())
+                    textRender.drawString(text, startX, startY)
                 }
 
                 TextOverflowStyle.TRUNCATE -> {
@@ -186,7 +182,7 @@ open class Text(val parent: Entity): IEntityText {
                     }
 
                     truncatedText += if (truncatedText.length < text.length) "..." else ""
-                    textRender.drawString(truncatedText, startX.toInt(), startY.toInt())
+                    textRender.drawString(truncatedText, startX, startY)
                 }
 
                 TextOverflowStyle.RESIZE -> {
@@ -197,14 +193,14 @@ open class Text(val parent: Entity): IEntityText {
                     }
 
                     textRender.font = currentFont
-                    textRender.drawString(text, startX.toInt(), startY.toInt())
+                    textRender.drawString(text, startX, startY)
                 }
 
                 TextOverflowStyle.WRAP -> {
                     val words = text.split(" ")
                     val lineHeight = fontMetrics.height
                     var currentLine = ""
-                    var yPosition = startY.toInt()
+                    var yPosition = startY
 
                     for (word in words) {
                         val testLine = if (currentLine.isEmpty()) word else "$currentLine $word"
@@ -213,7 +209,7 @@ open class Text(val parent: Entity): IEntityText {
                         if (lineWidth <= parent.getDimensions().first) {
                             currentLine = testLine
                         } else {
-                            textRender.drawString(currentLine, startX.toInt(), yPosition)
+                            textRender.drawString(currentLine, startX, yPosition)
                             currentLine = word
                             yPosition += lineHeight
 
@@ -222,7 +218,7 @@ open class Text(val parent: Entity): IEntityText {
                     }
 
                     if (yPosition.toDouble() <= parent.getPosition().second + parent.getDimensions().second) {
-                        textRender.drawString(currentLine, startX.toInt(), yPosition)
+                        textRender.drawString(currentLine, startX, yPosition)
                     }
                 }
             }

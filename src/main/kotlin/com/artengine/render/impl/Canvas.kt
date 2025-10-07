@@ -24,7 +24,7 @@ class Canvas(
         val cameras = engine.cameraManager.getSnapshotOfItems()
         if (cameras.isEmpty() || cameras.all { !it.isEnabled() || !it.getScene().isEnabled() }) {
             graphics.color = Color.WHITE
-            graphics.font = engine.utils.loadFont("/fonts/PS2P.ttf", 0, 32.0)
+            graphics.font = engine.utils.loadFont("/fonts/PS2P.ttf", 0, 32)
             val loadingText = "Loading..."
             val metrics = graphics.getFontMetrics(graphics.font)
             val x = (width - metrics.stringWidth(loadingText)) / 2
@@ -42,10 +42,10 @@ class Canvas(
                     val imgWidth = backgroundImage.width
                     val imgHeight = backgroundImage.height
 
-                    val scale = maxOf(width.toDouble() / imgWidth, height.toDouble() / imgHeight)
+                    val scale = maxOf(width / imgWidth, height / imgHeight)
 
-                    val scaledWidth = (imgWidth * scale).toInt()
-                    val scaledHeight = (imgHeight * scale).toInt()
+                    val scaledWidth = (imgWidth * scale)
+                    val scaledHeight = (imgHeight * scale)
 
                     val offsetX = (width - scaledWidth) / 2
                     val offsetY = (height - scaledHeight) / 2
@@ -84,12 +84,12 @@ class Canvas(
             val counterDisplay = graphics
             counterDisplay.color = Color.WHITE
             counterDisplay.stroke = BasicStroke(2f)
-            counterDisplay.font = engine.utils.loadFont("/fonts/PS2P.ttf", 0, 16.0)
+            counterDisplay.font = engine.utils.loadFont("/fonts/PS2P.ttf", 0, 16)
             counterDisplay.drawString("${engine.getCurrentFPS()} FPS", 30, 40)
         }
     }
 
     override fun getPreferredSize(): Dimension {
-        return Dimension(gameWindow.getDimensions().first.toInt(), gameWindow.getDimensions().second.toInt())
+        return Dimension(gameWindow.getDimensions().first, gameWindow.getDimensions().second)
     }
 }

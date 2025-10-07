@@ -15,18 +15,18 @@ interface IEntity {
     fun getPhysics(): EntityPhysics
     fun destroy()
     fun updateMouse()
-    fun getDimensions(): Pair<Double, Double>
-    fun setDimensions(width: Double, height: Double)
-    fun getPosition(): Pair<Double, Double>
-    fun setPosition(x: Double, y: Double)
-    fun setAtCenterOfPoint(xAxis: Double, yAxis: Double)
-    fun setAtTopOfPoint(xAxis: Double, yAxis: Double)
-    fun setAtBottomOfPoint(xAxis: Double, yAxis: Double)
-    fun setAtLeftOfPoint(xAxis: Double, yAxis: Double)
-    fun setAtRightOfPoint(xAxis: Double, yAxis: Double)
-    fun setAtTopLeftCorner(xAxis: Double, yAxis: Double)
-    fun setAtTopRightCorner(xAxis: Double, yAxis: Double)
-    fun setAtBottomLeftCorner(xAxis: Double, yAxis: Double)
-    fun setAtBottomRightCorner(xAxis: Double, yAxis: Double)
-    fun getDistanceTo(entity: Entity, offsetX: Double, offsetY: Double): Double
+    fun getDimensions(): Pair<Int, Int>
+    fun setDimensions(width: Int, height: Int)
+    fun getPosition(): Pair<Int, Int>
+    fun setPosition(x: Int, y: Int)
+    fun setAtCenterOfPoint(xAxis: Int, yAxis: Int)
+    fun setAtTopOfPoint(xAxis: Int, yAxis: Int)
+    fun setAtBottomOfPoint(xAxis: Int, yAxis: Int)
+    fun setAtLeftOfPoint(xAxis: Int, yAxis: Int)
+    fun setAtRightOfPoint(xAxis: Int, yAxis: Int)
+    fun setAtTopLeftCorner(xAxis: Int, yAxis: Int)
+    fun setAtTopRightCorner(xAxis: Int, yAxis: Int)
+    fun setAtBottomLeftCorner(xAxis: Int, yAxis: Int)
+    fun setAtBottomRightCorner(xAxis: Int, yAxis: Int)
+    fun getDistanceTo(entity: Entity, offsetX: Int, offsetY: Int): Int
 }

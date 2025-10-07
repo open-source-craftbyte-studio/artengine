@@ -19,20 +19,20 @@ class Window(private val engine: Engine): JFrame(), IWindow {
     private var icon: BufferedImage? = ImageIO.read(javaClass.getResource(config.logoPath))
     private var fullScreen = true
 
-    private var windowWidth: Double = 800.0
-    private var windowHeight: Double = 600.0
+    private var windowWidth: Int = 800
+    private var windowHeight: Int = 600
 
     private var fpsCounter = false
 
     override fun isFpsCounterEnabled() = fpsCounter
 
-    override fun setDimensions(width: Double, height: Double) {
+    override fun setDimensions(width: Int, height: Int) {
         fullScreen = false
         windowWidth = width
         windowHeight = height
     }
 
-    override fun getDimensions(): Pair<Double, Double> {
+    override fun getDimensions(): Pair<Int, Int> {
         return Pair(windowWidth, windowHeight)
     }
 
@@ -81,11 +81,11 @@ class Window(private val engine: Engine): JFrame(), IWindow {
             val graphicsEnvironment = GraphicsEnvironment.getLocalGraphicsEnvironment()
             val device: GraphicsDevice = graphicsEnvironment.defaultScreenDevice
 
-            windowWidth = device.displayMode.width.toDouble()
-            windowHeight = device.displayMode.height.toDouble()
+            windowWidth = device.displayMode.width
+            windowHeight = device.displayMode.height
         }
 
-        setSize(windowWidth.toInt(), windowHeight.toInt())
+        setSize(windowWidth, windowHeight)
 
         if (fullScreen) {
             val graphicsEnvironment = GraphicsEnvironment.getLocalGraphicsEnvironment()

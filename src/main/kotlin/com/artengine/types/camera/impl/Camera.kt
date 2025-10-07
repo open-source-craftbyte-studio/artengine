@@ -14,8 +14,8 @@ open class Camera(
 ): Object, ICamera {
     private val id: UUID = UUID.randomUUID()
     private var enabled: Boolean = false
-    private var x: Double = 0.0
-    private var y: Double = 0.0
+    private var x: Int = 0
+    private var y: Int = 0
     private var zIndex: Int = 0
 
     override fun getID(): UUID = id
@@ -36,30 +36,30 @@ open class Camera(
         enabled = false
     }
 
-    override fun updateCoordinates(moveBy: Pair<Double, Double>): Pair<Double, Double> {
+    override fun updateCoordinates(moveBy: Pair<Int, Int>): Pair<Int, Int> {
         x += moveBy.first
         y += moveBy.second
 
         return Pair(x, y)
     }
 
-    override fun setCoordinates(newCoordinates: Pair<Double, Double>): Pair<Double, Double> {
+    override fun setCoordinates(newCoordinates: Pair<Int, Int>): Pair<Int, Int> {
         x = newCoordinates.first
         y = newCoordinates.second
 
         return Pair(x,y)
     }
 
-    override fun getCoordinates(): Pair<Double, Double> = Pair(x,y)
+    override fun getCoordinates(): Pair<Int, Int> = Pair(x,y)
 
-    override fun getCenterPoint(): Pair<Double, Double>
+    override fun getCenterPoint(): Pair<Int, Int>
         = Pair(x + engine.window.getDimensions().first / 2, y + engine.window.getDimensions().second / 2)
 
-    override fun getLeftPosition(): Double = x
+    override fun getLeftPosition(): Int = x
 
-    override fun getRightPosition(): Double = x + engine.window.getDimensions().first
+    override fun getRightPosition(): Int = x + engine.window.getDimensions().first
 
-    override fun getTopPosition(): Double = y
+    override fun getTopPosition(): Int = y
 
-    override fun getBottomPosition(): Double = y + engine.window.getDimensions().second
+    override fun getBottomPosition(): Int = y + engine.window.getDimensions().second
 }

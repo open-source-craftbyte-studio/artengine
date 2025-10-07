@@ -24,12 +24,12 @@ interface IWindow {
      * @param width The desired window width in pixels.
      * @param height The desired window height in pixels.
      */
-    fun setDimensions(width: Double, height: Double)
+    fun setDimensions(width: Int, height: Int)
 
     /**
      * TODO
      */
-    fun getDimensions(): Pair<Double, Double>
+    fun getDimensions(): Pair<Int, Int>
 
     /**
      * Enables or disables the FPS counter display.

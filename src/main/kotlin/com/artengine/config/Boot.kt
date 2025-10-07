@@ -7,7 +7,7 @@ class Boot {
     val introSoundPath = "/sounds/intro.wav"
     val introSoundVolume = 1f
 
-    val chanHeightRatio = 3.0
-    val nameHeightRatio = 5.0
-    val nameWidth = 1500.0
+    val chanHeightRatio = 3
+    val nameHeightRatio = 5
+    val nameWidth = 1500
 }

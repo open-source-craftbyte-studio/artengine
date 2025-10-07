@@ -26,10 +26,10 @@ open class Entity(
     private var animationManager: EntityAnimationManager = EntityAnimationManager(this)
 
     private var isMouseOver: Boolean = false
-    private var x: Double = 0.0
-    private var y: Double = 0.0
-    private var width: Double = 0.0
-    private var height: Double = 0.0
+    private var x: Int = 0
+    private var y: Int = 0
+    private var width: Int = 0
+    private var height: Int = 0
 
     init {
         onInit()
@@ -51,15 +51,16 @@ open class Entity(
     override fun getAnimationManager(): EntityAnimationManager = animationManager
     override fun getPhysics(): EntityPhysics = entityPhysics
 
-    override fun getDimensions(): Pair<Double, Double> = Pair(width, height)
-    override fun setDimensions(width: Double, height: Double) {
+    override fun getDimensions(): Pair<Int, Int> = Pair(width, height)
+    override fun setDimensions(width: Int, height: Int) {
         this.width = width
         this.height = height
     }
 
-    override fun getPosition(): Pair<Double, Double> = Pair(x, y)
-    override fun setPosition(x: Double, y: Double) {
+    override fun getPosition(): Pair<Int, Int> = Pair(x, y)
+    override fun setPosition(x: Int, y: Int) {
         this.x = x
+        this.y = y
     }
 
     open fun onInit() {}
@@ -123,52 +124,52 @@ open class Entity(
         assignedGameScene.entities.removeItem(this)
     }
 
-    override fun setAtCenterOfPoint(xAxis: Double, yAxis: Double) {
-        x = xAxis - this.width / 2.0
-        y = yAxis - this.height / 2.0
+    override fun setAtCenterOfPoint(xAxis: Int, yAxis: Int) {
+        x = xAxis - this.width / 2
+        y = yAxis - this.height / 2
     }
 
-    override fun setAtTopOfPoint(xAxis: Double, yAxis: Double) {
-        x = xAxis - this.width / 2.0
+    override fun setAtTopOfPoint(xAxis: Int, yAxis: Int) {
+        x = xAxis - this.width / 2
         y = yAxis - this.height
     }
 
-    override fun setAtBottomOfPoint(xAxis: Double, yAxis: Double) {
-        x = xAxis - this.width / 2.0
+    override fun setAtBottomOfPoint(xAxis: Int, yAxis: Int) {
+        x = xAxis - this.width / 2
         y = yAxis
     }
 
-    override fun setAtLeftOfPoint(xAxis: Double, yAxis: Double) {
+    override fun setAtLeftOfPoint(xAxis: Int, yAxis: Int) {
         x = xAxis- this.width
-        y = yAxis - this.height / 2.0
+        y = yAxis - this.height / 2
     }
 
-    override fun setAtRightOfPoint(xAxis: Double, yAxis: Double) {
+    override fun setAtRightOfPoint(xAxis: Int, yAxis: Int) {
         x = xAxis
-        y = yAxis - this.height / 2.0
+        y = yAxis - this.height / 2
     }
 
-    override fun setAtTopLeftCorner(xAxis: Double, yAxis: Double) {
+    override fun setAtTopLeftCorner(xAxis: Int, yAxis: Int) {
         x = xAxis- this.width
         y = yAxis - this.height
     }
 
-    override fun setAtTopRightCorner(xAxis: Double, yAxis: Double) {
+    override fun setAtTopRightCorner(xAxis: Int, yAxis: Int) {
         x = xAxis
         y = yAxis  - this.height
     }
 
-    override fun setAtBottomLeftCorner(xAxis: Double, yAxis: Double) {
+    override fun setAtBottomLeftCorner(xAxis: Int, yAxis: Int) {
         x = xAxis - this.width
         y = yAxis
     }
 
-    override fun setAtBottomRightCorner(xAxis: Double, yAxis: Double) {
+    override fun setAtBottomRightCorner(xAxis: Int, yAxis: Int) {
         x = xAxis
         y = yAxis
     }
 
-    override fun getDistanceTo(entity: Entity, offsetX: Double, offsetY: Double): Double {
+    override fun getDistanceTo(entity: Entity, offsetX: Int, offsetY: Int): Int {
         val thisCenterX = this.x + offsetX + this.width / 2
         val thisCenterY = this.y + offsetY + this.height / 2
         val playerCenterX = entity.x + entity.width / 2
@@ -176,6 +177,6 @@ open class Entity(
 
         val dx = playerCenterX - thisCenterX
         val dy = playerCenterY - thisCenterY
-        return sqrt(dx * dx + dy * dy)
+        return sqrt((dx * dx + dy * dy).toDouble()).toInt()
     }
 }

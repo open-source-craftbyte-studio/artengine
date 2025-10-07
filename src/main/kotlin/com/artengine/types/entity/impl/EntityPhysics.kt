@@ -18,29 +18,29 @@ class EntityPhysics(
     var enabled: Boolean = false
     var static: Boolean = false
 
-    var velocityX: Double = 0.0
-    var velocityY: Double = 0.0
-    var friction: Double = 0.99
-    var mass: Double = 0.2
-    var bounciness: Double = 0.0
-    var gravity: Double = 9.8
+    var velocityX: Float = 0F
+    var velocityY: Float = 0F
+    var friction: Float = 0.99F
+    var mass: Float = 0.2F
+    var bounciness: Float = 0F
+    var gravity: Float = 9.8F
 
     fun updatePhysics() {
         if (!enabled || static) return
 
         velocityY += gravity * mass * engine.getDeltaTime()
 
-        val effectiveFriction = friction.pow(engine.getDeltaTime().toDouble())
+        val effectiveFriction = friction.pow(engine.getDeltaTime())
         velocityX *= effectiveFriction
         velocityY *= effectiveFriction
 
         parent.setPosition(
-            velocityX * engine.getDeltaTime(),
-            velocityY * engine.getDeltaTime()
+            (velocityX * engine.getDeltaTime()).toInt(),
+            (velocityY * engine.getDeltaTime()).toInt()
         )
     }
 
-    fun addForce(forceX: Double, forceY: Double) {
+    fun addForce(forceX: Float, forceY: Float) {
         velocityX += (forceX / mass) * engine.getDeltaTime()
         velocityY += (forceY / mass) * engine.getDeltaTime()
     }
@@ -165,7 +165,7 @@ class EntityPhysics(
                 }
 
                 if (sticking) {
-                    velocityX = 0.0
+                    velocityX = 0F
                     return
                 }
 
@@ -188,7 +188,7 @@ class EntityPhysics(
                 }
 
                 if (sticking) {
-                    velocityY = 0.0
+                    velocityY = 0F
                     return
                 }
 

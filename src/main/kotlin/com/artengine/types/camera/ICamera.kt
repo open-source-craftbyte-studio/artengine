@@ -18,13 +18,13 @@ interface ICamera {
      * This method moves the camera's viewport by the specified offset in the game world.
      * Positive values move the camera right and down, while negative values move it left and up.
      *
-     * @param moveBy A `Pair<Double, Double>` representing the change in X and Y coordinates
-     * @return The updated `Pair<Double, Double>` coordinates after repositioning
+     * @param moveBy A `Pair<Int, Int>` representing the change in X and Y coordinates
+     * @return The updated `Pair<Int, Int>` coordinates after repositioning
      *
      * @see setCoordinates
      * @see getCoordinates
      */
-    fun updateCoordinates(moveBy: Pair<Double, Double>): Pair<Double, Double>
+    fun updateCoordinates(moveBy: Pair<Int, Int>): Pair<Int, Int>
 
     /**
      * Sets the camera's position to the specified coordinates.
@@ -32,13 +32,13 @@ interface ICamera {
      * This method repositions the camera's viewport in the game world,
      * replacing its previous coordinates with the given values.
      *
-     * @param newCoordinates A `Pair<Double, Double>` representing the new X and Y position
-     * @return The updated `Pair<Double, Double>` coordinates after repositioning
+     * @param newCoordinates A `Pair<Int, Int>` representing the new X and Y position
+     * @return The updated `Pair<Int, Int>` coordinates after repositioning
      *
      * @see updateCoordinates
      * @see getCoordinates
      */
-    fun setCoordinates(newCoordinates: Pair<Double, Double>): Pair<Double, Double>
+    fun setCoordinates(newCoordinates: Pair<Int, Int>): Pair<Int, Int>
 
     /**
      * Returns the current world coordinates of the camera.
@@ -46,13 +46,13 @@ interface ICamera {
      * The coordinates represent the top-left position of the camera's viewport
      * in the game world rather than on the screen.
      *
-     * @return A `Pair<Double, Double>` representing the X and Y coordinates of the camera's position
+     * @return A `Pair<Int, Int>` representing the X and Y coordinates of the camera's position
      *
      * @see getCenterPoint
      * @see getLeftPosition
      * @see getTopPosition
      */
-    fun getCoordinates(): Pair<Double, Double>
+    fun getCoordinates(): Pair<Int, Int>
 
     /**
      * Calculates the center point of the camera's current viewport.
@@ -67,7 +67,7 @@ interface ICamera {
      * @see getTopPosition
      * @see getBottomPosition
      */
-    fun getCenterPoint(): Pair<Double, Double>
+    fun getCenterPoint(): Pair<Int, Int>
 
     /**
      * Gets the left boundary position of the camera's viewport.
@@ -79,7 +79,7 @@ interface ICamera {
      * @see getRightPosition
      * @see getCenterPoint
      */
-    fun getLeftPosition(): Double
+    fun getLeftPosition(): Int
 
     /**
      * Gets the right boundary position of the camera's viewport.
@@ -91,7 +91,7 @@ interface ICamera {
      * @see getLeftPosition
      * @see getCenterPoint
      */
-    fun getRightPosition(): Double
+    fun getRightPosition(): Int
 
     /**
      * Gets the top boundary position of the camera's viewport.
@@ -103,7 +103,7 @@ interface ICamera {
      * @see getBottomPosition
      * @see getCenterPoint
      */
-    fun getTopPosition(): Double
+    fun getTopPosition(): Int
 
     /**
      * Gets the bottom boundary position of the camera's viewport.
@@ -115,5 +115,5 @@ interface ICamera {
      * @see getTopPosition
      * @see getCenterPoint
      */
-    fun getBottomPosition(): Double
+    fun getBottomPosition(): Int
 }
