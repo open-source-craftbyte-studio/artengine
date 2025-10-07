@@ -13,5 +13,7 @@ class Config {
     val fontPath = "/fonts/PS2P.ttf"
     val fontStyle = Font.PLAIN
 
+    val defaultFps = 144L
+
     val boot = Boot()
 }

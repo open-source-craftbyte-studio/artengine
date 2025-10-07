@@ -19,7 +19,7 @@ class SceneManager(
         val sceneClasses = reflections.getSubTypesOf(Scene::class.java)
 
         sceneClasses.forEach { sceneClass ->
-            if (sceneClass.getCanonicalName() != "com.artengine.boot.SplashScreenScene") {
+            if (sceneClass.getCanonicalName() != "com.artengine.scenes.SplashScreenScene") {
                 val scene = sceneClass.getDeclaredConstructor().newInstance()
                 addItem(scene)
             }

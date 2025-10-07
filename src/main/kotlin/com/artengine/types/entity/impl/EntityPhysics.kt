@@ -30,7 +30,7 @@ class EntityPhysics(
 
         velocityY += gravity * mass * engine.getDeltaTime()
 
-        val effectiveFriction = friction.pow(engine.getDeltaTime())
+        val effectiveFriction = friction.pow(engine.getDeltaTime().toDouble())
         velocityX *= effectiveFriction
         velocityY *= effectiveFriction
 

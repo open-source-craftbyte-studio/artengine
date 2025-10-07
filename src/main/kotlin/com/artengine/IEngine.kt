@@ -49,7 +49,7 @@ interface IEngine {
      *
      * @param fps The desired target frames per second.
      */
-    fun setTargetFPS(fps: Long): Unit
+    fun setTargetFPS(fps: Int): Unit
 
     /**
      * Returns the current frames per second (FPS) measured by the game loop.
@@ -70,5 +70,5 @@ interface IEngine {
      *
      * @return The duration of the last frame in seconds.
      */
-    fun getDeltaTime(): Double
+    fun getDeltaTime(): Float
 }

@@ -1,24 +1,26 @@
-package com.artengine.boot
+package com.artengine.boot.impl
 
 import com.artengine.Engine
+import com.artengine.boot.IBootUpSequence
+import com.artengine.scenes.SplashScreenScene
 import com.artengine.config.config
 
-class BootUpSequence(val engine: Engine) {
-    val splashScreenScene = SplashScreenScene(engine)
+class BootUpSequence(private val engine: Engine): IBootUpSequence {
+    private val splashScreenScene = SplashScreenScene(engine)
 
-    fun init() {
+    override fun init() {
         splashScreenScene.onInit()
         splashScreenScene.setIsInitialized(true)
         engine.sceneManager.addItem(splashScreenScene)
     }
 
-    fun run (onComplete: () -> Unit) {
+    override fun run (onComplete: () -> Unit) {
         splashScreenScene.playMusic()
-        while (config.boot.introLength >= splashScreenScene.currentFrame) {
+        while (config.boot.introLength >= splashScreenScene.getCurrentFrame()) {
             engine.window.repaintCanvas()
             engine.sceneManager.update()
             Thread.sleep(1)
-            splashScreenScene.currentFrame++
+            splashScreenScene.setCurrentFrame(splashScreenScene.getCurrentFrame() + 1)
         }
 
         onComplete.invoke()

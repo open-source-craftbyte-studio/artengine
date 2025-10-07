@@ -1,7 +1,7 @@
 package com.artengine
 
-import com.artengine.boot.BootUpSequence
-import com.artengine.boot.MainLoop
+import com.artengine.boot.impl.BootUpSequence
+import com.artengine.boot.impl.MainLoop
 import com.artengine.render.impl.Window
 import com.artengine.types.scene.impl.SceneManager
 import com.artengine.types.sound.impl.SoundManager
@@ -59,11 +59,11 @@ class Engine: IEngine {
         engineState = EngineState.STOPPED
     }
 
-    override fun setTargetFPS(fps: Long) {
-        mainLoop.frameTimeNs = 1_000_000_000 / fps
+    override fun setTargetFPS(fps: Int) {
+        mainLoop.setTargetFPS(fps)
     }
 
-    override fun getCurrentFPS(): Int = mainLoop.fps
+    override fun getCurrentFPS(): Int = mainLoop.getCurrentFPS()
 
-    override fun getDeltaTime(): Double = mainLoop.realDeltaTime
+    override fun getDeltaTime(): Float = mainLoop.getDeltaTime()
 }

@@ -1,4 +1,4 @@
-package com.artengine.boot
+package com.artengine.scenes
 
 import com.artengine.Engine
 import com.artengine.config.config
@@ -17,9 +17,9 @@ import java.awt.Color
 class SplashScreenScene(val engine: Engine) : Scene(config.boot.sceneName, engine) {
     private val logo = entities.createItem<Entity>(CreateItemConfig.Entity("logo", Entity::class, 0.0, 0.0))
     private val text = entities.createItem<Entity>(CreateItemConfig.Entity("text", Entity::class, 0.0, 0.0))
-    private val introSound = engine.soundManager.createItem<Sound>(CreateItemConfig.Sound("intro",config.boot.introSoundPath))
+    private val introSound = engine.soundManager.createItem<Sound>(CreateItemConfig.Sound("intro", config.boot.introSoundPath))
 
-    var currentFrame = 0
+    private var currentFrame = 0
 
     override fun onInit() {
         setBackgroundColor(Color.BLACK)
@@ -67,6 +67,12 @@ class SplashScreenScene(val engine: Engine) : Scene(config.boot.sceneName, engin
 
         text.getText().opacity = opacity
         logo.getSprite().opacity = opacity
+    }
+
+    fun getCurrentFrame() = currentFrame
+
+    fun setCurrentFrame(newCurrentFrame: Int) {
+        currentFrame = newCurrentFrame
     }
 
     fun playMusic() {
