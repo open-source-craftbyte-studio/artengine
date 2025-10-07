@@ -16,6 +16,7 @@ class EntityManager(
     override var items: ConcurrentLinkedQueue<Entity> = ConcurrentLinkedQueue()
     override var sortedItems: List<Entity> = emptyList()
 
+    @Suppress("UNCHECKED_CAST")
     override fun <T> createItem(config: CreateItemConfig): T {
         if (config !is CreateItemConfig.Entity) throw IllegalArgumentException("Unsupported config type")
 

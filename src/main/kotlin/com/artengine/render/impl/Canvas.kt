@@ -1,6 +1,7 @@
 package com.artengine.render.impl
 
 import com.artengine.Engine
+import com.artengine.config.config
 import com.artengine.types.entity.EntityType
 import java.awt.AlphaComposite
 import java.awt.BasicStroke
@@ -24,12 +25,11 @@ class Canvas(
         val cameras = engine.cameraManager.getSnapshotOfItems()
         if (cameras.isEmpty() || cameras.all { !it.isEnabled() || !it.getScene().isEnabled() }) {
             graphics.color = Color.WHITE
-            graphics.font = engine.utils.loadFont("/fonts/PS2P.ttf", 0, 32)
-            val loadingText = "Loading..."
+            graphics.font = engine.utils.loadFont(config.fontPath, 0, 32)
             val metrics = graphics.getFontMetrics(graphics.font)
-            val x = (width - metrics.stringWidth(loadingText)) / 2
+            val x = (width - metrics.stringWidth(config.loadingText)) / 2
             val y = (height - metrics.height) / 2 + metrics.ascent
-            graphics.drawString(loadingText, x, y)
+            graphics.drawString(config.loadingText, x, y)
             return
         }
 
@@ -58,7 +58,6 @@ class Canvas(
                     )
                 }
 
-
                 var cameraCords = camera.getCoordinates()
                 graphics.translate(-cameraCords.first, -cameraCords.second)
                 scene.getEntitiesSnapshot().forEach { entity ->
@@ -66,7 +65,8 @@ class Canvas(
                             val originalComposite = graphics.composite
                             graphics.composite = AlphaComposite.getInstance(
                                 AlphaComposite.SRC_OVER,
-                                if (entity.getType() == EntityType.OBJECT) entity.getSprite().opacity else entity.getText().opacity
+                                if (entity.getType() == EntityType.OBJECT) entity.getSprite().opacity
+                                    else entity.getText().opacity
                             )
 
                             if (entity.getType() == EntityType.OBJECT) entity.getSprite().draw(graphics)
@@ -84,7 +84,7 @@ class Canvas(
             val counterDisplay = graphics
             counterDisplay.color = Color.WHITE
             counterDisplay.stroke = BasicStroke(2f)
-            counterDisplay.font = engine.utils.loadFont("/fonts/PS2P.ttf", 0, 16)
+            counterDisplay.font = engine.utils.loadFont(config.fontPath, 0, 16)
             counterDisplay.drawString("${engine.getCurrentFPS()} FPS", 30, 40)
         }
     }

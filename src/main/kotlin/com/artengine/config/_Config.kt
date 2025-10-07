@@ -10,8 +10,10 @@ class Config {
     val logoPath = "/images/icon.png"
     val chanPath = "/images/chan.png"
 
-    val fontPath = "/fonts/PS2P.ttf"
-    val fontStyle = Font.PLAIN
+    var fontPath = "/fonts/PS2P.ttf"
+    var fontStyle = Font.PLAIN
+
+    var loadingText = "Loading..."
 
     val defaultFps = 144L
 

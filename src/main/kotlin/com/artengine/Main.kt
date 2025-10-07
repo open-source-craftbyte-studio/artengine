@@ -9,11 +9,11 @@ import com.artengine.types.camera.impl.CameraManager
 import com.artengine.types.event.impl.EventManager
 import com.artengine.types.input.InputManager
 import com.artengine.types.misc.EngineState
+import com.artengine.types.misc.EngineStateChanged
 import com.artengine.types.misc.impl.Utils
 import java.util.concurrent.CountDownLatch
 import kotlin.concurrent.thread
 
-@Suppress("unused")
 class Engine: IEngine {
     private var engineState = EngineState.STOPPED
 
@@ -29,11 +29,16 @@ class Engine: IEngine {
     private val mainLoop = MainLoop(this)
     private val bootUpSequence = BootUpSequence(this)
 
+    init {
+        eventManager.emit(EngineStateChanged(engineState))
+    }
+
     override fun getState(): EngineState = engineState
 
     override fun run(sceneName: String) {
         val domain = Throwable().stackTrace[1].className.substringBeforeLast('.')
         engineState = EngineState.BOOTING
+        eventManager.emit(EngineStateChanged(engineState))
         window.init()
         bootUpSequence.init()
 
@@ -51,12 +56,14 @@ class Engine: IEngine {
         }
 
         engineState = EngineState.RUNNING
+        eventManager.emit(EngineStateChanged(engineState))
         mainLoop.run()
     }
 
     override fun stop() {
         window.dispose()
         engineState = EngineState.STOPPED
+        eventManager.emit(EngineStateChanged(engineState))
     }
 
     override fun setTargetFPS(fps: Int) {

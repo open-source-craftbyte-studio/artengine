@@ -13,10 +13,10 @@ import javax.imageio.ImageIO
 import javax.swing.JFrame
 
 @Suppress("unused")
-class Window(private val engine: Engine): JFrame(), IWindow {
+class Window(private val engine: Engine) : JFrame(), IWindow {
     private val canvas: Canvas = Canvas(engine, this)
 
-    private var icon: BufferedImage? = ImageIO.read(javaClass.getResource(config.logoPath))
+    private var icon: BufferedImage = ImageIO.read(javaClass.getResource(config.logoPath))
     private var fullScreen = true
 
     private var windowWidth: Int = 800
@@ -57,12 +57,7 @@ class Window(private val engine: Engine): JFrame(), IWindow {
     }
 
     override fun init() {
-        if (icon != null) {
-            this.iconImage = icon
-        } else {
-            println("The icon has not been set.")
-        }
-
+        iconImage = icon
         contentPane.add(canvas)
         engine.inputManager.attachToComponent(canvas)
         addWindowListener(object : WindowAdapter() {
@@ -71,10 +66,9 @@ class Window(private val engine: Engine): JFrame(), IWindow {
             }
         })
 
-        this.defaultCloseOperation = EXIT_ON_CLOSE
+        defaultCloseOperation = EXIT_ON_CLOSE
         canvas.isFocusable = true
-
-        this.isResizable = false
+        isResizable = false
 
         if (fullScreen) {
             isUndecorated = true
@@ -91,9 +85,8 @@ class Window(private val engine: Engine): JFrame(), IWindow {
             val graphicsEnvironment = GraphicsEnvironment.getLocalGraphicsEnvironment()
             val device: GraphicsDevice = graphicsEnvironment.defaultScreenDevice
             device.fullScreenWindow = this
-        } else {
-            pack()
-        }
+        } else pack()
+
         this.isVisible = true
     }
 }
