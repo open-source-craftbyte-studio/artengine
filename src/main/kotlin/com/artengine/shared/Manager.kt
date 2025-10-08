@@ -19,7 +19,7 @@ sealed class CreateItemConfig {
 }
 
 interface Manager<T> {
-    val items: ConcurrentLinkedQueue<T>
+    val items: ConcurrentLinkedQueue<T & Any>
     var sortedItems: List<T>
 
     fun getSnapshotOfItems(): List<T> = sortedItems.toList()
