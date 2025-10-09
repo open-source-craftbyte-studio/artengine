@@ -25,14 +25,7 @@ class Sound(
 
     init {
         try {
-            val resourceUrl = javaClass.classLoader.getResource(filePath)
-                ?: Thread.currentThread().contextClassLoader.getResource(filePath)
-                ?: javaClass.getResource(filePath)
-
-            println("Loading $filePath")
-            val audioInputStream = AudioSystem.getAudioInputStream(resourceUrl)
-
-
+            val audioInputStream = AudioSystem.getAudioInputStream(javaClass.classLoader.getResource(filePath))
             clip = AudioSystem.getClip()
             clip?.open(audioInputStream)
             volumeControl = clip?.getControl(FloatControl.Type.MASTER_GAIN) as? FloatControl
