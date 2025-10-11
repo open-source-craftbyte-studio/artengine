@@ -15,6 +15,7 @@ import java.awt.Color
 
 @Suppress("unused")
 class SplashScreenScene(val engine: Engine) : Scene(config.boot.sceneName, engine) {
+    private var currentFrame = 0
     private val introSound = engine.soundManager.createItem<Sound>(
         CreateItemConfig.Sound("intro", config.boot.introSoundPath)
     )
@@ -24,8 +25,6 @@ class SplashScreenScene(val engine: Engine) : Scene(config.boot.sceneName, engin
     private val text = entities.createItem<Entity>(
         CreateItemConfig.Entity("text", Entity::class, 0, 0)
     )
-
-    private var currentFrame = 0
 
     override fun onInit() {
         setBackgroundColor(Color.BLACK)
